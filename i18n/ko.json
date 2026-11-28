@@ -2249,7 +2249,7 @@
 ],
 "d951146f8a": [
 "Every list comes from a {t0}top player{t1}: someone who ended an event with at least 2 more wins than losses, like 5-3 or 4-2. A popular deck isn’t always a winning one, so only top players count.",
-"모든 레시피는 {t0}상위 플레이어{t1}의 레시피예요. 상위 플레이어는 대회를 승이 패보다 2번 이상 많은 성적(5승 3패, 4승 2패 등)으로 끝낸 사람이에요. 인기 있는 덱이 꼭 이기는 건 아니어서, 상위 플레이어만 세요."
+"모든 레시피는 {t0}상위 플레이어{t1}의 레시피예요. 상위 플레이어는 대회를 승이 패보다 2번 이상 많은 성적(5승 3패, 4승 2패 등)으로 끝낸 사람이에요. 인기 있는 덱이 꼭 이기는 건 아니어서, 상위 플레이어의 결과만 봐요."
 ],
 "6e0d5f2a96": [
 "Is there an off-meta deck worth trying?",
@@ -2281,7 +2281,7 @@
 ],
 "7f78847ffd": [
 "No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
-"이번 주에 그 덱으로 2승 이상 앞선 사람이 없어서예요. {t0}검증 전{t1}은 승이 패보다 많은 사람은 있다는 뜻이고, {t2}상위 입상 없음{t3}은 그런 사람도 없다는 뜻이에요. 가장 성적이 좋은 레시피는 그대로 있지만, 확실한 레시피라기보다 재미로 해 볼 레시피로 봐 주세요."
+"이번 주에 그 덱으로 승이 패보다 2번 이상 많은 사람이 없어서예요. {t0}검증 전{t1}은 승이 패보다 많은 사람은 있다는 뜻이고, {t2}상위 입상 없음{t3}은 그런 사람도 없다는 뜻이에요. 가장 성적이 좋은 레시피는 그대로 있지만, 확실한 레시피라기보다 재미로 해 볼 레시피로 봐 주세요."
 ],
 "c79ad8ba1c": [
 "Follow the tournaments",
@@ -2293,11 +2293,11 @@
 ],
 "700526e5f0": [
 "Open {t0}Latest Events{t1}. Every tournament from this week is there, newest first, with the winner and the top 8 lists, each with a QR code. New decks often show up in one event before they spread, so this is where they appear first.",
-"{t0}최근 대회{t1}를 열어 보세요. 이번 주의 모든 대회가 최신순으로 있고, 우승 덱과 TOP 8 레시피를 QR 코드와 함께 볼 수 있어요. 새로운 덱은 퍼지기 전에 먼저 어느 한 대회에 나타나는 경우가 많아서, 가장 먼저 보이는 곳이 여기예요."
+"{t0}최근 대회{t1}를 열어 보세요. 이번 주의 모든 대회가 최신순으로 있고, 우승 덱과 TOP 8 레시피를 QR 코드와 함께 볼 수 있어요. 새로운 덱은 퍼지기 전에 먼저 어느 한 대회에 나타나는 경우가 많아서, 여기서 가장 먼저 볼 수 있어요."
 ],
 "e2e5785439": [
 "Plan your pulls",
-"팩 계획 세우기"
+"뽑을 팩 고르기"
 ],
 "1fd382fc32": [
 "Which pack should I open?",
@@ -2329,7 +2329,7 @@
 ],
 "1e38e00563": [
 "Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
-"{t0}QR 코드{t1}를 쓰세요. 코드를 탭해서 이미지를 저장하고, 게임에서 {t2}「덱 &rarr; + &rarr; 코드 읽기 &rarr; 저장한 이미지를 읽기」{t3}를 선택하면 돼요. 컴퓨터로 보고 있다면 휴대폰의 '코드 읽기'로 화면을 비추기만 하면 돼요. 20장을 하나하나 넣는 것보다 훨씬 빨라요."
+"{t0}QR 코드{t1}를 쓰세요. 코드를 탭해서 이미지를 저장하고, 게임에서 {t2}덱 → + → 코드 읽기 → 저장한 이미지를 읽기{t3}를 선택하면 돼요. 컴퓨터로 보고 있다면 휴대폰의 '코드 읽기'로 화면을 비추기만 하면 돼요. 20장을 하나하나 넣는 것보다 훨씬 빨라요."
 ],
 "99036f9adb": [
 "How do I send a deck to a friend?",
@@ -2373,7 +2373,7 @@
 ],
 "78661be5cb": [
 "Very: only the {t0}last 7 days{t1} count, and a tournament shows up soon after it ends. When there aren’t many events, usually late in a set, the site looks back a little further, and the exact dates are under the title. The meta can change completely in a weekend, so older results would only get in the way.",
-"아주 최신이에요. {t0}최근 7일{t1}만 세고, 대회는 끝나고 곧 반영돼요. 대회가 적을 때(보통 확장팩 후반)는 조금 더 앞까지 보고, 정확한 날짜는 제목 아래에 나와요. 메타는 주말 한 번에도 완전히 바뀔 수 있어서, 오래된 결과는 오히려 방해만 돼요."
+"아주 최신이에요. {t0}최근 7일{t1}만 세고, 대회는 끝나고 곧 반영돼요. 대회가 적을 때(보통 확장팩 후반)는 조금 더 이전 결과까지 보고, 정확한 날짜는 제목 아래에 나와요. 메타는 주말 한 번에도 완전히 바뀔 수 있어서, 오래된 결과는 오히려 방해만 돼요."
 ],
 "6d6f43274f": [
 "Why is a win rate different from other sites?",
@@ -2425,7 +2425,7 @@
 ],
 "e6ad46fa68": [
 "Tap {t0}Send a message{t1} at the bottom of the page. It opens a Reddit message to the maker, {t2}u/Myxas_{t3}. Every idea and bug report helps the site get better.",
-"페이지 맨 아래의 {t0}메시지 보내기{t1}를 탭하세요. 사이트 제작자 {t2}u/Myxas_{t3}에게 보내는 Reddit 메시지가 열려요. 모든 아이디어와 버그 제보가 사이트를 더 좋게 만들어요."
+"페이지 맨 아래의 {t0}메시지 보내기{t1}를 탭하세요. 사이트 제작자 {t2}u/Myxas_{t3}에게 보내는 Reddit 메시지가 열려요. 아이디어든 버그 제보든 모두 사이트를 더 좋게 만드는 데 도움이 돼요."
 ],
 "ff9f118672": [
 "Feedback or a bug? {t0}Send a message",

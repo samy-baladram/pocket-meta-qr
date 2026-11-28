@@ -2827,7 +2827,7 @@
 ],
 "e2e5785439": [
 "Plan your pulls",
-"パックを計画的に引く"
+"パック選び"
 ],
 "1fd382fc32": [
 "Which pack should I open?",
@@ -2847,7 +2847,7 @@
 ],
 "2850394a90": [
 "While one is on, tap the {t0}Limited Battle{t1} banner at the top of the site. It has hand-picked decks, each with a QR code and notes on why it works, plus the days left. These short events have no public tournaments to rank, so every deck there is picked by hand.",
-"開催中は、サイト上部の{t0}限定バトル{t1}のバナーをタップしてください。手作業で選んだデッキが、QRコードと強みのメモ付きで並び、残り日数もわかります。短いイベントなので順位を付けられる公開大会がなく、デッキはすべて手作業で選んでいます。"
+"開催中は、サイト上部の{t0}限定バトル{t1}のバナーをタップしてください。厳選したデッキが、QRコードと強みのメモ付きで並び、残り日数もわかります。短期間のイベントで、ランキングにできる公開大会がないため、デッキはすべて手で選んでいます。"
 ],
 "7a5aa4774d": [
 "Use the site",
@@ -2859,7 +2859,7 @@
 ],
 "1e38e00563": [
 "Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
-"{t0}QRコード{t1}を使いましょう。コードをタップして画像を保存し、ゲームで{t2}「マイデッキ → 新規作成 → コードを読み取る → 保存した画像から読み取る」{t3}を選びます。パソコンなら、スマホの「コードを読み取る」で画面を写すだけです。20枚を手で入れるよりずっと早く済みます。"
+"{t0}QRコード{t1}を使いましょう。コードをタップして画像を保存し、ゲームで{t2}「マイデッキ → 新規作成 → コードを読み取る → 保存した画像から読み取る」{t3}を選びます。パソコンなら、スマホの「コードを読み取る」で画面を写すだけです。20枚を1枚ずつ入れるより、ずっと早く済みます。"
 ],
 "99036f9adb": [
 "How do I send a deck to a friend?",
@@ -2891,11 +2891,11 @@
 ],
 "4bac398164": [
 "Are these real tournament results?",
-"本当の大会結果？"
+"実際の大会の結果？"
 ],
 "0157dd2277": [
 "Yes. Every list comes from real tournaments on {t0}Limitless TCG{t1}, where most online Pocket tournaments are played. Players submit their list before each event, so each one is exactly what someone played, and new results are checked every hour.",
-"はい。どのレシピも、ポケポケのオンライン大会の多くが開かれている{t0}Limitless TCG{t1}の実際の大会から集めています。プレイヤーは大会の前にレシピを提出するので、どのレシピも実際に使われたものそのもので、新しい結果は1時間ごとにチェックしています。"
+"はい。どのレシピも、ポケポケのオンライン大会の多くが開かれている{t0}Limitless TCG{t1}の実際の大会から集めています。プレイヤーは大会の前にレシピを提出するので、どのレシピも実際に使われたものそのままです。新しい結果は1時間ごとにチェックしています。"
 ],
 "850658c123": [
 "How fresh is the data?",
@@ -2931,7 +2931,7 @@
 ],
 "3c63e988e7": [
 "The colors, cards, buttons and menus follow the style of {t0}Pok&eacute;mon TCG Pocket{t1}, in both light and dark mode. A site for the game should feel like part of it, so everything feels familiar from the first tap.",
-"色、カード、ボタン、メニューは、ライトモードでもダークモードでも{t0}ポケポケ{t1}のスタイルに合わせています。ゲームのためのサイトはゲームの一部のように感じられるべきなので、最初のタップからなじみやすくしています。"
+"色、カード、ボタン、メニューは、ライトモードでもダークモードでも{t0}ポケポケ{t1}のスタイルに合わせています。ゲームのためのサイトなので、ゲームの一部のように感じられて、最初のタップからなじめるようにしています。"
 ],
 "cc015c17bb": [
 "Is this an official site?",

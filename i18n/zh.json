@@ -2233,7 +2233,7 @@
 ],
 "a45a6219ec": [
 "The top of {t0}Meta Decks{t1}. It ranks this week’s winning decks by how many players use them, so the decks at the top are the ones you’re most likely to face. Open any deck to see the lists top players actually used.",
-"就是{t0}環境牌組{t1}最上面的那幾副。這裡依使用人數排列本週獲勝的牌組，所以排越前面，越常在對戰中遇到。開啟任何一副牌組，就能看到頂尖玩家實際使用的卡表。"
+"就是{t0}環境牌組{t1}最上面的那副。這裡依使用人數排列本週獲勝的牌組，所以排得越前面，越常在對戰中遇到。開啟任何一副牌組，就能看到頂尖玩家實際使用的卡表。"
 ],
 "6a7275788e": [
 "Which version of a deck should I build?",
@@ -2281,7 +2281,7 @@
 ],
 "7f78847ffd": [
 "No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
-"因為本週沒有人用它做到淨勝2場。{t0}待驗證{t1}表示還是有玩家勝多於敗，{t2}沒有頂尖成績{t3}則表示連這樣的玩家都沒有。成績最好的卡表還是會列出來，但建議當成好玩試試看的卡表，而不是保證有效的配方。"
+"因為本週沒有人用它做到淨勝2場。{t0}待驗證{t1}表示還是有玩家勝多於敗，{t2}沒有頂尖成績{t3}則表示連這樣的玩家都沒有。成績最好的卡表還是會列出來，但建議當成好玩試試看的卡表，而不是穩贏的選擇。"
 ],
 "c79ad8ba1c": [
 "Follow the tournaments",
@@ -2297,7 +2297,7 @@
 ],
 "e2e5785439": [
 "Plan your pulls",
-"規劃抽卡"
+"挑選擴充包"
 ],
 "1fd382fc32": [
 "Which pack should I open?",
@@ -2305,7 +2305,7 @@
 ],
 "196721cc36": [
 "The top of {t0}Packs to Open{t1}. It ranks the packs by how many of their cards this week’s top decks use, and tapping a pack shows those cards. In-game resources run out fast, so it pays to spend them on the packs that will actually help.",
-"就是{t0}該抽哪個包{t1}最上面的那幾個。這裡依本週頂尖牌組使用了多少張卡來排列擴充包，點一下擴充包就能看到那些卡。遊戲內的資源很快就用完，所以把它們花在真正有幫助的擴充包上最划算。"
+"就是{t0}該抽哪個包{t1}最上面的那個。這裡依本週頂尖牌組用到多少張該包的卡來排列擴充包，點一下擴充包就能看到那些卡。遊戲內的資源很快就會用完，所以把它們花在真正有幫助的擴充包上最划算。"
 ],
 "b30fb73a90": [
 "Play Limited Battle",
@@ -2329,7 +2329,7 @@
 ],
 "1e38e00563": [
 "Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
-"用它的{t0}QR碼{t1}。點選條碼並儲存圖片，接著在遊戲中依序點選{t2}我的牌組 → ＋ → 讀取條碼 → 讀取已儲存的圖片{t3}。用電腦的話，只要用手機的「讀取條碼」對準螢幕就好。比一張一張加入20張卡快多了。"
+"用它的{t0}QR碼{t1}。點選QR碼並儲存圖片，接著在遊戲中依序點選{t2}我的牌組 → ＋ → 讀取條碼 → 讀取已儲存的圖片{t3}。用電腦的話，只要用手機的「讀取條碼」對準螢幕就好。比一張一張加入20張卡快多了。"
 ],
 "99036f9adb": [
 "How do I send a deck to a friend?",
@@ -2365,7 +2365,7 @@
 ],
 "0157dd2277": [
 "Yes. Every list comes from real tournaments on {t0}Limitless TCG{t1}, where most online Pocket tournaments are played. Players submit their list before each event, so each one is exactly what someone played, and new results are checked every hour.",
-"是的。每份卡表都來自{t0}Limitless TCG{t1}上的真實比賽，大部分的Pocket線上比賽都在那裡舉辦。玩家在每場比賽前都要提交卡表，所以每份都是有人實際用過的牌組，新結果每小時檢查一次。"
+"是的。每份卡表都來自{t0}Limitless TCG{t1}上的真實比賽，大部分的Pocket線上比賽都在那裡舉辦。玩家在每場比賽前都要提交卡表，所以每份都是有人實際用過的牌組。新結果每小時檢查一次。"
 ],
 "850658c123": [
 "How fresh is the data?",
@@ -2373,7 +2373,7 @@
 ],
 "78661be5cb": [
 "Very: only the {t0}last 7 days{t1} count, and a tournament shows up soon after it ends. When there aren’t many events, usually late in a set, the site looks back a little further, and the exact dates are under the title. The meta can change completely in a weekend, so older results would only get in the way.",
-"很新：只計算{t0}最近7天{t1}，比賽結束後不久就會出現。比賽不多時（通常是擴充包後期），網站會再往前看一點，確切日期就在標題下方。環境一個週末就可能完全改變，舊的結果只會礙事。"
+"很新：只計算{t0}最近7天{t1}，比賽結束後不久就會出現。比賽不多時（通常是擴充包後期），網站會再往前看一點，確切日期就在標題下方。環境一個週末就可能完全改變，所以舊的結果只會礙事。"
 ],
 "6d6f43274f": [
 "Why is a win rate different from other sites?",
@@ -2381,7 +2381,7 @@
 ],
 "ce8aeee1f6": [
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
-"每個網站的算法都有點不一樣。這裡不計鏡像對戰，平手算半場勝利，每人帶多副牌組的比賽也不列入。"
+"每個網站的算法都有點不一樣。這裡不計鏡像對戰，平手算0.5勝，每人帶多副牌組的比賽也不列入。"
 ],
 "0d4f5e23b1": [
 "Where are older results or the full card list?",
@@ -2401,7 +2401,7 @@
 ],
 "3c63e988e7": [
 "The colors, cards, buttons and menus follow the style of {t0}Pok&eacute;mon TCG Pocket{t1}, in both light and dark mode. A site for the game should feel like part of it, so everything feels familiar from the first tap.",
-"顏色、卡牌、按鈕和選單都依照{t0}Pokémon TCG Pocket{t1}的風格設計，淺色和深色模式都一樣。為遊戲做的網站，就該感覺像遊戲的一部分，所以從第一下點選就很熟悉。"
+"顏色、卡牌、按鈕和選單都依照{t0}Pokémon TCG Pocket{t1}的風格設計，淺色和深色模式都一樣。為遊戲做的網站，就該感覺像遊戲的一部分，讓你從第一次點選就覺得熟悉。"
 ],
 "cc015c17bb": [
 "Is this an official site?",

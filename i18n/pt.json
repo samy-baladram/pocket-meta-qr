@@ -2273,7 +2273,7 @@
 ],
 "da986be9f6": [
 "Type its name in {t0}Search{t1}. Picking the card shows every deck that plays it and how many copies it usually runs, so it’s easy to tell if a new pull is worth building around.",
-"Digite o nome dela na {t0}Busca{t1}. Ao escolher a carta, você vê todos os baralhos que usam ela e quantas cópias costumam levar, então fica fácil saber se vale montar algo em volta da sua carta nova."
+"Digite o nome dela na {t0}Busca{t1}. Ao escolher a carta, você vê todos os baralhos que usam essa carta e quantas cópias costumam levar, então fica fácil saber se vale montar algo em volta da sua carta nova."
 ],
 "1e9e7129b5": [
 "Why does a deck say “Unproven” or “No top result”?",
@@ -2281,7 +2281,7 @@
 ],
 "7f78847ffd": [
 "No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
-"Nesta semana, ninguém chegou a 2 vitórias de vantagem com ele. {t0}Não comprovado{t1} quer dizer que alguns jogadores ainda ganharam mais do que perderam, e {t2}Sem resultado top{t3}, que ninguém conseguiu. A melhor lista disponível continua lá, mas use como uma lista para testar por diversão, não como coisa certa."
+"Nesta semana, ninguém chegou a 2 vitórias de vantagem com ele. {t0}Não comprovado{t1} quer dizer que alguns jogadores ainda ganharam mais do que perderam, e {t2}Sem resultado top{t3}, que ninguém conseguiu. A melhor lista disponível continua lá, mas encare como algo para testar por diversão, não como aposta certa."
 ],
 "c79ad8ba1c": [
 "Follow the tournaments",
@@ -2293,7 +2293,7 @@
 ],
 "700526e5f0": [
 "Open {t0}Latest Events{t1}. Every tournament from this week is there, newest first, with the winner and the top 8 lists, each with a QR code. New decks often show up in one event before they spread, so this is where they appear first.",
-"Abra {t0}Últimos torneios{t1}. Todo torneio desta semana está lá, do mais novo para o mais antigo, com o vencedor e as listas do top 8, cada uma com código QR. Baralhos novos costumam aparecer em um torneio antes de se espalhar, então é aqui que eles surgem primeiro."
+"Abra {t0}Últimos torneios{t1}. Todo torneio desta semana está lá, do mais novo para o mais antigo, com o vencedor e as listas do top 8, cada uma com código QR. Baralhos novos costumam aparecer em um torneio antes de se espalharem, então é aqui que eles surgem primeiro."
 ],
 "e2e5785439": [
 "Plan your pulls",
@@ -2305,7 +2305,7 @@
 ],
 "196721cc36": [
 "The top of {t0}Packs to Open{t1}. It ranks the packs by how many of their cards this week’s top decks use, and tapping a pack shows those cards. In-game resources run out fast, so it pays to spend them on the packs that will actually help.",
-"O primeiro de {t0}Qual pacote?{t1}. Lá os pacotes ficam ordenados por quantas das cartas deles os baralhos top da semana usam, e ao tocar em um pacote você vê essas cartas. Os recursos do jogo acabam rápido, então vale a pena gastá-los nos pacotes que vão ajudar de verdade."
+"O primeiro de {t0}Qual pacote?{t1}. Lá os pacotes ficam ordenados pelo número de cartas de cada um que os baralhos top da semana usam, e ao tocar em um pacote você vê essas cartas. Os recursos do jogo acabam rápido, então vale a pena gastá-los nos pacotes que vão ajudar de verdade."
 ],
 "b30fb73a90": [
 "Play Limited Battle",
@@ -2317,7 +2317,7 @@
 ],
 "2850394a90": [
 "While one is on, tap the {t0}Limited Battle{t1} banner at the top of the site. It has hand-picked decks, each with a QR code and notes on why it works, plus the days left. These short events have no public tournaments to rank, so every deck there is picked by hand.",
-"Enquanto um evento estiver rolando, toque no banner de {t0}Batalhas Limitadas{t1} no topo do site. Lá tem baralhos escolhidos a dedo, cada um com código QR e notas sobre por que funciona, além dos dias que faltam. Esses eventos curtos não têm torneios públicos para classificar, então cada baralho de lá é escolhido a dedo."
+"Enquanto um evento estiver rolando, toque no banner de {t0}Batalhas Limitadas{t1} no topo do site. Lá tem baralhos escolhidos a dedo, cada um com código QR e notas sobre por que funciona, além dos dias que faltam. Esses eventos são curtos e não têm torneios públicos para montar um ranking, então cada baralho de lá é escolhido a dedo."
 ],
 "7a5aa4774d": [
 "Use the site",
@@ -2329,7 +2329,7 @@
 ],
 "1e38e00563": [
 "Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
-"Com o {t0}código QR{t1} dele. Toque no código, salve a imagem e, no jogo, vá em «{t2}Meus baralhos → + → Escanear código → Escanear imagem salva{t3}». No computador, é só apontar o «Escanear código» do celular para a tela. É muito mais rápido do que adicionar 20 cartas na mão."
+"Com o {t0}código QR{t1} dele. Toque no código, salve a imagem e, no jogo, vá em «{t2}Meus baralhos → + → Escanear código → Escanear imagem salva{t3}». No computador, é só apontar o «Escanear código» do celular para a tela. É muito mais rápido do que adicionar 20 cartas à mão."
 ],
 "99036f9adb": [
 "How do I send a deck to a friend?",
@@ -2369,15 +2369,15 @@
 ],
 "850658c123": [
 "How fresh is the data?",
-"Os dados são atualizados?"
+"Os dados são recentes?"
 ],
 "78661be5cb": [
 "Very: only the {t0}last 7 days{t1} count, and a tournament shows up soon after it ends. When there aren’t many events, usually late in a set, the site looks back a little further, and the exact dates are under the title. The meta can change completely in a weekend, so older results would only get in the way.",
-"Muito: só contam os {t0}últimos 7 dias{t1}, e um torneio aparece logo depois de acabar. Quando há poucos torneios, geralmente no fim de uma coleção, o site olha um pouco mais para trás, e as datas exatas ficam embaixo do título. O meta pode mudar por completo em um fim de semana, então resultados antigos só iam atrapalhar."
+"Bem recentes: só contam os {t0}últimos 7 dias{t1}, e um torneio aparece logo depois de acabar. Quando há poucos torneios, geralmente no fim de uma coleção, o site olha um pouco mais para trás, e as datas exatas ficam embaixo do título. O meta pode mudar por completo em um fim de semana, então resultados antigos só iam atrapalhar."
 ],
 "6d6f43274f": [
 "Why is a win rate different from other sites?",
-"Por que uma % de vitórias é diferente da de outros sites?"
+"Por que a % de vitórias é diferente da de outros sites?"
 ],
 "ce8aeee1f6": [
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",

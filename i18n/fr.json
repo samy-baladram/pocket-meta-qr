@@ -2233,7 +2233,7 @@
 ],
 "a45a6219ec": [
 "The top of {t0}Meta Decks{t1}. It ranks this week’s winning decks by how many players use them, so the decks at the top are the ones you’re most likely to face. Open any deck to see the lists top players actually used.",
-"Le premier de {t0}Decks méta{t1}. Les decks qui gagnent cette semaine y sont classés selon le nombre de joueurs qui les jouent : ceux du haut sont donc ceux que vous croiserez le plus. Ouvrez un deck pour voir les listes que les top joueurs ont vraiment jouées."
+"Le premier de {t0}Decks méta{t1}. Les decks qui gagnent cette semaine y sont classés selon leur nombre de joueurs : ceux du haut sont donc ceux que vous croiserez le plus. Ouvrez un deck pour voir les listes que les top joueurs ont vraiment utilisées."
 ],
 "6a7275788e": [
 "Which version of a deck should I build?",
@@ -2297,7 +2297,7 @@
 ],
 "e2e5785439": [
 "Plan your pulls",
-"Préparer vos ouvertures"
+"Bien choisir vos boosters"
 ],
 "1fd382fc32": [
 "Which pack should I open?",
@@ -2305,7 +2305,7 @@
 ],
 "196721cc36": [
 "The top of {t0}Packs to Open{t1}. It ranks the packs by how many of their cards this week’s top decks use, and tapping a pack shows those cards. In-game resources run out fast, so it pays to spend them on the packs that will actually help.",
-"Le premier de {t0}Quel booster ?{t1}. Les boosters y sont classés selon le nombre de leurs cartes jouées par les meilleurs decks de la semaine, et toucher un booster montre ces cartes. Les ressources du jeu partent vite : mieux vaut les dépenser dans les boosters qui vous serviront vraiment."
+"Le premier de {t0}Quel booster ?{t1}. Les boosters y sont classés selon le nombre de leurs cartes jouées par les meilleurs decks de la semaine, et il suffit de toucher un booster pour voir ces cartes. Les ressources du jeu partent vite : mieux vaut les dépenser dans les boosters qui vous serviront vraiment."
 ],
 "b30fb73a90": [
 "Play Limited Battle",
@@ -2317,7 +2317,7 @@
 ],
 "2850394a90": [
 "While one is on, tap the {t0}Limited Battle{t1} banner at the top of the site. It has hand-picked decks, each with a QR code and notes on why it works, plus the days left. These short events have no public tournaments to rank, so every deck there is picked by hand.",
-"Pendant l’événement, touchez la bannière {t0}Combats restreints{t1} en haut du site. Elle propose des decks choisis à la main, chacun avec son code QR et des notes qui expliquent pourquoi il marche, ainsi que les jours restants. Ces événements courts n’ont pas de tournois publics à classer : chaque deck est donc choisi à la main."
+"Quand un événement est en cours, touchez la bannière {t0}Combats restreints{t1} en haut du site. Elle propose des decks choisis à la main, chacun avec son code QR et des notes qui expliquent pourquoi il marche, ainsi que les jours restants. Ces événements sont courts et il n’y a pas de tournois publics pour établir un classement : chaque deck est donc choisi à la main."
 ],
 "7a5aa4774d": [
 "Use the site",
@@ -2365,11 +2365,11 @@
 ],
 "0157dd2277": [
 "Yes. Every list comes from real tournaments on {t0}Limitless TCG{t1}, where most online Pocket tournaments are played. Players submit their list before each event, so each one is exactly what someone played, and new results are checked every hour.",
-"Oui. Chaque liste vient de vrais tournois sur {t0}Limitless TCG{t1}, où se jouent la plupart des tournois en ligne de Pocket. Les joueurs envoient leur liste avant chaque tournoi, donc chaque liste est exactement ce que quelqu’un a joué, et les nouveaux résultats sont vérifiés toutes les heures."
+"Oui. Chaque liste vient de vrais tournois sur {t0}Limitless TCG{t1}, où se jouent la plupart des tournois en ligne de Pocket. Les joueurs envoient leur liste avant chaque tournoi : chaque liste correspond donc exactement à ce que quelqu’un a joué. Les nouveaux résultats sont vérifiés toutes les heures."
 ],
 "850658c123": [
 "How fresh is the data?",
-"Les données sont-elles à jour ?"
+"Les données sont-elles récentes ?"
 ],
 "78661be5cb": [
 "Very: only the {t0}last 7 days{t1} count, and a tournament shows up soon after it ends. When there aren’t many events, usually late in a set, the site looks back a little further, and the exact dates are under the title. The meta can change completely in a weekend, so older results would only get in the way.",
@@ -2377,11 +2377,11 @@
 ],
 "6d6f43274f": [
 "Why is a win rate different from other sites?",
-"Pourquoi un % de victoires diffère-t-il d’autres sites ?"
+"Pourquoi le % de victoires n’est-il pas le même que sur d’autres sites ?"
 ],
 "ce8aeee1f6": [
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
-"Chaque site compte un peu différemment. Ici, les miroirs ne comptent pas, une égalité vaut une demi-victoire, et les tournois où les joueurs apportent plusieurs decks sont écartés."
+"Chaque site compte un peu différemment. Ici, les matchs miroirs ne comptent pas, une égalité vaut une demi-victoire, et les tournois où les joueurs apportent plusieurs decks sont écartés."
 ],
 "0d4f5e23b1": [
 "Where are older results or the full card list?",
@@ -2401,7 +2401,7 @@
 ],
 "3c63e988e7": [
 "The colors, cards, buttons and menus follow the style of {t0}Pok&eacute;mon TCG Pocket{t1}, in both light and dark mode. A site for the game should feel like part of it, so everything feels familiar from the first tap.",
-"Les couleurs, les cartes, les boutons et les menus suivent le style de {t0}Pokémon TCG Pocket{t1}, en mode clair comme en mode sombre. Un site pour le jeu doit donner l’impression d’en faire partie : tout paraît familier dès le premier geste."
+"Les couleurs, les cartes, les boutons et les menus suivent le style de {t0}Pokémon TCG Pocket{t1}, en mode clair comme en mode sombre. Un site pour le jeu doit donner l’impression d’en faire partie : tout vous semble familier dès le premier geste."
 ],
 "cc015c17bb": [
 "Is this an official site?",
@@ -2425,7 +2425,7 @@
 ],
 "e6ad46fa68": [
 "Tap {t0}Send a message{t1} at the bottom of the page. It opens a Reddit message to the maker, {t2}u/Myxas_{t3}. Every idea and bug report helps the site get better.",
-"Touchez {t0}Envoyer un message{t1} en bas de la page. Cela ouvre un message Reddit pour le créateur du site, {t2}u/Myxas_{t3}. Chaque idée et chaque bug signalé aident le site à s’améliorer."
+"Touchez {t0}Envoyer un message{t1} en bas de la page. Cela ouvre un message Reddit adressé au créateur du site, {t2}u/Myxas_{t3}. Chaque idée et chaque bug signalé aident le site à s’améliorer."
 ],
 "ff9f118672": [
 "Feedback or a bug? {t0}Send a message",

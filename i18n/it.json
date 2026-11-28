@@ -2233,7 +2233,7 @@
 ],
 "a45a6219ec": [
 "The top of {t0}Meta Decks{t1}. It ranks this week’s winning decks by how many players use them, so the decks at the top are the ones you’re most likely to face. Open any deck to see the lists top players actually used.",
-"Il primo di {t0}Mazzi meta{t1}. Lì trovi i mazzi che vincono questa settimana, ordinati per quanti giocatori li usano, quindi quelli in cima sono quelli che incontrerai più spesso. Apri un mazzo per vedere le liste che i giocatori top hanno giocato davvero."
+"Il primo di {t0}Mazzi meta{t1}. Lì trovi i mazzi che vincono questa settimana, ordinati per quanti giocatori li usano, quindi quelli in cima sono i mazzi che incontrerai più spesso. Apri un mazzo per vedere le liste che i giocatori top hanno giocato davvero."
 ],
 "6a7275788e": [
 "Which version of a deck should I build?",
@@ -2281,7 +2281,7 @@
 ],
 "7f78847ffd": [
 "No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
-"Questa settimana nessuno è arrivato a 2 vittorie di vantaggio con questo mazzo. {t0}Da confermare{t1} vuol dire che alcuni giocatori hanno comunque vinto più di quanto hanno perso, {t2}Nessun risultato top{t3} che non ci è riuscito nessuno. La migliore lista disponibile c’è sempre, ma prendila come una da provare per divertirti, non come una cosa sicura."
+"Questa settimana nessuno è arrivato a 2 vittorie di vantaggio con questo mazzo. {t0}Da confermare{t1} vuol dire che alcuni giocatori hanno comunque vinto più partite di quante ne hanno perse, {t2}Nessun risultato top{t3} che non ci è riuscito nessuno. La migliore lista disponibile c’è sempre, ma prendila come una lista da provare per divertimento, non come una scommessa sicura."
 ],
 "c79ad8ba1c": [
 "Follow the tournaments",
@@ -2297,7 +2297,7 @@
 ],
 "e2e5785439": [
 "Plan your pulls",
-"Pianificare le buste"
+"Scegliere le buste"
 ],
 "1fd382fc32": [
 "Which pack should I open?",
@@ -2305,7 +2305,7 @@
 ],
 "196721cc36": [
 "The top of {t0}Packs to Open{t1}. It ranks the packs by how many of their cards this week’s top decks use, and tapping a pack shows those cards. In-game resources run out fast, so it pays to spend them on the packs that will actually help.",
-"La prima di {t0}Quale busta?{t1}. Lì le buste sono ordinate per quante delle loro carte usano i mazzi top di questa settimana, e toccando una busta vedi quelle carte. Le risorse del gioco finiscono in fretta, quindi conviene spenderle per le buste che ti aiutano davvero."
+"La prima di {t0}Quale busta?{t1}. Lì le buste sono ordinate in base a quante loro carte usano i mazzi top di questa settimana, e toccando una busta vedi quelle carte. Le risorse del gioco finiscono in fretta, quindi conviene spenderle per le buste che ti aiutano davvero."
 ],
 "b30fb73a90": [
 "Play Limited Battle",
@@ -2317,7 +2317,7 @@
 ],
 "2850394a90": [
 "While one is on, tap the {t0}Limited Battle{t1} banner at the top of the site. It has hand-picked decks, each with a QR code and notes on why it works, plus the days left. These short events have no public tournaments to rank, so every deck there is picked by hand.",
-"Mentre c’è un evento, tocca il banner {t0}Lotte esclusive{t1} in cima al sito. Trovi mazzi scelti a mano, ognuno con il suo codice QR e note sul perché funziona, più i giorni rimasti. Questi eventi brevi non hanno tornei pubblici da classificare, quindi ogni mazzo lì è scelto a mano."
+"Quando c’è un evento in corso, tocca il banner {t0}Lotte esclusive{t1} in cima al sito. Trovi mazzi scelti a mano, ognuno con il suo codice QR e note sul perché funziona, più i giorni rimasti. Questi eventi sono brevi e non ci sono tornei pubblici su cui fare una classifica, quindi ogni mazzo lì è scelto a mano."
 ],
 "7a5aa4774d": [
 "Use the site",
@@ -2337,7 +2337,7 @@
 ],
 "6e4b0d661e": [
 "Tap {t0}Share this list{t1} under the QR code. The link carries the list itself, so it still works weeks later and shows whether the list is still a top list today. A screenshot only shows the cards.",
-"Tocca {t0}Condividi questa lista{t1} sotto il codice QR. Il link contiene la lista stessa, quindi funziona anche settimane dopo e mostra se la lista è ancora una lista top. Uno screenshot mostra solo le carte."
+"Tocca {t0}Condividi questa lista{t1} sotto il codice QR. Il link contiene la lista stessa, quindi funziona anche settimane dopo e mostra se è ancora una lista top. Uno screenshot mostra solo le carte."
 ],
 "5e7dcbf055": [
 "Can I open the site like an app?",
@@ -2345,7 +2345,7 @@
 ],
 "3681054722": [
 "Yes, with {t0}Add to Home Screen{t1} at the bottom of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
-"Sì, con {t0}Aggiungi alla schermata Home{t1} in fondo alla pagina. Il sito si apre dalla schermata Home a tutto schermo, così dare un’occhiata al meta prima di una partita richiede un tocco."
+"Sì, con {t0}Aggiungi alla schermata Home{t1} in fondo alla pagina. Il sito si apre dalla schermata Home a tutto schermo, così per dare un’occhiata al meta prima di una partita basta un tocco."
 ],
 "523ab6d3a6": [
 "Can I see cards in my language?",
@@ -2377,7 +2377,7 @@
 ],
 "6d6f43274f": [
 "Why is a win rate different from other sites?",
-"Perché una % di vittorie è diversa da quella di altri siti?"
+"Perché la % di vittorie è diversa da quella di altri siti?"
 ],
 "ce8aeee1f6": [
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
@@ -2401,7 +2401,7 @@
 ],
 "3c63e988e7": [
 "The colors, cards, buttons and menus follow the style of {t0}Pok&eacute;mon TCG Pocket{t1}, in both light and dark mode. A site for the game should feel like part of it, so everything feels familiar from the first tap.",
-"Colori, carte, pulsanti e menu seguono lo stile del {t0}GCC Pokémon Pocket{t1}, sia in modalità chiara che scura. Un sito per il gioco deve sembrarne una parte, così tutto ti è familiare dal primo tocco."
+"Colori, carte, pulsanti e menu seguono lo stile del {t0}GCC Pokémon Pocket{t1}, sia in modalità chiara che scura. Un sito per il gioco deve sembrarne una parte, così tutto ti sembra familiare fin dal primo tocco."
 ],
 "cc015c17bb": [
 "Is this an official site?",
