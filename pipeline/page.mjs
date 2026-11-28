@@ -514,7 +514,8 @@ const ABV_RE = /<section class="abv" id="abv"[^>]*>[\s\S]*?<\/section>/;
 function faq(html) {
   const sec = (html.match(ABV_RE) || [""])[0], qa = [];
   // R34: the answer is everything up to the next question (a p, then maybe a list and another p), not only the first p
-  for (const m of sec.matchAll(/<h4>([\s\S]*?)<\/h4>([\s\S]*?)(?=<h4>|<p class="afine"|<\/div>|$)/g)) {
+  // Nov 28: ... or up to the next group heading (<h3 class="afg">); the topic chips (<nav class="afq-nav">) are not an answer
+  for (const m of sec.replace(/<nav class="afq-nav"[\s\S]*?<\/nav>/, "").matchAll(/<h4>([\s\S]*?)<\/h4>([\s\S]*?)(?=<h4>|<h3[\s>]|<p class="afine"|<\/div>|$)/g)) {
     const a = text(m[2].replace(/<\/(li|p)>/g, "$& ")); if (a) qa.push({ "@type": "Question", name: text(m[1]), acceptedAnswer: { "@type": "Answer", text: a } }); }
   return qa.length ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa } : null;
 }
