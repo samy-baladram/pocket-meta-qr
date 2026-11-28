@@ -42,12 +42,11 @@ html[lang="fr"] small.t1s-x { letter-spacing: -0.02em; } /* Nov 24: "8e · nouve
 /* Nov 23: sections a language does not translate yet (EN_ONLY in the page script) get a short note at the top */
 [data-en-only]::before { content: attr(data-en-only); display: block; margin: 0 0 12px; padding: 9px 12px; border-radius: 12px;
   font-size: 13px; line-height: 1.35; color: var(--muted); background: var(--surface, #fff); box-shadow: inset 0 0 0 1px var(--line-strong, #c9d6e2); }
-.lang-btn { right: 40px; width: auto; gap: 5px; padding: 0 10px 0 9px; border-radius: 16px; display: flex; align-items: center;
+.lang-btn { right: 38px; width: auto; gap: 5px; padding: 0 10px 0 9px; border-radius: 16px; display: flex; align-items: center;
   font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0.02em; height: 26px; top: -3px; padding: 0 9px 0 8px; gap: 4px; } /* Nov 26: 11px, 26px high (was 32px). The old shorthand "font: 700 12px/1 inherit" was not valid CSS (inherit cannot be in it), so the pill used the browser's button font (13.3px) */
 .lang-btn svg:not(.chev) { width: 14px; height: 14px; }
 .lang-btn svg.chev { width: 11px; height: 11px; }
-/* Nov 26: phones: the language pill takes the top-right corner and the dark-mode button sits under it (side by side, the pill came too close to the title) */
-@media (max-width: 599px) { #themeBtn { top: 29px; } .lang-btn { right: 0; } }
+/* Nov 28: the language pill and the header menu button (#menuBtn) share one row at every width (was: on phones, the dark-mode button under the pill) */
 .lang-pop { position: absolute; z-index: 59; /* above the title row (.hrow, z 20, later in the page) and the tab band */ top: 28px; right: 0; width: 264px; padding: 10px; border-radius: 18px;
   background: var(--surface); box-shadow: var(--raised), var(--bevel); }
 .lang-pop[hidden] { display: none; }
@@ -62,7 +61,7 @@ html[lang="fr"] small.t1s-x { letter-spacing: -0.02em; } /* Nov 24: "8e · nouve
 .lang-tag.beta { background: #ffe08a; color: #6b4a00; }
 .lang-tag.soon { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-strong, #c9d6e2); }
 """)
-btn = '<button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode"></button>'
+btn = re.search(r'<button class="theme-btn menu-btn" id="menuBtn"[^>]*>.*?</button>', s).group(0)  # Nov 28: after the header menu button (was the dark-mode button)
 GLOBE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
          '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>')
 CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
