@@ -543,10 +543,6 @@
 "2 cards",
 "2 cartas"
 ],
-"e37f070061": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-8 finish at a big event)",
-"Novos no ranking (a primeira vez desde o lançamento da coleção, por 3 dias) e baralhos revelação (um baralho raro com um top 8 em um torneio grande)"
-],
 "3d81bd05a3": [
 "All packs",
 "Todos os pacotes"
@@ -1326,10 +1322,6 @@
 "96fb9c9f0d": [
 "How are the lists chosen?",
 "Como as listas são escolhidas?"
-],
-"972758b2df": [
-"A rare deck (under 0.2% share {0}) with a top-8 finish at a big event (128+ players): {t0}{1}{t1}.",
-"Um baralho raro (menos de 0,2% de uso {0}) com um top 8 em um torneio grande (128+ jogadores): {t0}{1}{t1}."
 ],
 "97fe84b71c": [
 "has instead:",
@@ -2210,5 +2202,233 @@
 "964059bf49": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
 "Novos no ranking (a primeira vez desde o lançamento da coleção, por 3 dias) e baralhos revelação (um baralho raro com um top 4 em um torneio grande)"
+],
+"d4116e71eb": [
+"Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
+"O Pocket Meta QR mostra o que está ganhando nos torneios de Pokémon TCG Pocket {t0}nesta semana{t1}. Toda lista de baralho vem com um {t2}código QR{t3}, então ela vai do site para o jogo em poucos toques."
+],
+"c668d266c4": [
+"FAQ topics",
+"Temas das perguntas"
+],
+"99f83e74a2": [
+"How to",
+"Como fazer"
+],
+"e5e429bcc9": [
+"Data",
+"Dados"
+],
+"6b21fb791a": [
+"About",
+"Sobre"
+],
+"6350f769ad": [
+"Find a deck",
+"Achar um baralho"
+],
+"2e9260c917": [
+"What’s the best deck right now?",
+"Qual é o melhor baralho agora?"
+],
+"a45a6219ec": [
+"The top of {t0}Meta Decks{t1}. It ranks this week’s winning decks by how many players use them, so the decks at the top are the ones you’re most likely to face. Open any deck to see the lists top players actually used.",
+"O primeiro de {t0}Baralhos meta{t1}. Lá ficam os baralhos que estão ganhando nesta semana, ordenados por quantos jogadores usam cada um, então os do topo são os que você mais vai enfrentar. Abra qualquer baralho para ver as listas que os jogadores top usaram de verdade."
+],
+"6a7275788e": [
+"Which version of a deck should I build?",
+"Qual versão de um baralho eu monto?"
+],
+"ed00f76408": [
+"Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
+"Comece pela {t0}Lista 1{t1}, a versão que mais jogadores top usaram. Os blocos embaixo mostram pequenas mudanças de 1 a 3 cartas, e uma versão bem diferente ganha uma lista própria assim que vai bem. Nem todo mundo monta um baralho do mesmo jeito, então dá para deixar com a sua cara."
+],
+"f4d6cdfda0": [
+"How do I know a list actually wins?",
+"Como sei que uma lista ganha de verdade?"
+],
+"d951146f8a": [
+"Every list comes from a {t0}top player{t1}: someone who ended an event with at least 2 more wins than losses, like 5-3 or 4-2. A popular deck isn’t always a winning one, so only top players count.",
+"Toda lista vem de um {t0}jogador top{t1}: alguém que terminou um torneio com pelo menos 2 vitórias a mais que derrotas, como 5-3 ou 4-2. Um baralho popular nem sempre ganha, por isso só os jogadores top contam."
+],
+"6e0d5f2a96": [
+"Is there an off-meta deck worth trying?",
+"Tem algum baralho fora do meta que vale a pena?"
+],
+"564383dc35": [
+"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
+"Procure o selo {t0}Revelação{t1}. Ele marca um baralho que quase ninguém joga, mas que acabou de chegar ao top 4 de um torneio grande. Ideias novas costumam começar com poucos jogadores, então um baralho revelação pode ser a próxima febre."
+],
+"401ad732c3": [
+"How does a deck do against the others?",
+"Como um baralho se sai contra os outros?"
+],
+"6e93c1402b": [
+"Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
+"Abra o baralho e toque nas {t0}estatísticas{t1}. Os {t2}Confrontos{t3} mostram os melhores e os piores resultados contra os 10 baralhos top, e o {t4}Mapa do meta{t5} mostra onde ele fica, de {t6}Popular e vencedor{t7} a {t8}Joia escondida{t9}."
+],
+"0d58e8b357": [
+"Which decks use a card I just pulled?",
+"Quais baralhos usam uma carta que acabei de tirar?"
+],
+"da986be9f6": [
+"Type its name in {t0}Search{t1}. Picking the card shows every deck that plays it and how many copies it usually runs, so it’s easy to tell if a new pull is worth building around.",
+"Digite o nome dela na {t0}Busca{t1}. Ao escolher a carta, você vê todos os baralhos que usam ela e quantas cópias costumam levar, então fica fácil saber se vale montar algo em volta da sua carta nova."
+],
+"1e9e7129b5": [
+"Why does a deck say “Unproven” or “No top result”?",
+"Por que um baralho aparece como «Não comprovado» ou «Sem resultado top»?"
+],
+"7f78847ffd": [
+"No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
+"Nesta semana, ninguém chegou a 2 vitórias de vantagem com ele. {t0}Não comprovado{t1} quer dizer que alguns jogadores ainda ganharam mais do que perderam, e {t2}Sem resultado top{t3}, que ninguém conseguiu. A melhor lista disponível continua lá, mas use como uma lista para testar por diversão, não como coisa certa."
+],
+"c79ad8ba1c": [
+"Follow the tournaments",
+"Acompanhar os torneios"
+],
+"fdc415b1d5": [
+"What won the latest tournaments?",
+"O que ganhou os últimos torneios?"
+],
+"700526e5f0": [
+"Open {t0}Latest Events{t1}. Every tournament from this week is there, newest first, with the winner and the top 8 lists, each with a QR code. New decks often show up in one event before they spread, so this is where they appear first.",
+"Abra {t0}Últimos torneios{t1}. Todo torneio desta semana está lá, do mais novo para o mais antigo, com o vencedor e as listas do top 8, cada uma com código QR. Baralhos novos costumam aparecer em um torneio antes de se espalhar, então é aqui que eles surgem primeiro."
+],
+"e2e5785439": [
+"Plan your pulls",
+"Planejar seus pacotes"
+],
+"1fd382fc32": [
+"Which pack should I open?",
+"Qual pacote eu abro?"
+],
+"1222c67c8e": [
+"The top of {t0}Packs to Open{t1}. It ranks the packs by how many of their cards this week’s top decks use, and tapping a pack shows those cards. Pack points and hourglasses run out fast, so it pays to open the packs that will actually help.",
+"O primeiro de {t0}Qual pacote?{t1}. Lá os pacotes ficam ordenados por quantas das cartas deles os baralhos top da semana usam, e ao tocar em um pacote você vê essas cartas. Os pontos de pacote e as ampulhetas acabam rápido, então vale a pena abrir os pacotes que vão ajudar de verdade."
+],
+"b30fb73a90": [
+"Play Limited Battle",
+"Jogar Batalhas Limitadas"
+],
+"e67ed2734a": [
+"What should I play in Limited Battle?",
+"O que eu jogo nas Batalhas Limitadas?"
+],
+"2850394a90": [
+"While one is on, tap the {t0}Limited Battle{t1} banner at the top of the site. It has hand-picked decks, each with a QR code and notes on why it works, plus the days left. These short events have no public tournaments to rank, so every deck there is picked by hand.",
+"Enquanto um evento estiver rolando, toque no banner de {t0}Batalhas Limitadas{t1} no topo do site. Lá tem baralhos escolhidos a dedo, cada um com código QR e notas sobre por que funciona, além dos dias que faltam. Esses eventos curtos não têm torneios públicos para classificar, então cada baralho de lá é escolhido a dedo."
+],
+"7a5aa4774d": [
+"Use the site",
+"Usar o site"
+],
+"49c04924dc": [
+"How do I get a deck into the game fast?",
+"Como levo um baralho rápido para o jogo?"
+],
+"1e38e00563": [
+"Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
+"Com o {t0}código QR{t1} dele. Toque no código, salve a imagem e, no jogo, vá em «{t2}Meus baralhos → + → Escanear código → Escanear imagem salva{t3}». No computador, é só apontar o «Escanear código» do celular para a tela. É muito mais rápido do que adicionar 20 cartas na mão."
+],
+"99036f9adb": [
+"How do I send a deck to a friend?",
+"Como mando um baralho para um amigo?"
+],
+"6e4b0d661e": [
+"Tap {t0}Share this list{t1} under the QR code. The link carries the list itself, so it still works weeks later and shows whether the list is still a top list today. A screenshot only shows the cards.",
+"Toque em {t0}Compartilhar esta lista{t1} embaixo do código QR. O link leva a própria lista, então continua funcionando semanas depois e mostra se a lista ainda é uma lista top hoje. Um print só mostra as cartas."
+],
+"5e7dcbf055": [
+"Can I open the site like an app?",
+"Dá para abrir o site como um app?"
+],
+"3681054722": [
+"Yes, with {t0}Add to Home Screen{t1} at the bottom of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
+"Dá, com {t0}Adicionar à tela inicial{t1}, no fim da página. Aí o site abre direto da tela inicial e ocupa a tela toda, então conferir o meta antes de uma partida leva um toque."
+],
+"523ab6d3a6": [
+"Can I see cards in my language?",
+"Dá para ver as cartas no meu idioma?"
+],
+"336b8a7e31": [
+"Yes. Tap the {t0}globe{t1} at the top to pick English, 日本語, Español, Português, Deutsch, Français, Italiano, 한국어 or 繁體中文. Card names and images switch too, so cards look just like they do in your game.",
+"Dá. Toque no {t0}globo{t1} no topo e escolha English, 日本語, Español, Português, Deutsch, Français, Italiano, 한국어 ou 繁體中文. Os nomes e as imagens das cartas também mudam, então elas ficam iguaizinhas às do seu jogo."
+],
+"3ac92c9ad9": [
+"Check the data",
+"Conferir os dados"
+],
+"4bac398164": [
+"Are these real tournament results?",
+"São resultados de torneios de verdade?"
+],
+"0157dd2277": [
+"Yes. Every list comes from real tournaments on {t0}Limitless TCG{t1}, where most online Pocket tournaments are played. Players submit their list before each event, so each one is exactly what someone played, and new results are checked every hour.",
+"São. Toda lista vem de torneios reais no {t0}Limitless TCG{t1}, onde rola a maior parte dos torneios online de Pocket. Os jogadores enviam a lista antes de cada torneio, então cada uma é exatamente o que alguém jogou, e os resultados novos são conferidos a cada hora."
+],
+"850658c123": [
+"How fresh is the data?",
+"Os dados são atualizados?"
+],
+"78661be5cb": [
+"Very: only the {t0}last 7 days{t1} count, and a tournament shows up soon after it ends. When there aren’t many events, usually late in a set, the site looks back a little further, and the exact dates are under the title. The meta can change completely in a weekend, so older results would only get in the way.",
+"Muito: só contam os {t0}últimos 7 dias{t1}, e um torneio aparece logo depois de acabar. Quando há poucos torneios, geralmente no fim de uma coleção, o site olha um pouco mais para trás, e as datas exatas ficam embaixo do título. O meta pode mudar por completo em um fim de semana, então resultados antigos só iam atrapalhar."
+],
+"6d6f43274f": [
+"Why is a win rate different from other sites?",
+"Por que uma % de vitórias é diferente da de outros sites?"
+],
+"ce8aeee1f6": [
+"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
+"Cada site conta de um jeito um pouco diferente. Aqui, espelhos não contam, um empate vale meia vitória e os torneios em que os jogadores levam mais de um baralho ficam de fora."
+],
+"0d4f5e23b1": [
+"Where are older results or the full card list?",
+"Onde ficam os resultados antigos ou todas as cartas?"
+],
+"dc9f1a3406": [
+"On {t0}Limitless TCG{t1}, which keeps the full archive. This site only covers the current meta, so there’s no deck history, and only the cards that this week’s decks play are shown.",
+"No {t0}Limitless TCG{t1}, que guarda o arquivo completo. Este site só cobre o meta atual, então não tem histórico de baralhos, e só aparecem as cartas que os baralhos desta semana usam."
+],
+"5fc199a9ad": [
+"About the site",
+"Sobre o site"
+],
+"e31cefe391": [
+"Why does it look like the game?",
+"Por que o site parece o jogo?"
+],
+"3c63e988e7": [
+"The colors, cards, buttons and menus follow the style of {t0}Pok&eacute;mon TCG Pocket{t1}, in both light and dark mode. A site for the game should feel like part of it, so everything feels familiar from the first tap.",
+"As cores, as cartas, os botões e os menus seguem o estilo de {t0}Pokémon TCG Pocket{t1}, tanto no modo claro quanto no escuro. Um site para o jogo tem que parecer parte dele, então tudo fica familiar desde o primeiro toque."
+],
+"cc015c17bb": [
+"Is this an official site?",
+"Este é um site oficial?"
+],
+"89f75c5f9e": [
+"No. Pocket Meta QR is a fan-made site. It isn’t connected to Limitless TCG, The Pok&eacute;mon Company or Nintendo.",
+"Não. O Pocket Meta QR é um site feito por fãs. Ele não tem ligação com o Limitless TCG, a The Pokémon Company nem a Nintendo."
+],
+"16cb13aeb8": [
+"Does it cost anything?",
+"Custa alguma coisa?"
+],
+"9fdb59c50b": [
+"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
+"Não. Sem anúncios, sem conta, sem cookies. As visitas e os toques são contados de forma anônima com o GoatCounter, e o navegador só guarda algumas configurações, como o modo claro ou escuro, o idioma e a última aba aberta."
+],
+"bd48b0c678": [
+"How do I report a bug or suggest an idea?",
+"Como aviso de um erro ou sugiro uma ideia?"
+],
+"e6ad46fa68": [
+"Tap {t0}Send a message{t1} at the bottom of the page. It opens a Reddit message to the maker, {t2}u/Myxas_{t3}. Every idea and bug report helps the site get better.",
+"Toque em {t0}Enviar uma mensagem{t1} no fim da página. Abre uma mensagem no Reddit para o criador do site, {t2}u/Myxas_{t3}. Toda ideia e todo aviso de erro ajudam o site a melhorar."
+],
+"ff9f118672": [
+"Feedback or a bug? {t0}Send a message",
+"Uma sugestão ou um erro? {t0}Enviar uma mensagem"
 ]
 }

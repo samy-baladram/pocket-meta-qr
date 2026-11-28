@@ -543,10 +543,6 @@
 "2 cards",
 "2張"
 ],
-"e37f070061": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-8 finish at a big event)",
-"新上榜的牌組（擴充包推出以來首次上榜，顯示3天）與黑馬牌組（在大型比賽進入八強的少見牌組）"
-],
 "3d81bd05a3": [
 "All packs",
 "全部擴充包"
@@ -1330,10 +1326,6 @@
 "96fb9c9f0d": [
 "How are the lists chosen?",
 "卡表如何挑選？"
-],
-"972758b2df": [
-"A rare deck (under 0.2% share {0}) with a top-8 finish at a big event (128+ players): {t0}{1}{t1}.",
-"在大型比賽（128人以上）進入八強、{0}使用率低於0.2%的少見牌組：{t0}{1}{t1}。"
 ],
 "97fe84b71c": [
 "has instead:",
@@ -2210,5 +2202,233 @@
 "964059bf49": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
 "新上榜的牌組（擴充包推出以來首次上榜，顯示3天）與黑馬牌組（在大型比賽進入四強的少見牌組）"
+],
+"d4116e71eb": [
+"Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
+"Pocket Meta QR告訴你{t0}本週{t1}在Pokémon TCG Pocket比賽中獲勝的牌組。每份卡表都附有{t2}QR碼{t3}，點幾下就能從網站匯入遊戲。"
+],
+"c668d266c4": [
+"FAQ topics",
+"常見問題主題"
+],
+"99f83e74a2": [
+"How to",
+"使用方法"
+],
+"e5e429bcc9": [
+"Data",
+"資料"
+],
+"6b21fb791a": [
+"About",
+"關於"
+],
+"6350f769ad": [
+"Find a deck",
+"找牌組"
+],
+"2e9260c917": [
+"What’s the best deck right now?",
+"現在最強的牌組是哪一副？"
+],
+"a45a6219ec": [
+"The top of {t0}Meta Decks{t1}. It ranks this week’s winning decks by how many players use them, so the decks at the top are the ones you’re most likely to face. Open any deck to see the lists top players actually used.",
+"就是{t0}環境牌組{t1}最上面的那幾副。這裡依使用人數排列本週獲勝的牌組，所以排越前面，越常在對戰中遇到。開啟任何一副牌組，就能看到頂尖玩家實際使用的卡表。"
+],
+"6a7275788e": [
+"Which version of a deck should I build?",
+"牌組該組哪個版本？"
+],
+"ed00f76408": [
+"Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
+"先從{t0}卡表1{t1}開始，這是最多頂尖玩家使用的版本。下方的方塊會顯示只差1～3張的小改動，差很多的版本只要打出好成績，也會有自己的卡表。每個人組牌的方式不同，所以也可以加入自己的想法。"
+],
+"f4d6cdfda0": [
+"How do I know a list actually wins?",
+"怎麼知道一份卡表真的能贏？"
+],
+"d951146f8a": [
+"Every list comes from a {t0}top player{t1}: someone who ended an event with at least 2 more wins than losses, like 5-3 or 4-2. A popular deck isn’t always a winning one, so only top players count.",
+"每份卡表都來自{t0}頂尖玩家{t1}：在比賽中勝場比敗場多2場以上的玩家，例如5勝3敗或4勝2敗。熱門的牌組不一定會贏，所以只看頂尖玩家。"
+],
+"6e0d5f2a96": [
+"Is there an off-meta deck worth trying?",
+"有值得一試的非主流牌組嗎？"
+],
+"564383dc35": [
+"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
+"找找看{t0}黑馬{t1}標籤。它會標在幾乎沒人使用、卻剛在大型比賽打進四強的牌組上。新點子常常從少數玩家開始，所以黑馬牌組可能就是下一個熱門牌組。"
+],
+"401ad732c3": [
+"How does a deck do against the others?",
+"一副牌組對上其他牌組表現如何？"
+],
+"6e93c1402b": [
+"Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
+"開啟牌組並點選{t0}統計{t1}。{t2}對戰相性{t3}會顯示它對前10名牌組最好和最差的成績，{t4}環境地圖{t5}則會顯示它的定位，從{t6}熱門＋好成績{t7}到{t8}隱藏強牌組{t9}。"
+],
+"0d58e8b357": [
+"Which decks use a card I just pulled?",
+"哪些牌組會用到我剛抽到的卡？"
+],
+"da986be9f6": [
+"Type its name in {t0}Search{t1}. Picking the card shows every deck that plays it and how many copies it usually runs, so it’s easy to tell if a new pull is worth building around.",
+"在{t0}搜尋{t1}輸入卡名。選擇這張卡後，就會顯示所有使用它的牌組，以及通常放幾張，很容易判斷新抽到的卡值不值得拿來組牌。"
+],
+"1e9e7129b5": [
+"Why does a deck say “Unproven” or “No top result”?",
+"為什麼牌組會顯示「待驗證」或「沒有頂尖成績」？"
+],
+"7f78847ffd": [
+"No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
+"因為本週沒有人用它做到淨勝2場。{t0}待驗證{t1}表示還是有玩家勝多於敗，{t2}沒有頂尖成績{t3}則表示連這樣的玩家都沒有。成績最好的卡表還是會列出來，但建議當成好玩試試看的卡表，而不是保證有效的配方。"
+],
+"c79ad8ba1c": [
+"Follow the tournaments",
+"追蹤比賽"
+],
+"fdc415b1d5": [
+"What won the latest tournaments?",
+"最近的比賽是哪些牌組贏了？"
+],
+"700526e5f0": [
+"Open {t0}Latest Events{t1}. Every tournament from this week is there, newest first, with the winner and the top 8 lists, each with a QR code. New decks often show up in one event before they spread, so this is where they appear first.",
+"開啟{t0}最新比賽{t1}。本週的每場比賽都在這裡，由新到舊排列，附有冠軍和八強的卡表，每份都有QR碼。新牌組常常先在某場比賽出現才流行起來，所以最早會在這裡看到。"
+],
+"e2e5785439": [
+"Plan your pulls",
+"規劃抽卡"
+],
+"1fd382fc32": [
+"Which pack should I open?",
+"該抽哪個擴充包？"
+],
+"1222c67c8e": [
+"The top of {t0}Packs to Open{t1}. It ranks the packs by how many of their cards this week’s top decks use, and tapping a pack shows those cards. Pack points and hourglasses run out fast, so it pays to open the packs that will actually help.",
+"就是{t0}該抽哪個包{t1}最上面的那幾個。這裡依本週頂尖牌組使用了多少張卡來排列擴充包，點一下擴充包就能看到那些卡。擴充包點數和擴充包沙漏很快就用完，所以抽真正有幫助的擴充包最划算。"
+],
+"b30fb73a90": [
+"Play Limited Battle",
+"玩限定對戰"
+],
+"e67ed2734a": [
+"What should I play in Limited Battle?",
+"限定對戰該用什麼牌組？"
+],
+"2850394a90": [
+"While one is on, tap the {t0}Limited Battle{t1} banner at the top of the site. It has hand-picked decks, each with a QR code and notes on why it works, plus the days left. These short events have no public tournaments to rank, so every deck there is picked by hand.",
+"活動期間，點選網站上方的{t0}限定對戰{t1}橫幅。裡面有精選牌組，每副都附QR碼和說明它為什麼好用的筆記，還有剩餘天數。這種短期活動沒有可以排名的公開比賽，所以那裡的每副牌組都是精挑細選的。"
+],
+"7a5aa4774d": [
+"Use the site",
+"使用網站"
+],
+"49c04924dc": [
+"How do I get a deck into the game fast?",
+"怎麼快速把牌組匯入遊戲？"
+],
+"1e38e00563": [
+"Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
+"用它的{t0}QR碼{t1}。點選條碼並儲存圖片，接著在遊戲中依序點選{t2}我的牌組 → ＋ → 讀取條碼 → 讀取已儲存的圖片{t3}。用電腦的話，只要用手機的「讀取條碼」對準螢幕就好。比一張一張加入20張卡快多了。"
+],
+"99036f9adb": [
+"How do I send a deck to a friend?",
+"怎麼把牌組傳給朋友？"
+],
+"6e4b0d661e": [
+"Tap {t0}Share this list{t1} under the QR code. The link carries the list itself, so it still works weeks later and shows whether the list is still a top list today. A screenshot only shows the cards.",
+"點選QR碼下方的{t0}分享這份卡表{t1}。連結裡就包含卡表本身，所以幾週後還能開啟，也會顯示這份卡表現在是不是頂尖卡表。截圖只看得到卡牌。"
+],
+"5e7dcbf055": [
+"Can I open the site like an app?",
+"可以像應用程式一樣開啟嗎？"
+],
+"3681054722": [
+"Yes, with {t0}Add to Home Screen{t1} at the bottom of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
+"可以，點選頁面最下方的{t0}加入主畫面{t1}。之後就能從主畫面以全螢幕開啟，對戰前看一下環境只要點一下。"
+],
+"523ab6d3a6": [
+"Can I see cards in my language?",
+"可以用我的語言看卡牌嗎？"
+],
+"336b8a7e31": [
+"Yes. Tap the {t0}globe{t1} at the top to pick English, 日本語, Español, Português, Deutsch, Français, Italiano, 한국어 or 繁體中文. Card names and images switch too, so cards look just like they do in your game.",
+"可以。點選上方的{t0}地球圖示{t1}，就能選擇English、日本語、Español、Português、Deutsch、Français、Italiano、한국어或繁體中文。卡名和卡圖也會一起切換，看起來就跟你遊戲裡的一樣。"
+],
+"3ac92c9ad9": [
+"Check the data",
+"確認資料"
+],
+"4bac398164": [
+"Are these real tournament results?",
+"這些是真實的比賽結果嗎？"
+],
+"0157dd2277": [
+"Yes. Every list comes from real tournaments on {t0}Limitless TCG{t1}, where most online Pocket tournaments are played. Players submit their list before each event, so each one is exactly what someone played, and new results are checked every hour.",
+"是的。每份卡表都來自{t0}Limitless TCG{t1}上的真實比賽，大部分的Pocket線上比賽都在那裡舉辦。玩家在每場比賽前都要提交卡表，所以每份都是有人實際用過的牌組，新結果每小時檢查一次。"
+],
+"850658c123": [
+"How fresh is the data?",
+"資料有多新？"
+],
+"78661be5cb": [
+"Very: only the {t0}last 7 days{t1} count, and a tournament shows up soon after it ends. When there aren’t many events, usually late in a set, the site looks back a little further, and the exact dates are under the title. The meta can change completely in a weekend, so older results would only get in the way.",
+"很新：只計算{t0}最近7天{t1}，比賽結束後不久就會出現。比賽不多時（通常是擴充包後期），網站會再往前看一點，確切日期就在標題下方。環境一個週末就可能完全改變，舊的結果只會礙事。"
+],
+"6d6f43274f": [
+"Why is a win rate different from other sites?",
+"為什麼勝率和其他網站不同？"
+],
+"ce8aeee1f6": [
+"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
+"每個網站的算法都有點不一樣。這裡不計鏡像對戰，平手算半場勝利，每人帶多副牌組的比賽也不列入。"
+],
+"0d4f5e23b1": [
+"Where are older results or the full card list?",
+"過去的結果或完整卡牌列表在哪裡？"
+],
+"dc9f1a3406": [
+"On {t0}Limitless TCG{t1}, which keeps the full archive. This site only covers the current meta, so there’s no deck history, and only the cards that this week’s decks play are shown.",
+"在保存完整紀錄的{t0}Limitless TCG{t1}。這個網站只看目前的環境，所以沒有牌組的歷史紀錄，也只顯示本週牌組用到的卡牌。"
+],
+"5fc199a9ad": [
+"About the site",
+"關於本網站"
+],
+"e31cefe391": [
+"Why does it look like the game?",
+"為什麼看起來很像遊戲？"
+],
+"3c63e988e7": [
+"The colors, cards, buttons and menus follow the style of {t0}Pok&eacute;mon TCG Pocket{t1}, in both light and dark mode. A site for the game should feel like part of it, so everything feels familiar from the first tap.",
+"顏色、卡牌、按鈕和選單都依照{t0}Pokémon TCG Pocket{t1}的風格設計，淺色和深色模式都一樣。為遊戲做的網站，就該感覺像遊戲的一部分，所以從第一下點選就很熟悉。"
+],
+"cc015c17bb": [
+"Is this an official site?",
+"這是官方網站嗎？"
+],
+"89f75c5f9e": [
+"No. Pocket Meta QR is a fan-made site. It isn’t connected to Limitless TCG, The Pok&eacute;mon Company or Nintendo.",
+"不是。Pocket Meta QR是粉絲製作的網站，和Limitless TCG、寶可夢公司、任天堂都沒有關係。"
+],
+"16cb13aeb8": [
+"Does it cost anything?",
+"需要付費嗎？"
+],
+"9fdb59c50b": [
+"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
+"不用。沒有廣告、不用帳號、也沒有Cookie。造訪和點選次數只用GoatCounter匿名統計，瀏覽器也只會記住幾項設定，例如淺色或深色模式、語言和最後開啟的分頁。"
+],
+"bd48b0c678": [
+"How do I report a bug or suggest an idea?",
+"怎麼回報錯誤或提出建議？"
+],
+"e6ad46fa68": [
+"Tap {t0}Send a message{t1} at the bottom of the page. It opens a Reddit message to the maker, {t2}u/Myxas_{t3}. Every idea and bug report helps the site get better.",
+"點選頁面最下方的{t0}傳送訊息{t1}，就會開啟傳給網站製作者{t2}u/Myxas_{t3}的Reddit訊息。每個建議和錯誤回報都能讓網站變得更好。"
+],
+"ff9f118672": [
+"Feedback or a bug? {t0}Send a message",
+"意見或錯誤回報？{t0}傳送訊息"
 ]
 }

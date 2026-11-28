@@ -646,10 +646,6 @@
 "2 cards",
 "2枚"
 ],
-"e37f070061": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-8 finish at a big event)",
-"ランキングに新登場したデッキ（拡張パックの発売以降で初めて、3日間）と躍進デッキ（大きな大会でベスト8に入った珍しいデッキ）"
-],
 "3d81bd05a3": [
 "All packs",
 "全パック"
@@ -1572,10 +1568,6 @@
 "96fb9c9f0d": [
 "How are the lists chosen?",
 "レシピはどうやって選んでいるの？"
-],
-"972758b2df": [
-"A rare deck (under 0.2% share {0}) with a top-8 finish at a big event (128+ players): {t0}{1}{t1}.",
-"大きな大会（128人以上）でベスト8に入った、{0}の使用率が0.2%未満の珍しいデッキ：{t0}{1}{t1}。"
 ],
 "97fe84b71c": [
 "has instead:",
@@ -2740,5 +2732,233 @@
 "964059bf49": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
 "ランキングに新登場したデッキ（拡張パックの発売以降で初めて、3日間）と躍進デッキ（大きな大会でベスト4に入った珍しいデッキ）"
+],
+"d4116e71eb": [
+"Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
+"Pocket Meta QRは、{t0}今週{t1}のポケポケの大会で勝っているデッキがわかるサイトです。すべてのレシピに{t2}QRコード{t3}があるので、数タップでサイトからゲームに持っていけます。"
+],
+"c668d266c4": [
+"FAQ topics",
+"FAQの項目"
+],
+"99f83e74a2": [
+"How to",
+"使い方"
+],
+"e5e429bcc9": [
+"Data",
+"データ"
+],
+"6b21fb791a": [
+"About",
+"このサイト"
+],
+"6350f769ad": [
+"Find a deck",
+"デッキを探す"
+],
+"2e9260c917": [
+"What’s the best deck right now?",
+"今いちばん強いデッキは？"
+],
+"a45a6219ec": [
+"The top of {t0}Meta Decks{t1}. It ranks this week’s winning decks by how many players use them, so the decks at the top are the ones you’re most likely to face. Open any deck to see the lists top players actually used.",
+"{t0}最強デッキ{t1}の一番上です。今週勝っているデッキを使っている人の多い順に並べているので、上にあるデッキほど対戦でよく当たります。デッキを開くと、上位プレイヤーが実際に使ったレシピを見られます。"
+],
+"6a7275788e": [
+"Which version of a deck should I build?",
+"どのバージョンを組めばいい？"
+],
+"ed00f76408": [
+"Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
+"まずは{t0}レシピ1{t1}から。上位プレイヤーがいちばん多く使ったバージョンです。その下のタイルでは1〜3枚の小さな違いがわかり、大きく違うバージョンも結果を出せば別のレシピとして載ります。組み方は人それぞれなので、自分好みにアレンジする余地もあります。"
+],
+"f4d6cdfda0": [
+"How do I know a list actually wins?",
+"そのレシピが本当に勝てるかどうかは？"
+],
+"d951146f8a": [
+"Every list comes from a {t0}top player{t1}: someone who ended an event with at least 2 more wins than losses, like 5-3 or 4-2. A popular deck isn’t always a winning one, so only top players count.",
+"どのレシピも{t0}上位プレイヤー{t1}のものです。上位プレイヤーとは、大会を勝ち数が負け数より2つ以上多い成績（5勝3敗や4勝2敗など）で終えた人のこと。人気のデッキが勝てるとは限らないので、上位プレイヤーだけを数えています。"
+],
+"6e0d5f2a96": [
+"Is there an off-meta deck worth trying?",
+"試す価値のある環境外のデッキはある？"
+],
+"564383dc35": [
+"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
+"{t0}躍進{t1}のマークを探してみてください。ほとんど使われていないのに、大きな大会でベスト4に入ったデッキに付きます。新しいアイデアは少数のプレイヤーから始まることが多いので、躍進デッキが次の流行になるかもしれません。"
+],
+"401ad732c3": [
+"How does a deck do against the others?",
+"ほかのデッキとの相性は？"
+],
+"6e93c1402b": [
+"Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
+"デッキを開いて{t0}統計{t1}をタップしてください。{t2}相性{t3}ではトップ10デッキとの得意・苦手がわかり、{t4}環境マップ{t5}では{t6}人気・好成績{t7}から{t8}隠れた強デッキ{t9}まで、そのデッキの立ち位置がわかります。"
+],
+"0d58e8b357": [
+"Which decks use a card I just pulled?",
+"引いたばかりのカードを使うデッキは？"
+],
+"da986be9f6": [
+"Type its name in {t0}Search{t1}. Picking the card shows every deck that plays it and how many copies it usually runs, so it’s easy to tell if a new pull is worth building around.",
+"{t0}検索{t1}にカード名を入れてください。カードを選ぶと、そのカードを使うデッキと、だいたい何枚入れているかが表示されます。新しく引いたカードでデッキを組む価値があるか、すぐにわかります。"
+],
+"1e9e7129b5": [
+"Why does a deck say “Unproven” or “No top result”?",
+"「実績なし」「上位入賞なし」と出るのはなぜ？"
+],
+"7f78847ffd": [
+"No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
+"今週、そのデッキで2勝以上勝ち越した人がいないからです。{t0}実績なし{t1}は、勝ち越した人はいるという意味で、{t2}上位入賞なし{t3}は、勝ち越した人もいないという意味です。いちばん成績のよいレシピは載っていますが、確実なレシピではなく、楽しんで試すレシピとして見てください。"
+],
+"c79ad8ba1c": [
+"Follow the tournaments",
+"大会を追う"
+],
+"fdc415b1d5": [
+"What won the latest tournaments?",
+"最近の大会で勝ったデッキは？"
+],
+"700526e5f0": [
+"Open {t0}Latest Events{t1}. Every tournament from this week is there, newest first, with the winner and the top 8 lists, each with a QR code. New decks often show up in one event before they spread, so this is where they appear first.",
+"{t0}最新の大会{t1}を開いてください。今週の大会がすべて新しい順に並び、優勝デッキとベスト8のレシピをQRコード付きで見られます。新しいデッキは広まる前に、まずどこかの大会に現れることが多いので、いち早く見つかるのはここです。"
+],
+"e2e5785439": [
+"Plan your pulls",
+"パックを計画的に引く"
+],
+"1fd382fc32": [
+"Which pack should I open?",
+"どのパックを引けばいい？"
+],
+"1222c67c8e": [
+"The top of {t0}Packs to Open{t1}. It ranks the packs by how many of their cards this week’s top decks use, and tapping a pack shows those cards. Pack points and hourglasses run out fast, so it pays to open the packs that will actually help.",
+"{t0}引くべきパック{t1}の一番上です。今週の上位デッキに使われているカードが多い順にパックを並べていて、パックをタップするとそのカードがわかります。パックポイントもパック砂時計もすぐになくなるので、本当に役立つパックを引くのがおすすめです。"
+],
+"b30fb73a90": [
+"Play Limited Battle",
+"限定バトルで遊ぶ"
+],
+"e67ed2734a": [
+"What should I play in Limited Battle?",
+"限定バトルでは何を使えばいい？"
+],
+"2850394a90": [
+"While one is on, tap the {t0}Limited Battle{t1} banner at the top of the site. It has hand-picked decks, each with a QR code and notes on why it works, plus the days left. These short events have no public tournaments to rank, so every deck there is picked by hand.",
+"開催中は、サイト上部の{t0}限定バトル{t1}のバナーをタップしてください。手作業で選んだデッキが、QRコードと強みのメモ付きで並び、残り日数もわかります。短いイベントなので順位を付けられる公開大会がなく、デッキはすべて手作業で選んでいます。"
+],
+"7a5aa4774d": [
+"Use the site",
+"サイトを使う"
+],
+"49c04924dc": [
+"How do I get a deck into the game fast?",
+"デッキをすぐにゲームに入れるには？"
+],
+"1e38e00563": [
+"Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
+"{t0}QRコード{t1}を使いましょう。コードをタップして画像を保存し、ゲームで{t2}「マイデッキ → 新規作成 → コードを読み取る → 保存した画像から読み取る」{t3}を選びます。パソコンなら、スマホの「コードを読み取る」で画面を写すだけです。20枚を手で入れるよりずっと早く済みます。"
+],
+"99036f9adb": [
+"How do I send a deck to a friend?",
+"友だちにデッキを送るには？"
+],
+"6e4b0d661e": [
+"Tap {t0}Share this list{t1} under the QR code. The link carries the list itself, so it still works weeks later and shows whether the list is still a top list today. A screenshot only shows the cards.",
+"QRコードの下の{t0}このレシピを共有{t1}をタップしてください。リンクにレシピそのものが入っているので、数週間後でも開けて、今も上位のレシピかどうかもわかります。スクリーンショットではカードしかわかりません。"
+],
+"5e7dcbf055": [
+"Can I open the site like an app?",
+"アプリのように開ける？"
+],
+"3681054722": [
+"Yes, with {t0}Add to Home Screen{t1} at the bottom of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
+"はい、ページ下の{t0}ホーム画面に追加{t1}で開けます。ホーム画面から全画面で開くので、対戦前の環境チェックもワンタップです。"
+],
+"523ab6d3a6": [
+"Can I see cards in my language?",
+"自分の言語でカードを見られる？"
+],
+"336b8a7e31": [
+"Yes. Tap the {t0}globe{t1} at the top to pick English, 日本語, Español, Português, Deutsch, Français, Italiano, 한국어 or 繁體中文. Card names and images switch too, so cards look just like they do in your game.",
+"はい。上部の{t0}地球儀マーク{t1}をタップして、English、日本語、Español、Português、Deutsch、Français、Italiano、한국어、繁體中文から選べます。カード名とカード画像も切り替わるので、ゲームと同じ見た目でカードを見られます。"
+],
+"3ac92c9ad9": [
+"Check the data",
+"データを確認する"
+],
+"4bac398164": [
+"Are these real tournament results?",
+"本当の大会結果？"
+],
+"0157dd2277": [
+"Yes. Every list comes from real tournaments on {t0}Limitless TCG{t1}, where most online Pocket tournaments are played. Players submit their list before each event, so each one is exactly what someone played, and new results are checked every hour.",
+"はい。どのレシピも、ポケポケのオンライン大会の多くが開かれている{t0}Limitless TCG{t1}の実際の大会から集めています。プレイヤーは大会の前にレシピを提出するので、どのレシピも実際に使われたものそのもので、新しい結果は1時間ごとにチェックしています。"
+],
+"850658c123": [
+"How fresh is the data?",
+"データはどれくらい新しい？"
+],
+"78661be5cb": [
+"Very: only the {t0}last 7 days{t1} count, and a tournament shows up soon after it ends. When there aren’t many events, usually late in a set, the site looks back a little further, and the exact dates are under the title. The meta can change completely in a weekend, so older results would only get in the way.",
+"かなり新しいです。数えるのは{t0}直近7日間{t1}だけで、大会は終わってすぐに反映されます。大会が少ないとき（たいてい拡張パックの終盤）は少し前までさかのぼり、正確な日付はタイトルの下に出ます。環境は週末だけでがらりと変わるので、古い結果はかえって邪魔になります。"
+],
+"6d6f43274f": [
+"Why is a win rate different from other sites?",
+"勝率がほかのサイトと違うのはなぜ？"
+],
+"ce8aeee1f6": [
+"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
+"サイトごとに数え方が少しずつ違うからです。このサイトでは、ミラー対戦は数えず、引き分けは0.5勝とし、1人で複数のデッキを使う大会は除いています。"
+],
+"0d4f5e23b1": [
+"Where are older results or the full card list?",
+"過去の結果や全カードの一覧はどこ？"
+],
+"dc9f1a3406": [
+"On {t0}Limitless TCG{t1}, which keeps the full archive. This site only covers the current meta, so there’s no deck history, and only the cards that this week’s decks play are shown.",
+"すべての記録が残っている{t0}Limitless TCG{t1}で見られます。このサイトは今の環境だけを扱うので、デッキの過去の記録はなく、表示するのも今週のデッキが使うカードだけです。"
+],
+"5fc199a9ad": [
+"About the site",
+"このサイトについて"
+],
+"e31cefe391": [
+"Why does it look like the game?",
+"ゲームに似た見た目なのはなぜ？"
+],
+"3c63e988e7": [
+"The colors, cards, buttons and menus follow the style of {t0}Pok&eacute;mon TCG Pocket{t1}, in both light and dark mode. A site for the game should feel like part of it, so everything feels familiar from the first tap.",
+"色、カード、ボタン、メニューは、ライトモードでもダークモードでも{t0}ポケポケ{t1}のスタイルに合わせています。ゲームのためのサイトはゲームの一部のように感じられるべきなので、最初のタップからなじみやすくしています。"
+],
+"cc015c17bb": [
+"Is this an official site?",
+"公式サイト？"
+],
+"89f75c5f9e": [
+"No. Pocket Meta QR is a fan-made site. It isn’t connected to Limitless TCG, The Pok&eacute;mon Company or Nintendo.",
+"いいえ。Pocket Meta QRはファンが作ったサイトです。Limitless TCG、株式会社ポケモン、任天堂とは関係ありません。"
+],
+"16cb13aeb8": [
+"Does it cost anything?",
+"お金はかかる？"
+],
+"9fdb59c50b": [
+"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
+"かかりません。広告も、アカウントも、Cookieもありません。訪問とタップはGoatCounterで匿名で数えるだけで、ブラウザが覚えるのは、ライト／ダークモード、言語、最後に開いたタブなど、いくつかの設定だけです。"
+],
+"bd48b0c678": [
+"How do I report a bug or suggest an idea?",
+"不具合の報告やアイデアの提案は？"
+],
+"e6ad46fa68": [
+"Tap {t0}Send a message{t1} at the bottom of the page. It opens a Reddit message to the maker, {t2}u/Myxas_{t3}. Every idea and bug report helps the site get better.",
+"ページ下の{t0}メッセージを送る{t1}をタップしてください。サイトの作者{t2}u/Myxas_{t3}へのRedditのメッセージが開きます。いただいたアイデアや不具合の報告は、どれもサイトをよくするのに役立ちます。"
+],
+"ff9f118672": [
+"Feedback or a bug? {t0}Send a message",
+"ご意見・不具合は{t0}メッセージを送る"
 ]
 }

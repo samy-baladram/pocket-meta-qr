@@ -546,10 +546,6 @@
 "2 cards",
 "2 Karten"
 ],
-"e37f070061": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-8 finish at a big event)",
-"Neu in der Liste (zum ersten Mal seit dem Erscheinen der Erweiterung, 3 Tage lang) und Breakout-Decks (seltene Decks mit einer Top-8-Platzierung bei einem großen Turnier)"
-],
 "3d81bd05a3": [
 "All packs",
 "Alle Packs"
@@ -1341,10 +1337,6 @@
 "96fb9c9f0d": [
 "How are the lists chosen?",
 "Wie werden die Listen gewählt?"
-],
-"972758b2df": [
-"A rare deck (under 0.2% share {0}) with a top-8 finish at a big event (128+ players): {t0}{1}{t1}.",
-"Ein seltenes Deck (unter 0,2 % Anteil {0}) mit einer Top-8-Platzierung bei einem großen Turnier (128+ Spieler): {t0}{1}{t1}."
 ],
 "97fe84b71c": [
 "has instead:",
@@ -2261,5 +2253,233 @@
 "964059bf49": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
 "Neu in der Liste (zum ersten Mal seit dem Erscheinen der Erweiterung, 3 Tage lang) und Breakout-Decks (seltene Decks mit einer Top-4-Platzierung bei einem großen Turnier)"
+],
+"d4116e71eb": [
+"Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
+"Pocket Meta QR zeigt dir, was {t0}in dieser Woche{t1} in Turnieren von Pokémon TCG Pocket gewinnt. Zu jeder Deckliste gibt es einen {t2}QR-Code{t3}, damit holst du sie mit ein paar Fingertipps ins Spiel."
+],
+"c668d266c4": [
+"FAQ topics",
+"FAQ-Themen"
+],
+"99f83e74a2": [
+"How to",
+"Anleitung"
+],
+"e5e429bcc9": [
+"Data",
+"Daten"
+],
+"6b21fb791a": [
+"About",
+"Über"
+],
+"6350f769ad": [
+"Find a deck",
+"Ein Deck finden"
+],
+"2e9260c917": [
+"What’s the best deck right now?",
+"Was ist gerade das beste Deck?"
+],
+"a45a6219ec": [
+"The top of {t0}Meta Decks{t1}. It ranks this week’s winning decks by how many players use them, so the decks at the top are the ones you’re most likely to face. Open any deck to see the lists top players actually used.",
+"Ganz oben bei {t0}Meta-Decks{t1}. Dort stehen die Decks, die in dieser Woche gewinnen, sortiert danach, wie viele Spieler sie nutzen. Die Decks ganz oben triffst du also am wahrscheinlichsten. Öffne ein Deck, um die Listen zu sehen, die Top-Spieler wirklich gespielt haben."
+],
+"6a7275788e": [
+"Which version of a deck should I build?",
+"Welche Version eines Decks soll ich bauen?"
+],
+"ed00f76408": [
+"Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
+"Fang mit {t0}Liste 1{t1} an, der Version, die die meisten Top-Spieler genutzt haben. Die Kacheln darunter zeigen kleine Änderungen von 1 bis 3 Karten, und eine wirklich andere Version bekommt eine eigene Liste, sobald sie gut abgeschnitten hat. Nicht jeder baut ein Deck gleich, also ist Platz für deine eigene Note."
+],
+"f4d6cdfda0": [
+"How do I know a list actually wins?",
+"Woran sehe ich, dass eine Liste wirklich gewinnt?"
+],
+"d951146f8a": [
+"Every list comes from a {t0}top player{t1}: someone who ended an event with at least 2 more wins than losses, like 5-3 or 4-2. A popular deck isn’t always a winning one, so only top players count.",
+"Jede Liste stammt von einem {t0}Top-Spieler{t1}: jemand, der ein Turnier mit mindestens 2 Siegen mehr als Niederlagen beendet hat, zum Beispiel 5-3 oder 4-2. Ein beliebtes Deck gewinnt nicht immer, deshalb zählen nur Top-Spieler."
+],
+"6e0d5f2a96": [
+"Is there an off-meta deck worth trying?",
+"Gibt es ein Off-Meta-Deck, das sich lohnt?"
+],
+"564383dc35": [
+"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
+"Achte auf das Label {t0}Breakout{t1}. Es markiert ein Deck, das kaum jemand spielt, das aber gerade bei einem großen Turnier unter die Top 4 kam. Neue Ideen fangen oft bei einer Handvoll Spieler an, also könnte ein Breakout-Deck das nächste große Ding sein."
+],
+"401ad732c3": [
+"How does a deck do against the others?",
+"Wie schlägt sich ein Deck gegen die anderen?"
+],
+"6e93c1402b": [
+"Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
+"Öffne das Deck und tippe auf seine {t0}Statistik{t1}. Die {t2}Matchups{t3} zeigen die besten und schlechtesten Ergebnisse gegen die Top-10-Decks, und die {t4}Meta-Übersicht{t5} zeigt, wo das Deck steht, von {t6}Beliebt + stark{t7} bis {t8}Geheimtipp{t9}."
+],
+"0d58e8b357": [
+"Which decks use a card I just pulled?",
+"Welche Decks spielen eine Karte, die ich gerade gezogen habe?"
+],
+"da986be9f6": [
+"Type its name in {t0}Search{t1}. Picking the card shows every deck that plays it and how many copies it usually runs, so it’s easy to tell if a new pull is worth building around.",
+"Gib ihren Namen in die {t0}Suche{t1} ein. Wählst du die Karte aus, siehst du jedes Deck, das sie spielt, und wie viele Kopien es meistens nutzt. So erkennst du schnell, ob sich ein Deck um deine neue Karte lohnt."
+],
+"1e9e7129b5": [
+"Why does a deck say “Unproven” or “No top result”?",
+"Warum steht bei einem Deck „Unbewiesen“ oder „Kein Top-Ergebnis“?"
+],
+"7f78847ffd": [
+"No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
+"In dieser Woche hat niemand damit 2 Siege Vorsprung geschafft. {t0}Unbewiesen{t1} heißt, dass einige Spieler trotzdem mehr gewonnen als verloren haben, {t2}Kein Top-Ergebnis{t3} heißt, dass das niemandem gelungen ist. Die beste verfügbare Liste ist trotzdem da, aber sieh sie eher als Liste zum Ausprobieren, nicht als sichere Sache."
+],
+"c79ad8ba1c": [
+"Follow the tournaments",
+"Den Turnieren folgen"
+],
+"fdc415b1d5": [
+"What won the latest tournaments?",
+"Was hat die letzten Turniere gewonnen?"
+],
+"700526e5f0": [
+"Open {t0}Latest Events{t1}. Every tournament from this week is there, newest first, with the winner and the top 8 lists, each with a QR code. New decks often show up in one event before they spread, so this is where they appear first.",
+"Öffne {t0}Neueste Turniere{t1}. Dort ist jedes Turnier dieser Woche, die neuesten zuerst, mit dem Sieger und den Listen der Top 8, jede mit QR-Code. Neue Decks tauchen oft erst in einem Turnier auf, bevor sie sich verbreiten, also siehst du sie hier zuerst."
+],
+"e2e5785439": [
+"Plan your pulls",
+"Deine Pulls planen"
+],
+"1fd382fc32": [
+"Which pack should I open?",
+"Welches Pack soll ich öffnen?"
+],
+"1222c67c8e": [
+"The top of {t0}Packs to Open{t1}. It ranks the packs by how many of their cards this week’s top decks use, and tapping a pack shows those cards. Pack points and hourglasses run out fast, so it pays to open the packs that will actually help.",
+"Ganz oben bei {t0}Pack-Tipps{t1}. Dort stehen die Packs, sortiert danach, wie viele ihrer Karten die Top-Decks dieser Woche spielen, und ein Fingertipp auf ein Pack zeigt diese Karten. Pack-Punkte und Pack-Sanduhren sind schnell weg, also lohnt es sich, die Packs zu öffnen, die dir wirklich helfen."
+],
+"b30fb73a90": [
+"Play Limited Battle",
+"Limitierte Kämpfe spielen"
+],
+"e67ed2734a": [
+"What should I play in Limited Battle?",
+"Was soll ich bei Limitierten Kämpfen spielen?"
+],
+"2850394a90": [
+"While one is on, tap the {t0}Limited Battle{t1} banner at the top of the site. It has hand-picked decks, each with a QR code and notes on why it works, plus the days left. These short events have no public tournaments to rank, so every deck there is picked by hand.",
+"Solange ein Event läuft, tippe oben auf der Seite auf das Banner {t0}Limitierte Kämpfe{t1}. Dort findest du handverlesene Decks, jedes mit QR-Code und Notizen dazu, warum es funktioniert, und die verbleibenden Tage. Für diese kurzen Events gibt es keine öffentlichen Turniere zum Auswerten, deshalb ist jedes Deck dort von Hand ausgewählt."
+],
+"7a5aa4774d": [
+"Use the site",
+"Die Seite nutzen"
+],
+"49c04924dc": [
+"How do I get a deck into the game fast?",
+"Wie bekomme ich ein Deck schnell ins Spiel?"
+],
+"1e38e00563": [
+"Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
+"Mit seinem {t0}QR-Code{t1}. Tippe auf den Code, speichere das Bild und geh dann im Spiel auf {t2}Meine Decks → + → Code scannen → Gespeichertes Bild scannen{t3}. Am Computer richtest du einfach „Code scannen“ auf deinem Handy auf den Bildschirm. Das geht viel schneller, als 20 Karten von Hand einzutragen."
+],
+"99036f9adb": [
+"How do I send a deck to a friend?",
+"Wie schicke ich einem Freund ein Deck?"
+],
+"6e4b0d661e": [
+"Tap {t0}Share this list{t1} under the QR code. The link carries the list itself, so it still works weeks later and shows whether the list is still a top list today. A screenshot only shows the cards.",
+"Tippe unter dem QR-Code auf {t0}Diese Liste teilen{t1}. Der Link enthält die Liste selbst, er funktioniert also auch Wochen später noch und zeigt, ob die Liste heute noch eine Top-Liste ist. Ein Screenshot zeigt nur die Karten."
+],
+"5e7dcbf055": [
+"Can I open the site like an app?",
+"Kann ich die Seite wie eine App öffnen?"
+],
+"3681054722": [
+"Yes, with {t0}Add to Home Screen{t1} at the bottom of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
+"Ja, mit {t0}Zum Home-Bildschirm{t1} unten auf der Seite. Dann öffnet sich die Seite von deinem Home-Bildschirm aus und füllt den ganzen Bildschirm, so checkst du das Meta vor einem Match mit einem Fingertipp."
+],
+"523ab6d3a6": [
+"Can I see cards in my language?",
+"Kann ich die Karten in meiner Sprache sehen?"
+],
+"336b8a7e31": [
+"Yes. Tap the {t0}globe{t1} at the top to pick English, 日本語, Español, Português, Deutsch, Français, Italiano, 한국어 or 繁體中文. Card names and images switch too, so cards look just like they do in your game.",
+"Ja. Tippe oben auf den {t0}Globus{t1} und wähle English, 日本語, Español, Português, Deutsch, Français, Italiano, 한국어 oder 繁體中文. Kartennamen und Bilder wechseln mit, die Karten sehen also genauso aus wie in deinem Spiel."
+],
+"3ac92c9ad9": [
+"Check the data",
+"Die Daten prüfen"
+],
+"4bac398164": [
+"Are these real tournament results?",
+"Sind das echte Turnierergebnisse?"
+],
+"0157dd2277": [
+"Yes. Every list comes from real tournaments on {t0}Limitless TCG{t1}, where most online Pocket tournaments are played. Players submit their list before each event, so each one is exactly what someone played, and new results are checked every hour.",
+"Ja. Jede Liste stammt aus echten Turnieren auf {t0}Limitless TCG{t1}, wo die meisten Online-Turniere von Pocket gespielt werden. Die Spieler geben ihre Liste vor jedem Turnier ab, jede Liste ist also genau das, was jemand gespielt hat, und neue Ergebnisse werden jede Stunde geprüft."
+],
+"850658c123": [
+"How fresh is the data?",
+"Wie aktuell sind die Daten?"
+],
+"78661be5cb": [
+"Very: only the {t0}last 7 days{t1} count, and a tournament shows up soon after it ends. When there aren’t many events, usually late in a set, the site looks back a little further, and the exact dates are under the title. The meta can change completely in a weekend, so older results would only get in the way.",
+"Sehr: Es zählen nur die {t0}letzten 7 Tage{t1}, und ein Turnier erscheint kurz nach seinem Ende. Wenn es wenige Turniere gibt, meist am Ende einer Erweiterung, schaut die Seite etwas weiter zurück, und die genauen Daten stehen unter dem Titel. Das Meta kann sich an einem Wochenende komplett ändern, ältere Ergebnisse wären also nur im Weg."
+],
+"6d6f43274f": [
+"Why is a win rate different from other sites?",
+"Warum weicht eine Siegquote von anderen Seiten ab?"
+],
+"ce8aeee1f6": [
+"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
+"Jede Seite zählt ein bisschen anders. Hier zählen Spiegel-Matches nicht, ein Unentschieden ist ein halber Sieg, und Turniere, bei denen Spieler mehr als ein Deck mitbringen, fallen weg."
+],
+"0d4f5e23b1": [
+"Where are older results or the full card list?",
+"Wo finde ich ältere Ergebnisse oder alle Karten?"
+],
+"dc9f1a3406": [
+"On {t0}Limitless TCG{t1}, which keeps the full archive. This site only covers the current meta, so there’s no deck history, and only the cards that this week’s decks play are shown.",
+"Auf {t0}Limitless TCG{t1}, dort gibt es das komplette Archiv. Diese Seite zeigt nur das aktuelle Meta, deshalb gibt es keinen Deck-Verlauf, und es erscheinen nur die Karten, die die Decks dieser Woche spielen."
+],
+"5fc199a9ad": [
+"About the site",
+"Über die Seite"
+],
+"e31cefe391": [
+"Why does it look like the game?",
+"Warum sieht die Seite aus wie das Spiel?"
+],
+"3c63e988e7": [
+"The colors, cards, buttons and menus follow the style of {t0}Pok&eacute;mon TCG Pocket{t1}, in both light and dark mode. A site for the game should feel like part of it, so everything feels familiar from the first tap.",
+"Farben, Karten, Buttons und Menüs folgen dem Stil von {t0}Pokémon TCG Pocket{t1}, im hellen wie im dunklen Modus. Eine Seite für das Spiel soll sich wie ein Teil davon anfühlen, so ist alles ab dem ersten Fingertipp vertraut."
+],
+"cc015c17bb": [
+"Is this an official site?",
+"Ist das eine offizielle Seite?"
+],
+"89f75c5f9e": [
+"No. Pocket Meta QR is a fan-made site. It isn’t connected to Limitless TCG, The Pok&eacute;mon Company or Nintendo.",
+"Nein. Pocket Meta QR ist eine Fan-Seite. Sie hat nichts mit Limitless TCG, The Pokémon Company oder Nintendo zu tun."
+],
+"16cb13aeb8": [
+"Does it cost anything?",
+"Kostet die Seite etwas?"
+],
+"9fdb59c50b": [
+"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
+"Nein. Keine Werbung, kein Konto, keine Cookies. Besuche und Fingertipps werden anonym mit GoatCounter gezählt, und der Browser merkt sich nur ein paar Einstellungen, zum Beispiel den hellen oder dunklen Modus, die Sprache und den zuletzt geöffneten Tab."
+],
+"bd48b0c678": [
+"How do I report a bug or suggest an idea?",
+"Wie melde ich einen Fehler oder schlage eine Idee vor?"
+],
+"e6ad46fa68": [
+"Tap {t0}Send a message{t1} at the bottom of the page. It opens a Reddit message to the maker, {t2}u/Myxas_{t3}. Every idea and bug report helps the site get better.",
+"Tippe unten auf der Seite auf {t0}Nachricht senden{t1}. Das öffnet eine Reddit-Nachricht an den Macher der Seite, {t2}u/Myxas_{t3}. Jede Idee und jede Fehlermeldung macht die Seite besser."
+],
+"ff9f118672": [
+"Feedback or a bug? {t0}Send a message",
+"Feedback oder ein Fehler? {t0}Nachricht senden"
 ]
 }

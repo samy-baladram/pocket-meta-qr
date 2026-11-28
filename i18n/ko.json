@@ -543,10 +543,6 @@
 "2 cards",
 "2장"
 ],
-"e37f070061": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-8 finish at a big event)",
-"랭킹에 새로 오른 덱(확장팩 출시 이후 처음, 3일간)과 급부상 덱(큰 대회에서 TOP 8에 든 드문 덱)"
-],
 "3d81bd05a3": [
 "All packs",
 "모든 팩"
@@ -1330,10 +1326,6 @@
 "96fb9c9f0d": [
 "How are the lists chosen?",
 "레시피는 어떻게 고르나요?"
-],
-"972758b2df": [
-"A rare deck (under 0.2% share {0}) with a top-8 finish at a big event (128+ players): {t0}{1}{t1}.",
-"큰 대회(128명 이상)에서 TOP 8에 든, {0} 사용률 0.2% 미만의 드문 덱: {t0}{1}{t1}."
 ],
 "97fe84b71c": [
 "has instead:",
@@ -2210,5 +2202,233 @@
 "964059bf49": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
 "랭킹에 새로 오른 덱(확장팩 출시 이후 처음, 3일간)과 급부상 덱(큰 대회에서 TOP 4에 든 드문 덱)"
+],
+"d4116e71eb": [
+"Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
+"Pocket Meta QR에서는 {t0}이번 주{t1} 포켓몬 카드 게임 Pocket 대회에서 이기고 있는 덱을 볼 수 있어요. 모든 레시피에 {t2}QR 코드{t3}가 있어서 몇 번만 탭하면 사이트에서 게임으로 바로 가져갈 수 있어요."
+],
+"c668d266c4": [
+"FAQ topics",
+"FAQ 주제"
+],
+"99f83e74a2": [
+"How to",
+"사용법"
+],
+"e5e429bcc9": [
+"Data",
+"데이터"
+],
+"6b21fb791a": [
+"About",
+"소개"
+],
+"6350f769ad": [
+"Find a deck",
+"덱 찾기"
+],
+"2e9260c917": [
+"What’s the best deck right now?",
+"지금 가장 강한 덱은 뭔가요?"
+],
+"a45a6219ec": [
+"The top of {t0}Meta Decks{t1}. It ranks this week’s winning decks by how many players use them, so the decks at the top are the ones you’re most likely to face. Open any deck to see the lists top players actually used.",
+"{t0}메타 덱{t1}의 맨 위에 있는 덱이에요. 이번 주에 이기고 있는 덱을 쓰는 사람이 많은 순서로 보여 줘서, 위에 있는 덱일수록 대전에서 자주 만나요. 덱을 열면 상위 플레이어가 실제로 쓴 레시피를 볼 수 있어요."
+],
+"6a7275788e": [
+"Which version of a deck should I build?",
+"어떤 버전으로 덱을 짜면 되나요?"
+],
+"ed00f76408": [
+"Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
+"{t0}레시피 1{t1}부터 시작하세요. 상위 플레이어가 가장 많이 쓴 버전이에요. 아래 타일에서는 1~3장 정도의 작은 차이를 볼 수 있고, 많이 다른 버전도 좋은 성적을 내면 따로 레시피가 생겨요. 덱을 짜는 방식은 사람마다 다르니까, 내 스타일대로 바꿔 볼 여지도 있어요."
+],
+"f4d6cdfda0": [
+"How do I know a list actually wins?",
+"그 레시피가 정말 이기는지 어떻게 알아요?"
+],
+"d951146f8a": [
+"Every list comes from a {t0}top player{t1}: someone who ended an event with at least 2 more wins than losses, like 5-3 or 4-2. A popular deck isn’t always a winning one, so only top players count.",
+"모든 레시피는 {t0}상위 플레이어{t1}의 레시피예요. 상위 플레이어는 대회를 승이 패보다 2번 이상 많은 성적(5승 3패, 4승 2패 등)으로 끝낸 사람이에요. 인기 있는 덱이 꼭 이기는 건 아니어서, 상위 플레이어만 세요."
+],
+"6e0d5f2a96": [
+"Is there an off-meta deck worth trying?",
+"해 볼 만한 비주류 덱이 있나요?"
+],
+"564383dc35": [
+"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
+"{t0}급부상{t1} 표시를 찾아보세요. 거의 아무도 쓰지 않는데 큰 대회에서 TOP 4에 든 덱에 붙어요. 새로운 아이디어는 소수의 플레이어에게서 시작되는 경우가 많아서, 급부상 덱이 다음 유행이 될 수도 있어요."
+],
+"401ad732c3": [
+"How does a deck do against the others?",
+"다른 덱과의 상성은 어때요?"
+],
+"6e93c1402b": [
+"Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
+"덱을 열고 {t0}통계{t1}를 탭하세요. {t2}상성{t3}에서는 TOP 10 덱을 상대로 가장 좋은 결과와 나쁜 결과를, {t4}메타 맵{t5}에서는 {t6}인기 · 호성적{t7}부터 {t8}숨은 강자{t9}까지 그 덱의 위치를 볼 수 있어요."
+],
+"0d58e8b357": [
+"Which decks use a card I just pulled?",
+"방금 뽑은 카드를 쓰는 덱은 뭐가 있나요?"
+],
+"da986be9f6": [
+"Type its name in {t0}Search{t1}. Picking the card shows every deck that plays it and how many copies it usually runs, so it’s easy to tell if a new pull is worth building around.",
+"{t0}검색{t1}에 카드 이름을 입력하세요. 카드를 고르면 그 카드를 쓰는 모든 덱과 보통 몇 장 넣는지 나와서, 새로 뽑은 카드로 덱을 짤 만한지 바로 알 수 있어요."
+],
+"1e9e7129b5": [
+"Why does a deck say “Unproven” or “No top result”?",
+"덱에 '검증 전'이나 '상위 입상 없음'이 뜨는 건 왜인가요?"
+],
+"7f78847ffd": [
+"No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
+"이번 주에 그 덱으로 2승 이상 앞선 사람이 없어서예요. {t0}검증 전{t1}은 승이 패보다 많은 사람은 있다는 뜻이고, {t2}상위 입상 없음{t3}은 그런 사람도 없다는 뜻이에요. 가장 성적이 좋은 레시피는 그대로 있지만, 확실한 레시피라기보다 재미로 해 볼 레시피로 봐 주세요."
+],
+"c79ad8ba1c": [
+"Follow the tournaments",
+"대회 따라가기"
+],
+"fdc415b1d5": [
+"What won the latest tournaments?",
+"최근 대회에서는 어떤 덱이 이겼나요?"
+],
+"700526e5f0": [
+"Open {t0}Latest Events{t1}. Every tournament from this week is there, newest first, with the winner and the top 8 lists, each with a QR code. New decks often show up in one event before they spread, so this is where they appear first.",
+"{t0}최근 대회{t1}를 열어 보세요. 이번 주의 모든 대회가 최신순으로 있고, 우승 덱과 TOP 8 레시피를 QR 코드와 함께 볼 수 있어요. 새로운 덱은 퍼지기 전에 먼저 어느 한 대회에 나타나는 경우가 많아서, 가장 먼저 보이는 곳이 여기예요."
+],
+"e2e5785439": [
+"Plan your pulls",
+"팩 계획 세우기"
+],
+"1fd382fc32": [
+"Which pack should I open?",
+"어떤 팩을 뽑으면 되나요?"
+],
+"1222c67c8e": [
+"The top of {t0}Packs to Open{t1}. It ranks the packs by how many of their cards this week’s top decks use, and tapping a pack shows those cards. Pack points and hourglasses run out fast, so it pays to open the packs that will actually help.",
+"{t0}뽑을 만한 팩{t1}의 맨 위에 있는 팩이에요. 이번 주 상위 덱이 쓰는 카드가 많은 순서로 팩을 보여 주고, 팩을 탭하면 그 카드를 볼 수 있어요. 팩 포인트도 팩 모래시계도 금방 떨어지니까, 정말 도움이 되는 팩을 뽑는 게 좋아요."
+],
+"b30fb73a90": [
+"Play Limited Battle",
+"한정 배틀 하기"
+],
+"e67ed2734a": [
+"What should I play in Limited Battle?",
+"한정 배틀에서는 뭘 쓰면 되나요?"
+],
+"2850394a90": [
+"While one is on, tap the {t0}Limited Battle{t1} banner at the top of the site. It has hand-picked decks, each with a QR code and notes on why it works, plus the days left. These short events have no public tournaments to rank, so every deck there is picked by hand.",
+"이벤트 기간에는 사이트 위쪽의 {t0}한정 배틀{t1} 배너를 탭하세요. 직접 고른 덱이 QR 코드와 왜 강한지 적은 메모와 함께 있고, 남은 기간도 볼 수 있어요. 짧은 이벤트라 순위를 매길 공개 대회가 없어서, 덱은 모두 직접 골랐어요."
+],
+"7a5aa4774d": [
+"Use the site",
+"사이트 사용하기"
+],
+"49c04924dc": [
+"How do I get a deck into the game fast?",
+"덱을 게임에 빨리 넣으려면요?"
+],
+"1e38e00563": [
+"Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
+"{t0}QR 코드{t1}를 쓰세요. 코드를 탭해서 이미지를 저장하고, 게임에서 {t2}「덱 &rarr; + &rarr; 코드 읽기 &rarr; 저장한 이미지를 읽기」{t3}를 선택하면 돼요. 컴퓨터로 보고 있다면 휴대폰의 '코드 읽기'로 화면을 비추기만 하면 돼요. 20장을 하나하나 넣는 것보다 훨씬 빨라요."
+],
+"99036f9adb": [
+"How do I send a deck to a friend?",
+"친구에게 덱을 보내려면요?"
+],
+"6e4b0d661e": [
+"Tap {t0}Share this list{t1} under the QR code. The link carries the list itself, so it still works weeks later and shows whether the list is still a top list today. A screenshot only shows the cards.",
+"QR 코드 아래의 {t0}이 레시피 공유{t1}를 탭하세요. 링크에 레시피가 그대로 담겨 있어서 몇 주 뒤에도 열 수 있고, 지금도 상위 레시피인지도 알려 줘요. 스크린샷으로는 카드만 보여요."
+],
+"5e7dcbf055": [
+"Can I open the site like an app?",
+"앱처럼 열 수 있나요?"
+],
+"3681054722": [
+"Yes, with {t0}Add to Home Screen{t1} at the bottom of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
+"네, 페이지 맨 아래의 {t0}홈 화면에 추가{t1}로 할 수 있어요. 홈 화면에서 전체 화면으로 열려서, 대전 전에 메타를 확인하는 것도 탭 한 번이면 돼요."
+],
+"523ab6d3a6": [
+"Can I see cards in my language?",
+"카드를 내 언어로 볼 수 있나요?"
+],
+"336b8a7e31": [
+"Yes. Tap the {t0}globe{t1} at the top to pick English, 日本語, Español, Português, Deutsch, Français, Italiano, 한국어 or 繁體中文. Card names and images switch too, so cards look just like they do in your game.",
+"네. 위쪽의 {t0}지구본{t1}을 탭해서 English, 日本語, Español, Português, Deutsch, Français, Italiano, 한국어, 繁體中文 중에서 고르세요. 카드 이름과 이미지도 바뀌어서, 게임에서 보는 것과 똑같이 보여요."
+],
+"3ac92c9ad9": [
+"Check the data",
+"데이터 확인하기"
+],
+"4bac398164": [
+"Are these real tournament results?",
+"진짜 대회 결과인가요?"
+],
+"0157dd2277": [
+"Yes. Every list comes from real tournaments on {t0}Limitless TCG{t1}, where most online Pocket tournaments are played. Players submit their list before each event, so each one is exactly what someone played, and new results are checked every hour.",
+"네. 모든 레시피는 Pocket 온라인 대회가 가장 많이 열리는 {t0}Limitless TCG{t1}의 실제 대회에서 가져와요. 플레이어가 대회 전에 레시피를 제출하니까 모든 레시피는 누군가 실제로 쓴 그대로이고, 새 결과는 1시간마다 확인해요."
+],
+"850658c123": [
+"How fresh is the data?",
+"데이터는 얼마나 최신인가요?"
+],
+"78661be5cb": [
+"Very: only the {t0}last 7 days{t1} count, and a tournament shows up soon after it ends. When there aren’t many events, usually late in a set, the site looks back a little further, and the exact dates are under the title. The meta can change completely in a weekend, so older results would only get in the way.",
+"아주 최신이에요. {t0}최근 7일{t1}만 세고, 대회는 끝나고 곧 반영돼요. 대회가 적을 때(보통 확장팩 후반)는 조금 더 앞까지 보고, 정확한 날짜는 제목 아래에 나와요. 메타는 주말 한 번에도 완전히 바뀔 수 있어서, 오래된 결과는 오히려 방해만 돼요."
+],
+"6d6f43274f": [
+"Why is a win rate different from other sites?",
+"승률이 다른 사이트와 다른 건 왜인가요?"
+],
+"ce8aeee1f6": [
+"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
+"사이트마다 세는 방식이 조금씩 달라요. 여기서는 미러전은 세지 않고, 무승부는 0.5승으로 계산하고, 한 사람이 덱을 여러 개 쓰는 대회는 빼요."
+],
+"0d4f5e23b1": [
+"Where are older results or the full card list?",
+"지난 결과나 전체 카드 목록은 어디서 보나요?"
+],
+"dc9f1a3406": [
+"On {t0}Limitless TCG{t1}, which keeps the full archive. This site only covers the current meta, so there’s no deck history, and only the cards that this week’s decks play are shown.",
+"모든 기록이 남아 있는 {t0}Limitless TCG{t1}에서 볼 수 있어요. 이 사이트는 지금 메타만 다뤄서 덱의 지난 기록은 없고, 이번 주 덱이 쓰는 카드만 보여요."
+],
+"5fc199a9ad": [
+"About the site",
+"사이트 소개"
+],
+"e31cefe391": [
+"Why does it look like the game?",
+"왜 게임처럼 생겼나요?"
+],
+"3c63e988e7": [
+"The colors, cards, buttons and menus follow the style of {t0}Pok&eacute;mon TCG Pocket{t1}, in both light and dark mode. A site for the game should feel like part of it, so everything feels familiar from the first tap.",
+"색, 카드, 버튼, 메뉴가 라이트 모드든 다크 모드든 {t0}포켓몬 카드 게임 Pocket{t1}의 스타일을 따라요. 게임을 위한 사이트라면 게임의 일부처럼 느껴져야 하니까, 첫 탭부터 익숙하게 만들었어요."
+],
+"cc015c17bb": [
+"Is this an official site?",
+"공식 사이트인가요?"
+],
+"89f75c5f9e": [
+"No. Pocket Meta QR is a fan-made site. It isn’t connected to Limitless TCG, The Pok&eacute;mon Company or Nintendo.",
+"아니요. Pocket Meta QR은 팬이 만든 사이트예요. Limitless TCG, The Pokémon Company, Nintendo와는 관계가 없어요."
+],
+"16cb13aeb8": [
+"Does it cost anything?",
+"돈이 드나요?"
+],
+"9fdb59c50b": [
+"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
+"아니요. 광고도, 계정도, 쿠키도 없어요. 방문과 탭은 GoatCounter로 익명으로만 세고, 브라우저는 라이트/다크 모드, 언어, 마지막으로 연 탭 같은 몇 가지 설정만 기억해요."
+],
+"bd48b0c678": [
+"How do I report a bug or suggest an idea?",
+"버그를 알리거나 아이디어를 제안하려면요?"
+],
+"e6ad46fa68": [
+"Tap {t0}Send a message{t1} at the bottom of the page. It opens a Reddit message to the maker, {t2}u/Myxas_{t3}. Every idea and bug report helps the site get better.",
+"페이지 맨 아래의 {t0}메시지 보내기{t1}를 탭하세요. 사이트 제작자 {t2}u/Myxas_{t3}에게 보내는 Reddit 메시지가 열려요. 모든 아이디어와 버그 제보가 사이트를 더 좋게 만들어요."
+],
+"ff9f118672": [
+"Feedback or a bug? {t0}Send a message",
+"의견이나 버그는 {t0}메시지 보내기"
 ]
 }
