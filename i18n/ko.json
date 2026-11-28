@@ -75,14 +75,6 @@
 "7 days",
 "7일간"
 ],
-"2f5b5dc8fa": [
-"Because mirror matches (the same deck on both sides) and events where players bring more than one deck aren&rsquo;t counted here. Also, a tie counts as half a win.",
-"이 사이트는 미러전(같은 덱끼리의 대전)과 한 사람이 덱을 여러 개 쓰는 대회를 세지 않기 때문이에요. 그리고 무승부는 0.5승으로 계산해요."
-],
-"11bb655466": [
-"This site focuses on the current meta: decks, lists and events from the last 7 to 14 days. So here&rsquo;s what you won&rsquo;t find:",
-"이 사이트는 '지금 메타'만 다뤄요. 최근 7~14일의 덱, 레시피, 대회만 있어서 아래 기능은 없어요."
-],
 "0bec14f205": [
 "Rising",
 "상승"
@@ -195,10 +187,6 @@
 "Best finish",
 "최고 성적"
 ],
-"178d1d75f0": [
-"What is Limitless TCG?",
-"Limitless TCG가 뭔가요?"
-],
 "18e4a0dbe7": [
 "Tap {t0}Add to Home screen{t1} or {t2}Install app{t3}.",
 "{t0}홈 화면에 추가{t1} 또는 {t2}앱 설치{t3}를 탭하세요."
@@ -255,10 +243,6 @@
 "week{0} ago",
 "{^}주 전{0!}"
 ],
-"5274a6d99e": [
-"Long deck history:{t0} the 7-day trend in a deck&rsquo;s stats is as far back as it goes.",
-"덱의 장기 추이:{t0} 덱 통계의 7일간 추이까지만 볼 수 있어요."
-],
 "1fd12296da": [
 "deck{0}",
 "덱{0!}"
@@ -302,10 +286,6 @@
 "23d7de0ce5": [
 "Most often in a top 8",
 "TOP 8에 많은 덱"
-],
-"241585c95a": [
-"Can I use it like an app?",
-"앱처럼 쓸 수 있나요?"
 ],
 "242feab371": [
 "Best-placed finish",
@@ -358,10 +338,6 @@
 "2861d0ece7": [
 "Decks in the top",
 "상위 덱"
-],
-"28e599d2bd": [
-"Feedback or a bug? {t0}Send me a message",
-"의견이나 버그는 {t0}메시지 보내기"
 ],
 "2912fa5e02": [
 "players",
@@ -467,10 +443,6 @@
 "▲ Rising",
 "▲ 상승"
 ],
-"01f22e8cc7": [
-"Someone who finishes a single-deck event with at least 2 more wins than losses. So a 5-3 or a 4-2 is enough.",
-"1인 1덱 대회에서 승이 패보다 2번 이상 많은 플레이어예요. 예를 들어 5승 3패, 4승 2패면 상위 플레이어예요."
-],
 "35e3987c5b": [
 "Limited Battle decks",
 "한정 배틀 덱"
@@ -478,10 +450,6 @@
 "3697024201": [
 "What’s new",
 "업데이트 소식"
-],
-"372c9acbf6": [
-"How do I import a deck?",
-"덱은 어떻게 가져오나요?"
 ],
 "380b549c34": [
 "Copy the address from the address bar",
@@ -498,10 +466,6 @@
 "393f6cb329": [
 "in {0} pack{1}",
 "팩 {0}개{1!}"
-],
-"ac1c45e2a0": [
-"Yes. Every number comes from real tournament matches, recorded as they&rsquo;re played. Each event publishes its standings and the result of every match, round by round. And since players submit their deck list before the event starts, each list is exactly the deck that was played. On top of that, this site only counts public Standard events with 8 or more players and 1 deck per player, and only matches that were actually played (no byes, no mirror matches).",
-"모든 수치가 대회 중에 기록된 진짜 대전 결과이기 때문이에요. 모든 대회가 순위와 라운드별 대전 결과를 공개하고, 레시피도 대회 시작 전에 제출하니까 여기 실린 건 실제로 쓰인 덱 그대로예요. 게다가 이 사이트는 참가자 8명 이상, 1인 1덱 공개 스탠다드 대회에서 실제로 치러진 대전만 세요(부전승과 미러전은 빼요)."
 ],
 "3a46f4e05d": [
 "Event stats",
@@ -611,10 +575,6 @@
 "Score",
 "전적"
 ],
-"48d61bdd8b": [
-"Is it free?",
-"무료인가요?"
-],
 "48d6857f6b": [
 "Breakout",
 "급부상"
@@ -686,10 +646,6 @@
 "4fe854410e": [
 "The ▲ / ▼ number shows how many percentage points the share went up or down over the last {0} days (for example, 8.3% to 12.0% = ▲3.7).",
 "▲ / ▼ 숫자는 최근 {0}일간 사용률이 몇 %p 오르내렸는지 보여 줘요(예: 8.3% → 12.0%면 ▲3.7)."
-],
-"0c1495b2ee": [
-"From public Standard events with 8 or more players on {t0}Limitless TCG{t1}. The meta moves fast, so only the last 7 days count (up to 14 days late in a set, when there are fewer events, but never from before the set came out). All the numbers are worked out by this site, so they may differ a little from other sites.",
-"{t0}Limitless TCG{t1}에서 열린, 참가자 8명 이상의 공개 스탠다드 대회 결과를 써요. 메타가 금방 바뀌기 때문에 최근 7일간의 대회만 보고 있어요(대회가 적은 확장팩 후반에는 최대 14일까지 늘려요. 확장팩 출시 전 대회는 넣지 않아요). 수치는 모두 이 사이트에서 직접 계산해서, 다른 사이트와 조금 다를 수 있어요."
 ],
 "518e73b3a3": [
 "No deck or card found",
@@ -871,10 +827,6 @@
 "NEW",
 "NEW"
 ],
-"e80819462a": [
-"Both labels mean that no top player used this deck in this period. {t0}Unproven{t1}: some players won more matches than they lost, but nobody got to 2 wins ahead. The page shows the best of their lists. {t2}No top result{t3}: nobody won more than they lost with this deck. The page shows the best-placed list. Either way, treat the list as something to try, not a proven recipe.",
-"둘 다 이 기간에 그 덱을 쓴 상위 플레이어가 없다는 뜻이에요. {t0}검증 전{t1}: 승이 패보다 많은 사람은 있지만, 2승 이상 앞서지는 못한 덱이에요. 그중 성적이 가장 좋은 레시피를 보여 드려요. {t2}상위 입상 없음{t3}: 승이 패보다 많은 사람이 한 명도 없는 덱이에요. 순위가 가장 높은 레시피를 보여 드려요. 둘 다 아직 검증되지 않은 덱이니까, 레시피는 참고용으로만 봐 주세요."
-],
 "67b6a61bdd": [
 "Search a card",
 "카드 검색"
@@ -987,10 +939,6 @@
 "stayed {t0}#{0}",
 "{t0}{0}위 유지"
 ],
-"327b2d0c93": [
-"That&rsquo;s on purpose: every number on the page should reflect the game as it&rsquo;s played today. For past results and every Pok&eacute;mon TCG Pocket card, {t0}Limitless TCG{t1} has the full archive.",
-"일부러 이렇게 만들었어요. 페이지의 모든 수치가 '지금 게임'을 보여 주길 바랐거든요. 지난 결과나 포켓몬 카드 게임 Pocket의 전체 카드가 궁금하다면 {t0}Limitless TCG{t1}에 모두 남아 있으니 그쪽을 이용해 주세요."
-],
 "719ea396ad": [
 "Clear",
 "지우기"
@@ -1014,10 +962,6 @@
 "7415782d70": [
 "of ~{0}",
 "/예상 약 {0}"
-],
-"741e5bd528": [
-"What do &ldquo;Unproven&rdquo; and &ldquo;No top result&rdquo; mean?",
-"'검증 전', '상위 입상 없음'은 무슨 뜻인가요?"
 ],
 "749107fc55": [
 "The image is not ready. Try again.",
@@ -1050,10 +994,6 @@
 "769e229569": [
 "years ago",
 "{^}년 전"
-],
-"acb7849724": [
-"Every event from the same period, newest first. Open one to see its top 8 lists, each with a QR code. Events where each player brings more than one deck aren&rsquo;t listed, because there&rsquo;s no way to tell which deck won each match.",
-"같은 기간에 열린 대회를 최신순으로 모아 뒀어요. 대회를 탭하면 TOP 8 레시피를 QR 코드와 함께 볼 수 있어요. 한 사람이 덱을 여러 개 가져오는 방식의 대회는 어떤 덱으로 이겼는지 알 수 없어서 넣지 않았어요."
 ],
 "7789ef8e5a": [
 "Scan Saved Image",
@@ -1151,10 +1091,6 @@
 "&times;{0} in this list",
 "이 레시피에 &times;{0}"
 ],
-"64a53708b2": [
-"Open the deck you want, tap its QR code and save the image. Then, in the game, go to {t0}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t1}. That&rsquo;s it! On a computer, you can even point the game&rsquo;s camera straight at your screen.",
-"원하는 덱을 열고 QR 코드를 탭해서 이미지를 저장하세요. 그다음 게임에서 {t0}「덱 &rarr; + &rarr; 코드 읽기 &rarr; 저장한 이미지를 읽기」{t1}를 선택하면 끝이에요. 컴퓨터로 보고 있다면 화면 속 QR 코드를 게임 카메라로 바로 찍어도 돼요."
-],
 "8235bdefc9": [
 "the newest set",
 "최신 확장팩"
@@ -1178,10 +1114,6 @@
 "84e3ee8374": [
 "· {t0}{0}{t1} win",
 "· 승률 {t0}{0}{t1}"
-],
-"75823dd342": [
-"List 1 is the list that the most top players used. Lists that differ from it by only 1, 2 or 3 cards count with it: the tiles under the list show how many top players used it exactly, and how many made 1, 2 or 3 swaps (tap a tile to see those versions, each with its own QR code). A list with 4 or more different cards gets its own spot if 2 or more top players used it, or if 1 player took it to the top 8 of an event with 32+ players. The {t0}&#9733; Popular now{t1} badge appears on List 1 when clearly more top players used it exactly than any other list.",
-"레시피 1은 상위 플레이어가 가장 많이 쓴 레시피예요. 1~3장만 다른 레시피는 같은 레시피로 묶어서 세요. 레시피 아래 타일을 보면 똑같이 쓴 사람과 1~3장 바꿔서 쓴 사람이 각각 몇 명인지 알 수 있어요(탭하면 그 버전을 QR 코드와 함께 볼 수 있어요). 4장 이상 다른 레시피는 상위 플레이어 2명 이상이 썼거나, 32명 이상 대회에서 TOP 8에 들었을 때 따로 보여 드려요. {t0}&#9733; 지금 인기{t1} 표시는 똑같은 레시피를 쓴 사람이 다른 레시피보다 확실히 많은 레시피 1에 붙어요."
 ],
 "861edba005": [
 "Suggestions",
@@ -1218,10 +1150,6 @@
 "892ce04a73": [
 "A top result: at least 2 more wins than losses at an event {0}.",
 "상위 성적: {0} 대회에서 승이 패보다 2번 이상 많은 것."
-],
-"afba1eccfb": [
-"A deck builder:{t0} import a list with its QR code, then tweak it in the game.",
-"덱 만들기:{t0} QR 코드로 레시피를 가져온 뒤 게임 안에서 자유롭게 바꿔 보세요."
 ],
 "1288c8b51b": [
 "Each finish is weighed against the event size: 5th of 547 ranks above 2nd of 153. The other lists show which cards they change compared with it.",
@@ -1299,10 +1227,6 @@
 "· {0} players",
 "· {0}명"
 ],
-"fba6a556f3": [
-"Pocket Meta QR shows you the decks winning Pok&eacute;mon TCG Pocket tournaments {t0}right now{t1}, plus the top 8 from the {t2}latest events{t3}. Every list comes with a {t4}QR code{t5}, so you can get the deck into the game in a few taps.",
-"Pocket Meta QR은 {t0}지금{t1} 포켓몬 카드 게임 Pocket 대회에서 잘나가는 덱과 {t2}최근 대회{t3}의 TOP 8을 한눈에 볼 수 있는 사이트예요. 모든 레시피에 {t4}QR 코드{t5}가 있어서 몇 번만 탭하면 바로 게임으로 가져갈 수 있어요."
-],
 "a197a95929": [
 "A {t0}top player{t1} finished a single-deck event {0} with at least 2 more wins than losses (ties don’t count).",
 "{t0}상위 플레이어{t1}는 {0} 1인 1덱 대회에서 승이 패보다 2번 이상 많은 플레이어예요(무승부는 세지 않아요)."
@@ -1322,10 +1246,6 @@
 "96f550255d": [
 "Meta map",
 "메타 맵"
-],
-"96fb9c9f0d": [
-"How are the lists chosen?",
-"레시피는 어떻게 고르나요?"
 ],
 "97fe84b71c": [
 "has instead:",
@@ -1378,10 +1298,6 @@
 "d78584f458": [
 "An event shows up here {t0}after it ends{t1}, usually a few hours after it starts. It&rsquo;s listed under the day it was played (in your time zone), so a new event can appear under &ldquo;Yesterday&rdquo;: look for &ldquo;added N h ago&rdquo;.",
 "대회는 {t0}끝난 뒤에{t1} 여기 표시돼요. 보통 시작하고 몇 시간 뒤예요. 개최일(기기 시간) 아래에 놓여서, 새 대회가 '어제' 아래에 나올 수도 있어요. 'N시간 전 추가' 표시를 찾아보세요."
-],
-"3b4177f41b": [
-"Yes, completely: no ads, no sign-up. No cookies or personal data either: the site only counts visits and button taps, anonymously (GoatCounter). Your browser keeps just two things: your theme (light or dark) and the last tab you opened.",
-"네, 완전 무료예요. 광고도 회원가입도 없어요. 쿠키나 개인 정보도 쓰지 않아요. 방문 수와 버튼 탭 수만 익명으로 세고 있어요(GoatCounter). 브라우저에 저장하는 것도 테마(라이트/다크)와 마지막으로 연 탭, 이 두 가지뿐이에요."
 ],
 "9fcb4b1bfc": [
 "No lists stored for this event.",
@@ -1454,10 +1370,6 @@
 "a6c37a0db5": [
 "Saving is not available here: long-press the QR code instead.",
 "여기서는 저장할 수 없어요. QR 코드를 길게 눌러 주세요."
-],
-"590dba4ca7": [
-"What&rsquo;s in Latest Events?",
-"'최근 대회' 탭에서는 뭘 볼 수 있나요?"
 ],
 "a7f8e7cc0d": [
 "just now",
@@ -1559,10 +1471,6 @@
 "Checked",
 "확인"
 ],
-"b309da0a4d": [
-"Where does the data come from?",
-"데이터는 어디서 가져오나요?"
-],
 "b3c94b397b": [
 "Shared list",
 "공유된 레시피"
@@ -1643,10 +1551,6 @@
 "Pokémon TCG Pocket Meta Decks ({0}) with QR Codes | Pocket Meta QR",
 "포켓몬 카드 게임 Pocket 메타 덱 순위({0}) 티어표 · QR 코드 | Pocket Meta QR"
 ],
-"bff84ca9c5": [
-"Why is the win rate different from other sites?",
-"승률이 다른 사이트와 왜 다른가요?"
-],
 "c0648ef361": [
 "Search decks by deck or card name",
 "덱 이름이나 카드 이름으로 덱 검색"
@@ -1654,10 +1558,6 @@
 "470c958ae5": [
 "Couldn’t load the deck data. Reload the page to try again.",
 "덱 데이터를 불러오지 못했어요. 페이지를 새로 고쳐 주세요."
-],
-"c0ee3cda6e": [
-"What is a &ldquo;top player&rdquo;?",
-"'상위 플레이어'는 어떤 사람인가요?"
 ],
 "c29220f958": [
 "Switch to dark mode",
@@ -1819,10 +1719,6 @@
 "Could not copy:",
 "복사하지 못했어요:"
 ],
-"e9b02baac2": [
-"What doesn&rsquo;t this site do?",
-"이 사이트에서 할 수 없는 건 뭔가요?"
-],
 "d579d7b438": [
 "{0}× {1}{2} · {3} top player{4}",
 "{0}× {1}{2} · 상위 플레이어 {3}명{4!}"
@@ -1935,10 +1831,6 @@
 "Last 7 days",
 "최근 7일간"
 ],
-"0c2c936032": [
-"Sure! Tap {t0}Add to Home Screen{t1} at the bottom of the page to see how. Then you can open the site with one tap, just like any other app.",
-"네, 돼요! 페이지 맨 아래에 있는 {t0}홈 화면에 추가{t1}를 탭하면 방법이 나와요. 홈 화면에서 한 번에 열 수 있어서 편해요."
-],
 "e000ac6209": [
 "no public list yet",
 "공개 레시피 없음"
@@ -1971,10 +1863,6 @@
 "Records",
 "전적"
 ],
-"e2b27d0bea": [
-"Why Limitless TCG? Can I trust the results?",
-"왜 Limitless TCG인가요? 결과는 믿을 만한가요?"
-],
 "e6866f28e4": [
 "Events with this deck in the top 8",
 "이 덱이 TOP 8에 든 대회"
@@ -1986,10 +1874,6 @@
 "e710900662": [
 "Hand-picked",
 "엄선"
-],
-"a1e7ff63bc": [
-"Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the current set came out never count, so in a new set&rsquo;s first few days, the numbers are still settling. The exact dates are right under the title.",
-"기본은 최근 7일간이에요. 대회가 적은 시기(확장팩 후반에 자주 있어요)에는 수치마다 인원이 충분히 모이도록 10일이나 14일로 늘려요. 지금 확장팩이 나오기 전의 대회는 세지 않아요. 그래서 새 확장팩이 나온 직후 며칠은 '초기 결과'로 보여요. 기간은 제목 아래에 표시돼요."
 ],
 "e903ded5bb": [
 "Showing {0} of {1} decks.",
@@ -2091,10 +1975,6 @@
 "Won by{t0} {0} ·",
 "우승{t0} {0} ·"
 ],
-"e4444f6b7a": [
-"Every tournament:{t0} only public Standard events with 8 or more players and 1 deck per player count.",
-"모든 대회 결과:{t0} 참가자 8명 이상, 1인 1덱 공개 스탠다드 대회만 다뤄요."
-],
 "f4b15c9c91": [
 "Top 10 decks",
 "TOP 10 덱"
@@ -2107,10 +1987,6 @@
 "Used by",
 "사용:"
 ],
-"798970a489": [
-"Every card:{t0} the Packs tab and the card pages only show cards that this week&rsquo;s meta decks play.",
-"전체 카드 목록:{t0} '뽑을 만한 팩' 탭과 카드 페이지에는 이번 주 메타 덱이 쓰는 카드만 나와요."
-],
 "f6bb0f468a": [
 "Days",
 "일수"
@@ -2122,10 +1998,6 @@
 "d6017b0b51": [
 "Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the set came out never count.",
 "기본은 최근 7일간이에요. 대회가 적은 시기(확장팩 후반에 자주 있어요)에는 수치마다 인원이 충분히 모이도록 10일이나 14일로 늘려요. 확장팩 출시 전 대회는 세지 않아요."
-],
-"df4ee6db0c": [
-"Old data:{t0} no results or tier lists from before the dates under the title.",
-"지난 데이터:{t0} 제목 아래 기간보다 이전의 결과나 티어표는 볼 수 없어요."
 ],
 "f83481bd50": [
 "– {0} (your time)",
@@ -2162,10 +2034,6 @@
 "5d2e9d9b35": [
 "1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
 "1명이 {0} 이 덱으로 승이 패보다 많았지만, 2승 이상 앞서지는 못했어요. 그 사람의 레시피예요."
-],
-"b9ad35c118": [
-"Limitless TCG{t0} is where most online Pok&eacute;mon TCG Pocket tournaments happen. New events start every day, from small cups to open events with 300+ players, and thousands of people play each week. Results go public as soon as an event ends, and this site checks for new ones every hour. That&rsquo;s why the meta here is days ahead of any hand-made tier list. Just so you know: Pocket Meta QR isn&rsquo;t affiliated with Limitless TCG. It only reads the results that Limitless makes public.",
-"Limitless TCG{t0}는 포켓몬 카드 게임 Pocket 온라인 대회가 가장 많이 열리는 사이트예요. 작은 컵 대회부터 300명이 넘는 오픈 대회까지 거의 매일 열리고, 매주 수천 명이 참가해요. 결과는 대회가 끝나자마자 공개되고, 이 사이트도 1시간마다 확인해요. 그래서 사람이 직접 만드는 티어표보다 메타 변화를 며칠 더 빨리 알 수 있답니다. 참고로 Pocket Meta QR은 Limitless TCG 공식 사이트가 아니에요. 공개된 결과를 가져와서 쓰고 있을 뿐이에요."
 ],
 "ffa4f00cd6": [
 "slot{0}",
@@ -2430,5 +2298,13 @@
 "ff9f118672": [
 "Feedback or a bug? {t0}Send a message",
 "의견이나 버그는 {t0}메시지 보내기"
+],
+"57f5f5efbc": [
+"Menu",
+"메뉴"
+],
+"893772075f": [
+"Yes, with {t0}Add to Home Screen{t1} in the menu at the top of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
+"네, 페이지 위쪽 메뉴의 {t0}홈 화면에 추가{t1}로 할 수 있어요. 홈 화면에서 전체 화면으로 열려서, 대전 전에 메타를 확인하는 것도 탭 한 번이면 돼요."
 ]
 }

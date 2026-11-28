@@ -75,14 +75,6 @@
 "7 days",
 "7 dias"
 ],
-"2f5b5dc8fa": [
-"Because mirror matches (the same deck on both sides) and events where players bring more than one deck aren&rsquo;t counted here. Also, a tie counts as half a win.",
-"Porque aqui os espelhos (o mesmo baralho dos dois lados) e os torneios em que cada jogador leva mais de um baralho não entram na conta. E um empate vale meia vitória."
-],
-"11bb655466": [
-"This site focuses on the current meta: decks, lists and events from the last 7 to 14 days. So here&rsquo;s what you won&rsquo;t find:",
-"O foco aqui é só o meta de agora: baralhos, listas e torneios dos últimos 7 a 14 dias. Por isso, algumas coisas ficam de fora:"
-],
 "0bec14f205": [
 "Rising",
 "Em alta"
@@ -195,10 +187,6 @@
 "Best finish",
 "Melhor resultado"
 ],
-"178d1d75f0": [
-"What is Limitless TCG?",
-"O que é o Limitless TCG?"
-],
 "18e4a0dbe7": [
 "Tap {t0}Add to Home screen{t1} or {t2}Install app{t3}.",
 "Toque em {t0}Adicionar à tela inicial{t1} ou {t2}Instalar app{t3}."
@@ -255,10 +243,6 @@
 "week{0} ago",
 "semana{0} atrás"
 ],
-"5274a6d99e": [
-"Long deck history:{t0} the 7-day trend in a deck&rsquo;s stats is as far back as it goes.",
-"Histórico longo dos baralhos:{t0} o máximo que dá para ver é a tendência de 7 dias nas estatísticas do baralho."
-],
 "1fd12296da": [
 "deck{0}",
 "baralho{0}"
@@ -302,10 +286,6 @@
 "23d7de0ce5": [
 "Most often in a top 8",
 "Mais vezes em um top 8"
-],
-"241585c95a": [
-"Can I use it like an app?",
-"Dá para usar como um app?"
 ],
 "242feab371": [
 "Best-placed finish",
@@ -358,10 +338,6 @@
 "2861d0ece7": [
 "Decks in the top",
 "Baralhos no top"
-],
-"28e599d2bd": [
-"Feedback or a bug? {t0}Send me a message",
-"Uma sugestão ou um erro? {t0}Me mande uma mensagem"
 ],
 "2912fa5e02": [
 "players",
@@ -467,10 +443,6 @@
 "▲ Rising",
 "▲ Em alta"
 ],
-"01f22e8cc7": [
-"Someone who finishes a single-deck event with at least 2 more wins than losses. So a 5-3 or a 4-2 is enough.",
-"É quem termina um torneio de um só baralho com pelo menos 2 vitórias a mais do que derrotas. Por exemplo: 5-3 ou 4-2 já contam."
-],
 "35e3987c5b": [
 "Limited Battle decks",
 "Baralhos das Batalhas Limitadas"
@@ -478,10 +450,6 @@
 "3697024201": [
 "What’s new",
 "Novidades"
-],
-"372c9acbf6": [
-"How do I import a deck?",
-"Como eu importo um baralho?"
 ],
 "380b549c34": [
 "Copy the address from the address bar",
@@ -498,10 +466,6 @@
 "393f6cb329": [
 "in {0} pack{1}",
 "em {0} pacote{1}"
-],
-"ac1c45e2a0": [
-"Yes. Every number comes from real tournament matches, recorded as they&rsquo;re played. Each event publishes its standings and the result of every match, round by round. And since players submit their deck list before the event starts, each list is exactly the deck that was played. On top of that, this site only counts public Standard events with 8 or more players and 1 deck per player, and only matches that were actually played (no byes, no mirror matches).",
-"Dá, sim! Todo número vem de partidas de torneio de verdade, registradas durante o próprio torneio. Cada torneio mostra a classificação e o resultado de todas as partidas, rodada por rodada. E como os jogadores enviam a lista antes de começar, cada lista é exatamente o baralho que foi usado. Além disso, este site só conta torneios públicos do formato Padrão com 8 ou mais jogadores e 1 baralho por jogador, e só partidas que de fato aconteceram (sem byes nem espelhos)."
 ],
 "3a46f4e05d": [
 "Event stats",
@@ -611,10 +575,6 @@
 "Score",
 "Campanha"
 ],
-"48d61bdd8b": [
-"Is it free?",
-"É grátis?"
-],
 "48d6857f6b": [
 "Breakout",
 "Revelação"
@@ -686,10 +646,6 @@
 "4fe854410e": [
 "The ▲ / ▼ number shows how many percentage points the share went up or down over the last {0} days (for example, 8.3% to 12.0% = ▲3.7).",
 "O número ▲ / ▼ mostra quantos pontos percentuais o uso subiu ou caiu nos últimos {0} dias (por exemplo: de 8,3% para 12,0% = ▲3,7)."
-],
-"0c1495b2ee": [
-"From public Standard events with 8 or more players on {t0}Limitless TCG{t1}. The meta moves fast, so only the last 7 days count (up to 14 days late in a set, when there are fewer events, but never from before the set came out). All the numbers are worked out by this site, so they may differ a little from other sites.",
-"O site usa os torneios públicos do formato Padrão com 8 ou mais jogadores do {t0}Limitless TCG{t1}. Como o meta muda rápido, só entram os últimos 7 dias (no fim de uma coleção, quando há poucos torneios, esse período vai até 14 dias; torneios de antes do lançamento da coleção nunca entram). Todos os números são calculados aqui mesmo, então podem ficar um pouco diferentes dos de outros sites."
 ],
 "518e73b3a3": [
 "No deck or card found",
@@ -871,10 +827,6 @@
 "NEW",
 "NOVO"
 ],
-"e80819462a": [
-"Both labels mean that no top player used this deck in this period. {t0}Unproven{t1}: some players won more matches than they lost, but nobody got to 2 wins ahead. The page shows the best of their lists. {t2}No top result{t3}: nobody won more than they lost with this deck. The page shows the best-placed list. Either way, treat the list as something to try, not a proven recipe.",
-"Os dois avisos querem dizer que nenhum jogador top usou esse baralho no período. {t0}Não comprovado{t1}: alguns jogadores ganharam mais do que perderam, mas nenhum chegou às 2 vitórias de vantagem. A página mostra a lista do melhor deles. {t2}Sem resultado top{t3}: ninguém ganhou mais do que perdeu com esse baralho. A página mostra a lista com a melhor colocação. Nos dois casos, use a lista mais como inspiração: ela ainda não foi testada de verdade."
-],
 "67b6a61bdd": [
 "Search a card",
 "Busque uma carta"
@@ -983,10 +935,6 @@
 "stayed {t0}#{0}",
 "ficou em {t0}{0}º"
 ],
-"327b2d0c93": [
-"That&rsquo;s on purpose: every number on the page should reflect the game as it&rsquo;s played today. For past results and every Pok&eacute;mon TCG Pocket card, {t0}Limitless TCG{t1} has the full archive.",
-"E é de propósito: a ideia é que todo número da página fale do jogo como ele está hoje. Se você quiser ver resultados antigos ou todas as cartas de Pokémon TCG Pocket, o {t0}Limitless TCG{t1} guarda o arquivo completo."
-],
 "719ea396ad": [
 "Clear",
 "Limpar"
@@ -1010,10 +958,6 @@
 "7415782d70": [
 "of ~{0}",
 "de ~{0}"
-],
-"741e5bd528": [
-"What do &ldquo;Unproven&rdquo; and &ldquo;No top result&rdquo; mean?",
-"O que significam &ldquo;Não comprovado&rdquo; e &ldquo;Sem resultado top&rdquo;?"
 ],
 "749107fc55": [
 "The image is not ready. Try again.",
@@ -1046,10 +990,6 @@
 "769e229569": [
 "years ago",
 "anos atrás"
-],
-"acb7849724": [
-"Every event from the same period, newest first. Open one to see its top 8 lists, each with a QR code. Events where each player brings more than one deck aren&rsquo;t listed, because there&rsquo;s no way to tell which deck won each match.",
-"Todos os torneios do mesmo período, dos mais recentes para os mais antigos. Toque em um torneio para ver as listas do top 8, cada uma com o seu código QR. Torneios em que cada jogador leva mais de um baralho ficam de fora, porque não dá para saber com qual baralho cada partida foi vencida."
 ],
 "7789ef8e5a": [
 "Scan Saved Image",
@@ -1147,10 +1087,6 @@
 "&times;{0} in this list",
 "&times;{0} nesta lista"
 ],
-"64a53708b2": [
-"Open the deck you want, tap its QR code and save the image. Then, in the game, go to {t0}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t1}. That&rsquo;s it! On a computer, you can even point the game&rsquo;s camera straight at your screen.",
-"Abra o baralho que você quer, toque no código QR e salve a imagem. Depois, no jogo, é só ir em «{t0}Meus baralhos → + → Escanear código → Escanear imagem salva{t1}». Se você estiver no computador, dá até para apontar a câmera do jogo direto para a tela."
-],
 "8235bdefc9": [
 "the newest set",
 "a coleção mais recente"
@@ -1174,10 +1110,6 @@
 "84e3ee8374": [
 "· {t0}{0}{t1} win",
 "· {t0}{0}{t1} de vitórias"
-],
-"75823dd342": [
-"List 1 is the list that the most top players used. Lists that differ from it by only 1, 2 or 3 cards count with it: the tiles under the list show how many top players used it exactly, and how many made 1, 2 or 3 swaps (tap a tile to see those versions, each with its own QR code). A list with 4 or more different cards gets its own spot if 2 or more top players used it, or if 1 player took it to the top 8 of an event with 32+ players. The {t0}&#9733; Popular now{t1} badge appears on List 1 when clearly more top players used it exactly than any other list.",
-"A lista 1 é a que mais jogadores top usaram. Listas com só 1, 2 ou 3 cartas diferentes entram na conta dela: os blocos embaixo da lista mostram quantos jogadores top usaram a lista exatamente igual e quantos fizeram 1, 2 ou 3 trocas (toque em um bloco para ver essas versões, cada uma com o seu código QR). Uma lista com 4 ou mais cartas diferentes ganha espaço próprio quando 2 ou mais jogadores top a usaram, ou quando 1 jogador ficou no top 8 de um torneio com 32 ou mais jogadores. O selo {t0}★ Popular agora{t1} aparece na lista 1 quando bem mais jogadores top a usaram exatamente igual do que qualquer outra lista."
 ],
 "861edba005": [
 "Suggestions",
@@ -1214,10 +1146,6 @@
 "892ce04a73": [
 "A top result: at least 2 more wins than losses at an event {0}.",
 "Resultado top: terminar um torneio {0} com pelo menos 2 vitórias a mais do que derrotas."
-],
-"afba1eccfb": [
-"A deck builder:{t0} import a list with its QR code, then tweak it in the game.",
-"Montador de baralhos:{t0} importe uma lista pelo código QR e faça os ajustes direto no jogo."
 ],
 "1288c8b51b": [
 "Each finish is weighed against the event size: 5th of 547 ranks above 2nd of 153. The other lists show which cards they change compared with it.",
@@ -1295,10 +1223,6 @@
 "· {0} players",
 "· {0} jogadores"
 ],
-"fba6a556f3": [
-"Pocket Meta QR shows you the decks winning Pok&eacute;mon TCG Pocket tournaments {t0}right now{t1}, plus the top 8 from the {t2}latest events{t3}. Every list comes with a {t4}QR code{t5}, so you can get the deck into the game in a few taps.",
-"O Pocket Meta QR mostra os baralhos que estão vencendo torneios de Pokémon TCG Pocket {t0}agora{t1} e o top 8 dos {t2}últimos torneios{t3}. Toda lista vem com um {t4}código QR{t5}, então é só escanear para levar o baralho para o jogo em poucos toques."
-],
 "a197a95929": [
 "A {t0}top player{t1} finished a single-deck event {0} with at least 2 more wins than losses (ties don’t count).",
 "{t0}Jogador top{t1} é quem terminou um torneio de um só baralho {0} com pelo menos 2 vitórias a mais do que derrotas (empates não contam)."
@@ -1318,10 +1242,6 @@
 "96f550255d": [
 "Meta map",
 "Mapa do meta"
-],
-"96fb9c9f0d": [
-"How are the lists chosen?",
-"Como as listas são escolhidas?"
 ],
 "97fe84b71c": [
 "has instead:",
@@ -1374,10 +1294,6 @@
 "d78584f458": [
 "An event shows up here {t0}after it ends{t1}, usually a few hours after it starts. It&rsquo;s listed under the day it was played (in your time zone), so a new event can appear under &ldquo;Yesterday&rdquo;: look for &ldquo;added N h ago&rdquo;.",
 "Um torneio aparece aqui {t0}depois que termina{t1}, normalmente algumas horas depois de começar. Ele fica no dia em que foi jogado (no seu horário), então um torneio novo pode aparecer em “Ontem”. Fique de olho no aviso “adicionado há N h”."
-],
-"3b4177f41b": [
-"Yes, completely: no ads, no sign-up. No cookies or personal data either: the site only counts visits and button taps, anonymously (GoatCounter). Your browser keeps just two things: your theme (light or dark) and the last tab you opened.",
-"Totalmente grátis: sem anúncios e sem cadastro. Também não usa cookies nem dados pessoais. O site só conta visitas e toques nos botões, de forma anônima (GoatCounter). E o seu navegador guarda só duas coisas: o tema (claro ou escuro) e a última aba que você abriu."
 ],
 "9fcb4b1bfc": [
 "No lists stored for this event.",
@@ -1450,10 +1366,6 @@
 "a6c37a0db5": [
 "Saving is not available here: long-press the QR code instead.",
 "Não é possível salvar aqui: toque e segure o código QR."
-],
-"590dba4ca7": [
-"What&rsquo;s in Latest Events?",
-"O que aparece na aba Últimos torneios?"
 ],
 "a7f8e7cc0d": [
 "just now",
@@ -1555,10 +1467,6 @@
 "Checked",
 "Verificado"
 ],
-"b309da0a4d": [
-"Where does the data come from?",
-"De onde vêm os dados?"
-],
 "b3c94b397b": [
 "Shared list",
 "Lista compartilhada"
@@ -1639,10 +1547,6 @@
 "Pokémon TCG Pocket Meta Decks ({0}) with QR Codes | Pocket Meta QR",
 "Melhores baralhos do Pokémon TCG Pocket ({0}) com códigos QR | Pocket Meta QR"
 ],
-"bff84ca9c5": [
-"Why is the win rate different from other sites?",
-"Por que a % de vitórias é diferente da de outros sites?"
-],
 "c0648ef361": [
 "Search decks by deck or card name",
 "Buscar baralhos pelo nome do baralho ou da carta"
@@ -1650,10 +1554,6 @@
 "470c958ae5": [
 "Couldn’t load the deck data. Reload the page to try again.",
 "Os dados dos baralhos não carregaram. Recarregue a página para tentar de novo."
-],
-"c0ee3cda6e": [
-"What is a &ldquo;top player&rdquo;?",
-"O que é um &ldquo;jogador top&rdquo;?"
 ],
 "c29220f958": [
 "Switch to dark mode",
@@ -1815,10 +1715,6 @@
 "Could not copy:",
 "Não foi possível copiar:"
 ],
-"e9b02baac2": [
-"What doesn&rsquo;t this site do?",
-"O que este site não faz?"
-],
 "d579d7b438": [
 "{0}× {1}{2} · {3} top player{4}",
 "{0}× {1}{2} · {3} jogador{4} top"
@@ -1931,10 +1827,6 @@
 "Last 7 days",
 "Últimos 7 dias"
 ],
-"0c2c936032": [
-"Sure! Tap {t0}Add to Home Screen{t1} at the bottom of the page to see how. Then you can open the site with one tap, just like any other app.",
-"Dá, sim! Toque em «{t0}Adicionar à tela inicial{t1}», no fim da página, para ver o passo a passo. Assim você abre o site com um toque, direto da tela inicial."
-],
 "e000ac6209": [
 "no public list yet",
 "ainda sem lista pública"
@@ -1967,10 +1859,6 @@
 "Records",
 "Campanhas"
 ],
-"e2b27d0bea": [
-"Why Limitless TCG? Can I trust the results?",
-"Por que o Limitless TCG? Dá para confiar nos resultados?"
-],
 "e6866f28e4": [
 "Events with this deck in the top 8",
 "Torneios com este baralho no top 8"
@@ -1982,10 +1870,6 @@
 "e710900662": [
 "Hand-picked",
 "Selecionado"
-],
-"a1e7ff63bc": [
-"Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the current set came out never count, so in a new set&rsquo;s first few days, the numbers are still settling. The exact dates are right under the title.",
-"Normalmente, os últimos 7 dias. Quando há poucos torneios (o que costuma acontecer no fim de uma coleção), a página aumenta o período para 10 ou 14 dias, para que todo número tenha jogadores suficientes por trás. Torneios de antes do lançamento da coleção atual nunca entram. Por isso, nos primeiros dias de uma coleção nova, os números ainda se baseiam em poucos torneios. As datas aparecem logo embaixo do título."
 ],
 "e903ded5bb": [
 "Showing {0} of {1} decks.",
@@ -2087,10 +1971,6 @@
 "Won by{t0} {0} ·",
 "Vencedor{t0} {0} ·"
 ],
-"e4444f6b7a": [
-"Every tournament:{t0} only public Standard events with 8 or more players and 1 deck per player count.",
-"Todos os torneios:{t0} só entram torneios públicos do formato Padrão com 8 ou mais jogadores e 1 baralho por jogador."
-],
 "f4b15c9c91": [
 "Top 10 decks",
 "Top 10 baralhos"
@@ -2103,10 +1983,6 @@
 "Used by",
 "Usada por"
 ],
-"798970a489": [
-"Every card:{t0} the Packs tab and the card pages only show cards that this week&rsquo;s meta decks play.",
-"Lista de todas as cartas:{t0} a aba Pacotes e as páginas de cartas só mostram as cartas usadas pelos baralhos meta da semana."
-],
 "f6bb0f468a": [
 "Days",
 "Dias"
@@ -2118,10 +1994,6 @@
 "d6017b0b51": [
 "Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the set came out never count.",
 "Normalmente, os últimos 7 dias. Quando há poucos torneios (o que costuma acontecer no fim de uma coleção), a página aumenta o período para 10 ou 14 dias, para que todo número tenha jogadores suficientes por trás. Torneios de antes do lançamento da coleção nunca entram."
-],
-"df4ee6db0c": [
-"Old data:{t0} no results or tier lists from before the dates under the title.",
-"Dados antigos:{t0} não há resultados nem tier lists de antes das datas mostradas embaixo do título."
 ],
 "f83481bd50": [
 "– {0} (your time)",
@@ -2158,10 +2030,6 @@
 "5d2e9d9b35": [
 "1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
 "1 jogador ganhou mais do que perdeu com este baralho {0}, mas não chegou às 2 vitórias de vantagem. Aqui está a lista dele."
-],
-"b9ad35c118": [
-"Limitless TCG{t0} is where most online Pok&eacute;mon TCG Pocket tournaments happen. New events start every day, from small cups to open events with 300+ players, and thousands of people play each week. Results go public as soon as an event ends, and this site checks for new ones every hour. That&rsquo;s why the meta here is days ahead of any hand-made tier list. Just so you know: Pocket Meta QR isn&rsquo;t affiliated with Limitless TCG. It only reads the results that Limitless makes public.",
-"Limitless TCG{t0} é o site onde rola a maior parte dos torneios online de Pokémon TCG Pocket. Tem torneio novo todo dia, de copinhas pequenas a torneios abertos com mais de 300 jogadores, e milhares de pessoas participam toda semana. Os resultados ficam públicos assim que cada torneio termina, e este site confere se há resultados novos a cada hora. Por isso, o meta aqui fica dias mais atualizado do que uma tier list feita à mão. Ah, e o Pocket Meta QR não é do Limitless TCG: ele só usa os resultados que o Limitless deixa públicos."
 ],
 "ffa4f00cd6": [
 "slot{0}",
@@ -2430,5 +2298,13 @@
 "ff9f118672": [
 "Feedback or a bug? {t0}Send a message",
 "Uma sugestão ou um erro? {t0}Enviar uma mensagem"
+],
+"57f5f5efbc": [
+"Menu",
+"Menu"
+],
+"893772075f": [
+"Yes, with {t0}Add to Home Screen{t1} in the menu at the top of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
+"Dá, com {t0}Adicionar à tela inicial{t1}, no menu no topo da página. Aí o site abre direto da tela inicial e ocupa a tela toda, então conferir o meta antes de uma partida leva um toque."
 ]
 }

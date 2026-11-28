@@ -49,7 +49,7 @@
 ],
 "0348d57802": [
 "Nov 13, 2026",
-"2026年11月13日"
+"11月13日"
 ],
 "03733db7eb": [
 "+ {0} more card{1} under 10%.",
@@ -98,17 +98,9 @@
 "7 days",
 "7日間"
 ],
-"2f5b5dc8fa": [
-"Because mirror matches (the same deck on both sides) and events where players bring more than one deck aren&rsquo;t counted here. Also, a tie counts as half a win.",
-"このサイトでは、ミラー対戦（同じデッキ同士の対戦）と、1人が複数のデッキを使う大会を数えていないからです。また、引き分けは0.5勝として計算しています。"
-],
 "0b57ba73fb": [
 "Live status",
 "更新状況"
-],
-"11bb655466": [
-"This site focuses on the current meta: decks, lists and events from the last 7 to 14 days. So here&rsquo;s what you won&rsquo;t find:",
-"このサイトが扱うのは「いまの環境」だけです。載せているのは直近7〜14日のデッキ・レシピ・大会なので、次のような機能はありません。"
 ],
 "0bec14f205": [
 "Rising",
@@ -120,7 +112,7 @@
 ],
 "0e0987ccae": [
 "Nov 16, 2026",
-"2026年11月16日"
+"11月16日"
 ],
 "0e4dc9ba50": [
 "pack{0}",
@@ -144,7 +136,7 @@
 ],
 "0fe5041a23": [
 "Nov 11, 2026",
-"2026年11月11日"
+"11月11日"
 ],
 "0fe53f9dbc": [
 "&middot; open again",
@@ -238,10 +230,6 @@
 "Best finish",
 "最高成績"
 ],
-"178d1d75f0": [
-"What is Limitless TCG?",
-"Limitless TCGって何？"
-],
 "1865e8ab4e": [
 "No jumps while loading",
 "読み込み中に画面がずれない"
@@ -302,10 +290,6 @@
 "week{0} ago",
 "週間前{0!}"
 ],
-"5274a6d99e": [
-"Long deck history:{t0} the 7-day trend in a deck&rsquo;s stats is as far back as it goes.",
-"デッキの長期的な推移：{t0}見られるのは、デッキの統計にある7日間の推移までです。"
-],
 "1fd12296da": [
 "deck{0}",
 "デッキ{0!}"
@@ -316,7 +300,7 @@
 ],
 "20e3fe935b": [
 "Nov 15, 2026",
-"2026年11月15日"
+"11月15日"
 ],
 "2109b28296": [
 "A faster site",
@@ -357,10 +341,6 @@
 "23d7de0ce5": [
 "Most often in a top 8",
 "ベスト8に多いデッキ"
-],
-"241585c95a": [
-"Can I use it like an app?",
-"アプリみたいに使える？"
 ],
 "242feab371": [
 "Best-placed finish",
@@ -417,10 +397,6 @@
 "2861d0ece7": [
 "Decks in the top",
 "上位のデッキ"
-],
-"28e599d2bd": [
-"Feedback or a bug? {t0}Send me a message",
-"ご意見・不具合は{t0}メッセージを送る"
 ],
 "2912fa5e02": [
 "players",
@@ -550,10 +526,6 @@
 "Search decks and cards",
 "デッキとカードの検索"
 ],
-"01f22e8cc7": [
-"Someone who finishes a single-deck event with at least 2 more wins than losses. So a 5-3 or a 4-2 is enough.",
-"1人1デッキの大会で、2勝以上勝ち越したプレイヤーのことです。"
-],
 "35e3987c5b": [
 "Limited Battle decks",
 "限定バトルのデッキ"
@@ -561,10 +533,6 @@
 "3697024201": [
 "What’s new",
 "更新情報"
-],
-"372c9acbf6": [
-"How do I import a deck?",
-"デッキはどうやって読み込むの？"
 ],
 "373ec13f0a": [
 "A rare deck that makes the top 8 of a big event (128+ players) now shows on the Meta tab, with a crown in place of its rank. The New filter finds them too.",
@@ -589,10 +557,6 @@
 "393f6cb329": [
 "in {0} pack{1}",
 "{0}パック{1!}"
-],
-"ac1c45e2a0": [
-"Yes. Every number comes from real tournament matches, recorded as they&rsquo;re played. Each event publishes its standings and the result of every match, round by round. And since players submit their deck list before the event starts, each list is exactly the deck that was played. On top of that, this site only counts public Standard events with 8 or more players and 1 deck per player, and only matches that were actually played (no byes, no mirror matches).",
-"数値がすべて、大会中に記録された本物の対戦結果だからです。どの大会も順位と全ラウンドの対戦結果が公開されていますし、レシピは大会が始まる前に提出されるので、載っているのは実際に使われたデッキそのものです。さらにこのサイトでは、参加者8人以上・1人1デッキの公開スタンダード大会のうち、実際に行われた対戦だけを数えています（不戦勝とミラー対戦は除外）。"
 ],
 "3a46f4e05d": [
 "Event stats",
@@ -726,10 +690,6 @@
 "Score",
 "戦績"
 ],
-"48d61bdd8b": [
-"Is it free?",
-"無料で使えるの？"
-],
 "48d6857f6b": [
 "Breakout",
 "躍進"
@@ -756,7 +716,7 @@
 ],
 "4ca34be557": [
 "Nov 10, 2026",
-"2026年11月10日"
+"11月10日"
 ],
 "4cf0a9e934": [
 "winning record{0}",
@@ -809,10 +769,6 @@
 "4fe854410e": [
 "The ▲ / ▼ number shows how many percentage points the share went up or down over the last {0} days (for example, 8.3% to 12.0% = ▲3.7).",
 "▲ / ▼ の数字は、直近{0}日間で使用率が何ポイント上下したかを表します（例：8.3% → 12.0% なら ▲3.7）。"
-],
-"0c1495b2ee": [
-"From public Standard events with 8 or more players on {t0}Limitless TCG{t1}. The meta moves fast, so only the last 7 days count (up to 14 days late in a set, when there are fewer events, but never from before the set came out). All the numbers are worked out by this site, so they may differ a little from other sites.",
-"{t0}Limitless TCG{t1}で開かれた、参加者8人以上の公開スタンダード大会の結果を使っています。環境はすぐに変わるので、対象は直近7日間だけです（大会が少ない拡張パックの終盤は最大14日まで広げます。発売前の大会は含みません）。数値はすべてこのサイトで計算しているため、他のサイトと少しずれることがあります。"
 ],
 "518e73b3a3": [
 "No deck or card found",
@@ -1024,15 +980,11 @@
 ],
 "65cad64e1c": [
 "Nov 23, 2026",
-"2026年11月23日"
+"11月23日"
 ],
 "66aabd91fc": [
 "NEW",
 "NEW"
-],
-"e80819462a": [
-"Both labels mean that no top player used this deck in this period. {t0}Unproven{t1}: some players won more matches than they lost, but nobody got to 2 wins ahead. The page shows the best of their lists. {t2}No top result{t3}: nobody won more than they lost with this deck. The page shows the best-placed list. Either way, treat the list as something to try, not a proven recipe.",
-"どちらも、この期間にそのデッキを使った上位プレイヤーがいない、という意味です。{t0}実績なし{t1}：勝ち越した人はいるけれど、2勝以上の勝ち越しには届かなかったデッキです。その中でいちばん成績の良いレシピを表示しています。{t2}上位入賞なし{t3}：勝ち越した人が1人もいないデッキです。いちばん順位の高いレシピを表示しています。どちらも「まだ結果が出ていない」デッキなので、レシピは参考程度に考えてください。"
 ],
 "67b6a61bdd": [
 "Search a card",
@@ -1124,7 +1076,7 @@
 ],
 "6e3a9caaf3": [
 "Nov 18, 2026",
-"2026年11月18日"
+"11月18日"
 ],
 "6e452864dc": [
 "Share button on every open row",
@@ -1174,10 +1126,6 @@
 "stayed {t0}#{0}",
 "{t0}{0}位のまま"
 ],
-"327b2d0c93": [
-"That&rsquo;s on purpose: every number on the page should reflect the game as it&rsquo;s played today. For past results and every Pok&eacute;mon TCG Pocket card, {t0}Limitless TCG{t1} has the full archive.",
-"これはわざとそうしています。ページの数値をすべて「いまのゲーム」に合わせたいからです。過去の結果やポケポケの全カードを見たいときは、{t0}Limitless TCG{t1}にすべて残っているので、そちらをどうぞ。"
-],
 "719ea396ad": [
 "Clear",
 "クリア"
@@ -1205,10 +1153,6 @@
 "7415782d70": [
 "of ~{0}",
 "／予想約{0}"
-],
-"741e5bd528": [
-"What do &ldquo;Unproven&rdquo; and &ldquo;No top result&rdquo; mean?",
-"「実績なし」「上位入賞なし」って何？"
 ],
 "749107fc55": [
 "The image is not ready. Try again.",
@@ -1245,10 +1189,6 @@
 "769e229569": [
 "years ago",
 "年前"
-],
-"acb7849724": [
-"Every event from the same period, newest first. Open one to see its top 8 lists, each with a QR code. Events where each player brings more than one deck aren&rsquo;t listed, because there&rsquo;s no way to tell which deck won each match.",
-"同じ期間に開かれた大会を、新しい順に並べています。大会をタップすると、ベスト8のレシピがQRコード付きで見られます。なお、1人が複数のデッキを持ち込む形式の大会は、どのデッキで勝ったのかがわからないため載せていません。"
 ],
 "7789ef8e5a": [
 "Scan Saved Image",
@@ -1358,10 +1298,6 @@
 "&times;{0} in this list",
 "このレシピに&times;{0}"
 ],
-"64a53708b2": [
-"Open the deck you want, tap its QR code and save the image. Then, in the game, go to {t0}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t1}. That&rsquo;s it! On a computer, you can even point the game&rsquo;s camera straight at your screen.",
-"気になるデッキを開いてQRコードをタップし、画像を保存してください。あとはゲームで{t0}「マイデッキ → 新規作成 → コードを読み取る → 保存した画像から読み取る」{t1}を選ぶだけです。パソコンで見ているなら、画面のQRコードをゲームのカメラで直接読み取ることもできます。"
-],
 "8235bdefc9": [
 "the newest set",
 "最新の拡張パック"
@@ -1389,10 +1325,6 @@
 "84e3ee8374": [
 "· {t0}{0}{t1} win",
 "· 勝率{t0}{0}{t1}"
-],
-"75823dd342": [
-"List 1 is the list that the most top players used. Lists that differ from it by only 1, 2 or 3 cards count with it: the tiles under the list show how many top players used it exactly, and how many made 1, 2 or 3 swaps (tap a tile to see those versions, each with its own QR code). A list with 4 or more different cards gets its own spot if 2 or more top players used it, or if 1 player took it to the top 8 of an event with 32+ players. The {t0}&#9733; Popular now{t1} badge appears on List 1 when clearly more top players used it exactly than any other list.",
-"レシピ1は、いちばん多くの上位プレイヤーが使ったレシピです。1〜3枚だけ違うレシピも、同じレシピの仲間として数えています。レシピの下のタイルを見ると、まったく同じ形で使った人と、1〜3枚入れ替えて使った人がそれぞれ何人いるかがわかります（タップすると、そのバージョンをQRコード付きで見られます）。4枚以上違うレシピは、上位プレイヤー2人以上が使ったとき、または32人以上の大会でベスト8に入ったときに、別のレシピとして表示します。{t0}&#9733; いま人気{t1}のマークは、まったく同じレシピを使った人が他よりはっきり多いレシピ1に付きます。"
 ],
 "861edba005": [
 "Suggestions",
@@ -1433,10 +1365,6 @@
 "892ce04a73": [
 "A top result: at least 2 more wins than losses at an event {0}.",
 "上位の成績：{0}の大会で2勝以上勝ち越すこと。"
-],
-"afba1eccfb": [
-"A deck builder:{t0} import a list with its QR code, then tweak it in the game.",
-"デッキ作成：{t0}QRコードでレシピを読み込んで、ゲームの中でアレンジしてください。"
 ],
 "1288c8b51b": [
 "Each finish is weighed against the event size: 5th of 547 ranks above 2nd of 153. The other lists show which cards they change compared with it.",
@@ -1533,17 +1461,13 @@
 "Small fixes",
 "細かい修正"
 ],
-"fba6a556f3": [
-"Pocket Meta QR shows you the decks winning Pok&eacute;mon TCG Pocket tournaments {t0}right now{t1}, plus the top 8 from the {t2}latest events{t3}. Every list comes with a {t4}QR code{t5}, so you can get the deck into the game in a few taps.",
-"Pocket Meta QRは、{t0}いま{t1}ポケポケの大会で勝っているデッキと、{t2}最新の大会{t3}のベスト8をまとめたサイトです。すべてのレシピに{t4}QRコード{t5}が付いているので、数タップでそのままゲームに読み込めます。"
-],
 "a197a95929": [
 "A {t0}top player{t1} finished a single-deck event {0} with at least 2 more wins than losses (ties don’t count).",
 "{t0}上位プレイヤー{t1}とは、{0}の1人1デッキの大会で2勝以上勝ち越したプレイヤーのことです（引き分けは数えません）。"
 ],
 "95d5a43fa7": [
 "Nov 14, 2026",
-"2026年11月14日"
+"11月14日"
 ],
 "961d9b56f9": [
 "All decks",
@@ -1564,10 +1488,6 @@
 "96f550255d": [
 "Meta map",
 "環境マップ"
-],
-"96fb9c9f0d": [
-"How are the lists chosen?",
-"レシピはどうやって選んでいるの？"
 ],
 "97fe84b71c": [
 "has instead:",
@@ -1632,10 +1552,6 @@
 "d78584f458": [
 "An event shows up here {t0}after it ends{t1}, usually a few hours after it starts. It&rsquo;s listed under the day it was played (in your time zone), so a new event can appear under &ldquo;Yesterday&rdquo;: look for &ldquo;added N h ago&rdquo;.",
 "大会はここに{t0}終了後に{t1}表示されます。たいてい開始から数時間後です。開催日（端末の時刻）の下に並ぶので、新しい大会が「昨日」の下に出ることもあります。「N時間前に追加」の表示が目印です。"
-],
-"3b4177f41b": [
-"Yes, completely: no ads, no sign-up. No cookies or personal data either: the site only counts visits and button taps, anonymously (GoatCounter). Your browser keeps just two things: your theme (light or dark) and the last tab you opened.",
-"もちろん無料です。広告も会員登録もありません。Cookieや個人情報も使っていません。アクセス数とボタンのタップ数を匿名で数えているだけです（GoatCounter）。ブラウザに保存するのも、テーマ（ライト／ダーク）と最後に開いたタブの2つだけです。"
 ],
 "9fcb4b1bfc": [
 "No lists stored for this event.",
@@ -1732,10 +1648,6 @@
 "a6c37a0db5": [
 "Saving is not available here: long-press the QR code instead.",
 "ここでは保存できません。QRコードを長押ししてください。"
-],
-"590dba4ca7": [
-"What&rsquo;s in Latest Events?",
-"「最新の大会」タブでは何が見られるの？"
 ],
 "a7f8e7cc0d": [
 "just now",
@@ -1849,10 +1761,6 @@
 "Checked",
 "チェック"
 ],
-"b309da0a4d": [
-"Where does the data come from?",
-"データはどこから来ているの？"
-],
 "b3c94b397b": [
 "Shared list",
 "共有されたレシピ"
@@ -1955,11 +1863,7 @@
 ],
 "bf77d4812d": [
 "Nov 9, 2026",
-"2026年11月9日"
-],
-"bff84ca9c5": [
-"Why is the win rate different from other sites?",
-"勝率が他のサイトと違うのはなぜ？"
+"11月9日"
 ],
 "c0648ef361": [
 "Search decks by deck or card name",
@@ -1968,10 +1872,6 @@
 "470c958ae5": [
 "Couldn’t load the deck data. Reload the page to try again.",
 "デッキのデータを読み込めませんでした。ページを再読み込みしてください。"
-],
-"c0ee3cda6e": [
-"What is a &ldquo;top player&rdquo;?",
-"「上位プレイヤー」ってどういう人？"
 ],
 "c29220f958": [
 "Switch to dark mode",
@@ -2107,7 +2007,7 @@
 ],
 "ced5d3d204": [
 "Nov 22, 2026",
-"2026年11月22日"
+"11月22日"
 ],
 "ceeaa744c4": [
 "Limited",
@@ -2153,10 +2053,6 @@
 "Could not copy:",
 "コピーできませんでした："
 ],
-"e9b02baac2": [
-"What doesn&rsquo;t this site do?",
-"このサイトでできないことは？"
-],
 "d532eb8b7f": [
 "On a tablet or computer, an open deck shows its list and its stats next to each other. The iPad gets bigger lists and texts, and on large monitors the whole page scales up.",
 "タブレットやパソコンでは、開いたデッキのレシピと統計を横に並べて表示します。iPadではレシピと文字が大きくなり、大きなモニターではページ全体が拡大されます。"
@@ -2171,7 +2067,7 @@
 ],
 "d64554a07f": [
 "Nov 19, 2026",
-"2026年11月19日"
+"11月19日"
 ],
 "d646073d7c": [
 "no meta cards",
@@ -2223,7 +2119,7 @@
 ],
 "da516ef8b7": [
 "Nov 12, 2026",
-"2026年11月12日"
+"11月12日"
 ],
 "da7ea14ea7": [
 "{0}× · {1} player{2}",
@@ -2301,10 +2197,6 @@
 "Last 7 days",
 "直近7日間"
 ],
-"0c2c936032": [
-"Sure! Tap {t0}Add to Home Screen{t1} at the bottom of the page to see how. Then you can open the site with one tap, just like any other app.",
-"使えます！ページのいちばん下にある{t0}ホーム画面に追加{t1}をタップすると、やり方が表示されます。ホーム画面からワンタップで開けて便利ですよ。"
-],
 "e000ac6209": [
 "no public list yet",
 "公開レシピなし"
@@ -2349,10 +2241,6 @@
 "Records",
 "戦績"
 ],
-"e2b27d0bea": [
-"Why Limitless TCG? Can I trust the results?",
-"なぜLimitless TCGなの？結果は信頼できる？"
-],
 "e6866f28e4": [
 "Events with this deck in the top 8",
 "このデッキがベスト8に入った大会"
@@ -2368,10 +2256,6 @@
 "e710900662": [
 "Hand-picked",
 "厳選"
-],
-"a1e7ff63bc": [
-"Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the current set came out never count, so in a new set&rsquo;s first few days, the numbers are still settling. The exact dates are right under the title.",
-"基本は直近7日間です。大会が少ない時期（拡張パックの終盤によくあります）は、数値に十分な人数が集まるように10日または14日まで広げます。また、いまの拡張パックの発売前の大会は数えません。そのため、新しい拡張パックが出た直後の数日は「速報」扱いになります。対象の期間は、タイトルの下に表示しています。"
 ],
 "e903ded5bb": [
 "Showing {0} of {1} decks.",
@@ -2489,10 +2373,6 @@
 "Won by{t0} {0} ·",
 "優勝{t0} {0} ·"
 ],
-"e4444f6b7a": [
-"Every tournament:{t0} only public Standard events with 8 or more players and 1 deck per player count.",
-"すべての大会の結果：{t0}対象は、参加者8人以上・1人1デッキの公開スタンダード大会だけです。"
-],
 "f434bf32bf": [
 "Limited Battle banner",
 "限定バトルのバナー"
@@ -2509,10 +2389,6 @@
 "Used by",
 "使用："
 ],
-"798970a489": [
-"Every card:{t0} the Packs tab and the card pages only show cards that this week&rsquo;s meta decks play.",
-"全カードの一覧：{t0}「引くべきパック」タブやカードのページに出るのは、今週の環境デッキで使われているカードだけです。"
-],
 "f6bb0f468a": [
 "Days",
 "日数"
@@ -2524,10 +2400,6 @@
 "d6017b0b51": [
 "Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the set came out never count.",
 "基本は直近7日間です。大会が少ない時期（拡張パックの終盤によくあります）は、数値に十分な人数が集まるように10日または14日まで広げます。拡張パックの発売前の大会は数えません。"
-],
-"df4ee6db0c": [
-"Old data:{t0} no results or tier lists from before the dates under the title.",
-"過去のデータ：{t0}タイトルの下にある期間より前の結果やティア表は見られません。"
 ],
 "f83481bd50": [
 "– {0} (your time)",
@@ -2567,7 +2439,7 @@
 ],
 "fb189f93dd": [
 "Nov 21, 2026",
-"2026年11月21日"
+"11月21日"
 ],
 "fc45091249": [
 "Switch to light mode",
@@ -2576,10 +2448,6 @@
 "5d2e9d9b35": [
 "1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
 "1人がこのデッキで{0}勝ち越しましたが、2勝以上の勝ち越しには届いていません。その人のレシピです。"
-],
-"b9ad35c118": [
-"Limitless TCG{t0} is where most online Pok&eacute;mon TCG Pocket tournaments happen. New events start every day, from small cups to open events with 300+ players, and thousands of people play each week. Results go public as soon as an event ends, and this site checks for new ones every hour. That&rsquo;s why the meta here is days ahead of any hand-made tier list. Just so you know: Pocket Meta QR isn&rsquo;t affiliated with Limitless TCG. It only reads the results that Limitless makes public.",
-"Limitless TCG{t0}は、ポケポケのオンライン大会がいちばん多く開かれているサイトです。小さな大会から300人を超えるオープン大会まで毎日のように開催されていて、毎週数千人が参加しています。結果は大会が終わるとすぐ公開され、このサイトも1時間ごとにチェックしています。だから手作業のティア表より、何日も早く環境の変化がわかるんです。なお、Pocket Meta QRはLimitless TCGの公式サイトではありません。公開されている結果を読み込んで使わせてもらっています。"
 ],
 "ffa4f00cd6": [
 "slot{0}",
@@ -2615,7 +2483,7 @@
 ],
 "7ff4ecb9aa": [
 "Nov 26, 2026",
-"2026年11月26日"
+"11月26日"
 ],
 "7a6de23eee": [
 "Sort menu in Packs to Open",
@@ -2960,5 +2828,25 @@
 "ff9f118672": [
 "Feedback or a bug? {t0}Send a message",
 "ご意見・不具合は{t0}メッセージを送る"
+],
+"57f5f5efbc": [
+"Menu",
+"メニュー"
+],
+"893772075f": [
+"Yes, with {t0}Add to Home Screen{t1} in the menu at the top of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
+"はい、ページ上部のメニューにある{t0}ホーム画面に追加{t1}で開けます。ホーム画面から全画面で開くので、対戦前の環境チェックもワンタップです。"
+],
+"89429b95c1": [
+"Nov 28, 2026",
+"11月28日"
+],
+"2c19ba77eb": [
+"A new About &amp; FAQ",
+"新しくなった「サイトについて・FAQ」"
+],
+"81f672d727": [
+"The FAQ is written again from the start. The questions are now what players ask, like “What’s the best deck right now?” or “Which pack should I open?”, and each answer says where to find it on the site. Topic chips at the top take you straight to decks, events, packs, Limited Battle and more.",
+"FAQを一から書き直しました。質問は「今いちばん強いデッキは？」や「どのパックを引けばいい？」のように、プレイヤーが知りたいことになり、どの答えにもサイトのどこを見ればいいかが書いてあります。上部のトピックから、デッキ、大会、パック、限定バトルなどの質問にすぐ移動できます。"
 ]
 }

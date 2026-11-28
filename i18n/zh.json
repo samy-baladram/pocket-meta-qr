@@ -75,14 +75,6 @@
 "7 days",
 "7天"
 ],
-"2f5b5dc8fa": [
-"Because mirror matches (the same deck on both sides) and events where players bring more than one deck aren&rsquo;t counted here. Also, a tie counts as half a win.",
-"因為這裡不計鏡像對戰（雙方使用相同牌組），也不計每人帶多副牌組的比賽。另外，平手算半場勝利。"
-],
-"11bb655466": [
-"This site focuses on the current meta: decks, lists and events from the last 7 to 14 days. So here&rsquo;s what you won&rsquo;t find:",
-"本網站專注在當下的環境：最近7～14天的牌組、卡表和比賽。所以以下內容在這裡找不到："
-],
 "0bec14f205": [
 "Rising",
 "上升"
@@ -195,10 +187,6 @@
 "Best finish",
 "最佳成績"
 ],
-"178d1d75f0": [
-"What is Limitless TCG?",
-"什麼是Limitless TCG？"
-],
 "18e4a0dbe7": [
 "Tap {t0}Add to Home screen{t1} or {t2}Install app{t3}.",
 "點選{t0}加入主畫面{t1}或{t2}安裝應用程式{t3}。"
@@ -255,10 +243,6 @@
 "week{0} ago",
 "週前{0!}"
 ],
-"5274a6d99e": [
-"Long deck history:{t0} the 7-day trend in a deck&rsquo;s stats is as far back as it goes.",
-"長期的牌組紀錄：{t0}最多只能回顧牌組統計中的7天趨勢。"
-],
 "1fd12296da": [
 "deck{0}",
 "副牌組{0!}"
@@ -302,10 +286,6 @@
 "23d7de0ce5": [
 "Most often in a top 8",
 "最常進入八強的牌組"
-],
-"241585c95a": [
-"Can I use it like an app?",
-"可以像應用程式一樣使用嗎？"
 ],
 "242feab371": [
 "Best-placed finish",
@@ -358,10 +338,6 @@
 "2861d0ece7": [
 "Decks in the top",
 "前段牌組"
-],
-"28e599d2bd": [
-"Feedback or a bug? {t0}Send me a message",
-"意見或錯誤回報？{t0}傳送訊息"
 ],
 "2912fa5e02": [
 "players",
@@ -467,10 +443,6 @@
 "▲ Rising",
 "▲ 上升"
 ],
-"01f22e8cc7": [
-"Someone who finishes a single-deck event with at least 2 more wins than losses. So a 5-3 or a 4-2 is enough.",
-"只要在每人1副牌組的比賽中，以勝場比敗場多2場以上的成績結束，就是頂尖玩家。所以5勝3敗或4勝2敗就算數了。"
-],
 "35e3987c5b": [
 "Limited Battle decks",
 "限定對戰牌組"
@@ -478,10 +450,6 @@
 "3697024201": [
 "What’s new",
 "更新資訊"
-],
-"372c9acbf6": [
-"How do I import a deck?",
-"如何匯入牌組？"
 ],
 "380b549c34": [
 "Copy the address from the address bar",
@@ -498,10 +466,6 @@
 "393f6cb329": [
 "in {0} pack{1}",
 "{0}種擴充包{1!}"
-],
-"ac1c45e2a0": [
-"Yes. Every number comes from real tournament matches, recorded as they&rsquo;re played. Each event publishes its standings and the result of every match, round by round. And since players submit their deck list before the event starts, each list is exactly the deck that was played. On top of that, this site only counts public Standard events with 8 or more players and 1 deck per player, and only matches that were actually played (no byes, no mirror matches).",
-"可信。所有數值都來自比賽中即時記錄的真實對戰。每場比賽都會公開排名，以及每一輪每場對戰的結果。而且玩家在比賽開始前就要提交卡表，所以每份卡表都是實際上場的牌組。此外，本網站只計算8人以上、每人1副牌組的公開標準賽，也只算實際打完的對戰（不含輪空和鏡像對戰）。"
 ],
 "3a46f4e05d": [
 "Event stats",
@@ -611,10 +575,6 @@
 "Score",
 "戰績"
 ],
-"48d61bdd8b": [
-"Is it free?",
-"可以免費使用嗎？"
-],
 "48d6857f6b": [
 "Breakout",
 "黑馬"
@@ -686,10 +646,6 @@
 "4fe854410e": [
 "The ▲ / ▼ number shows how many percentage points the share went up or down over the last {0} days (for example, 8.3% to 12.0% = ▲3.7).",
 "▲ / ▼ 的數字表示最近{0}天內使用率上升或下降了多少個百分點（例如從8.3%到12.0%＝▲3.7）。"
-],
-"0c1495b2ee": [
-"From public Standard events with 8 or more players on {t0}Limitless TCG{t1}. The meta moves fast, so only the last 7 days count (up to 14 days late in a set, when there are fewer events, but never from before the set came out). All the numbers are worked out by this site, so they may differ a little from other sites.",
-"資料來自{t0}Limitless TCG{t1}上8人以上的公開標準賽。環境變化很快，所以只看最近7天（擴充包後期比賽較少時最多14天，但不含擴充包推出前的比賽）。所有數值都由本網站自行計算，因此可能和其他網站略有不同。"
 ],
 "518e73b3a3": [
 "No deck or card found",
@@ -871,10 +827,6 @@
 "NEW",
 "NEW"
 ],
-"e80819462a": [
-"Both labels mean that no top player used this deck in this period. {t0}Unproven{t1}: some players won more matches than they lost, but nobody got to 2 wins ahead. The page shows the best of their lists. {t2}No top result{t3}: nobody won more than they lost with this deck. The page shows the best-placed list. Either way, treat the list as something to try, not a proven recipe.",
-"這兩個標籤都表示：這段期間沒有頂尖玩家使用這副牌組。{t0}待驗證{t1}：有玩家勝多於敗，但沒有人做到淨勝2場。頁面會顯示其中最好的玩家的卡表。{t2}沒有頂尖成績{t3}：沒有人用這副牌組勝多於敗。頁面會顯示名次最好的卡表。不管哪一種，都建議把卡表當成可以試試看的參考，而不是保證有效的配方。"
-],
 "67b6a61bdd": [
 "Search a card",
 "搜尋卡牌"
@@ -987,10 +939,6 @@
 "stayed {t0}#{0}",
 "維持{t0}第{0}名"
 ],
-"327b2d0c93": [
-"That&rsquo;s on purpose: every number on the page should reflect the game as it&rsquo;s played today. For past results and every Pok&eacute;mon TCG Pocket card, {t0}Limitless TCG{t1} has the full archive.",
-"這是刻意的設計：頁面上的每個數值，都應該反映現在的遊戲狀況。想看過去的結果或Pokémon TCG Pocket的所有卡牌，可以到{t0}Limitless TCG{t1}查看完整的紀錄。"
-],
 "719ea396ad": [
 "Clear",
 "清除"
@@ -1014,10 +962,6 @@
 "7415782d70": [
 "of ~{0}",
 "／預估約{0}"
-],
-"741e5bd528": [
-"What do &ldquo;Unproven&rdquo; and &ldquo;No top result&rdquo; mean?",
-"「待驗證」和「沒有頂尖成績」是什麼意思？"
 ],
 "749107fc55": [
 "The image is not ready. Try again.",
@@ -1050,10 +994,6 @@
 "769e229569": [
 "years ago",
 "年前"
-],
-"acb7849724": [
-"Every event from the same period, newest first. Open one to see its top 8 lists, each with a QR code. Events where each player brings more than one deck aren&rsquo;t listed, because there&rsquo;s no way to tell which deck won each match.",
-"同一期間的所有比賽，由新到舊排列。開啟一場比賽，就能看到八強的卡表，每份都附QR碼。每人帶多副牌組的比賽不會列出，因為無法得知每場對戰是用哪副牌組贏的。"
 ],
 "7789ef8e5a": [
 "Scan Saved Image",
@@ -1151,10 +1091,6 @@
 "&times;{0} in this list",
 "這份卡表中&times;{0}"
 ],
-"64a53708b2": [
-"Open the deck you want, tap its QR code and save the image. Then, in the game, go to {t0}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t1}. That&rsquo;s it! On a computer, you can even point the game&rsquo;s camera straight at your screen.",
-"開啟想要的牌組，點選QR碼並儲存圖片。接著在遊戲中依序點選{t0}我的牌組 → ＋ → 讀取條碼 → 讀取已儲存的圖片{t1}，就完成了！用電腦的話，也可以直接用遊戲的相機掃描螢幕。"
-],
 "8235bdefc9": [
 "the newest set",
 "最新擴充包"
@@ -1178,10 +1114,6 @@
 "84e3ee8374": [
 "· {t0}{0}{t1} win",
 "· 勝率{t0}{0}{t1}"
-],
-"75823dd342": [
-"List 1 is the list that the most top players used. Lists that differ from it by only 1, 2 or 3 cards count with it: the tiles under the list show how many top players used it exactly, and how many made 1, 2 or 3 swaps (tap a tile to see those versions, each with its own QR code). A list with 4 or more different cards gets its own spot if 2 or more top players used it, or if 1 player took it to the top 8 of an event with 32+ players. The {t0}&#9733; Popular now{t1} badge appears on List 1 when clearly more top players used it exactly than any other list.",
-"卡表1是最多頂尖玩家使用的卡表。只差1、2或3張的卡表會算進卡表1：卡表下方的方塊會顯示有幾位頂尖玩家完全照用，以及有幾位替換了1、2或3張（點選方塊可查看這些版本，每個都附QR碼）。差4張以上的卡表，如果有2位以上頂尖玩家使用，或有1位玩家用它在32人以上的比賽打進八強，就會單獨列出。{t0}★ 目前熱門{t1}會標在卡表1上，條件是完全照用的頂尖玩家明顯多於其他任何卡表。"
 ],
 "861edba005": [
 "Suggestions",
@@ -1218,10 +1150,6 @@
 "892ce04a73": [
 "A top result: at least 2 more wins than losses at an event {0}.",
 "頂尖成績：{0}在比賽中勝場比敗場多2場以上。"
-],
-"afba1eccfb": [
-"A deck builder:{t0} import a list with its QR code, then tweak it in the game.",
-"組牌功能：{t0}用QR碼匯入卡表後，直接在遊戲中微調就好。"
 ],
 "1288c8b51b": [
 "Each finish is weighed against the event size: 5th of 547 ranks above 2nd of 153. The other lists show which cards they change compared with it.",
@@ -1299,10 +1227,6 @@
 "· {0} players",
 "· {0}人"
 ],
-"fba6a556f3": [
-"Pocket Meta QR shows you the decks winning Pok&eacute;mon TCG Pocket tournaments {t0}right now{t1}, plus the top 8 from the {t2}latest events{t3}. Every list comes with a {t4}QR code{t5}, so you can get the deck into the game in a few taps.",
-"Pocket Meta QR幫你整理{t0}目前{t1}在Pokémon TCG Pocket比賽中獲勝的牌組，以及{t2}最新比賽{t3}的八強。每份卡表都附有{t4}QR碼{t5}，點幾下就能把牌組匯入遊戲。"
-],
 "a197a95929": [
 "A {t0}top player{t1} finished a single-deck event {0} with at least 2 more wins than losses (ties don’t count).",
 "{t0}頂尖玩家{t1}是指{0}在每人1副牌組的比賽中，勝場比敗場多2場以上的玩家（平手不計）。"
@@ -1322,10 +1246,6 @@
 "96f550255d": [
 "Meta map",
 "環境地圖"
-],
-"96fb9c9f0d": [
-"How are the lists chosen?",
-"卡表如何挑選？"
 ],
 "97fe84b71c": [
 "has instead:",
@@ -1378,10 +1298,6 @@
 "d78584f458": [
 "An event shows up here {t0}after it ends{t1}, usually a few hours after it starts. It&rsquo;s listed under the day it was played (in your time zone), so a new event can appear under &ldquo;Yesterday&rdquo;: look for &ldquo;added N h ago&rdquo;.",
 "比賽會在{t0}結束後{t1}顯示，通常是開始後幾小時。比賽依舉行日期（你的時區）排列，所以新比賽可能出現在「昨天」底下：請找「N小時前新增」。"
-],
-"3b4177f41b": [
-"Yes, completely: no ads, no sign-up. No cookies or personal data either: the site only counts visits and button taps, anonymously (GoatCounter). Your browser keeps just two things: your theme (light or dark) and the last tab you opened.",
-"完全免費：沒有廣告，也不用註冊。也不使用Cookie或個人資料：網站只會匿名統計造訪次數和按鈕點選次數（GoatCounter）。你的瀏覽器只會記住兩件事：你的主題（淺色或深色）和最後開啟的分頁。"
 ],
 "9fcb4b1bfc": [
 "No lists stored for this event.",
@@ -1454,10 +1370,6 @@
 "a6c37a0db5": [
 "Saving is not available here: long-press the QR code instead.",
 "這裡無法儲存，請長按QR碼。"
-],
-"590dba4ca7": [
-"What&rsquo;s in Latest Events?",
-"「最新比賽」分頁裡有什麼？"
 ],
 "a7f8e7cc0d": [
 "just now",
@@ -1559,10 +1471,6 @@
 "Checked",
 "已檢查"
 ],
-"b309da0a4d": [
-"Where does the data come from?",
-"資料從哪裡來？"
-],
 "b3c94b397b": [
 "Shared list",
 "分享的卡表"
@@ -1643,10 +1551,6 @@
 "Pokémon TCG Pocket Meta Decks ({0}) with QR Codes | Pocket Meta QR",
 "Pokémon TCG Pocket環境牌組排名（{0}）附QR碼 | Pocket Meta QR"
 ],
-"bff84ca9c5": [
-"Why is the win rate different from other sites?",
-"為什麼勝率和其他網站不同？"
-],
 "c0648ef361": [
 "Search decks by deck or card name",
 "用牌組名稱或卡牌名稱搜尋牌組"
@@ -1654,10 +1558,6 @@
 "470c958ae5": [
 "Couldn’t load the deck data. Reload the page to try again.",
 "無法載入牌組資料。請重新整理頁面再試一次。"
-],
-"c0ee3cda6e": [
-"What is a &ldquo;top player&rdquo;?",
-"什麼是「頂尖玩家」？"
 ],
 "c29220f958": [
 "Switch to dark mode",
@@ -1819,10 +1719,6 @@
 "Could not copy:",
 "無法複製："
 ],
-"e9b02baac2": [
-"What doesn&rsquo;t this site do?",
-"這個網站不提供什麼？"
-],
 "d579d7b438": [
 "{0}× {1}{2} · {3} top player{4}",
 "{0}× {1}{2} · 頂尖玩家{3}人{4!}"
@@ -1935,10 +1831,6 @@
 "Last 7 days",
 "最近7天"
 ],
-"0c2c936032": [
-"Sure! Tap {t0}Add to Home Screen{t1} at the bottom of the page to see how. Then you can open the site with one tap, just like any other app.",
-"可以！點選頁面最下方的{t0}加入主畫面{t1}，就能看到設定步驟。之後點一下就能開啟網站，就像其他應用程式一樣。"
-],
 "e000ac6209": [
 "no public list yet",
 "尚無公開卡表"
@@ -1971,10 +1863,6 @@
 "Records",
 "戰績"
 ],
-"e2b27d0bea": [
-"Why Limitless TCG? Can I trust the results?",
-"為什麼選擇Limitless TCG？結果可信嗎？"
-],
 "e6866f28e4": [
 "Events with this deck in the top 8",
 "這副牌組進入八強的比賽"
@@ -1986,10 +1874,6 @@
 "e710900662": [
 "Hand-picked",
 "精選"
-],
-"a1e7ff63bc": [
-"Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the current set came out never count, so in a new set&rsquo;s first few days, the numbers are still settling. The exact dates are right under the title.",
-"通常是最近7天。比賽較少時（常見於擴充包後期），頁面會把期間拉長到最近10天或14天，讓每個數值都有足夠的玩家數支撐。目前擴充包推出前的比賽一律不計，所以新擴充包剛推出的幾天，數值還在變動中。確切日期就在標題正下方。"
 ],
 "e903ded5bb": [
 "Showing {0} of {1} decks.",
@@ -2091,10 +1975,6 @@
 "Won by{t0} {0} ·",
 "冠軍{t0} {0} ·"
 ],
-"e4444f6b7a": [
-"Every tournament:{t0} only public Standard events with 8 or more players and 1 deck per player count.",
-"所有比賽：{t0}只計算8人以上、每人1副牌組的公開標準賽。"
-],
 "f4b15c9c91": [
 "Top 10 decks",
 "前10名牌組"
@@ -2107,10 +1987,6 @@
 "Used by",
 "使用："
 ],
-"798970a489": [
-"Every card:{t0} the Packs tab and the card pages only show cards that this week&rsquo;s meta decks play.",
-"所有卡牌：{t0}「該抽哪個包」分頁和卡牌頁面只顯示本週環境牌組使用的卡牌。"
-],
 "f6bb0f468a": [
 "Days",
 "天數"
@@ -2122,10 +1998,6 @@
 "d6017b0b51": [
 "Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the set came out never count.",
 "通常是最近7天。比賽較少時（常見於擴充包後期），頁面會把期間拉長到最近10天或14天，讓每個數值都有足夠的玩家數支撐。擴充包推出前的比賽一律不計。"
-],
-"df4ee6db0c": [
-"Old data:{t0} no results or tier lists from before the dates under the title.",
-"過去的資料：{t0}沒有標題下方日期之前的結果或強度排行表。"
 ],
 "f83481bd50": [
 "– {0} (your time)",
@@ -2162,10 +2034,6 @@
 "5d2e9d9b35": [
 "1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
 "1人{0}用這副牌組勝多於敗，但沒有做到淨勝2場。這是他的卡表。"
-],
-"b9ad35c118": [
-"Limitless TCG{t0} is where most online Pok&eacute;mon TCG Pocket tournaments happen. New events start every day, from small cups to open events with 300+ players, and thousands of people play each week. Results go public as soon as an event ends, and this site checks for new ones every hour. That&rsquo;s why the meta here is days ahead of any hand-made tier list. Just so you know: Pocket Meta QR isn&rsquo;t affiliated with Limitless TCG. It only reads the results that Limitless makes public.",
-"Limitless TCG{t0}是大部分Pokémon TCG Pocket線上比賽舉辦的地方。每天都有新比賽，從小型盃賽到300人以上的公開賽都有，每週有好幾千人參加。比賽一結束結果就會公開，本網站每小時檢查一次有沒有新結果。所以這裡的環境資訊，會比人工整理的強度排行表早好幾天。另外說明：Pocket Meta QR和Limitless TCG沒有關係，只是讀取Limitless公開的結果。"
 ],
 "ffa4f00cd6": [
 "slot{0}",
@@ -2430,5 +2298,13 @@
 "ff9f118672": [
 "Feedback or a bug? {t0}Send a message",
 "意見或錯誤回報？{t0}傳送訊息"
+],
+"57f5f5efbc": [
+"Menu",
+"選單"
+],
+"893772075f": [
+"Yes, with {t0}Add to Home Screen{t1} in the menu at the top of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
+"可以，點選頁面上方選單裡的{t0}加入主畫面{t1}。之後就能從主畫面以全螢幕開啟，對戰前看一下環境只要點一下。"
 ]
 }
