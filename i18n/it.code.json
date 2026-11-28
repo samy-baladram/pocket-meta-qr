@@ -1266,6 +1266,12 @@
    "find": "ii(\"events\",",
    "replace": "ii(\"tornei\",",
    "group": "events"
+  },
+  {
+   "group": "grammar",
+   "note": "R42: Live chip short time (durTxt, no \"ago\"): now / 45 min / 1 h",
+   "find": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"now\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };",
+   "replace": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"ora\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };"
   }
  ]
 }

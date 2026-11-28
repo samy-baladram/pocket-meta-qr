@@ -1207,6 +1207,18 @@
    "find": "ii(\"events\",",
    "replace": "ii(\"대회\",",
    "group": "events"
+  },
+  {
+   "group": "grammar",
+   "note": "R42: Live chip short time (durTxt, no \"ago\"): now / 45 min / 1 h",
+   "find": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"now\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };",
+   "replace": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"방금\" : m < 60 ? `${m}분` : `${Math.round(m / 60)}시간`; };"
+  },
+  {
+   "group": "shell",
+   "note": "R42: Live chip, old data: <time>확인 (the fresh part is now durTxt)",
+   "find": ": `<span class=\"mu\">${agoTxt(data.updatedAt)}`}",
+   "replace": ": `<span class=\"mu\">${agoTxt(data.updatedAt)} 확인`}"
   }
  ]
 }
