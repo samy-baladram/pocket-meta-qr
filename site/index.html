@@ -2582,7 +2582,7 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
    The markup and the words are the same (CSS only), so the translations do not change. The "share change · 7 days" legend is hidden. */
 .t1s > .t1s-h { position: absolute; left: 6px; right: 6px; top: 16px; /* Nov 26: 3px more room above, 5px below (was 13px) */ z-index: 5; display: flex; justify-content: center; align-items: center; gap: 5px; margin: 0;
   font-size: 13px; line-height: 20px; letter-spacing: 0; text-transform: none; color: var(--ink); pointer-events: none; }
-.t1s > .t1s-h .ii { pointer-events: auto; } .t1s > .t1s-h > b { font-weight: 700; }
+.t1s:has(> .t1s-sh[hidden]) > .t1s-h { display: none; } /* Nov 29: no shelf, no label */ .t1s > .t1s-h .ii { pointer-events: auto; } .t1s > .t1s-h > b { font-weight: 700; }
 .t1s > .t1s-h .t1s-hw { display: inline-flex; flex-wrap: nowrap; gap: 4px; font-weight: 500; color: var(--muted); } .t1s > .t1s-h .t1s-hr { display: none; }
 #t10 .t1s-set > .t1s-c:first-child::before, .evsh .t1s-set > .t1s-c:first-child::before { left: -11px; } /* the loop line stays in the middle of the gap */
 .evmw { margin-top: 0; }
@@ -4452,7 +4452,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     PKV.forEach((x) => { const a = $("pk-" + x.id); if (!a) return; const ok = !act || x.cards.some((c) => (pkF.card ? c.n === pkF.card : norm(c.n).includes(q))); a.hidden = !ok; if (ok) n++; });
     if (isPkTab()) { $("fnone").hidden = !act; $("fdot").hidden = !act; $("filtBtn").classList.toggle("fon", act);
       $("fnoneTxt").textContent = !n ? "That card isn\u2019t in any pack." : pkF.card ? `${pkF.card} is in ${n} pack${n > 1 ? "s" : ""}.` : `Showing ${n} of ${PKV.length} packs.`; }
-    const sh = $("pkv").querySelector(".t1s-sh"); if (sh) sh.hidden = act; } // the shelf hides while the filter is on
+    const sh = $("pkv").querySelector(".t1s-sh"), shh = $("pkv").querySelector(".t1s > .t1s-h"); if (sh) sh.hidden = act; if (shh) shh.hidden = act; } // the shelf hides while the filter is on; Nov 29: its label too (since Nov 26 it is absolute, inside the frame: it stayed over the pack list)
   function pkSug() { const q = pkF.card ? "" : norm(pkF.q.trim()), all = pkCards(); if (pkF.card) { $("fsug").innerHTML = ""; return; }
     if (!q) { const L = all.filter((c) => c.st).sort((a, b) => b.sh - a.sh).slice(0, 20);
       $("fsug").innerHTML = `<span class="sgh">Meta cards in packs<span class="sgo"> &middot; most played first</span></span><div class="sgg sgs">${L.map((c) => `<button class="sgc" type="button" role="option" data-pkc="${esc(c.n)}"><span class="sgcw"><img class="tcard s" src="c/${esc(c.img)}.webp" alt="" width="150" height="209" loading="lazy"></span><span>${esc(c.n)}</span></button>`).join("")}</div>`; return; }
