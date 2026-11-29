@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1795945323-bb97 -->
+<!-- ui: artifact version 1795948017-7537 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -581,6 +581,7 @@ footer a { color: var(--muted); }
 .pcard > .dpill.dpst .dpsec { display: none; } /* podium tiles (off now): a plain "Stats" pill */
 :root:not(#_) .pcard > .dpill.dpst { box-sizing: border-box; height: 30px; bottom: -18px; padding: 0 11px 0 12px; gap: 6px; font-size: 13px; line-height: 1; color: var(--acc-ink); }
 :root:not(#_) .acc:not(.pod) > .arow > .dpill.dpst { --dpbh: 32px; /* Nov 29 (owner): 32px (was 40px) */ box-sizing: border-box; left: 0; right: 0; bottom: 0; top: auto; transform: none; height: var(--dpbh);
+  position: absolute !important; grid-column: auto; grid-row: auto; justify-self: stretch; margin: 0; /* Nov 29 fix: 600-739px screens (the app's artifact panel): the old Stats-pill rule put the band in the name column (relative, column 2/3) */
   padding: 0 var(--sp-3) 0 var(--sp-4); gap: 7px; border: 0; border-top: 1px solid var(--pill-line); border-radius: 0 0 var(--r-card) var(--r-card);
   background: transparent; box-shadow: none; font-size: 13px; line-height: 1; color: var(--acc-ink); }
 .acc:not(.pod):not(:has(.dks.on)) > .arow[aria-expanded="true"]:has(> .dpst) { padding-bottom: calc(32px + 8px); } /* Nov 29 fix: not with the wide-screen stats sidebar (.dks.on): no band there, the head kept an empty 40px strip */
@@ -2004,7 +2005,13 @@ a.dkev { text-decoration: none; }
      and the room for the text (screen width - 196px: page gutters 32, row padding 28, icons 90 + 32, gap 10, 4 right),
      at about 0.55em per character and 80% line fill; from 15px up to 1.2 x 17px. Tighter line spacing. */
   .acc:not(.pod) > .arow[aria-expanded="true"] .aname { line-height: 1.12;
-    font-size: max(var(--fs-l), min(calc(var(--fs-xl) * 1.2), calc((100vw - 196px) * 2.9 / var(--nlen)))); }
+    font-size: max(var(--fs-l), min(calc(var(--fs-xl) * 1.1), calc((100vw - 196px) * 2.9 / var(--nlen)))); } /* Nov 29 (owner): max 1.1 x (was 1.2 x) */
+  /* Nov 29 (owner): Japanese, Korean, Chinese: a glyph is about 1em wide (not 0.55em), so the big name looked too big: max 17px, sized for ~1em per character */
+  :root:is(:lang(ja), :lang(ko), :lang(zh)) .acc:not(.pod) > .arow[aria-expanded="true"] .aname { font-size: max(var(--fs-l), min(var(--fs-xl), calc((100vw - 214px) / var(--nlen))));
+    word-break: keep-all; overflow-wrap: anywhere; } /* one line when it fits at 15px+; else a break between the two names (・ / space), not one character alone */
+  /* Nov 29 (owner): the open head keeps one height: a 1-line name gets the room of 2 lines (centered), as before the Stats band */
+  .acc:not(.pod):not(:has(.dks.on)) > .arow[aria-expanded="true"]:has(> .dpst) { min-height: 90px; }
+  .acc:not(.pod) > .arow[aria-expanded="true"]:has(> .shb) .aname::before { content: ""; float: right; width: 16px; height: 1em; } /* the first line stops before the share button (top right) */
   body { padding-block: calc(10px + env(safe-area-inset-top, 0px)) 28px; }
   .wrap { gap: var(--sp-3); }
   .hband { top: calc(-10px - var(--up)); height: calc(98px + var(--up)); }
