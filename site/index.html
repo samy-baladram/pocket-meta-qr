@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1795941345-b39c -->
+<!-- ui: artifact version 1795945323-bb97 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -5149,7 +5149,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!cpop.hidden) hidePop(true);
     if (tipBtn) tipBtn.setAttribute("aria-expanded", "false");
     const tpm0 = tpM; tpM = !FLOAT && !!html && btn.matches('.sp[data-sk="tp"]') && !!btn.closest(".dkl .slide"); // Nov 29 (owner): phones: Top players = a popup over the deck (as on wide screens), no title; not a sheet
-    if (!ipop.hidden && tpm0 !== tpM) { ipop.hidden = true; ipop.classList.remove("on"); cscrim.classList.remove("on"); cscrim.hidden = true; dropState("tip"); } // sheet <-> popup: open fresh
+    if (!ipop.hidden && tpm0 !== tpM) { ipop.hidden = true; ipop.classList.remove("on", "tpfit", "tpm"); cscrim.classList.remove("on"); cscrim.hidden = true; dropState("tip"); } // sheet <-> popup: open fresh
+    if (!FLOAT && !tpM) ["left", "top", "width", "height", "maxHeight", "overflowY"].forEach((k) => { ipop.style[k] = ""; }); // Nov 29: a sheet after the Top players popup (Stats tapped while it was open) does not keep the popup's place and size
     tipBtn = btn; btn.setAttribute("aria-expanded", "true"); tipAt = Date.now();
     track(btn.classList.contains("cmpb") ? "compare" : btn.classList.contains("fabout") ? "about" : btn.classList.contains("altb") ? "also-played" : "info");
     $("iPopIn").innerHTML = html ?? btn.dataset.tip; fGroup($("iPopIn")); { const fb = $("iPopIn").querySelector(".fscr"); if (fb && !fb.closest("details")) requestAnimationFrame(() => fscrCur(fb)); }
