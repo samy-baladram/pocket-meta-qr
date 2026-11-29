@@ -31,6 +31,10 @@
 "Popular now{t0}: the list that the most top players used exactly (at least 3, and at least 2 more than any other list). But the most used isn’t always the best: check the Score and the other lists too.",
 "지금 인기{t0}: 똑같은 레시피를 쓴 상위 플레이어가 가장 많은 레시피예요(3명 이상이고, 다른 레시피보다 2명 이상 많을 때). 다만 많이 쓰인다고 꼭 가장 강한 건 아니에요. 전적과 다른 레시피도 같이 확인해 보세요."
 ],
+"7a095ca348": [
+"Favorite{t0}: List 1, the version most top players build from (exactly, or with 1 to 3 cards swapped). The most used isn’t always the best: check the Score and the other lists too.",
+"정석{t0}: 레시피 1로, 상위 플레이어가 가장 많이 기본으로 삼는 버전이에요(그대로 쓰거나 1~3장만 바꿔서). 다만 많이 쓰인다고 꼭 가장 강한 건 아니에요. 전적과 다른 레시피도 같이 확인해 보세요."
+],
 "02b620b03a": [
 "{0}Top players",
 "{0}상위 플레이어"
@@ -498,10 +502,6 @@
 "3d02399826": [
 "Latest Pokémon TCG Pocket tournaments",
 "포켓몬 카드 게임 Pocket 최근 대회"
-],
-"3d3791aae5": [
-"Light mode",
-"라이트 모드"
 ],
 "3d42976c7a": [
 "2 cards",
@@ -1111,6 +1111,10 @@
 "Share, win rate, rank and matchups count all players; the Cards section counts only top players. A tie counts as half a win, and mirror matches aren’t counted.",
 "사용률·승률·순위·상성은 전체 플레이어를, 카드는 상위 플레이어를 기준으로 세요. 무승부는 0.5승으로 계산하고, 미러전은 세지 않아요."
 ],
+"30986c08b1": [
+"Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top players. A tie counts as half a win, and mirror matches aren’t counted.",
+"사용률·승률·순위·상성은 전체 플레이어를, 고정·자유 카드는 상위 플레이어를 기준으로 세요. 무승부는 0.5승으로 계산하고, 미러전은 세지 않아요."
+],
 "84e3ee8374": [
 "· {t0}{0}{t1} win",
 "· 승률 {t0}{0}{t1}"
@@ -1531,6 +1535,10 @@
 "{0}Popular now{1}",
 "{0}지금 인기{1}"
 ],
+"25245ae21b": [
+"{0}Favorite{1}",
+"{0}정석{1}"
+],
 "bbb2de672e": [
 "· {0} share · {1} win · {2} players",
 "· 사용률 {0} · 승률 {1} · {2}명"
@@ -1558,10 +1566,6 @@
 "470c958ae5": [
 "Couldn’t load the deck data. Reload the page to try again.",
 "덱 데이터를 불러오지 못했어요. 페이지를 새로 고쳐 주세요."
-],
-"c29220f958": [
-"Switch to dark mode",
-"다크 모드로 전환"
 ],
 "c2e98476ef": [
 "Link copied",
@@ -1935,10 +1939,6 @@
 "Latest Events",
 "최근 대회"
 ],
-"f191cd2c1d": [
-"Limited-time event",
-"기간 한정 이벤트"
-],
 "f19c988b3f": [
 "Decks with QR Codes | Pocket Meta QR",
 "– QR 코드 포함 덱 | Pocket Meta QR"
@@ -2027,10 +2027,6 @@
 "Booster packs for this week’s meta",
 "이번 주 메타 기준 팩"
 ],
-"fc45091249": [
-"Switch to light mode",
-"라이트 모드로 전환"
-],
 "5d2e9d9b35": [
 "1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
 "1명이 {0} 이 덱으로 승이 패보다 많았지만, 2승 이상 앞서지는 못했어요. 그 사람의 레시피예요."
@@ -2067,9 +2063,17 @@
 "A rare deck (under 0.2% share {0}) with a top-4 finish at a big event (128+ players): {t0}{1}{t1}.",
 "큰 대회(128명 이상)에서 TOP 4에 든, {0} 사용률 0.2% 미만의 드문 덱: {t0}{1}{t1}."
 ],
+"dcc9659dc3": [
+"A rare deck (under 0.2% share {0}) that won or came 2nd at an event of 64+ players, or made the top 4 at 128+: {t0}{1}{t1}.",
+"64명 이상 대회에서 우승이나 준우승을 했거나, 128명 이상 대회에서 TOP 4에 든, {0} 사용률 0.2% 미만의 드문 덱: {t0}{1}{t1}."
+],
 "964059bf49": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
 "랭킹에 새로 오른 덱(확장팩 출시 이후 처음, 3일간)과 급부상 덱(큰 대회에서 TOP 4에 든 드문 덱)"
+],
+"ad4f4cdbe8": [
+"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players)",
+"랭킹에 새로 오른 덱(확장팩 출시 이후 처음, 3일간)과 급부상 덱(64명 이상 대회에서 상위에 든 드문 덱)"
 ],
 "d4116e71eb": [
 "Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
@@ -2111,6 +2115,10 @@
 "Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
 "{t0}레시피 1{t1}부터 시작하세요. 상위 플레이어가 가장 많이 쓴 버전이에요. 아래 타일에서는 1~3장 정도의 작은 차이를 볼 수 있고, 많이 다른 버전도 좋은 성적을 내면 따로 레시피가 생겨요. 덱을 짜는 방식은 사람마다 다르니까, 내 스타일대로 바꿔 볼 여지도 있어요."
 ],
+"558d214e10": [
+"Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
+"{t0}레시피 1{t1}부터 시작하세요. {t2}정석{t3} 표시가 붙은, 상위 플레이어가 가장 많이 기본으로 삼는 버전이에요. '정석'을 탭하면 레시피마다 상위 플레이어가 몇 명 쓰는지 비교할 수 있어요. 아래 타일에서는 1~3장 정도의 작은 차이를 볼 수 있고, 많이 다른 버전도 좋은 성적을 내면 따로 레시피가 생겨요. 덱을 짜는 방식은 사람마다 다르니까, 내 스타일대로 바꿔 볼 여지도 있어요."
+],
 "f4d6cdfda0": [
 "How do I know a list actually wins?",
 "그 레시피가 정말 이기는지 어떻게 알아요?"
@@ -2126,6 +2134,10 @@
 "564383dc35": [
 "Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
 "{t0}급부상{t1} 표시를 찾아보세요. 거의 아무도 쓰지 않는데 큰 대회에서 TOP 4에 든 덱에 붙어요. 새로운 아이디어는 소수의 플레이어에게서 시작되는 경우가 많아서, 급부상 덱이 다음 유행이 될 수도 있어요."
+],
+"d9e455454f": [
+"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just won or came 2nd at a tournament of 64+ players, or made the top 4 of one with 128+. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
+"{t0}급부상{t1} 표시를 찾아보세요. 거의 아무도 쓰지 않는데 64명 이상 대회에서 우승이나 준우승을 했거나, 128명 이상 대회에서 TOP 4에 든 덱에 붙어요. 새로운 아이디어는 소수의 플레이어에게서 시작되는 경우가 많아서, 급부상 덱이 다음 유행이 될 수도 있어요."
 ],
 "401ad732c3": [
 "How does a deck do against the others?",
@@ -2210,10 +2222,6 @@
 "5e7dcbf055": [
 "Can I open the site like an app?",
 "앱처럼 열 수 있나요?"
-],
-"3681054722": [
-"Yes, with {t0}Add to Home Screen{t1} at the bottom of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
-"네, 페이지 맨 아래의 {t0}홈 화면에 추가{t1}로 할 수 있어요. 홈 화면에서 전체 화면으로 열려서, 대전 전에 메타를 확인하는 것도 탭 한 번이면 돼요."
 ],
 "523ab6d3a6": [
 "Can I see cards in my language?",
@@ -2314,5 +2322,37 @@
 "b6c935d4f3": [
 "min",
 "{^}분"
+],
+"be763e9aba": [
+"Stats",
+"통계"
+],
+"eccb48adf3": [
+"Win rate · Share · Matchups · Meta map",
+"승률 · 사용률 · 상성 · 메타 맵"
+],
+"6b90b6a112": [
+"Favorite",
+"정석"
+],
+"afd11043a6": [
+"Favorite: top players per list",
+"정석: 레시피별 상위 플레이어"
+],
+"9b732c7065": [
+"Best-placed",
+"최고 순위"
+],
+"2107193a23": [
+"Needs 2+ more wins than losses{t0}{t1}This list:",
+"승이 패보다 2번 이상 많아야 해요{t0}{t1}이 레시피:"
+],
+"df10b04a33": [
+"{0}: why",
+"{0}: 이유"
+],
+"23c6db2573": [
+"Core &amp; flex cards",
+"고정·자유 카드"
 ]
 }

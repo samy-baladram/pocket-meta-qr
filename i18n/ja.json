@@ -35,6 +35,10 @@
 "Popular now{t0}: the list that the most top players used exactly (at least 3, and at least 2 more than any other list). But the most used isn’t always the best: check the Score and the other lists too.",
 "いま人気{t0}：まったく同じ形で使った上位プレイヤーがいちばん多いレシピです（3人以上、しかも他のレシピより2人以上多いもの）。ただ、よく使われている＝いちばん強い、とは限りません。戦績や他のレシピもあわせて見てみてください。"
 ],
+"7a095ca348": [
+"Favorite{t0}: List 1, the version most top players build from (exactly, or with 1 to 3 cards swapped). The most used isn’t always the best: check the Score and the other lists too.",
+"定番{t0}：レシピ1のことで、いちばん多くの上位プレイヤーがベースにしているバージョンです（そのまま、または1〜3枚入れ替えて）。ただ、よく使われている＝いちばん強い、とは限りません。戦績や他のレシピもあわせて見てみてください。"
+],
 "029205c659": [
 "A Pokéball in the corner of the QR logo, on the site, the saved QR images and the app icon.",
 "QRのロゴの角にモンスターボールが入りました。サイト、保存したQR画像、アプリのアイコンに使われます。"
@@ -601,10 +605,6 @@
 "3d02399826": [
 "Latest Pokémon TCG Pocket tournaments",
 "ポケポケの最新の大会"
-],
-"3d3791aae5": [
-"Light mode",
-"ライトモード"
 ],
 "3d42976c7a": [
 "2 cards",
@@ -1322,6 +1322,10 @@
 "Share, win rate, rank and matchups count all players; the Cards section counts only top players. A tie counts as half a win, and mirror matches aren’t counted.",
 "使用率・勝率・順位・相性は全プレイヤー、カードは上位プレイヤーをもとに数えています。引き分けは0.5勝として計算し、ミラー対戦は数えません。"
 ],
+"30986c08b1": [
+"Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top players. A tie counts as half a win, and mirror matches aren’t counted.",
+"使用率・勝率・順位・相性は全プレイヤー、確定枠と自由枠は上位プレイヤーをもとに数えています。引き分けは0.5勝として計算し、ミラー対戦は数えません。"
+],
 "84e3ee8374": [
 "· {t0}{0}{t1} win",
 "· 勝率{t0}{0}{t1}"
@@ -1829,6 +1833,10 @@
 "{0}Popular now{1}",
 "{0}いま人気{1}"
 ],
+"25245ae21b": [
+"{0}Favorite{1}",
+"{0}定番{1}"
+],
 "bb6a897f64": [
 "Improved",
 "改善"
@@ -1872,10 +1880,6 @@
 "470c958ae5": [
 "Couldn’t load the deck data. Reload the page to try again.",
 "デッキのデータを読み込めませんでした。ページを再読み込みしてください。"
-],
-"c29220f958": [
-"Switch to dark mode",
-"ダークモードに切り替え"
 ],
 "c2e98476ef": [
 "Link copied",
@@ -2333,10 +2337,6 @@
 "Latest Events",
 "最新の大会"
 ],
-"f191cd2c1d": [
-"Limited-time event",
-"期間限定イベント"
-],
 "f19c988b3f": [
 "Decks with QR Codes | Pocket Meta QR",
 "デッキ QRコード付き | Pocket Meta QR"
@@ -2440,10 +2440,6 @@
 "fb189f93dd": [
 "Nov 21, 2026",
 "11月21日"
-],
-"fc45091249": [
-"Switch to light mode",
-"ライトモードに切り替え"
 ],
 "5d2e9d9b35": [
 "1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
@@ -2597,9 +2593,17 @@
 "A rare deck (under 0.2% share {0}) with a top-4 finish at a big event (128+ players): {t0}{1}{t1}.",
 "大きな大会（128人以上）でベスト4に入った、{0}の使用率が0.2%未満の珍しいデッキ：{t0}{1}{t1}。"
 ],
+"dcc9659dc3": [
+"A rare deck (under 0.2% share {0}) that won or came 2nd at an event of 64+ players, or made the top 4 at 128+: {t0}{1}{t1}.",
+"64人以上の大会で優勝か準優勝、または128人以上の大会でベスト4に入った、{0}の使用率が0.2%未満の珍しいデッキ：{t0}{1}{t1}。"
+],
 "964059bf49": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
 "ランキングに新登場したデッキ（拡張パックの発売以降で初めて、3日間）と躍進デッキ（大きな大会でベスト4に入った珍しいデッキ）"
+],
+"ad4f4cdbe8": [
+"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players)",
+"ランキングに新登場したデッキ（拡張パックの発売以降で初めて、3日間）と躍進デッキ（64人以上の大会で上位に入った珍しいデッキ）"
 ],
 "d4116e71eb": [
 "Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
@@ -2641,6 +2645,10 @@
 "Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
 "まずは{t0}レシピ1{t1}から。上位プレイヤーがいちばん多く使ったバージョンです。その下のタイルでは1〜3枚の小さな違いがわかり、大きく違うバージョンも結果を出せば別のレシピとして載ります。組み方は人それぞれなので、自分好みにアレンジする余地もあります。"
 ],
+"558d214e10": [
+"Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
+"まずは{t0}レシピ1{t1}から。{t2}定番{t3}のマークが付いた、いちばん多くの上位プレイヤーがベースにしているバージョンです。「定番」をタップすると、それぞれのレシピを使っている上位プレイヤーの数を比べられます。その下のタイルでは1〜3枚の小さな違いがわかり、大きく違うバージョンも結果を出せば別のレシピとして載ります。組み方は人それぞれなので、自分好みにアレンジする余地もあります。"
+],
 "f4d6cdfda0": [
 "How do I know a list actually wins?",
 "そのレシピが本当に勝てるかどうかは？"
@@ -2656,6 +2664,10 @@
 "564383dc35": [
 "Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
 "{t0}躍進{t1}のマークを探してみてください。ほとんど使われていないのに、大きな大会でベスト4に入ったデッキに付きます。新しいアイデアは少数のプレイヤーから始まることが多いので、躍進デッキが次の流行になるかもしれません。"
+],
+"d9e455454f": [
+"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just won or came 2nd at a tournament of 64+ players, or made the top 4 of one with 128+. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
+"{t0}躍進{t1}のマークを探してみてください。ほとんど使われていないのに、64人以上の大会で優勝か準優勝、または128人以上の大会でベスト4に入ったデッキに付きます。新しいアイデアは少数のプレイヤーから始まることが多いので、躍進デッキが次の流行になるかもしれません。"
 ],
 "401ad732c3": [
 "How does a deck do against the others?",
@@ -2740,10 +2752,6 @@
 "5e7dcbf055": [
 "Can I open the site like an app?",
 "アプリのように開ける？"
-],
-"3681054722": [
-"Yes, with {t0}Add to Home Screen{t1} at the bottom of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
-"はい、ページ下の{t0}ホーム画面に追加{t1}で開けます。ホーム画面から全画面で開くので、対戦前の環境チェックもワンタップです。"
 ],
 "523ab6d3a6": [
 "Can I see cards in my language?",
@@ -2856,5 +2864,81 @@
 "b6c935d4f3": [
 "min",
 "{^}分"
+],
+"be763e9aba": [
+"Stats",
+"統計"
+],
+"eccb48adf3": [
+"Win rate · Share · Matchups · Meta map",
+"勝率 · 使用率 · 相性 · 環境マップ"
+],
+"6b90b6a112": [
+"Favorite",
+"定番"
+],
+"afd11043a6": [
+"Favorite: top players per list",
+"定番：レシピごとの上位プレイヤー数"
+],
+"9b732c7065": [
+"Best-placed",
+"最上位"
+],
+"2107193a23": [
+"Needs 2+ more wins than losses{t0}{t1}This list:",
+"勝ち数が負け数より2つ以上多いことが条件{t0}{t1}このレシピ："
+],
+"df10b04a33": [
+"{0}: why",
+"{0}：理由"
+],
+"23c6db2573": [
+"Core &amp; flex cards",
+"確定枠と自由枠"
+],
+"8fe056997f": [
+"Nov 29, 2026",
+"11月29日"
+],
+"1a4cd40195": [
+"Stats at a glance",
+"統計がひと目でわかるように"
+],
+"853aa3016b": [
+"Open a deck, and the line under its name now says what its stats hold: win rate, share, matchups and the meta map. Tap {t0}Stats{t1} to see them.",
+"デッキを開くと、名前の下の行に、統計で見られる内容（勝率、使用率、相性、環境マップ）が出るようになりました。{t0}統計{t1}をタップすると確認できます。"
+],
+"46cc44630d": [
+"Favorite and swaps under the QR code",
+"QRコードの下に「定番」と入れ替え枚数"
+],
+"cf88e7d5dd": [
+"List 1 of a deck with more than one list is now marked {t0}Favorite{t1}. Tap it to see how many top players use each list. The other lists show {t2}List 1 ›{t3} with the number of cards they change: tap it to see those cards next to the QR code.",
+"レシピが2つ以上あるデッキでは、レシピ1に{t0}定番{t1}のマークが付くようになりました。タップすると、それぞれのレシピを使っている上位プレイヤーの数がわかります。ほかのレシピには、入れ替えた枚数と一緒に{t2}レシピ1 ›{t3}が出ます。タップすると、QRコードの横に入れ替えたカードが表示されます。"
+],
+"0982a42e22": [
+"Quick notes in place",
+"説明がその場で開くように"
+],
+"d79ba435c7": [
+"The Score note, Unproven, No top result and the Core &amp; flex cards note in the stats now open in a small box right where you tap, not in a full sheet. Scrolling closes them. Energy and Score tiles keep the same size, too.",
+"戦績の説明、実績なし、上位入賞なし、統計の確定枠と自由枠の説明が、全画面のシートではなく、タップした場所の小さな枠で開くようになりました。スクロールすると閉じます。エネルギーと戦績のタイルも、同じ大きさのまま表示されます。"
+],
+"c0d31f760b": [
+"Easier-to-read filter line",
+"絞り込みの行が読みやすく"
+],
+"8a96c01fd2": [
+"The line that says how many decks or events match a filter now sits on a light band, so it is easy to read on the colored background. The Clear button is bigger, and the picked-card box no longer stays when you change tabs.",
+"絞り込みに合うデッキや大会の数を示す行が明るい帯の上に出るようになり、色のついた背景でも読みやすくなりました。クリアボタンが大きくなり、選んだカードの枠はタブを切り替えると消えるようになりました。"
+],
+"c54ae37302": [
+"More Breakout decks",
+"躍進デッキが増えました"
+],
+"ccef1b0d3e": [
+"A rare deck is now a Breakout deck when it wins or comes 2nd at a tournament of 64+ players, or makes the top 4 of one with 128+. Before, only the top 4 at 128+ counted, so a new deck that won a smaller event did not show.",
+"使用率の低いデッキは、64人以上の大会で優勝か準優勝、または128人以上の大会でベスト4に入ると、躍進デッキになるようになりました。これまでは128人以上の大会のベスト4だけだったので、もっと小さな大会で優勝した新しいデッキは出ませんでした。"
 ]
 }

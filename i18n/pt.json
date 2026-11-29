@@ -31,6 +31,10 @@
 "Popular now{t0}: the list that the most top players used exactly (at least 3, and at least 2 more than any other list). But the most used isn’t always the best: check the Score and the other lists too.",
 "Popular agora{t0}: a lista que mais jogadores top usaram exatamente igual (pelo menos 3, e pelo menos 2 a mais do que qualquer outra). Mas a mais usada nem sempre é a melhor: dá uma olhada na campanha e nas outras listas também."
 ],
+"7a095ca348": [
+"Favorite{t0}: List 1, the version most top players build from (exactly, or with 1 to 3 cards swapped). The most used isn’t always the best: check the Score and the other lists too.",
+"Favorita{t0}: a Lista 1, a versão que a maioria dos jogadores top usa como base (igualzinha ou com 1 a 3 cartas trocadas). Mas a mais usada nem sempre é a melhor: dá uma olhada na campanha e nas outras listas também."
+],
 "02b620b03a": [
 "{0}Top players",
 "{0}Jogadores top"
@@ -498,10 +502,6 @@
 "3d02399826": [
 "Latest Pokémon TCG Pocket tournaments",
 "Últimos torneios do Pokémon TCG Pocket"
-],
-"3d3791aae5": [
-"Light mode",
-"Modo claro"
 ],
 "3d42976c7a": [
 "2 cards",
@@ -1107,6 +1107,10 @@
 "Share, win rate, rank and matchups count all players; the Cards section counts only top players. A tie counts as half a win, and mirror matches aren’t counted.",
 "Uso, % de vitórias, posição e confrontos levam em conta todos os jogadores; a parte de Cartas considera só os jogadores top. Um empate vale meia vitória, e espelhos não entram na conta."
 ],
+"30986c08b1": [
+"Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top players. A tie counts as half a win, and mirror matches aren’t counted.",
+"Uso, % de vitórias, posição e confrontos levam em conta todos os jogadores; as cartas fixas e flexíveis consideram só os jogadores top. Um empate vale meia vitória, e espelhos não entram na conta."
+],
 "84e3ee8374": [
 "· {t0}{0}{t1} win",
 "· {t0}{0}{t1} de vitórias"
@@ -1527,6 +1531,10 @@
 "{0}Popular now{1}",
 "{0}Popular agora{1}"
 ],
+"25245ae21b": [
+"{0}Favorite{1}",
+"{0}Favorita{1}"
+],
 "bbb2de672e": [
 "· {0} share · {1} win · {2} players",
 "· {0} de uso · {1} de vitórias · {2} jogadores"
@@ -1554,10 +1562,6 @@
 "470c958ae5": [
 "Couldn’t load the deck data. Reload the page to try again.",
 "Os dados dos baralhos não carregaram. Recarregue a página para tentar de novo."
-],
-"c29220f958": [
-"Switch to dark mode",
-"Mudar para o modo escuro"
 ],
 "c2e98476ef": [
 "Link copied",
@@ -1931,10 +1935,6 @@
 "Latest Events",
 "Últimos torneios"
 ],
-"f191cd2c1d": [
-"Limited-time event",
-"Evento por tempo limitado"
-],
 "f19c988b3f": [
 "Decks with QR Codes | Pocket Meta QR",
 "– baralhos com códigos QR | Pocket Meta QR"
@@ -2023,10 +2023,6 @@
 "Booster packs for this week’s meta",
 "Pacotes de Booster para o meta desta semana"
 ],
-"fc45091249": [
-"Switch to light mode",
-"Mudar para o modo claro"
-],
 "5d2e9d9b35": [
 "1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
 "1 jogador ganhou mais do que perdeu com este baralho {0}, mas não chegou às 2 vitórias de vantagem. Aqui está a lista dele."
@@ -2067,9 +2063,17 @@
 "A rare deck (under 0.2% share {0}) with a top-4 finish at a big event (128+ players): {t0}{1}{t1}.",
 "Um baralho raro (menos de 0,2% de uso {0}) com um top 4 em um torneio grande (128+ jogadores): {t0}{1}{t1}."
 ],
+"dcc9659dc3": [
+"A rare deck (under 0.2% share {0}) that won or came 2nd at an event of 64+ players, or made the top 4 at 128+: {t0}{1}{t1}.",
+"Um baralho raro (menos de 0,2% de uso {0}) que venceu ou ficou em 2º em um torneio de 64+ jogadores, ou chegou ao top 4 em um de 128+: {t0}{1}{t1}."
+],
 "964059bf49": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
 "Novos no ranking (a primeira vez desde o lançamento da coleção, por 3 dias) e baralhos revelação (um baralho raro com um top 4 em um torneio grande)"
+],
+"ad4f4cdbe8": [
+"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players)",
+"Novos no ranking (a primeira vez desde o lançamento da coleção, por 3 dias) e baralhos revelação (baralhos raros com um resultado top em um torneio de 64+ jogadores)"
 ],
 "d4116e71eb": [
 "Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
@@ -2111,6 +2115,10 @@
 "Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
 "Comece pela {t0}Lista 1{t1}, a versão que mais jogadores top usaram. Os blocos embaixo mostram pequenas mudanças de 1 a 3 cartas, e uma versão bem diferente ganha uma lista própria assim que vai bem. Nem todo mundo monta um baralho do mesmo jeito, então dá para deixar com a sua cara."
 ],
+"558d214e10": [
+"Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
+"Comece pela {t0}Lista 1{t1}, marcada como {t2}Favorita{t3}: a versão que a maioria dos jogadores top usa como base. Toque em «Favorita» para comparar quantos jogadores top usam cada lista. Os blocos embaixo mostram pequenas mudanças de 1 a 3 cartas, e uma versão bem diferente ganha uma lista própria assim que vai bem. Nem todo mundo monta um baralho do mesmo jeito, então dá para deixar com a sua cara."
+],
 "f4d6cdfda0": [
 "How do I know a list actually wins?",
 "Como sei que uma lista ganha de verdade?"
@@ -2126,6 +2134,10 @@
 "564383dc35": [
 "Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
 "Procure o selo {t0}Revelação{t1}. Ele marca um baralho que quase ninguém joga, mas que acabou de chegar ao top 4 de um torneio grande. Ideias novas costumam começar com poucos jogadores, então um baralho revelação pode ser a próxima febre."
+],
+"d9e455454f": [
+"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just won or came 2nd at a tournament of 64+ players, or made the top 4 of one with 128+. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
+"Procure o selo {t0}Revelação{t1}. Ele marca um baralho que quase ninguém joga, mas que acabou de vencer ou ficar em 2º em um torneio de 64+ jogadores, ou de chegar ao top 4 de um com 128+. Ideias novas costumam começar com poucos jogadores, então um baralho revelação pode ser a próxima febre."
 ],
 "401ad732c3": [
 "How does a deck do against the others?",
@@ -2210,10 +2222,6 @@
 "5e7dcbf055": [
 "Can I open the site like an app?",
 "Dá para abrir o site como um app?"
-],
-"3681054722": [
-"Yes, with {t0}Add to Home Screen{t1} at the bottom of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
-"Dá, com {t0}Adicionar à tela inicial{t1}, no fim da página. Aí o site abre direto da tela inicial e ocupa a tela toda, então conferir o meta antes de uma partida leva um toque."
 ],
 "523ab6d3a6": [
 "Can I see cards in my language?",
@@ -2314,5 +2322,37 @@
 "b6c935d4f3": [
 "min",
 "min"
+],
+"be763e9aba": [
+"Stats",
+"Estatísticas"
+],
+"eccb48adf3": [
+"Win rate · Share · Matchups · Meta map",
+"% de vitórias · Uso · Confrontos · Mapa do meta"
+],
+"6b90b6a112": [
+"Favorite",
+"Favorita"
+],
+"afd11043a6": [
+"Favorite: top players per list",
+"Favorita: jogadores top por lista"
+],
+"9b732c7065": [
+"Best-placed",
+"Melhor colocação"
+],
+"2107193a23": [
+"Needs 2+ more wins than losses{t0}{t1}This list:",
+"Precisa de 2+ vitórias a mais que derrotas{t0}{t1}Esta lista:"
+],
+"df10b04a33": [
+"{0}: why",
+"{0}: por quê"
+],
+"23c6db2573": [
+"Core &amp; flex cards",
+"Cartas fixas e flexíveis"
 ]
 }

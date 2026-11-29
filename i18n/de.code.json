@@ -771,6 +771,12 @@
    "group": "tooltips"
   },
   {
+   "note": "R44: label: deck stats (no numbers)",
+   "find": "aria-label=\"Deck stats: win rate, share, matchups and meta map\"",
+   "replace": "aria-label=\"Deck-Statistik: Siegquote, Anteil, Matchups und Meta-Übersicht\"",
+   "group": "decks"
+  },
+  {
    "note": "label: close",
    "find": "aria-label=\"Close\"",
    "replace": "aria-label=\"Schließen\"",
@@ -893,6 +899,12 @@
    "note": "label: cards swapped vs list 1 (sheet)",
    "find": "aria-label=\"Cards swapped vs ${esc(L1n(d))}\"",
    "replace": "aria-label=\"Getauschte Karten gegenüber ${esc(L1n(d))}\"",
+   "group": "decks"
+  },
+  {
+   "note": "R44: label: cards swapped vs list 1 (panel)",
+   "find": "aria-label=\"Cards swapped vs ${esc(L1n(d))}: list 1 on top, this list below\"",
+   "replace": "aria-label=\"Getauschte Karten gegenüber ${esc(L1n(d))}: oben Liste 1, unten diese Liste\"",
    "group": "decks"
   },
   {

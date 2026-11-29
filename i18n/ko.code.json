@@ -691,6 +691,12 @@
    "group": "tooltips"
   },
   {
+   "note": "R44: label: deck stats (no numbers)",
+   "find": "aria-label=\"Deck stats: win rate, share, matchups and meta map\"",
+   "replace": "aria-label=\"덱 통계: 승률, 사용률, 상성, 메타 맵\"",
+   "group": "decks"
+  },
+  {
    "note": "label: close",
    "find": "aria-label=\"Close\"",
    "replace": "aria-label=\"닫기\"",
@@ -813,6 +819,12 @@
    "note": "label: cards swapped vs list 1 (sheet)",
    "find": "aria-label=\"Cards swapped vs ${esc(L1n(d))}\"",
    "replace": "aria-label=\"${esc(L1n(d))} 대비 교체한 카드\"",
+   "group": "decks"
+  },
+  {
+   "note": "R44: label: cards swapped vs list 1 (panel)",
+   "find": "aria-label=\"Cards swapped vs ${esc(L1n(d))}: list 1 on top, this list below\"",
+   "replace": "aria-label=\"${esc(L1n(d))} 대비 교체한 카드: 위는 레시피 1, 아래는 이 레시피\"",
    "group": "decks"
   },
   {
@@ -1081,12 +1093,6 @@
    "find": "toLocaleDateString(\"ko-KR\", { month: \"short\", day: \"numeric\", year: \"numeric\" })",
    "replace": "toLocaleDateString(\"ko-KR\", { month: \"short\", day: \"numeric\", year: new Date(s + \"T00:00:00\").getFullYear() !== new Date().getFullYear() ? \"numeric\" : undefined })",
    "group": "grammar"
-  },
-  {
-   "note": "Live chip (same rule as ja; ko text in replace)",
-   "find": "${fresh ? `<b>Live</b><span class=\"mu\">&middot; ${agoTxt(data.updatedAt).replace(/ ago$/, \"\")}` : `<span class=\"mu\">${agoTxt(data.updatedAt)}`}",
-   "replace": "${fresh ? `<b>최신</b><span class=\"mu\">&middot; ${agoTxt(data.updatedAt)}` : `<span class=\"mu\">${agoTxt(data.updatedAt)} 확인`}",
-   "group": "tooltips"
   },
   {
    "note": "Live panel (same rule as ja; ko text in replace)",
