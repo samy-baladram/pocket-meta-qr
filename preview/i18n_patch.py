@@ -234,7 +234,10 @@ one('fold("Matchups", muPv, muBody, 1)', 'fold("Matchups", muPv, muBody, 1, "mu"
 one('|| "steady"}`, trBody, 1)', '|| "steady"}`, trBody, 1, "tr")')
 one('too few to place it).</p>`)', 'too few to place it).</p>`, 0, "mm")')
 one('win rate.</p>${mapSvg}`)', 'win rate.</p>${mapSvg}`, 0, "mm")')
-one('fold("Cards", cuPv, cuBody)', 'fold("Cards", cuPv, cuBody, 0, "cu")')
+for _t in ("Core &amp; flex cards", "Cards"):  # Nov 29: the section is "Core & flex cards" (was "Cards"); either page works (before and after the sync)
+    if s.count(f'fold("{_t}", cuPv, cuBody)') == 1:
+        one(f'fold("{_t}", cuPv, cuBody)', f'fold("{_t}", cuPv, cuBody, 0, "cu")'); break
+else: raise AssertionError('fold("Core &amp; flex cards" / "Cards", cuPv, cuBody)')
 one('const fk = (f) => { const t = f.querySelector("summary b")?.textContent || "";',
     'const fk = (f) => { if (f.dataset.k) return f.dataset.k; const t = f.querySelector("summary b")?.textContent || "";')
 open(dst, "w", encoding="utf8").write(s.replace("__ROUTE_L__", ROUTE_L).replace("__DECK_L__", DECK_L).replace("__PACK_L__", PACK_L).replace("__CARD_L__", CARD_L))
