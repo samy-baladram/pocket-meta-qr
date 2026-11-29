@@ -182,11 +182,21 @@ function changes(g) {
     .map(({ order, ...a }) => a);
 }
 
+// R46b (Nov 29, 2026): a list's card signature (sorted "id:count", export.py "all"), and na / ra = the window's
+// single-deck players (any record) whose stored list is exactly these cards, and their pairing record (no mirrors).
+const sigOf = (m) => [...m].filter(([, n]) => n > 0).map(([k, n]) => `${k}:${n}`).sort().join(",");
+function addAll(x, m, all) {
+  const hit = all.filter((e) => e[0] === sigOf(m));
+  x.na = hit.length;
+  x.ra = hit.reduce((r, e) => addRec(r, [e[1], e[2], e[3]]), [0, 0, 0]);
+}
+const allLog = { lists: 0, under: [] };
+
 // R5 (Nov 9, 2026): a QR code for each alt version. Its list is exact: the shown list - out + in (1-card rule).
 // Energy = the shown list's energy; when an added Pokémon needs another type, only the build log says so.
 // sc, ev, dt = record, tournament and day of the best finish with that change (like pl).
 const altLog = { qr: 0, none: 0, energy: [] };
-async function altVersion(a, v, name, problems, id) {
+async function altVersion(a, v, name, problems, id, all) {
   const m = new Map(v.cards.map((c) => [c.id, c.c]));
   for (const c of a.out) m.set(c.id, (m.get(c.id) || 0) - c.c);
   for (const c of a.in) m.set(c.id, (m.get(c.id) || 0) + c.c);
@@ -207,6 +217,8 @@ async function altVersion(a, v, name, problems, id) {
     a.q = makeQR(list, v.energy, problems, `${id} (alt)`);
   }
   altLog[a.q ? "qr" : "none"]++;
+  addAll(a, m, all);
+  if (a.na < a.u) allLog.under.push(`${id} (alt): na ${a.na} < u ${a.u}`);
   a.sc = a.row.sc; a.ev = a.row.ev; a.dt = a.row.dt;
   Object.assign(a, src(a.row));   // R16b: tid + pid of that best finish
   delete a.row;
@@ -384,12 +396,15 @@ for (const [rank, d] of input.decks.entries()) {
     v.nx = c.rep.members.length;   // R17b: finishes with exactly this list
     v.rec = c.rep.rec;             // R17b: their combined [w, l, t]
     v.grec = c.rec;                // R18c: the combined [w, l, t] of the whole group (exact copies + tweaks)
+    addAll(v, new Map(v.cards.map((x) => [x.id, x.c])), d.all || []);   // R46b: na, ra (any record)
+    allLog.lists++;
+    if (v.na < v.nx) allLog.under.push(`${id}: na ${v.na} < nx ${v.nx}`);
     // R18c, R19 (Nov 14, 2026): ALL finishes with exactly this list, best place first: [place, players, w, l, t, day].
     if (v.nx >= 2) v.fin = [...c.rep.members].sort((a, b) => a.idx - b.idx)
       .map(finRow);
     // R20 (Nov 14, 2026): + tid, pid of each finish (the page links the player's Limitless decklist).
     const alt = changes(c);
-    if (alt.length) v.alt = await Promise.all(alt.map((a) => altVersion(a, v, name, problems, id)));
+    if (alt.length) v.alt = await Promise.all(alt.map((a) => altVersion(a, v, name, problems, id, d.all || [])));
     vars.push(v);
   }
   vars.forEach((v) => {
@@ -404,8 +419,9 @@ for (const [rank, d] of input.decks.entries()) {
     altIn: vars.flatMap((v) => (v.alt || []).flatMap((a) => a.in.map((c) => c.id))) });
   const { art, ...best } = vars[0];
   // R14: rk0 = rank 24 h before this build (0 = not in the list then); nw = first time in the list in the last 72 h.
+  const nl = (d.all || []).length;   // R46b: the deck's single-deck entries of the window with a stored list
   decks.push({ id, rank: rank + 1, ...(d.rk0 != null ? { rk0: d.rk0 } : {}), ...(d.nw ? { nw: 1 } : {}), name, count, share, w, l, t, win, art,
-    nv: vars.length, ...best, ...(d.brk ? { brk: d.brk } : {}) });   // R33: brk = [[tid, place, players, event], ...]
+    nv: vars.length, ...best, nl, ...(d.brk ? { brk: d.brk } : {}) });   // R33: brk = [[tid, place, players, event], ...]
   if (d.more) moreIds.add(id);
 }
 
@@ -671,6 +687,9 @@ console.log(`decks: ${decks.length}, lists: ${nvars}, unique cards: ${images.siz
 console.log(`events: ${eventLog.events} events, ${eventLog.lists} lists (${eventLog.qr} with QR, ${eventLog.none} without)`);
 console.log(`alt versions: ${altLog.qr} with QR, ${altLog.none} without QR` +
   (altLog.energy.length ? `; energy notes:\n  ${altLog.energy.join("\n  ")}` : "; energy notes: none"));
+console.log(`R46 na/ra: ${allLog.lists} lists, ${input.decks.reduce((t, d) => t + (d.all || []).length, 0)} stored single-deck lists in the window; ` +
+  `na < nx: ${allLog.under.length ? allLog.under.join("; ") : "none"}`);
+if (allLog.under.length) problems.push(`R46: ${allLog.under.length} lists with na < nx`);
 if (dropped.length) console.log("decks with more groups than kept:\n  " + dropped.join("\n  "));
 console.log("problems:", problems.join("; ") || "none");
 for (const d of decks) console.log(d.rank, d.name, `(${d.nv} lists)`, "->", d.energy.join("+"));

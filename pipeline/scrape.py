@@ -27,9 +27,12 @@ MIN_PLAYERS = 8
 #   every player in the top 25 %. A "top player" (R22) is W - L >= 2 or top 25 %; W > L also gives the "close" lists;
 #   multi-deck events (lists used only for energy votes): the old rule, top 25 % of the players, at least 8, at most 32.
 # Before Nov 11 it was the top-25 % rule for all events (and a fixed top 16 before Nov 9); those lists stay.
+# R46 (Nov 29, 2026, rule all1): single-deck events: EVERY placed player with a public list (any record), for the
+#   "players with this exact list" count (na / ra). export.py still uses only the old rule's lists ("core") for the
+#   energy votes and the Latest Events entries. queue_more_places() queues the backfill (events of the current set).
 DECKLIST_SHARE, DECKLIST_MIN, DECKLIST_MAX = 0.25, 8, 32
-DECKLIST_RULE = "wl2"      # index["done"][tid]["rule"]: the rule already queued for that event (wl1: W > L only)
-TOP_PCT = 0.25             # R22 (Nov 14, 2026): also the top 25 % (a top player can have W - L < 2 there)
+DECKLIST_RULE = "all1"     # index["done"][tid]["rule"]: the rule already queued for that event (wl1: W > L only;
+                           # wl2: W > L or top 25 %, Nov 14 to Nov 29, 2026; all1: every placed player, R46)
 # "Below the cut" (R11b): for a deck with BELOW_CUT_SHARE % or more of the 7-day window and no top player there, the
 # list of its best-placed player (single-deck events). The page shows decks from 0.2 %; 0.1 % gives a margin.
 BELOW_CUT_SHARE, WINDOW_DAYS = 0.1, 7
@@ -45,7 +48,7 @@ def decklist_pids(raw):
     ranked = sorted((e for e in raw["entries"] if e["has_list"] and e["place"] is not None), key=lambda e: e["place"])
     if raw["multi_deck"]:
         return [e["pid"] for e in ranked[:decklist_count(raw["players"])]]
-    return [e["pid"] for e in ranked if e["w"] > e["l"] or e["place"] <= raw["players"] * TOP_PCT]
+    return [e["pid"] for e in ranked]   # R46 (all1): any record
 SKIP_PHRASES = ("special rules", "special rule", "suspended cards", "suspended card")
 RAW_VERSION = 1
 
@@ -548,7 +551,7 @@ def run(args):
         # Decklists. Old-format lists (no energy) are fetched again.
         n_more = queue_more_places(data, index, cur["release"])
         if n_more:
-            print(f"{n_more} more decklists queued (decklist rule {DECKLIST_RULE}: W > L or top 25 % in single-deck events)")
+            print(f"{n_more} more decklists queued (decklist rule {DECKLIST_RULE}: every placed player with a list in single-deck events)")
         n_bc = queue_below_cut(data, index, now()[:10])
         if n_bc:
             print(f"{n_bc} below-the-cut decklists queued (decks with {BELOW_CUT_SHARE} % or more and no top player)")

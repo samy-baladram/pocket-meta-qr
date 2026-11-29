@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 29 (Nov 23, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 30 (Nov 29, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,13 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 30 (request R46 of the UI chat, Nov 29): **all players with this exact list**. The scraper now keeps the
+  decklist of every placed player with a public list in single-deck events (any record; rule `all1`; was: W > L or top
+  25 %). New fields: **`na`** and **`ra`** on every list that has `nx` (not on `bc` lists) and on every `alt` entry,
+  and **`nl`** per deck (see "deck", "list"). No other field changes: the energy votes, `events.json` / `t/` entries,
+  groups, `nu`, `nx`, `rec`, `grec`, `fin`, `of`, `alt`, `bc`, `bn` and `search.json` use the same lists as before
+  (export.py "core" lists). **Backfill**: about 4,100 older lists of the current set's events, about 11 scrape runs
+  (400 requests each); until it is done, `na` / `ra` / `nl` count only the lists fetched so far (see HANDOFF.md R46).
 - Version 29 (request R33 of the UI chat, owner decision Nov 23): **Breakout decks**: a deck under 0.2 % share with a
   top-8 finish at a single-deck event of the window with 128+ players (`BRK_PLACE`, `BRK_PLAYERS` in export.py) is in
   `more.json` (after the other decks) with **`brk`**; `data.json` gets a top-level **`brk`** list (see below).
@@ -188,6 +195,7 @@ Use the same word in new docs and UI notes.
 | `win` | number or null | win rate % = (w + 0.5·t) / (w + l + t); null when no matches |
 | `art` | [cardId] | the 1 or 2 named Pokémon (deck icon) |
 | `nv` | int | number of distinct lists (1..10); `v/<id>.json` exists when > 1 |
+| `nl` | int | **new in v30.** the deck's players in the window (single-deck events, any record) with a stored decklist. Also on `bc` decks. Not in `nolist` rows |
 | + list fields | | the most used list of the deck (list 1, see "list") |
 
 ### list (list 1 in `data.json`, lists 2..`nv` in `v/<id>.json`)
@@ -226,6 +234,8 @@ The list's `ev`, `pl`, `sc`, `dt`, energy, QR, `tid`, `pid` come from the repres
 | `nx` | int | **new in v20.** finishes with exactly this list (the exact copies). Always `nu` = `nx` + the sum of `alt[].u`. Absent on `bc` lists |
 | `rec` | [w, l, t] | **new in v20.** the combined record of the `nx` finishes (match wins, losses, ties). Absent on `bc` lists |
 | `alt` | array or absent | **new in v7.** the distinct 1-card changes inside the group (see below). Absent when the group has only exact copies |
+| `na` | int | **new in v30.** players in the window (single-deck events, **any record**, placed) whose stored decklist is exactly this list's 20 cards (by card id). Always `na` >= `nx` (the build checks it). Absent on `bc` lists |
+| `ra` | [w, l, t] | **new in v30.** the combined record of those `na` players **from the pairings**, with the deck win-rate rules: real matches only (no bye, missed round, double loss), mirror matches not counted, an unknown opponent deck counts. So `ra` is not `rec` + more: `rec` is the standings record (byes and mirrors in). Absent on `bc` lists |
 
 `alt` entry:
 
@@ -252,6 +262,7 @@ The list's `ev`, `pl`, `sc`, `dt`, energy, QR, `tid`, `pid` come from the repres
 | `ev` | **new in v8.** tournament name of that finish |
 | `dt` | **new in v8.** tournament day of that finish (`YYYY-MM-DD`) |
 | `tid`, `pid` | **new in v19.** the Limitless decklist of that finish (same as on a list) |
+| `na`, `ra` | **new in v30.** as on a list, for this version's 20 cards (the list's `cards` − `out` + `in`): players with exactly this version (any record) and their pairing record. `na` >= `u` |
 
 Sorted by `k` (1 first), then `u` (high first), then win rate, then best place (v21; until v20: `u`, then best place).
 Always: `nu` = exact copies + the sum of all `u`.

@@ -41,6 +41,26 @@ TREND_DAYS = 7    # R24: days in the stats.json trend (same as build_db.py)
 TOP_MU, MU_MIN = 10, 10   # R24: matchups against the TOP_MU decks with the highest share, with MU_MIN+ games
 MAX_ROWS = 0      # finishes read per deck; 0 = all (build.mjs keeps up to 10 distinct lists from them)
 EVENT_SHARE, EVENT_MIN, EVENT_MAX = 0.25, 8, 32   # lists per event in the Latest Events tab (t/<tid>.json)
+# R46 (Nov 29, 2026): the scraper now keeps the list of every placed single-deck player with a list (any record).
+# "Core" lists = the lists the old scraper rule kept: multi-deck events, and single-deck players with W > L or a place
+# in the top LIST_PCT. Only core lists go to the energy votes, the Latest Events entries and the art samples, so those do
+# not change. Also core: the lists stored before R46 that the rule does not cover (data/lists_pre_r46.json, written
+# once) and a deck's bc 1 list (the scraper's below-the-cut pick). All lists: the deck rows and na / ra / nl.
+LIST_PCT = 0.25
+
+
+def _pd_id(set_code, num):   # the card id of build.mjs pdId(): "a4b-012", "pa-007"
+    s = set_code.lower()
+    s = "p" + s[2:] if s.startswith("p-") else s
+    return f"{s}-{str(num).zfill(3)}"
+
+
+def _sig_counts(db, tid, pid):   # R46b: card id -> count of a stored list (idx 0)
+    n = defaultdict(int)
+    for count, set_code, num in db.execute(
+            "SELECT count, set_code, num FROM decklist_cards WHERE tid = ? AND pid = ? AND idx = 0", (tid, pid)):
+        n[_pd_id(set_code, num)] += count
+    return n.items()
 
 
 def ordinal(n):
@@ -86,6 +106,15 @@ def main():
     SCOPE = "(t.set_code = ? OR t.day > date(?, '-7 days'))"
     scope = (cur, meta["ref"])
 
+    core = {(tid, pid) for tid, pid in db.execute("""
+        SELECT DISTINCT x.tid, x.pid FROM decklists x JOIN entries e ON e.tid = x.tid AND e.pid = x.pid
+        JOIN tournaments t ON t.id = x.tid
+        WHERE t.multi_deck = 1 OR e.w > e.l OR (e.place IS NOT NULL AND e.place <= t.players * ?)""", (LIST_PCT,))}
+    # + the lists stored before R46 that this rule does not cover (fixed top 16 before Nov 9, below-the-cut picks)
+    pre = json.load(open(os.path.join(a.data, "lists_pre_r46.json"))).get("lists", {}) \
+        if os.path.exists(os.path.join(a.data, "lists_pre_r46.json")) else {}
+    core |= {(tid, pid) for tid, pids in pre.items() for pid in pids}
+
     def lists_of(tid, pid):
         out = []
         for idx, energy in db.execute("SELECT idx, energy FROM decklists WHERE tid = ? AND pid = ? ORDER BY idx", (tid, pid)):
@@ -102,7 +131,35 @@ def main():
             SELECT DISTINCT d.tid, d.pid FROM entry_decks d JOIN tournaments t ON t.id = d.tid
             WHERE d.archetype = ? AND """ + SCOPE + """
               AND EXISTS (SELECT 1 FROM decklists x WHERE x.tid = d.tid AND x.pid = d.pid AND x.energy IS NOT NULL)""",
-            (arch, *scope))]
+            (arch, *scope)) if (tid, pid) in core]
+
+    def newest_core(sql, args):   # R46: the first core list of an ordered (tid, pid) query
+        return next(((tid, pid) for tid, pid in db.execute(sql, args) if (tid, pid) in core), None)
+
+    # R46b: per single-deck entry of the window, its record from the pairings (build_db.py 4.3 rules: real matches only,
+    # mirrors not counted; an unknown opponent deck counts), and per deck every entry with a stored list ("all").
+    edeck = {(tid, pid): arch for tid, pid, arch in db.execute(
+        f"""SELECT d.tid, d.pid, d.archetype FROM entry_decks d JOIN tournaments t ON t.id = d.tid
+            WHERE t.multi_deck = 0 AND d.idx = 0 AND d.tid IN ({q})""", tids)}
+    erec = defaultdict(lambda: [0, 0, 0])
+    for tid, ma, mb, winner in db.execute(
+            f"""SELECT m.tid, m.a, m.b, m.winner FROM matches m JOIN tournaments t ON t.id = m.tid
+                WHERE t.multi_deck = 0 AND m.special IS NULL AND m.b IS NOT NULL AND m.winner IS NOT NULL
+                AND m.tid IN ({q})""", tids):
+        da, dbk = edeck.get((tid, ma)), edeck.get((tid, mb))
+        for p, dp, do, o in ((ma, da, dbk, mb), (mb, dbk, da, ma)):
+            if dp and dp != do:
+                erec[(tid, p)][0 if winner == p else (1 if winner == o else 2)] += 1
+    all_lists = defaultdict(list)
+    for tid, pid in db.execute(f"""SELECT x.tid, x.pid FROM decklists x JOIN entries e ON e.tid = x.tid AND e.pid = x.pid
+                                   JOIN tournaments t ON t.id = x.tid
+                                   WHERE x.idx = 0 AND t.multi_deck = 0 AND e.place IS NOT NULL AND x.tid IN ({q})
+                                   ORDER BY x.tid, x.pid""", tids):
+        arch = edeck.get((tid, pid))
+        if not arch:
+            continue
+        sig = ",".join(sorted(f"{c}:{n}" for c, n in _sig_counts(db, tid, pid)))
+        all_lists[arch].append([sig, *erec[(tid, pid)], tid, pid])
 
     # R33 (Nov 23, 2026): Breakout decks = decks under MORE_SHARE with a top-BRK_PLACE finish at a single-deck event of
     # the window with BRK_PLAYERS+ players, in the top 1/BRK_FIELD of the field (Nov 29). They go to more.json (after the
@@ -146,20 +203,25 @@ def main():
             # R11b: no top player -> the best-placed single-deck finish with a decklist ("below the cut", bc 1).
             rows = finishes(0, 1)
             bc = 1 if rows else 0
+            if rows:   # R46: the below-the-cut list is one the scraper fetched before R46 too (scrape.py queue_below_cut)
+                core.add(tuple(rows[0]["key"].split("/", 1)))
         deck = {"id": arch, "count": players, "share": round(share, 2), "w": w, "l": l, "t": t,
                 "win": round(win, 2) if win is not None else None, "rows": rows, "votes": energy_votes(arch), "more": more,
                 "bc": bc,
                 # R22: bn = the deck's finishes with a winning record (W > L) and a list; for bc 1 it is 0.
-                "bn": len(finishes(1, -1)) if bc else None}
+                "bn": len(finishes(1, -1)) if bc else None,
+                # R46b: [[card signature, w, l, t, tid, pid], ...] = every single-deck entry of the window with a stored
+                # list (any record); build.mjs makes na / ra / nl from it (not written to the site as is).
+                "all": all_lists.get(arch, [])}
         if share < MORE_SHARE:
             deck["brk"] = brk[arch]   # R33: [[tid, place, players, event name], ...], best first
         if not rows:
             # R10 (Nov 11, 2026): no list in the window -> the deck is a "nolist" row. For its art and energy: the newest
             # decklist page of the deck in the current set (any event, also multi-deck); build.mjs falls back to the slug.
-            row = db.execute("""SELECT d.tid, d.pid FROM entry_decks d JOIN tournaments t ON t.id = d.tid
+            row = newest_core("""SELECT d.tid, d.pid FROM entry_decks d JOIN tournaments t ON t.id = d.tid
                                 WHERE d.archetype = ? AND """ + SCOPE + """
                                   AND EXISTS (SELECT 1 FROM decklists x WHERE x.tid = d.tid AND x.pid = d.pid)
-                                ORDER BY t.date DESC LIMIT 1""", (arch, *scope)).fetchone()
+                                ORDER BY t.date DESC""", (arch, *scope))
             deck["sample"] = lists_of(*row) if row else []
         decks.append(deck)
 
@@ -273,7 +335,7 @@ def main():
         for pid, pn, place, w, l, t, arch in rows:
             if place > cut:
                 continue
-            lists = lists_of(tid, pid)
+            lists = lists_of(tid, pid) if (tid, pid) in core else None
             if lists:
                 entries.append({"pid": pid, "pl": place, "place": f"{ordinal(place)} of {players}", "deck": arch,
                                 "sc": f"{w}-{l}-{t}", "p": pn, "lists": lists})
@@ -290,10 +352,10 @@ def main():
     shown = {d["id"] for d in decks}
     samples = {}
     for arch in sorted(used - shown):
-        row = db.execute("""SELECT d.tid, d.pid FROM entry_decks d JOIN tournaments t ON t.id = d.tid
+        row = newest_core("""SELECT d.tid, d.pid FROM entry_decks d JOIN tournaments t ON t.id = d.tid
                             WHERE d.archetype = ? AND """ + SCOPE + """ AND t.multi_deck = 0
                               AND EXISTS (SELECT 1 FROM decklists x WHERE x.tid = d.tid AND x.pid = d.pid)
-                            ORDER BY t.date DESC LIMIT 1""", (arch, *scope)).fetchone()
+                            ORDER BY t.date DESC""", (arch, *scope))
         samples[arch] = {"lists": lists_of(*row) if row else [], "votes": energy_votes(arch)}
 
     out = {

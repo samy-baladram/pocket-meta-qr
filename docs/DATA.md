@@ -33,8 +33,17 @@ The round links come from the pairings page itself. The last link is the top cut
 - Keep multi-deck tournaments, with the flag `multi_deck: true` (see 4.4).
 - Top player (decision Nov 14, 2026, request R23): **W − L >= 2** (`TOP_MIN_NET` in export.py; R22 also had "or a
   place in the top 25 %", now `TOP_PCT = 0`). Decks without a top player: "close" (`bc: 2`, its best finish with
-  W > L) or "below the cut" (`bc: 1`). The scraper still fetches every decklist with W > L or a top-25 % place (rule
-  `wl2`; more lists are harmless).
+  W > L) or "below the cut" (`bc: 1`). Until Nov 29 the scraper fetched every decklist with W > L or a top-25 % place
+  (rule `wl2`).
+- Decklists (request R46, Nov 29, 2026, rule `all1`): in single-deck events, **every placed player with a public
+  list (any record)**, for `na` / `ra` (players with exactly a list, and their record from the pairings: real matches,
+  no mirrors) and `nl` (players of the deck with a stored list). The backfill of the current set's events was queued
+  once (4,124 pages). Multi-deck events: no change. export.py uses only the **core** lists for the energy votes, the
+  Latest Events entries and the art samples, so these did not change: core = a multi-deck event, or W > L, or a place
+  in the top 25 %, or a list stored before R46 (`data/lists_pre_r46.json`, 138 lists: the fixed top 16 before Nov 9 and
+  the below-the-cut picks), or the deck's `bc: 1` list. Note: a `bc: 1` deck takes its best-placed list of any record,
+  so with all lists a deck that was a `nolist` row can get a `bc: 1` list (before, only when the below-the-cut queue
+  had fetched it).
 - Deck stats (request R24, Nov 15, 2026): `site/stats.json`: 7-day trend (build_db.py windows `7d@<day>`), matchups
   against the top 10 decks (10+ games), card usage of the top players (1 card = same name and text).
 - Decklists (decision Nov 11, 2026, request R11): in single-deck events, every placed player with a **winning
