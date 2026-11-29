@@ -147,7 +147,8 @@ one(top, top + r'''  // Nov 23 (i18n test): card image language. IMGP = the path
   try { document.documentElement.lang = IMGL === "pt" ? "pt-BR" : IMGL === "zh" ? "zh-Hant" /* Traditional Chinese */ : IMGL; } catch (err) {}
   // Nov 23: sections in English only on a language page (not translated yet): a note at the top of each.
   // new = What's new (#nwl), limited = Limited Battle (#lbl).
-  var EN_ONLY = { de: ["new"], es: ["new"], pt: ["new"], fr: ["new"], it: ["new"], ko: ["new"], zh: ["new"] }, EN_ONLY_T = { de: "Dieser Bereich ist vorerst nur auf Englisch verfügbar.",
+  var EN_ONLY = { de: ["new"], es: ["new"], pt: ["new"], fr: ["new"], it: ["new"], ja: ["new"], ko: ["new"], zh: ["new"] }, EN_ONLY_T = { de: "Dieser Bereich ist vorerst nur auf Englisch verfügbar.",
+    ja: "このセクションは今のところ英語のみです。",
     es: "Esta sección solo está disponible en inglés por ahora.", pt: "Por enquanto, esta seção só está disponível em inglês.",
     fr: "Pour l’instant, cette section n’est disponible qu’en anglais.",
     it: "Per ora questa sezione è disponibile solo in inglese.",

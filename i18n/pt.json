@@ -19,17 +19,9 @@
 "Last 3 days",
 "Últimos 3 dias"
 ],
-"01429c8de9": [
-"swap{0} from List 1",
-"troca{0} em relação à Lista 1"
-],
 "01466ff456": [
 "of {0} top players",
 "de {0} jogadores top"
-],
-"244cdd379c": [
-"Popular now{t0}: the list that the most top players used exactly (at least 3, and at least 2 more than any other list). But the most used isn’t always the best: check the Score and the other lists too.",
-"Popular agora{t0}: a lista que mais jogadores top usaram exatamente igual (pelo menos 3, e pelo menos 2 a mais do que qualquer outra). Mas a mais usada nem sempre é a melhor: dá uma olhada na campanha e nas outras listas também."
 ],
 "7a095ca348": [
 "Favorite{t0}: List 1, the version most top players build from (exactly, or with 1 to 3 cards swapped). The most used isn’t always the best: check the Score and the other lists too.",
@@ -191,6 +183,10 @@
 "Best finish",
 "Melhor resultado"
 ],
+"44107f24a0": [
+"Best finish{0}",
+"Melhor resultado{0}"
+],
 "18e4a0dbe7": [
 "Tap {t0}Add to Home screen{t1} or {t2}Install app{t3}.",
 "Toque em {t0}Adicionar à tela inicial{t1} ou {t2}Instalar app{t3}."
@@ -250,10 +246,6 @@
 "1fd12296da": [
 "deck{0}",
 "baralho{0}"
-],
-"1fd840594a": [
-"This{t0}List",
-"Esta{t0}Lista"
 ],
 "21c1b89658": [
 "in {0}% of its top players’ lists",
@@ -1103,10 +1095,6 @@
 "Faded: fewer than 30 players, so this rate is less certain.",
 "Apagado: menos de 30 jogadores, então use esta % só como referência."
 ],
-"15033d2f82": [
-"Share, win rate, rank and matchups count all players; the Cards section counts only top players. A tie counts as half a win, and mirror matches aren’t counted.",
-"Uso, % de vitórias, posição e confrontos levam em conta todos os jogadores; a parte de Cartas considera só os jogadores top. Um empate vale meia vitória, e espelhos não entram na conta."
-],
 "30986c08b1": [
 "Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top players. A tie counts as half a win, and mirror matches aren’t counted.",
 "Uso, % de vitórias, posição e confrontos levam em conta todos os jogadores; as cartas fixas e flexíveis consideram só os jogadores top. Um empate vale meia vitória, e espelhos não entram na conta."
@@ -1526,10 +1514,6 @@
 "ba6d08e61d": [
 "Full standings on Limitless {t0}↗",
 "Classificação completa no Limitless {t0}↗"
-],
-"ba79e67b9b": [
-"{0}Popular now{1}",
-"{0}Popular agora{1}"
 ],
 "25245ae21b": [
 "{0}Favorite{1}",
@@ -2059,17 +2043,9 @@
 "Tap or point at a dot to see the deck.",
 "Toque em um ponto ou passe o mouse sobre ele para ver o baralho."
 ],
-"23d2735d65": [
-"A rare deck (under 0.2% share {0}) with a top-4 finish at a big event (128+ players): {t0}{1}{t1}.",
-"Um baralho raro (menos de 0,2% de uso {0}) com um top 4 em um torneio grande (128+ jogadores): {t0}{1}{t1}."
-],
 "dcc9659dc3": [
 "A rare deck (under 0.2% share {0}) that won or came 2nd at an event of 64+ players, or made the top 4 at 128+: {t0}{1}{t1}.",
 "Um baralho raro (menos de 0,2% de uso {0}) que venceu ou ficou em 2º em um torneio de 64+ jogadores, ou chegou ao top 4 em um de 128+: {t0}{1}{t1}."
-],
-"964059bf49": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
-"Novos no ranking (a primeira vez desde o lançamento da coleção, por 3 dias) e baralhos revelação (um baralho raro com um top 4 em um torneio grande)"
 ],
 "ad4f4cdbe8": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players)",
@@ -2111,10 +2087,6 @@
 "Which version of a deck should I build?",
 "Qual versão de um baralho eu monto?"
 ],
-"ed00f76408": [
-"Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
-"Comece pela {t0}Lista 1{t1}, a versão que mais jogadores top usaram. Os blocos embaixo mostram pequenas mudanças de 1 a 3 cartas, e uma versão bem diferente ganha uma lista própria assim que vai bem. Nem todo mundo monta um baralho do mesmo jeito, então dá para deixar com a sua cara."
-],
 "558d214e10": [
 "Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
 "Comece pela {t0}Lista 1{t1}, marcada como {t2}Favorita{t3}: a versão que a maioria dos jogadores top usa como base. Toque em «Favorita» para comparar quantos jogadores top usam cada lista. Os blocos embaixo mostram pequenas mudanças de 1 a 3 cartas, e uma versão bem diferente ganha uma lista própria assim que vai bem. Nem todo mundo monta um baralho do mesmo jeito, então dá para deixar com a sua cara."
@@ -2130,10 +2102,6 @@
 "6e0d5f2a96": [
 "Is there an off-meta deck worth trying?",
 "Tem algum baralho fora do meta que vale a pena?"
-],
-"564383dc35": [
-"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
-"Procure o selo {t0}Revelação{t1}. Ele marca um baralho que quase ninguém joga, mas que acabou de chegar ao top 4 de um torneio grande. Ideias novas costumam começar com poucos jogadores, então um baralho revelação pode ser a próxima febre."
 ],
 "d9e455454f": [
 "Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just won or came 2nd at a tournament of 64+ players, or made the top 4 of one with 128+. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",

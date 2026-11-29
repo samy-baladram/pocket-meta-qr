@@ -19,29 +19,13 @@
 "Last 3 days",
 "直近3日間"
 ],
-"01405fc75e": [
-"Compare a list with List 1",
-"レシピ1との比較"
-],
-"01429c8de9": [
-"swap{0} from List 1",
-"枚入れ替え{0!}（レシピ1と比較）"
-],
 "01466ff456": [
 "of {0} top players",
 "（上位プレイヤー{0}人中）"
 ],
-"244cdd379c": [
-"Popular now{t0}: the list that the most top players used exactly (at least 3, and at least 2 more than any other list). But the most used isn’t always the best: check the Score and the other lists too.",
-"いま人気{t0}：まったく同じ形で使った上位プレイヤーがいちばん多いレシピです（3人以上、しかも他のレシピより2人以上多いもの）。ただ、よく使われている＝いちばん強い、とは限りません。戦績や他のレシピもあわせて見てみてください。"
-],
 "7a095ca348": [
 "Favorite{t0}: List 1, the version most top players build from (exactly, or with 1 to 3 cards swapped). The most used isn’t always the best: check the Score and the other lists too.",
 "定番{t0}：レシピ1のことで、いちばん多くの上位プレイヤーがベースにしているバージョンです（そのまま、または1〜3枚入れ替えて）。ただ、よく使われている＝いちばん強い、とは限りません。戦績や他のレシピもあわせて見てみてください。"
-],
-"029205c659": [
-"A Pokéball in the corner of the QR logo, on the site, the saved QR images and the app icon.",
-"QRのロゴの角にモンスターボールが入りました。サイト、保存したQR画像、アプリのアイコンに使われます。"
 ],
 "02b620b03a": [
 "{0}Top players",
@@ -50,10 +34,6 @@
 "0345f0f3d0": [
 "2+ more wins than losses",
 "2勝以上の勝ち越し"
-],
-"0348d57802": [
-"Nov 13, 2026",
-"11月13日"
 ],
 "03733db7eb": [
 "+ {0} more card{1} under 10%.",
@@ -71,17 +51,9 @@
 "days left",
 "日残り"
 ],
-"05a0b1c0a2": [
-"See which booster pack gives the cards of this week’s meta decks, and which decks play each card.",
-"今週の環境デッキのカードがどのパックから出るか、各カードをどのデッキが使っているかがわかります。"
-],
 "06ac8d6ac7": [
 "a deck",
 "デッキ"
-],
-"06c3249338": [
-"“Show all smaller decks” adds the decks with 0.2–0.5% share under the main list. A deck with no public list yet keeps its place in the ranking.",
-"「小規模デッキをすべて表示」で、使用率0.2〜0.5%のデッキをメインの一覧の下に追加します。公開レシピがまだないデッキも、ランキングの順位はそのままです。"
 ],
 "08d089f97b": [
 "share · {0} win",
@@ -102,10 +74,6 @@
 "7 days",
 "7日間"
 ],
-"0b57ba73fb": [
-"Live status",
-"更新状況"
-],
 "0bec14f205": [
 "Rising",
 "上昇"
@@ -113,10 +81,6 @@
 "0cae74747c": [
 "Exact",
 "完全一致"
-],
-"0e0987ccae": [
-"Nov 16, 2026",
-"11月16日"
 ],
 "0e4dc9ba50": [
 "pack{0}",
@@ -138,10 +102,6 @@
 "checked &lt; 2 h ago",
 "2時間以内にチェック"
 ],
-"0fe5041a23": [
-"Nov 11, 2026",
-"11月11日"
-],
 "0fe53f9dbc": [
 "&middot; open again",
 "&middot; もう一度開く"
@@ -162,10 +122,6 @@
 "1st–3rd {t0}{t1}top 25%",
 "1〜3位 {t0}{t1}上位25%"
 ],
-"11345633b2": [
-"“Share this list” makes a link that holds the list itself. It still opens weeks later and says if the list is still a top list today.",
-"「このレシピを共有」で、レシピそのものを含むリンクを作れます。数週間後でも開け、今も上位のレシピかどうかも表示します。"
-],
 "117bc3bfd7": [
 "No big moves",
 "大きな変動なし"
@@ -173,10 +129,6 @@
 "11d2a517c8": [
 "won by",
 "優勝："
-],
-"1284d794b4": [
-"The Limited Battle event has its own page, opened from the banner at the top, with the days left.",
-"限定バトルのイベントに専用ページができました。上部のバナーから開け、残り日数も表示します。"
 ],
 "133724e26e": [
 "lists · best {t0}{0}{t1} · {1}% share",
@@ -234,9 +186,9 @@
 "Best finish",
 "最高成績"
 ],
-"1865e8ab4e": [
-"No jumps while loading",
-"読み込み中に画面がずれない"
+"44107f24a0": [
+"Best finish{0}",
+"最高成績{0}"
 ],
 "18e4a0dbe7": [
 "Tap {t0}Add to Home screen{t1} or {t2}Install app{t3}.",
@@ -297,18 +249,6 @@
 "1fd12296da": [
 "deck{0}",
 "デッキ{0!}"
-],
-"1fd840594a": [
-"This{t0}List",
-"この{t0}レシピ"
-],
-"20e3fe935b": [
-"Nov 15, 2026",
-"11月15日"
-],
-"2109b28296": [
-"A faster site",
-"サイトの高速化"
 ],
 "21c1b89658": [
 "in {0}% of its top players’ lists",
@@ -410,10 +350,6 @@
 "Show all {0} smaller decks",
 "小規模デッキをすべて表示（{0}）"
 ],
-"295df348e1": [
-"“1 player”, not “1 players”.",
-"人数の表記を修正しました。"
-],
 "2a08f40ca1": [
 "Ranks are compared with the data of 24 h earlier.",
 "順位は24時間前のデータと比べています。"
@@ -450,10 +386,6 @@
 "Did better",
 "好成績"
 ],
-"2ecf15a5cd": [
-"Event filter",
-"大会の絞り込み"
-],
 "2f8d136cf7": [
 "What’s New: Site Updates | Pocket Meta QR",
 "更新情報：サイトのアップデート | Pocket Meta QR"
@@ -465,10 +397,6 @@
 "302a69d3b1": [
 "steady in {0} days",
 "{0}日間ほぼ横ばい"
-],
-"3032417f05": [
-"The numbers use the last 7 to 14 days, whatever is needed for enough players, so they stay stable when a new set comes out.",
-"数値は、十分なプレイヤー数になるよう直近7〜14日のデータを使います。新しい拡張パックが出ても数値が安定します。"
 ],
 "3056cb84f8": [
 "or better made the top {0} · {t0}Limitless ↗",
@@ -502,14 +430,6 @@
 "Share {0}. Win rate {1}.{2}",
 "使用率{0}。勝率{1}。{2}"
 ],
-"32d4ba42b0": [
-"Add the site to your home screen and it opens like an app on iPhone and Android.",
-"サイトをホーム画面に追加すると、iPhoneでもAndroidでもアプリのように開けます。"
-],
-"3300a134ee": [
-"Shelves focus on the middle",
-"棚は中央を強調"
-],
 "33a6685cd7": [
 "in the last {0} days",
 "直近{0}日間"
@@ -526,10 +446,6 @@
 "▲ Rising",
 "▲ 上昇"
 ],
-"346a0d6dab": [
-"Search decks and cards",
-"デッキとカードの検索"
-],
 "35e3987c5b": [
 "Limited Battle decks",
 "限定バトルのデッキ"
@@ -538,17 +454,9 @@
 "What’s new",
 "更新情報"
 ],
-"373ec13f0a": [
-"A rare deck that makes the top 8 of a big event (128+ players) now shows on the Meta tab, with a crown in place of its rank. The New filter finds them too.",
-"大きな大会（128名以上）でベスト8に入った珍しいデッキを、最強デッキのタブに順位の代わりに王冠付きで表示します。「新登場」の絞り込みでも見つかります。"
-],
 "380b549c34": [
 "Copy the address from the address bar",
 "アドレスバーからアドレスをコピーしてください"
-],
-"38307172dc": [
-"The page keeps its layout while the data loads, so nothing jumps under your finger.",
-"データの読み込み中もレイアウトを保つので、タップしようとした場所がずれません。"
 ],
 "3854e1a3ed": [
 "Chrome / Edge:{t0} click the install icon at the right end of the address bar, or menu &rarr; {t1}Install Pocket Meta QR{t2}.",
@@ -574,10 +482,6 @@
 "No deck or event found",
 "デッキも大会も見つかりません"
 ],
-"3b87f22071": [
-"Tap the stats pill of an open deck: share and win rate over 7 days, matchups against the top 10, the meta map and the core and flex cards. Matchup bars share one scale, and a bar is light when there are too few games to tell.",
-"開いたデッキの統計ボタンをタップすると、7日間の使用率と勝率、トップ10との相性、環境マップ、確定枠と自由枠のカードを表示します。相性のバーはすべて同じ目盛りで、試合数が少なく判断できないバーは薄く表示します。"
-],
 "3b8d64bb18": [
 "About Pocket Meta QR",
 "Pocket Meta QRについて"
@@ -590,17 +494,9 @@
 "results · {t0}{0}{t1} player{1} · {t2}{2}{t3} event{3}",
 "件の成績 · {t0}{0}{t1}名{1!} · {t2}{2}{t3}大会{3!}"
 ],
-"3c041c3212": [
-"Filter by energy, or with the chips No ex, Rising, New and the new set’s cards. New finds the decks that just entered the list, marked with a gold ✦. A card in the search also has “Without”: the decks that do not play it. Dark mode is on the moon button.",
-"エネルギーや、「exなし」「上昇」「新登場」「新パックのカード」のチップで絞り込めます。「新登場」では、ランキングに入ったばかりのデッキ（金色の✦付き）が見つかります。検索でカードを選ぶと「除外」も選べ、そのカードを使わないデッキを表示します。ダークモードは月のボタンで切り替えます。"
-],
 "3cc8e39b82": [
 "Tap {t0}Add{t1}.",
 "{t0}追加{t1}をタップします。"
-],
-"3cf4d057fe": [
-"The “● Live” chip shows when the data was last checked. Tap it for the next check and the newest event.",
-"「● 最新」のラベルで、データを最後にチェックした時刻がわかります。タップすると、次回のチェックと最新の大会を表示します。"
 ],
 "3d02399826": [
 "Latest Pokémon TCG Pocket tournaments",
@@ -621,14 +517,6 @@
 "3ea7d0f033": [
 "Packs for the meta",
 "環境向けのパック"
-],
-"3f0d4e4459": [
-"Lists line up",
-"レシピの表示をそろえました"
-],
-"3f98ce935b": [
-"Every deck gets its share, win rate and rank from public Limitless tournaments of the last days. The win rate counts real matches only: no byes, no mirror matches.",
-"各デッキの使用率・勝率・順位は、直近のLimitlessの公開大会から集計します。勝率は実際の対戦だけを数え、不戦勝とミラー対戦は含みません。"
 ],
 "41ce3c6eaf": [
 "1 card",
@@ -678,10 +566,6 @@
 "Up in rank in the last 24 hours, or new in the list",
 "直近24時間で順位が上がったデッキ、またはランキングに新登場したデッキ"
 ],
-"4816b7397c": [
-"A link to the site shows a preview card in Reddit, Discord and chat apps.",
-"サイトへのリンクを貼ると、Reddit・Discord・チャットアプリでプレビューカードが表示されます。"
-],
 "4824b2db0a": [
 "– Same rank{t0} as 24 h ago: {t1}{0}{t2}.",
 "– 24時間前と同じ順位{t0}：{t1}{0}{t2}。"
@@ -693,10 +577,6 @@
 "48d6857f6b": [
 "Breakout",
 "躍進"
-],
-"49865a4f4d": [
-"The site moved to its own address, and new tournament results now come in every hour.",
-"サイトが独自のアドレスに移り、新しい大会結果を1時間ごとに取り込むようになりました。"
 ],
 "49a26dcc49": [
 "of {0} ·",
@@ -713,10 +593,6 @@
 "4c852b26d1": [
 "Show less",
 "閉じる"
-],
-"4ca34be557": [
-"Nov 10, 2026",
-"11月10日"
 ],
 "4cf0a9e934": [
 "winning record{0}",
@@ -774,17 +650,9 @@
 "No deck or card found",
 "デッキもカードも見つかりません"
 ],
-"5191e9ee60": [
-"The Top players sheet shows the event name of every result.",
-"上位プレイヤーのシートに、各成績の大会名を表示します。"
-],
 "521456ffbf": [
 "Cards of the {0} top player{1} (too few for core and flex).",
 "上位プレイヤー{0}人{1!}のカード（少ないため確定枠・自由枠は出しません）。"
-],
-"530ef18748": [
-"Tap a card to see it larger, with its set, number and booster pack.",
-"カードをタップすると大きく表示し、拡張パック名・番号・収録パックもわかります。"
 ],
 "532297d7bc": [
 "Top 16",
@@ -878,14 +746,6 @@
 "with {0}+ players",
 "（{0}名以上）"
 ],
-"581db8aa37": [
-"Each deck and booster pack has its own address you can share, for example pocketmetaqr.com/packs/c1-pikachu/.",
-"デッキと拡張パックごとに共有できるアドレスができました。例：pocketmetaqr.com/packs/c1-pikachu/"
-],
-"5a798665b4": [
-"Deck stats",
-"デッキの統計"
-],
 "5a7b059de5": [
 "▼ Falling",
 "▼ 下降"
@@ -902,10 +762,6 @@
 "Filter by deck",
 "デッキで絞り込み"
 ],
-"5dcb3959b6": [
-"The winning deck of each event has a small crown.",
-"各大会の優勝デッキに小さな王冠が付きます。"
-],
 "5def453be8": [
 "This deck",
 "このデッキ"
@@ -921,14 +777,6 @@
 "5f0a456c00": [
 "Meta Decks",
 "最強デッキ"
-],
-"605f6741e3": [
-"Open Latest Events",
-"最新の大会を開く"
-],
-"6082b594a2": [
-"See it on the Meta tab",
-"最強デッキで見る"
 ],
 "60907e38f7": [
 "Scan Code",
@@ -966,10 +814,6 @@
 "New data &middot; {t0}Refresh",
 "新しいデータ &middot; {t0}更新"
 ],
-"63d69fa4be": [
-"A look like the game",
-"ゲームのような見た目"
-],
 "6403f2b7eb": [
 "New",
 "新登場"
@@ -977,10 +821,6 @@
 "65c821a596": [
 "Live",
 "最新"
-],
-"65cad64e1c": [
-"Nov 23, 2026",
-"11月23日"
 ],
 "66aabd91fc": [
 "NEW",
@@ -1009,18 +849,6 @@
 "68836c550e": [
 "Core",
 "確定枠"
-],
-"68eb21ad56": [
-"Latest Events tab",
-"「最新の大会」タブ"
-],
-"691425452b": [
-"Meta decks from real tournaments",
-"実際の大会から作る最強デッキ"
-],
-"699c230b55": [
-"Under every list, the QR code, tiles and buttons line up with the cards above them. On event lists, the Energy and Score tiles are shorter, so the tiles end with the QR code.",
-"各レシピの下で、QRコード・タイル・ボタンが上のカードとそろうようにしました。大会のレシピでは、エネルギーと戦績のタイルを短くし、タイルがQRコードの位置で終わります。"
 ],
 "69b8c08eae": [
 "Did worse",
@@ -1074,25 +902,9 @@
 "Popular + winning",
 "人気・好成績"
 ],
-"6e3a9caaf3": [
-"Nov 18, 2026",
-"11月18日"
-],
-"6e452864dc": [
-"Share button on every open row",
-"開いた項目に共有ボタン"
-],
-"6e8afb4a96": [
-"A page for every card",
-"カードごとのページ"
-],
 "6f02931a8a": [
 "which days count",
 "対象の期間"
-],
-"6f0ac3b621": [
-"Shares under 0.1% show 2 decimals (0.04%).",
-"0.1%未満の使用率は小数点以下2桁で表示します（0.04%）。"
 ],
 "6fa55b2f97": [
 "This week&rsquo;s Pok&eacute;mon TCG Pocket decks",
@@ -1114,10 +926,6 @@
 "Search an event or deck",
 "大会名・デッキ名で検索"
 ],
-"7040eaf9cd": [
-"The list most top players copy gets a “Popular now” chip on its card.",
-"上位プレイヤーが最も多く使っているレシピには「いま人気」のラベルが付きます。"
-],
 "a0b96f5cd0": [
 "The lists couldn’t load. Close the event and open it again.",
 "レシピを読み込めませんでした。大会を閉じて、もう一度開いてください。"
@@ -1133,10 +941,6 @@
 "7252f9e8d5": [
 "last 7 days",
 "直近7日間"
-],
-"72816a6576": [
-"An open event shows the cut line, its top 8 against the meta, the decks that did better or worse than expected, the energy mix and cards to look at.",
-"開いた大会では、上位入賞のボーダー、ベスト8と環境の比較、予想より好成績・不振だったデッキ、エネルギーの内訳、注目のカードを表示します。"
 ],
 "72a90a7332": [
 "share {0} · win",
@@ -1182,10 +986,6 @@
 "h ago",
 "時間前"
 ],
-"769a2e5ffd": [
-"Unproven and No top result",
-"「実績なし」と「上位入賞なし」の表示"
-],
 "769e229569": [
 "years ago",
 "年前"
@@ -1201,18 +1001,6 @@
 "78c6a1f315": [
 "of {0} decks",
 "全{0}デッキ中"
-],
-"790579bc84": [
-"Search a deck or a card. Pick a card to see every deck that plays it. The empty search box shows the new cards that top players use.",
-"デッキやカードを検索できます。カードを選ぶと、そのカードを使うすべてのデッキを表示します。検索欄が空のときは、上位プレイヤーが使っている新しいカードを表示します。"
-],
-"79393e6bfb": [
-"Winners shelf and Most wins",
-"優勝デッキの棚と優勝が多いデッキ"
-],
-"796a417d58": [
-"Rank changes",
-"順位の変動"
 ],
 "79bcb3dd18": [
 "Win rate",
@@ -1302,10 +1090,6 @@
 "the newest set",
 "最新の拡張パック"
 ],
-"8293134533": [
-"Wide screens: list and stats side by side",
-"大きな画面：レシピと統計を横に並べて表示"
-],
 "82d50d9042": [
 "events",
 "大会"
@@ -1317,10 +1101,6 @@
 "84022162f8": [
 "Faded: fewer than 30 players, so this rate is less certain.",
 "薄い表示：使用者が30人未満のため、この数値はまだ参考程度です。"
-],
-"15033d2f82": [
-"Share, win rate, rank and matchups count all players; the Cards section counts only top players. A tie counts as half a win, and mirror matches aren’t counted.",
-"使用率・勝率・順位・相性は全プレイヤー、カードは上位プレイヤーをもとに数えています。引き分けは0.5勝として計算し、ミラー対戦は数えません。"
 ],
 "30986c08b1": [
 "Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top players. A tie counts as half a win, and mirror matches aren’t counted.",
@@ -1350,10 +1130,6 @@
 "place at",
 "位："
 ],
-"88420f77e5": [
-"New logo",
-"新しいロゴ"
-],
 "b01c37efc3": [
 "Nobody won more than they lost with this deck {0}. This is its best-placed list.",
 "{0}このデッキで勝ち越した人はいません。いちばん順位の高いレシピを表示しています。"
@@ -1382,10 +1158,6 @@
 "Popular, weak",
 "人気・不振"
 ],
-"8a4ebcfeac": [
-"Each card has its own page with the meta decks that play it and the pack it comes from. Pick a card in the search to go there.",
-"カードごとに、そのカードを使う環境デッキと収録パックがわかるページができました。検索でカードを選ぶと開きます。"
-],
 "8bedfe5089": [
 "About and FAQ",
 "サイトについて・FAQ"
@@ -1408,10 +1180,6 @@
 "8d7bf5bf13": [
 "Others",
 "その他"
-],
-"8dc0c0c584": [
-"pocketmetaqr.com, updated every hour",
-"pocketmetaqr.com、1時間ごとに更新"
 ],
 "8e3f944b07": [
 "Below 50%",
@@ -1457,21 +1225,9 @@
 "· {0} players",
 "· {0}名"
 ],
-"9364147f96": [
-"Booster Packs tab",
-"「引くべきパック」タブ"
-],
-"93897fabdc": [
-"Small fixes",
-"細かい修正"
-],
 "a197a95929": [
 "A {t0}top player{t1} finished a single-deck event {0} with at least 2 more wins than losses (ties don’t count).",
 "{t0}上位プレイヤー{t1}とは、{0}の1人1デッキの大会で2勝以上勝ち越したプレイヤーのことです（引き分けは数えません）。"
-],
-"95d5a43fa7": [
-"Nov 14, 2026",
-"11月14日"
 ],
 "961d9b56f9": [
 "All decks",
@@ -1484,10 +1240,6 @@
 "96c12df622": [
 "swap{0}",
 "枚入れ替え{0!}"
-],
-"96e7f0180e": [
-"Share links that keep the list",
-"レシピを保存する共有リンク"
 ],
 "96f550255d": [
 "Meta map",
@@ -1517,10 +1269,6 @@
 "Not in the",
 "次のリストにない："
 ],
-"9b57e687c1": [
-"Open About &amp; FAQ",
-"「サイトについて・FAQ」を開く"
-],
 "9b9a24074d": [
 "{0}: most played",
 "{0}：最も使用"
@@ -1532,10 +1280,6 @@
 "9c3c295f07": [
 "smaller",
 "小規模"
-],
-"9c4b9abf27": [
-"A stable window of days",
-"安定した集計期間"
 ],
 "9cf83d1f40": [
 "Dark mode",
@@ -1549,10 +1293,6 @@
 "place",
 "位"
 ],
-"9db9c8ab5f": [
-"How to import a deck by QR code, where the data comes from and how decks are ranked, in one place.",
-"QRコードでのデッキの読み込み方、データの出どころ、デッキの順位の付け方を1か所にまとめました。"
-],
 "d78584f458": [
 "An event shows up here {t0}after it ends{t1}, usually a few hours after it starts. It&rsquo;s listed under the day it was played (in your time zone), so a new event can appear under &ldquo;Yesterday&rdquo;: look for &ldquo;added N h ago&rdquo;.",
 "大会はここに{t0}終了後に{t1}表示されます。たいてい開始から数時間後です。開催日（端末の時刻）の下に並ぶので、新しい大会が「昨日」の下に出ることもあります。「N時間前に追加」の表示が目印です。"
@@ -1564,10 +1304,6 @@
 "a095f62c35": [
 "; {t0}+1{t1} = one more copy of a core card",
 "。{t0}+1{t1}＝確定枠のカードをもう1枚"
-],
-"a0f8b90116": [
-"See which cards a list swaps compared with the most played list, card by card.",
-"最も使われているレシピと比べて、どのカードを入れ替えているかを1枚ずつ確認できます。"
 ],
 "a138db548c": [
 "of {0} events",
@@ -1589,14 +1325,6 @@
 "entries with this deck",
 "このデッキでの参加数"
 ],
-"a2c4ff5617": [
-"Each deck shows how its rank moved (▲ +2, −1 ▼). Tap the badge for the details.",
-"各デッキに順位の変動（▲ +2、−1 ▼）を表示します。バッジをタップすると詳細が見られます。"
-],
-"a2e22daa21": [
-"Popular now",
-"いま人気"
-],
 "a30fa0929b": [
 "top 8 finish{0}",
 "回ベスト8{0!}"
@@ -1604,10 +1332,6 @@
 "a32b8cd11b": [
 "won",
 "が優勝："
-],
-"a333da9fe8": [
-"The tournaments of the last days, newest first, with the winner, the top 8 decks and their lists with QR codes.",
-"直近の大会を新しい順に、優勝デッキ、ベスト8のデッキ、QRコード付きのレシピとともに表示します。"
 ],
 "a3b2737ace": [
 "Search and filter",
@@ -1633,17 +1357,9 @@
 "Rising{t0} / {t1}Falling{t2}: the decks whose share moved most.",
 "上昇{t0} / {t1}下降{t2}：使用率が最も大きく動いたデッキです。"
 ],
-"a56ebf805d": [
-"Link previews",
-"リンクのプレビュー"
-],
 "a5916d4b4b": [
 "&middot; added {0}, after it ended",
 "&middot; 終了後に追加（{0}）"
-],
-"a5f4beceba": [
-"The tab band slides away when you scroll down and comes back when you scroll up.",
-"下にスクロールするとタブの帯が隠れ、上にスクロールすると戻ります。"
 ],
 "a624ce137f": [
 "Results with exactly this list",
@@ -1681,17 +1397,9 @@
 "share",
 "使用率"
 ],
-"aac1ebec4e": [
-"A top player now needs 2 more wins than losses. Decks with no such player get a clear label, and a sheet that says why.",
-"上位プレイヤーの条件を「勝ち数が負け数より2以上多い」にしました。該当するプレイヤーがいないデッキにははっきりしたラベルが付き、理由を説明するシートが開きます。"
-],
 "ab09f30675": [
 "deck win rate",
 "デッキの勝率"
-],
-"ab98f5b857": [
-"Fixed",
-"修正"
 ],
 "ac58ab84ed": [
 "too rare to rank",
@@ -1737,10 +1445,6 @@
 "Not on the map yet: fewer than 30 players {0} (too few to place it).",
 "まだマップに載っていません：{0}の使用者が30人未満のため、位置を決められません。"
 ],
-"b139b7fa68": [
-"New event stats",
-"大会の新しい統計"
-],
 "b1582a29b3": [
 "What’s new on Pocket Meta QR",
 "Pocket Meta QRの更新情報"
@@ -1785,10 +1489,6 @@
 "No {0} decks in the meta right now ({1}).",
 "現在、環境に{0}デッキはありません（{1}）。"
 ],
-"b6897efb30": [
-"A notice drops in from the top with the new events and the new top-10 decks since your last visit.",
-"前回の訪問以降の新しい大会とトップ10の新しいデッキを、上部からのお知らせで表示します。"
-],
 "b68d372d0c": [
 "Get it from",
 "入手："
@@ -1800,10 +1500,6 @@
 "b6afb7ea54": [
 "next check in about {0} min",
 "次回のチェックは約{0}分後"
-],
-"b7c14969d8": [
-"Latest Events opens with a shelf of the winning decks and a Most wins panel. Tap a deck to see only its wins.",
-"「最新の大会」の上部に、優勝デッキの棚と「優勝が多いデッキ」を表示します。デッキをタップすると、その優勝だけを表示します。"
 ],
 "64966e1469": [
 "The shelf shows the 10 packs with the most meta cards (#1 in the middle). Below it are all the packs, with the older series at the bottom. Tap a pack to see its cards, or a card to see the decks that play it.",
@@ -1829,17 +1525,9 @@
 "Full standings on Limitless {t0}↗",
 "Limitlessで全順位を見る {t0}↗"
 ],
-"ba79e67b9b": [
-"{0}Popular now{1}",
-"{0}いま人気{1}"
-],
 "25245ae21b": [
 "{0}Favorite{1}",
 "{0}定番{1}"
-],
-"bb6a897f64": [
-"Improved",
-"改善"
 ],
 "bbb2de672e": [
 "· {0} share · {1} win · {2} players",
@@ -1853,25 +1541,13 @@
 "Open your browser&rsquo;s {t0}Share{t1} {0} menu.",
 "ブラウザの{t0}共有{t1} {0}メニューを開きます。"
 ],
-"bcdcacfac9": [
-"An open deck, event or pack has a share button in its corner that copies a link to it.",
-"開いているデッキ・大会・パックの角に共有ボタンがあり、そのリンクをコピーできます。"
-],
 "a5d998e59f": [
 "Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
 "Pocket Meta QRは、Limitlessの公開大会の結果をもとに、今週のポケポケのデッキをランキングにしたサイトです。実際の結果から作ったティア表のようなもので、使用率や勝率、上位プレイヤーのレシピがわかります。すべてのレシピにQRコードがあるので、ゲームで読み取ればそのままデッキを作れます。「引くべきパック」では、環境で使われるカードがどのパックから出るかもチェックできます。"
 ],
-"bde2eabf31": [
-"Smaller decks",
-"小規模デッキ"
-],
 "bf3d48422f": [
 "Pokémon TCG Pocket Meta Decks ({0}) with QR Codes | Pocket Meta QR",
 "ポケポケ最強デッキランキング（{0}）Tier表・QRコード付き | Pocket Meta QR"
-],
-"bf77d4812d": [
-"Nov 9, 2026",
-"11月9日"
 ],
 "c0648ef361": [
 "Search decks by deck or card name",
@@ -1892,10 +1568,6 @@
 "c3476ebd0f": [
 "the decks",
 "デッキ"
-],
-"c379bcaf21": [
-"A page for every deck and pack",
-"デッキ・パックごとのページ"
 ],
 "c38f356b28": [
 "This list has not shown that yet.",
@@ -1921,14 +1593,6 @@
 "Still a top list",
 "今も上位のレシピ"
 ],
-"c642c3bcf3": [
-"Open Limited Battle",
-"限定バトルを開く"
-],
-"c7174c01e1": [
-"“Used by N top players” opens every result of that list: a dot chart, the win rate and the events. Tap a result to open that player’s exact list.",
-"「上位プレイヤーN人が使用」をタップすると、そのレシピのすべての成績（ドットグラフ、勝率、大会）を表示します。成績をタップすると、そのプレイヤーのレシピそのものを開きます。"
-],
 "c743e0f584": [
 "Tap the Chrome menu {t0}&#8942;{t1} (top right).",
 "Chromeのメニュー{t0}&#8942;{t1}をタップします（右上）。"
@@ -1944,10 +1608,6 @@
 "c7c6c9a9c7": [
 "months ago",
 "か月前"
-],
-"c810d05ccb": [
-"Open Booster Packs",
-"「引くべきパック」を開く"
 ],
 "c8d3756e45": [
 "cards",
@@ -2009,10 +1669,6 @@
 "min ago",
 "分前"
 ],
-"ced5d3d204": [
-"Nov 22, 2026",
-"11月22日"
-],
 "ceeaa744c4": [
 "Limited",
 "限定"
@@ -2057,10 +1713,6 @@
 "Could not copy:",
 "コピーできませんでした："
 ],
-"d532eb8b7f": [
-"On a tablet or computer, an open deck shows its list and its stats next to each other. The iPad gets bigger lists and texts, and on large monitors the whole page scales up.",
-"タブレットやパソコンでは、開いたデッキのレシピと統計を横に並べて表示します。iPadではレシピと文字が大きくなり、大きなモニターではページ全体が拡大されます。"
-],
 "d579d7b438": [
 "{0}× {1}{2} · {3} top player{4}",
 "{0}× {1}{2} · 上位プレイヤー{3}人{4!}"
@@ -2068,10 +1720,6 @@
 "d5f3362f81": [
 "Since your last visit",
 "前回の訪問以降"
-],
-"d64554a07f": [
-"Nov 19, 2026",
-"11月19日"
 ],
 "d646073d7c": [
 "no meta cards",
@@ -2093,22 +1741,6 @@
 "Exact list",
 "完全一致"
 ],
-"d878b544f3": [
-"Breakout decks",
-"躍進デッキ"
-],
-"d8be4679ca": [
-"Under each list: Exact, 1, 2 or 3 swaps. Tap a level to see the versions that top players made with that many cards changed, each with its own QR code and results.",
-"各レシピの下で「完全一致・1枚・2枚・3枚」の入れ替えを選べます。選ぶと、その枚数を入れ替えた上位プレイヤーのレシピを、それぞれQRコードと成績付きで表示します。"
-],
-"d8e47bc791": [
-"On Latest Events, search an event or a deck, or show only events with 50+, 100+ or 200+ players.",
-"「最新の大会」で大会やデッキを検索したり、参加50名・100名・200名以上の大会だけを表示したりできます。"
-],
-"d93b81d053": [
-"The Top 10 of the week is now a shelf of card pairs that moves by itself, with the decks that rose or fell the most under it. Swipe it, or tap a deck to open it.",
-"今週のトップ10が、自動で動くカードの棚になりました。その下に、使用率が大きく上がった・下がったデッキを表示します。スワイプするか、デッキをタップして開いてください。"
-],
 "d97686b37a": [
 "Saving is not available here: right-click the QR code instead.",
 "ここでは保存できません。QRコードを右クリックしてください。"
@@ -2120,10 +1752,6 @@
 "da2ea5bee8": [
 "lists",
 "レシピ"
-],
-"da516ef8b7": [
-"Nov 12, 2026",
-"11月12日"
 ],
 "da7ea14ea7": [
 "{0}× · {1} player{2}",
@@ -2193,10 +1821,6 @@
 "Newest event",
 "最新の大会"
 ],
-"df791c1791": [
-"Top players of a list",
-"レシピの上位プレイヤー"
-],
 "df833fe88d": [
 "Last 7 days",
 "直近7日間"
@@ -2209,17 +1833,9 @@
 "meta card{0}",
 "枚の環境カード{0!}"
 ],
-"e0676b2649": [
-"A QR code for every list",
-"すべてのレシピにQRコード"
-],
 "e16297c400": [
 "Checked every hour. The numbers change only when a new event is added. Times are in your time zone.",
 "1時間ごとに新しい大会がないかチェックしています。数値が変わるのは、新しい大会が追加されたときだけです。時刻はお使いの端末のタイムゾーンで表示しています。"
-],
-"e2caee56cc": [
-"Event names keep short codes like PMPT in capitals.",
-"PMPTなどの大会名の略称は大文字のまま表示します。"
 ],
 "e314914df8": [
 "The list most top players build from.",
@@ -2232,10 +1848,6 @@
 "e40b725417": [
 "&middot; most played first",
 "&middot; よく使われている順"
-],
-"e48b172777": [
-"Top 10 shelf",
-"トップ10の棚"
 ],
 "e491f9748c": [
 "is not in this week’s meta decks{0}.",
@@ -2252,10 +1864,6 @@
 "e6ad2f3e33": [
 "Last {0} days",
 "直近{0}日間"
-],
-"e6ba8f5770": [
-"Colours, shadows, the tab band and the banner now follow the style of Pokémon TCG Pocket. On Nov 21 it got a lighter look with a teal accent.",
-"色・影・タブの帯・バナーを『ポケポケ』のスタイルに合わせました。11月21日には、青緑のアクセントカラーで明るい見た目になりました。"
 ],
 "e710900662": [
 "Hand-picked",
@@ -2285,33 +1893,17 @@
 "No ex",
 "exなし"
 ],
-"ead131ce50": [
-"Deck filters",
-"デッキの絞り込み"
-],
 "eb7de7b83e": [
 "cards you can use",
 "使えるカード"
-],
-"eba9c70585": [
-"Swap selector",
-"入れ替えの選択"
 ],
 "ebbb7e9b8b": [
 "Works in Safari, Chrome, Edge, Firefox and most other browsers (iOS 16.4 or later).",
 "Safari、Chrome、Edge、Firefoxなど、ほとんどのブラウザで使えます（iOS 16.4以降）。"
 ],
-"ebd1488e61": [
-"In the Top 10, Winners and Packs shelves, the item in the middle (the one named above the shelf) stays bright and the others fade.",
-"トップ10・優勝デッキ・パックの棚では、中央の項目（棚の上に名前が出るもの）が明るく、他は薄く表示されます。"
-],
 "ebdf15db38": [
 "smaller decks only",
 "小規模デッキのみ"
-],
-"ed625caa39": [
-"Open a deck to see the lists top players used. Scan a list’s QR code in the game to import it, or save the image and use “Scan Saved Image”.",
-"デッキを開くと、上位プレイヤーのレシピが見られます。ゲームでレシピのQRコードを読み取るか、画像を保存して「保存した画像から読み取る」を使ってください。"
 ],
 "efc007a393": [
 "Save",
@@ -2373,10 +1965,6 @@
 "Won by{t0} {0} ·",
 "優勝{t0} {0} ·"
 ],
-"f434bf32bf": [
-"Limited Battle banner",
-"限定バトルのバナー"
-],
 "f4b15c9c91": [
 "Top 10 decks",
 "トップ10デッキ"
@@ -2409,14 +1997,6 @@
 "&middot; Data: {t0}Limitless TCG{t1},",
 "&middot; データ：{t0}Limitless TCG{t1}、"
 ],
-"f8568211f9": [
-"More room while you scroll",
-"スクロール中は画面を広く"
-],
-"f858a8d8f9": [
-"The data files are about 4 times smaller, so the site opens faster on a phone.",
-"データファイルを約4分の1に小さくしたので、スマホでも速く開きます。"
-],
 "f98462c968": [
 "Scroll down and tap {t0}Add to Home Screen{t1}.",
 "下にスクロールして{t0}ホーム画面に追加{t1}をタップします。"
@@ -2436,10 +2016,6 @@
 "faf7c78e36": [
 "Booster packs for this week’s meta",
 "今週の環境向けのパック"
-],
-"fb189f93dd": [
-"Nov 21, 2026",
-"11月21日"
 ],
 "5d2e9d9b35": [
 "1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
@@ -2477,129 +2053,9 @@
 "Tap or point at a dot to see the deck.",
 "点をタップ（またはマウスを重ねる）すると、デッキが表示されます。"
 ],
-"7ff4ecb9aa": [
-"Nov 26, 2026",
-"11月26日"
-],
-"7a6de23eee": [
-"Sort menu in Packs to Open",
-"「引くべきパック」の並び替えメニュー"
-],
-"bdc15d027e": [
-"The sort is now a small menu next to the list header. Packs sort by most meta cards first, and you can change it to newest. All the packs show in the list, the older series too.",
-"並び替えが、一覧の見出しの横にある小さなメニューになりました。最初は環境カードが多い順で、新しい順にも変えられます。以前のシリーズも含め、すべてのパックが一覧に並びます。"
-],
-"3f6533d68a": [
-"Open Packs to Open",
-"引くべきパックを開く"
-],
-"630a982459": [
-"Top 10 label in the shelf",
-"棚の中にトップ10の見出し"
-],
-"70c551901a": [
-"The Top 10 label is now inside the shelf, at the top. The deck name and its share are at the bottom, on a soft fade.",
-"トップ10の見出しが棚の中の上部に入りました。デッキ名と使用率は下部の、ふんわりとしたグラデーションの上に表示します。"
-],
-"26de53a1d0": [
-"Event count at the top",
-"上部の大会数"
-],
-"f78a8b40c8": [
-"The number of events at the top no longer counts the multi-deck events. Those events are not in the lists, so the number is now the same as in the Events tab.",
-"上部の大会数に、複数デッキの大会を含めないようにしました。これらの大会は一覧に載っていないため、大会タブの数と同じになります。"
-],
-"b8f9b0d4bd": [
-"A simpler Events tab",
-"大会タブをシンプルに"
-],
-"4b4052c358": [
-"The Rising and falling panel and the Most wins panel are off for now.",
-"「上昇・下降」と「優勝が多いデッキ」の欄は、いったんお休みしています。"
-],
-"dbcc0e1038": [
-"Open the Events tab",
-"大会タブを開く"
-],
-"8c56d5f2ae": [
-"One color band on every page",
-"どのページも同じカラー帯"
-],
-"d09c9f5099": [
-"The colored band under the tabs is now the same on every page and has the same height. It stays when a filter is on, so the page no longer changes when you filter.",
-"タブの下のカラー帯が、どのページでも同じ見た目・同じ高さになりました。絞り込み中も残るので、絞り込んでもページが動きません。"
-],
-"7f40f58993": [
-"Language button",
-"言語ボタン"
-],
-"b0dbbcc66a": [
-"The language button shows the game’s 3-letter codes: ENG, SPA, FRA, GER, ITA, POR, JPN, KOR and CHT. On phones it sits in the top-right corner, with the dark mode button under it, so it stays clear of the title.",
-"言語ボタンに、ゲームと同じ3文字のコード（ENG、SPA、FRA、GER、ITA、POR、JPN、KOR、CHT）を表示します。スマホでは右上の角に置き、その下にダークモードのボタンがあるので、タイトルと重なりません。"
-],
-"4fbea4b4d7": [
-"Info in small popups",
-"情報は小さなポップアップで"
-],
-"91e76a8f7a": [
-"In a deck’s stats, the info buttons of Matchups and Meta map, and the one in Top players, now open a small popup next to the button. The stats stay open behind it. Tap anywhere else to close it.",
-"デッキの統計で、「相性」と「環境マップ」の情報ボタン、「上位プレイヤー」の情報ボタンが、ボタンの横に小さなポップアップを開くようになりました。統計は後ろに開いたままです。ほかの場所をタップすると閉じます。"
-],
-"f6eb5d574f": [
-"Meta map shows the deck",
-"環境マップでデッキを表示"
-],
-"cf711ef141": [
-"On a computer, point at a dot on the Meta map to see its deck, share and win rate under the map. On a phone, tap the dot.",
-"パソコンでは、環境マップの点にマウスを重ねると、マップの下にそのデッキと使用率・勝率を表示します。スマホでは点をタップしてください。"
-],
-"a79d7cd117": [
-"Things grow under the mouse",
-"マウスを重ねると少し大きく"
-],
-"4dacf06ae6": [
-"On a computer, buttons, pills, rows, tabs, the Limited Battle banner and the shelf items get a bit bigger when you point at them, in place of a color change. The Core and Flex cards in a deck’s stats do too.",
-"パソコンでは、ボタン、ラベル、行、タブ、限定バトルのバナー、棚のアイテムにマウスを重ねると、色が変わる代わりに少し大きくなります。デッキの統計の確定枠・自由枠のカードも同じです。"
-],
-"147bcc73c3": [
-"Card details in Packs to Open",
-"「引くべきパック」でカードの詳細"
-],
-"0ab4d79045": [
-"On a computer, point at a card in an open pack to see its details, as in the deck lists.",
-"パソコンでは、開いたパックのカードにマウスを重ねると、レシピと同じようにカードの詳細を表示します。"
-],
-"65db16613d": [
-"Booster packs have rounded corners, like the cards.",
-"パックの角が、カードと同じように丸くなりました。"
-],
-"6bd0a117cb": [
-"The deck names on the Meta map no longer block a tap on the dot under them.",
-"環境マップのデッキ名が、その下の点のタップをじゃましなくなりました。"
-],
-"1a980477d8": [
-"The Matchups rows and the Meta map dots react to a tap, like the other buttons.",
-"「相性」の行と環境マップの点が、ほかのボタンと同じようにタップに反応します。"
-],
-"6545e496dc": [
-"In Packs to Open, the energy and deck filters of the Meta tab no longer show after you come back from another tab.",
-"「引くべきパック」で、ほかのタブから戻ったときに最強デッキのエネルギーとデッキの絞り込みが出なくなりました。"
-],
-"ef2f53744b": [
-"While the page loads, the Top 10 label sits in an empty shelf, not alone in the middle of the page.",
-"ページの読み込み中、トップ10の見出しは空の棚の中に表示され、ページの真ん中にぽつんと出なくなりました。"
-],
-"23d2735d65": [
-"A rare deck (under 0.2% share {0}) with a top-4 finish at a big event (128+ players): {t0}{1}{t1}.",
-"大きな大会（128人以上）でベスト4に入った、{0}の使用率が0.2%未満の珍しいデッキ：{t0}{1}{t1}。"
-],
 "dcc9659dc3": [
 "A rare deck (under 0.2% share {0}) that won or came 2nd at an event of 64+ players, or made the top 4 at 128+: {t0}{1}{t1}.",
 "64人以上の大会で優勝か準優勝、または128人以上の大会でベスト4に入った、{0}の使用率が0.2%未満の珍しいデッキ：{t0}{1}{t1}。"
-],
-"964059bf49": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
-"ランキングに新登場したデッキ（拡張パックの発売以降で初めて、3日間）と躍進デッキ（大きな大会でベスト4に入った珍しいデッキ）"
 ],
 "ad4f4cdbe8": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players)",
@@ -2641,10 +2097,6 @@
 "Which version of a deck should I build?",
 "どのバージョンを組めばいい？"
 ],
-"ed00f76408": [
-"Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
-"まずは{t0}レシピ1{t1}から。上位プレイヤーがいちばん多く使ったバージョンです。その下のタイルでは1〜3枚の小さな違いがわかり、大きく違うバージョンも結果を出せば別のレシピとして載ります。組み方は人それぞれなので、自分好みにアレンジする余地もあります。"
-],
 "558d214e10": [
 "Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
 "まずは{t0}レシピ1{t1}から。{t2}定番{t3}のマークが付いた、いちばん多くの上位プレイヤーがベースにしているバージョンです。「定番」をタップすると、それぞれのレシピを使っている上位プレイヤーの数を比べられます。その下のタイルでは1〜3枚の小さな違いがわかり、大きく違うバージョンも結果を出せば別のレシピとして載ります。組み方は人それぞれなので、自分好みにアレンジする余地もあります。"
@@ -2660,10 +2112,6 @@
 "6e0d5f2a96": [
 "Is there an off-meta deck worth trying?",
 "試す価値のある環境外のデッキはある？"
-],
-"564383dc35": [
-"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
-"{t0}躍進{t1}のマークを探してみてください。ほとんど使われていないのに、大きな大会でベスト4に入ったデッキに付きます。新しいアイデアは少数のプレイヤーから始まることが多いので、躍進デッキが次の流行になるかもしれません。"
 ],
 "d9e455454f": [
 "Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just won or came 2nd at a tournament of 64+ players, or made the top 4 of one with 128+. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
@@ -2845,18 +2293,6 @@
 "Yes, with {t0}Add to Home Screen{t1} in the menu at the top of the page. The site then opens from your home screen and fills the whole screen, so checking the meta before a match takes one tap.",
 "はい、ページ上部のメニューにある{t0}ホーム画面に追加{t1}で開けます。ホーム画面から全画面で開くので、対戦前の環境チェックもワンタップです。"
 ],
-"89429b95c1": [
-"Nov 28, 2026",
-"11月28日"
-],
-"2c19ba77eb": [
-"A new About &amp; FAQ",
-"新しくなった「サイトについて・FAQ」"
-],
-"81f672d727": [
-"The FAQ is written again from the start. The questions are now what players ask, like “What’s the best deck right now?” or “Which pack should I open?”, and each answer says where to find it on the site. Topic chips at the top take you straight to decks, events, packs, Limited Battle and more.",
-"FAQを一から書き直しました。質問は「今いちばん強いデッキは？」や「どのパックを引けばいい？」のように、プレイヤーが知りたいことになり、どの答えにもサイトのどこを見ればいいかが書いてあります。上部のトピックから、デッキ、大会、パック、限定バトルなどの質問にすぐ移動できます。"
-],
 "7bb3117007": [
 "hand-picked decks",
 "{^}個の厳選デッキ"
@@ -2896,49 +2332,5 @@
 "23c6db2573": [
 "Core &amp; flex cards",
 "確定枠と自由枠"
-],
-"8fe056997f": [
-"Nov 29, 2026",
-"11月29日"
-],
-"1a4cd40195": [
-"Stats at a glance",
-"統計がひと目でわかるように"
-],
-"853aa3016b": [
-"Open a deck, and the line under its name now says what its stats hold: win rate, share, matchups and the meta map. Tap {t0}Stats{t1} to see them.",
-"デッキを開くと、名前の下の行に、統計で見られる内容（勝率、使用率、相性、環境マップ）が出るようになりました。{t0}統計{t1}をタップすると確認できます。"
-],
-"46cc44630d": [
-"Favorite and swaps under the QR code",
-"QRコードの下に「定番」と入れ替え枚数"
-],
-"cf88e7d5dd": [
-"List 1 of a deck with more than one list is now marked {t0}Favorite{t1}. Tap it to see how many top players use each list. The other lists show {t2}List 1 ›{t3} with the number of cards they change: tap it to see those cards next to the QR code.",
-"レシピが2つ以上あるデッキでは、レシピ1に{t0}定番{t1}のマークが付くようになりました。タップすると、それぞれのレシピを使っている上位プレイヤーの数がわかります。ほかのレシピには、入れ替えた枚数と一緒に{t2}レシピ1 ›{t3}が出ます。タップすると、QRコードの横に入れ替えたカードが表示されます。"
-],
-"0982a42e22": [
-"Quick notes in place",
-"説明がその場で開くように"
-],
-"d79ba435c7": [
-"The Score note, Unproven, No top result and the Core &amp; flex cards note in the stats now open in a small box right where you tap, not in a full sheet. Scrolling closes them. Energy and Score tiles keep the same size, too.",
-"戦績の説明、実績なし、上位入賞なし、統計の確定枠と自由枠の説明が、全画面のシートではなく、タップした場所の小さな枠で開くようになりました。スクロールすると閉じます。エネルギーと戦績のタイルも、同じ大きさのまま表示されます。"
-],
-"c0d31f760b": [
-"Easier-to-read filter line",
-"絞り込みの行が読みやすく"
-],
-"8a96c01fd2": [
-"The line that says how many decks or events match a filter now sits on a light band, so it is easy to read on the colored background. The Clear button is bigger, and the picked-card box no longer stays when you change tabs.",
-"絞り込みに合うデッキや大会の数を示す行が明るい帯の上に出るようになり、色のついた背景でも読みやすくなりました。クリアボタンが大きくなり、選んだカードの枠はタブを切り替えると消えるようになりました。"
-],
-"c54ae37302": [
-"More Breakout decks",
-"躍進デッキが増えました"
-],
-"ccef1b0d3e": [
-"A rare deck is now a Breakout deck when it wins or comes 2nd at a tournament of 64+ players, or makes the top 4 of one with 128+. Before, only the top 4 at 128+ counted, so a new deck that won a smaller event did not show.",
-"使用率の低いデッキは、64人以上の大会で優勝か準優勝、または128人以上の大会でベスト4に入ると、躍進デッキになるようになりました。これまでは128人以上の大会のベスト4だけだったので、もっと小さな大会で優勝した新しいデッキは出ませんでした。"
 ]
 }

@@ -594,198 +594,6 @@
    "group": "tooltips"
   },
   {
-   "note": "What's new image: A card page: the card, its pack and the ",
-   "find": "alt=\"A card page: the card, its pack and the meta decks that play it\"",
-   "replace": "alt=\"カードのページ：カード、収録パック、そのカードを使う環境デッキ\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: Two Breakout deck rows with a gold crown",
-   "find": "alt=\"Two Breakout deck rows with a gold crown in place of the rank\"",
-   "replace": "alt=\"順位の代わりに金の王冠が付いた2つの躍進デッキの行\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Top 10 shelf with the middle deck br",
-   "find": "alt=\"The Top 10 shelf with the middle deck bright and the others faded\"",
-   "replace": "alt=\"中央のデッキが明るく、他が薄く表示されたトップ10の棚\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: An event list foot with the tiles ending",
-   "find": "alt=\"An event list foot with the tiles ending at the bottom of the QR code\"",
-   "replace": "alt=\"タイルがQRコードの下端で終わる大会のレシピの下部\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Booster Packs tab with the Dual Fusi",
-   "find": "alt=\"The Booster Packs tab with the Dual Fusion Pikachu pack open\"",
-   "replace": "alt=\"デュアルフュージョンのピカチュウのパックを開いた「引くべきパック」タブ\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Winners shelf and the Most wins pane",
-   "find": "alt=\"The Winners shelf and the Most wins panel\"",
-   "replace": "alt=\"優勝デッキの棚と「優勝が多いデッキ」\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Limited Battle banner with the days ",
-   "find": "alt=\"The Limited Battle banner with the days left\"",
-   "replace": "alt=\"残り日数が表示された限定バトルのバナー\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: An open deck row with its share button i",
-   "find": "alt=\"An open deck row with its share button in the top right corner\"",
-   "replace": "alt=\"右上に共有ボタンがある、開いたデッキの行\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Top 10 shelf with its pack backdrop ",
-   "find": "alt=\"The Top 10 shelf with its pack backdrop and the Rising and Falling panel\"",
-   "replace": "alt=\"パックを背景にしたトップ10の棚と、上昇・下降の一覧\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: An open event with its stats on a wide s",
-   "find": "alt=\"An open event with its stats on a wide screen\"",
-   "replace": "alt=\"大きな画面で統計を表示した、開いた大会\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: An open deck on a wide screen, the list ",
-   "find": "alt=\"An open deck on a wide screen, the list next to its stats\"",
-   "replace": "alt=\"大きな画面で開いたデッキ。レシピの横に統計\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The swap selector with the 2-swap versio",
-   "find": "alt=\"The swap selector with the 2-swap versions open\"",
-   "replace": "alt=\"2枚入れ替えのバージョンを開いた入れ替えの選択\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Limited Battle page with its hand-pi",
-   "find": "alt=\"The Limited Battle page with its hand-picked decks\"",
-   "replace": "alt=\"厳選デッキを載せた限定バトルのページ\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The deck stats panel: share, win rate, m",
-   "find": "alt=\"The deck stats panel: share, win rate, matchups and the meta map\"",
-   "replace": "alt=\"デッキの統計：使用率、勝率、相性、環境マップ\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Events filter with the 50+, 100+ and",
-   "find": "alt=\"The Events filter with the 50+, 100+ and 200+ chips\"",
-   "replace": "alt=\"50名・100名・200名以上のチップがある大会の絞り込み\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: A list card with the Popular now chip",
-   "find": "alt=\"A list card with the Popular now chip\"",
-   "replace": "alt=\"「いま人気」のラベルが付いたレシピ\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Top players sheet with its dot chart",
-   "find": "alt=\"The Top players sheet with its dot chart and results\"",
-   "replace": "alt=\"ドットグラフと成績がある上位プレイヤーのシート\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: A deck row with the Unproven label",
-   "find": "alt=\"A deck row with the Unproven label\"",
-   "replace": "alt=\"「実績なし」のラベルが付いたデッキの行\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: Deck rows with their rank change badges",
-   "find": "alt=\"Deck rows with their rank change badges\"",
-   "replace": "alt=\"順位の変動バッジが付いたデッキの行\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The energy types and the deck chips of t",
-   "find": "alt=\"The energy types and the deck chips of the filter\"",
-   "replace": "alt=\"絞り込みのエネルギーとデッキのチップ\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: A shared list: its cards, its score, how",
-   "find": "alt=\"A shared list: its cards, its score, how it does today and its QR code\"",
-   "replace": "alt=\"共有されたレシピ：カード、戦績、現在の状況、QRコード\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Live status panel with the last and ",
-   "find": "alt=\"The Live status panel with the last and next check\"",
-   "replace": "alt=\"前回と次回のチェックを表示した更新状況\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The banner, the title and the tab band",
-   "find": "alt=\"The banner, the title and the tab band\"",
-   "replace": "alt=\"バナー、タイトル、タブの帯\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Latest Events list with one event op",
-   "find": "alt=\"The Latest Events list with one event open\"",
-   "replace": "alt=\"大会を1つ開いた「最新の大会」\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The Show all smaller decks button",
-   "find": "alt=\"The Show all smaller decks button\"",
-   "replace": "alt=\"「小規模デッキをすべて表示」ボタン\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The About &amp; FAQ page",
-   "find": "alt=\"The About &amp; FAQ page\"",
-   "replace": "alt=\"「サイトについて・FAQ」のページ\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The link preview image of the site",
-   "find": "alt=\"The link preview image of the site\"",
-   "replace": "alt=\"サイトのリンクのプレビュー画像\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: A list compared with List 1: the 4 swapp",
-   "find": "alt=\"A list compared with List 1: the 4 swapped cards\"",
-   "replace": "alt=\"レシピ1と比較したレシピ：入れ替えた4枚\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The top of the Meta deck list",
-   "find": "alt=\"The top of the Meta deck list\"",
-   "replace": "alt=\"最強デッキの一覧の上部\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: An open deck: its 20 cards, the QR code ",
-   "find": "alt=\"An open deck: its 20 cards, the QR code and the tiles\"",
-   "replace": "alt=\"開いたデッキ：20枚のカード、QRコード、タイル\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The card sheet: a larger card with its s",
-   "find": "alt=\"The card sheet: a larger card with its set and pack\"",
-   "replace": "alt=\"カードのシート：大きなカードと拡張パック・収録パック\"",
-   "group": "whatsnew"
-  },
-  {
-   "note": "What's new image: The search box with the new-card suggest",
-   "find": "alt=\"The search box with the new-card suggestions\"",
-   "replace": "alt=\"新しいカードの候補を表示した検索欄\"",
-   "group": "whatsnew"
-  },
-  {
    "note": "label: cards swapped vs list 1",
    "find": "aria-label=\"${nd} card${nd > 1 ? \"s\" : \"\"} swapped versus list 1\"",
    "replace": "aria-label=\"レシピ1と比べて${nd}枚入れ替え\"",
@@ -801,12 +609,6 @@
    "note": "label: list dots",
    "find": "aria-label=\"Show list ${i + 1} of ${n}${i === 0 ? \" (\" + L1n(d) + \")\" : \"\"}\"",
    "replace": "aria-label=\"レシピ${i + 1}／${n}を表示\"",
-   "group": "tooltips"
-  },
-  {
-   "note": "label: deck stats",
-   "find": "aria-label=\"Deck stats: ${pct(d.share)} share, ${pct(d.win)} win\"",
-   "replace": "aria-label=\"デッキの統計：使用率${pct(d.share)}、勝率${pct(d.win)}\"",
    "group": "tooltips"
   },
   {
@@ -935,12 +737,6 @@
    "group": "decks"
   },
   {
-   "note": "label: cards swapped vs list 1 (sheet)",
-   "find": "aria-label=\"Cards swapped vs ${esc(L1n(d))}\"",
-   "replace": "aria-label=\"${esc(L1n(d))}と比べて入れ替えたカード\"",
-   "group": "decks"
-  },
-  {
    "note": "R44: label: cards swapped vs list 1 (panel)",
    "find": "aria-label=\"Cards swapped vs ${esc(L1n(d))}: list 1 on top, this list below\"",
    "replace": "aria-label=\"${esc(L1n(d))}と比べて入れ替えたカード：上がレシピ1、下がこのレシピ\"",
@@ -1054,12 +850,6 @@
    "find": "`Set ${data.set}${data.setName ? \" \" + data.setName : \"\"}`",
    "replace": "`拡張パック ${data.set}${data.setName ? \" \" + data.setName : \"\"}`",
    "group": "decks"
-  },
-  {
-   "note": "deck pill: 使用率 · 勝率",
-   "find": "<b>${pct(d.share)}</b><span class=\"psk\" data-sk=\"${esc(d.id)}\">${pSpark(d.id)}</span> share &middot; <span${d.count < 30 ? ' class=\"lw\"' : \"\"}><b>${pct(d.win)}</b> win</span>",
-   "replace": "使用率<b>${pct(d.share)}</b><span class=\"psk\" data-sk=\"${esc(d.id)}\">${pSpark(d.id)}</span> &middot; <span${d.count < 30 ? ' class=\"lw\"' : \"\"}>勝率<b>${pct(d.win)}</b></span>",
-   "group": "tooltips"
   },
   {
    "note": "ghost row: 使用率 · 公開レシピなし",
@@ -1236,12 +1026,6 @@
    "note": "date: pack release, year only when not this year",
    "find": "toLocaleDateString(\"ja-JP\", { month: \"short\", day: \"numeric\", year: \"numeric\" })",
    "replace": "toLocaleDateString(\"ja-JP\", { month: \"short\", day: \"numeric\", year: new Date(s + \"T00:00:00\").getFullYear() !== new Date().getFullYear() ? \"numeric\" : undefined })",
-   "group": "grammar"
-  },
-  {
-   "note": "date: What's new headings 11月23日 (year only when not this year)",
-   "find": "let nwSeen = () => {};",
-   "replace": "let nwSeen = () => {}; document.querySelectorAll(\".nwdt time[datetime]\").forEach((t) => { const d = new Date(t.dateTime + \"T00:00:00Z\"); t.textContent = d.toLocaleDateString(\"ja-JP\", { month: \"long\", day: \"numeric\", year: d.getUTCFullYear() !== new Date().getFullYear() ? \"numeric\" : undefined, timeZone: \"UTC\" }); });",
    "group": "grammar"
   },
   {

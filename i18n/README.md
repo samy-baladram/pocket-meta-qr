@@ -30,6 +30,8 @@ A language can skip a section for now. `EN_ONLY` in `preview/i18n_patch.py` list
 - `pt`: What's new is in English. Limited Battle: the fixed parts are translated, the deck notes stay English (like ja).
 - `fr`: What's new is in English. Limited Battle: the fixed parts are translated, the deck notes stay English (like es).
 - `it`: What's new is in English. Limited Battle: the fixed parts are translated, the deck notes stay English (like fr).
+- `ja`: What's new is in English (owner, Nov 29): `EN_ONLY` `new`, `enOnly` `nwl`. The ja What's new texts, image `alt` rules
+  and heading-date rule were removed. `ko`, `zh`: What's new is in English too.
 
 `enOnly` in `config.json` (Nov 24): the ids of static HTML sections that `build.mjs` leaves in English per language
 (`nwl` = the What's new list). Without it, What's new headlines that are also texts elsewhere ("Breakout decks", the
@@ -99,14 +101,14 @@ to `page.mjs`. A new language needs one sentence there.
 
 ## Attributes the extractor does not find (Nov 23, 2026)
 - `aria-label`, `title` and `alt` inside JS templates, and the `alt` of the What's new images, are not in the catalog.
-  In Japanese they are code patches in `ja.code.json` (notes "label: …", "alt: …", "What's new image: …").
-  A new What's new entry with an image needs one more patch for its `alt`. To find English that is left:
+  In Japanese they are code patches in `ja.code.json` (notes "label: …", "alt: …"). What's new is English only
+  (Nov 29), so its image `alt` texts need no patch. To find English that is left:
   build the page, then look for attributes with Latin words and no Japanese.
 
 ## Japanese dates, times and numbers (agreed with the owner, Nov 23, 2026)
 - Dates in text and labels: 11月14日. Small cells and chart axes (result rows, Top players rows, trend axes): 11/14.
-- The year only when it is not the current year: 2025年11月14日. This also goes for the What's new headings
-  (`ja.code.json` sets them from `<time datetime>`) and the pack release dates.
+- The year only when it is not the current year: 2025年11月14日. This also goes for the pack release dates.
+  (What's new is English only since Nov 29, so its headings keep the English date.)
 - Times: 24-hour with no zero in front: 9:05, 11月14日 9:05; a weekday as (土): (土) 9:05.
 - Ranges: 11月9日〜14日, 11月28日〜12月2日. Relative: 3時間前, 3時間前に追加.
 - Ranks: N位 (never #N); "N of M": M中N (35デッキ中1位, 上位プレイヤー12人中8人).
@@ -259,7 +261,7 @@ UI change hit.
 | `messages` | loading, empty and error messages | catalog |
 | `shared` | words that several areas use: periods (this week, last N days), months, "N ago" | catalog |
 | `seo` | page titles and descriptions | catalog; the localized intros and descriptions are in `pipeline/intro_i18n.mjs` |
-| `whatsnew` | What's new entries | catalog (ja); English only elsewhere (`enOnly`) |
+| `whatsnew` | What's new entries | English only in all 8 languages (`enOnly`, Nov 29); no catalog entries |
 | `grammar` | code changes only: numbers, dates, plurals, ordinals, counters, word order | `<lang>.code.json` |
 | `other` | not sorted yet: set the group by hand | — |
 

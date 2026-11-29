@@ -19,17 +19,9 @@
 "Last 3 days",
 "3 derniers jours"
 ],
-"01429c8de9": [
-"swap{0} from List 1",
-"changement{0} par rapport à la Liste 1"
-],
 "01466ff456": [
 "of {0} top players",
 "sur {0} top joueurs"
-],
-"244cdd379c": [
-"Popular now{t0}: the list that the most top players used exactly (at least 3, and at least 2 more than any other list). But the most used isn’t always the best: check the Score and the other lists too.",
-"Populaire{t0} : la liste que le plus de top joueurs ont jouée à l’identique (au moins 3, et au moins 2 de plus que toute autre liste). Mais la plus jouée n’est pas toujours la meilleure : jetez aussi un œil au bilan et aux autres listes."
 ],
 "7a095ca348": [
 "Favorite{t0}: List 1, the version most top players build from (exactly, or with 1 to 3 cards swapped). The most used isn’t always the best: check the Score and the other lists too.",
@@ -191,6 +183,10 @@
 "Best finish",
 "Meilleur résultat"
 ],
+"44107f24a0": [
+"Best finish{0}",
+"Meilleur résultat{0}"
+],
 "18e4a0dbe7": [
 "Tap {t0}Add to Home screen{t1} or {t2}Install app{t3}.",
 "Touchez {t0}Ajouter à l’écran d’accueil{t1} ou {t2}Installer l’application{t3}."
@@ -250,10 +246,6 @@
 "1fd12296da": [
 "deck{0}",
 "deck{0}"
-],
-"1fd840594a": [
-"This{t0}List",
-"Cette{t0}Liste"
 ],
 "21c1b89658": [
 "in {0}% of its top players’ lists",
@@ -1103,10 +1095,6 @@
 "Faded: fewer than 30 players, so this rate is less certain.",
 "Estompé : moins de 30 joueurs, ce taux est donc à prendre avec des pincettes."
 ],
-"15033d2f82": [
-"Share, win rate, rank and matchups count all players; the Cards section counts only top players. A tie counts as half a win, and mirror matches aren’t counted.",
-"La présence, le % de victoires, le rang et les matchups prennent en compte tous les joueurs ; la partie Cartes, seulement les top joueurs. Une égalité vaut une demi-victoire, et les miroirs ne sont pas comptés."
-],
 "30986c08b1": [
 "Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top players. A tie counts as half a win, and mirror matches aren’t counted.",
 "La présence, le % de victoires, le rang et les matchups prennent en compte tous les joueurs ; les cartes fixes et flex, seulement les top joueurs. Une égalité vaut une demi-victoire, et les matchs miroirs ne sont pas comptés."
@@ -1526,10 +1514,6 @@
 "ba6d08e61d": [
 "Full standings on Limitless {t0}↗",
 "Classement complet sur Limitless {t0}↗"
-],
-"ba79e67b9b": [
-"{0}Popular now{1}",
-"{0}Populaire{1}"
 ],
 "25245ae21b": [
 "{0}Favorite{1}",
@@ -2059,17 +2043,9 @@
 "Tap or point at a dot to see the deck.",
 "Touchez un point ou survolez-le pour voir le deck."
 ],
-"23d2735d65": [
-"A rare deck (under 0.2% share {0}) with a top-4 finish at a big event (128+ players): {t0}{1}{t1}.",
-"Un deck rare (moins de 0,2 % de présence {0}) avec un top 4 dans un grand tournoi (128+ joueurs) : {t0}{1}{t1}."
-],
 "dcc9659dc3": [
 "A rare deck (under 0.2% share {0}) that won or came 2nd at an event of 64+ players, or made the top 4 at 128+: {t0}{1}{t1}.",
 "Un deck rare (moins de 0,2 % de présence {0}) qui a gagné ou fini 2e d’un tournoi de 64+ joueurs, ou fait top 4 dans un tournoi de 128+ : {t0}{1}{t1}."
-],
-"964059bf49": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top-4 finish at a big event)",
-"Nouveaux dans le classement (la première fois depuis la sortie de l’extension, pendant 3 jours) et decks révélation (un deck rare avec un top 4 dans un grand tournoi)"
 ],
 "ad4f4cdbe8": [
 "New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players)",
@@ -2111,10 +2087,6 @@
 "Which version of a deck should I build?",
 "Quelle version d’un deck monter ?"
 ],
-"ed00f76408": [
-"Start with {t0}List 1{t1}, the version most top players used. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
-"Commencez par la {t0}Liste 1{t1}, la version jouée par le plus de top joueurs. Les cases en dessous montrent les petites variantes de 1 à 3 cartes, et une version vraiment différente a sa propre liste dès qu’elle a fait ses preuves. Tout le monde ne monte pas un deck de la même façon : à vous d’y mettre votre touche."
-],
 "558d214e10": [
 "Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
 "Commencez par la {t0}Liste 1{t1}, marquée {t2}Favorite{t3} : la version dont partent le plus de top joueurs. Touchez « Favorite » pour comparer combien de top joueurs utilisent chaque liste. Les cases en dessous montrent les petites variantes de 1 à 3 cartes, et une version vraiment différente a sa propre liste dès qu’elle a fait ses preuves. Tout le monde ne monte pas un deck de la même façon : à vous d’y mettre votre touche."
@@ -2130,10 +2102,6 @@
 "6e0d5f2a96": [
 "Is there an off-meta deck worth trying?",
 "Y a-t-il un deck hors méta qui vaut le coup ?"
-],
-"564383dc35": [
-"Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just made the top 4 of a big tournament. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
-"Cherchez l’étiquette {t0}Révélation{t1}. Elle signale un deck que presque personne ne joue, mais qui vient de finir dans le top 4 d’un grand tournoi. Les nouvelles idées partent souvent d’une poignée de joueurs : un deck révélation pourrait bien être le prochain gros deck."
 ],
 "d9e455454f": [
 "Look for the {t0}Breakout{t1} badge. It marks a deck that almost nobody plays but that just won or came 2nd at a tournament of 64+ players, or made the top 4 of one with 128+. New ideas often start with a handful of players, so a Breakout deck could be the next big thing.",
