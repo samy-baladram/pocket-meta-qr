@@ -232,6 +232,8 @@ The pairings do not say which deck a player used in a match. Thus:
   single-deck event of the window with 128+ players (`BRK_PLAYERS`) goes to more.json with `brk`, and to the
   data.json `brk` list; its deck page starts with the result ("Entei ex won PMPT #52 (325 players, Nov 21) – a rare
   deck this week (0.04% of players).").
+  Nov 27: top 4 (was top 8). Nov 29: also in the top 3 % of the field (place <= players / 32, `BRK_FIELD`) at 64+ players
+  (`BRK_PLAYERS`, was 128): 1st or 2nd at 64+, 3rd-4th at 128+.
 - Times (decision Nov 12, request R13): an event's `ts` = its Limitless start time; `at` = the raw file's
   `fetched_at` (when the scraper stored the finished tournament; raw files are written once, so it does not change).
   `changedAt` = the largest `at` of the window's tournaments; `latest` = the single-deck event with the largest `at`.

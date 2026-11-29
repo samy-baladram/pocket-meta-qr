@@ -32,8 +32,11 @@ MORE_SHARE = 0.2  # % for the "Show more decks" file (more.json, R9)
 WINDOW_DAYS = 7   # the page's window (7d), also for rk0 / nw (R14)
 TOP_MIN_NET, TOP_PCT = 2, 0      # R23 (Nov 14, 2026, user): top player = W - L >= 2 only (TOP_PCT 0 turns the top 25 % part off; R22 had 0.25)
 MAX_DECKS = 40
-BRK_PLAYERS, BRK_PLACE = 128, 4   # R33: a deck under MORE_SHARE with a top-BRK_PLACE finish at a BRK_PLAYERS+ event
+BRK_PLAYERS, BRK_PLACE, BRK_FIELD = 64, 4, 32   # R33: a deck under MORE_SHARE with a top-BRK_PLACE finish at a BRK_PLAYERS+
+                                  # event, in the top 1/BRK_FIELD of the field (place <= players / BRK_FIELD)
                                   # Nov 27, 2026 (owner): top 4 (was top 8): a 7th place alone was too weak a signal
+                                  # Nov 29, 2026 (owner): "top 3 % of the field": 1st or 2nd at 64+ players, 3rd-4th at 128+
+                                  # (was top 4 at 128+ only: a never-seen deck that won a 66-player event did not show)
 TREND_DAYS = 7    # R24: days in the stats.json trend (same as build_db.py)
 TOP_MU, MU_MIN = 10, 10   # R24: matchups against the TOP_MU decks with the highest share, with MU_MIN+ games
 MAX_ROWS = 0      # finishes read per deck; 0 = all (build.mjs keeps up to 10 distinct lists from them)
@@ -102,13 +105,14 @@ def main():
             (arch, *scope))]
 
     # R33 (Nov 23, 2026): Breakout decks = decks under MORE_SHARE with a top-BRK_PLACE finish at a single-deck event of
-    # the window with BRK_PLAYERS+ players. They go to more.json (after the others: fewer players) with "brk".
+    # the window with BRK_PLAYERS+ players, in the top 1/BRK_FIELD of the field (Nov 29). They go to more.json (after the
+    # others: fewer players) with "brk".
     brk = {}
     for arch, tid, place, size, name in db.execute(f"""
             SELECT d.archetype, e.tid, e.place, t.players, t.name
             FROM entry_decks d JOIN entries e USING (tid, pid) JOIN tournaments t ON t.id = e.tid
-            WHERE t.multi_deck = 0 AND e.place IS NOT NULL AND e.place <= ? AND t.players >= ? AND d.tid IN ({q})""",
-            (BRK_PLACE, BRK_PLAYERS, *tids)):
+            WHERE t.multi_deck = 0 AND e.place IS NOT NULL AND e.place <= ? AND t.players >= ? AND e.place * ? <= t.players AND d.tid IN ({q})""",
+            (BRK_PLACE, BRK_PLAYERS, BRK_FIELD, *tids)):
         brk.setdefault(arch, []).append([tid, place, size, name])
     for v in brk.values():
         v.sort(key=lambda x: (x[1], -x[2]))
