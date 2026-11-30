@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1795956659-f271 -->
+<!-- ui: artifact version 1796003456-5e79 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3125,7 +3125,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const c = b.closest(".btile, .ibody, .dkv2"); if (!c) return; if (b.classList.contains("hpop")) { hBubOn(b, c); return; }
     const on = c.classList.toggle("hon"); b.setAttribute("aria-expanded", String(on)); }, true);
   addEventListener("keydown", (e) => { if (e.key === "Escape" && hBub) { const b = hBub.b; hBubOff(); b.focus(); } }); addEventListener("scroll", (e) => { if (hBub && !(e.target instanceof Element && hBub.el.contains(e.target))) hBubOff(); }, { capture: true, passive: true }); addEventListener("resize", hBubOff); // Nov 29 (owner): any scroll closes it (capture: the stats sheet and the list strip scroll in their own boxes)
-  const scoreTip = (v) => `<h3>Score</h3><p>The match record (<b>wins-losses-ties</b>) of the player who used this list${v.sc ? `: <b>${esc(v.sc)}</b>` : ""}${v.pl ? `, and their place: <b>${esc(v.pl)}</b>` : ""}.</p>`;
+  // Nov 30 (owner): bf = the Best finish tile: its own heading, and the date and the full event name (the tile can cut the name)
+  const scoreTip = (v, bf) => `<h3>${bf ? "Best finish" : "Score"}</h3><p>The match record (<b>wins-losses-ties</b>) of the player who used this list${v.sc ? `: <b>${esc(v.sc)}</b>` : ""}${v.pl ? `, and their place: <b>${esc(v.pl)}</b>` : ""}.</p>${bf && (v.ev || v.dt) ? `<p><span class="tl">Event</span> ${v.dt ? `<b>${fmtDate(v.dt)}</b>` : ""}${v.dt && v.ev ? " \u00b7 " : ""}${v.ev ? esc(v.ev) : ""}</p>` : ""}`;
   const altSum = (v) => (v.alt || []).reduce((a, x) => a + (x.u || 0), 0);
   const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const ordF = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th","st","nd","rd"][n % 10] || "th");
@@ -3355,7 +3356,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   let curDeck = null; // the deck whose lists are being drawn (for the "Most played" mark)
   // Nov 29 (owner): with top players for this list: the list level on top (Energy, Win rate), one result below (Best finish: score,
   // place, event, in one tile). Without (Unproven / No top result): Score and Event as before.
-  const info = (v, energyHtml, i = -1) => { const wr = i >= 0 ? wrTile(v) : "", tip = i === 0 ? ii("Score", scoreTip(v)).replace('class="ii"', 'class="ii tpop"') : "";
+  const info = (v, energyHtml, i = -1) => { const wr = i >= 0 ? wrTile(v) : "", tip = i === 0 ? ii(wr ? "Best finish" : "Score", scoreTip(v, !!wr)).replace('class="ii"', 'class="ii tpop"') : "";
     const scH = `<div class="sc"><span>${esc(v.sc || "\u2013")}</span>${v.plm ? `<span class="pill ppl">${v.plm <= 3 ? `<span class="md p${v.plm}"></span>` : ""}${esc(v.pl || "")}</span>` : v.pl ? `<span class="pill pl">${esc(v.pl)}</span>` : ""}</div>`;
     const evH = `<div class="ev" title="${esc(v.ev || "")}">${v.dt ? `<span class="dt">${fmtDate(v.dt)}</span> \u00b7 ` : ""}${v.ev ? esc(shortEv(v.ev)) : "\u2013"}</div>`;
     return `
@@ -3365,9 +3366,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             : `<div class="tile t-sc"><span class="tl">Score${tip}</span>${scH}</div><div class="tile t-ev"><span class="tl">Event</span>${evH}</div>`}
         </div>
         ${swapBlock(v)}`; };
-  // Nov 29 (owner): the list's own win rate (top players with exactly this list) as a tile; 1 player: no rate ("–")
-  const wrTile = (v) => { const ex = nxOf(v); if (!ex || v.bc) return ""; const p = ex >= 2 ? wrPct(v.rec) : null;
-    return `<div class="tile t-wr"><span class="tl">Win rate</span><div class="sc"><span>${p != null ? p + "%" : "\u2013"}</span><span class="pill pl">${ex} player${ex === 1 ? "" : "s"}</span></div></div>`; };
+  // Nov 30 (R46): from ALL players with exactly this list (na, ra: pairings, no mirrors), like the deck win rate in Stats.
+  // Older data (no na): the top players with this list (nx, rec).
+  const wrTile = (v) => { if (v.bc) return ""; const all = v.na != null && Array.isArray(v.ra), n = all ? v.na : nxOf(v); if (!n) return "";
+    const p = n >= 2 ? wrPct(all ? v.ra : v.rec) : null;
+    return `<div class="tile t-wr"><span class="tl">Win rate</span><div class="sc"><span>${p != null ? p + "%" : "\u2013"}</span><span class="pill pl">${n} player${n === 1 ? "" : "s"}</span></div></div>`; };
   // Legend icon: a tiny card with the same corner tag as the marked cards
   const MARK_ICON = '<svg viewBox="0 0 8 11" aria-hidden="true"><rect x="0" y="0" width="8" height="11" rx="1.2" fill="currentColor" opacity="0.45"/><path d="M3.2 0H6.8A1.2 1.2 0 0 1 8 1.2V4.8Z" fill="var(--mark)" stroke="var(--mark-edge)" stroke-width="0.9" stroke-linejoin="round"/></svg>';
   const CARET = '<svg class="dcar" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4 2.5 2.5L7.5 4"/></svg>';
