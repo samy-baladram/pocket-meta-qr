@@ -572,12 +572,6 @@
    "group": "grammar"
   },
   {
-   "note": "dates: Top players chart 14/11",
-   "find": "`${MON[+dy.slice(5, 7) - 1]} ${+dy.slice(8)}`",
-   "replace": "`${+dy.slice(8)}/${+dy.slice(5, 7)}`",
-   "group": "grammar"
-  },
-  {
    "note": "dates: Top players rows 14/11",
    "find": "MON[+dt.slice(5, 7) - 1] + \" \" + +dt.slice(8)",
    "replace": "+dt.slice(8) + \"/\" + +dt.slice(5, 7)",

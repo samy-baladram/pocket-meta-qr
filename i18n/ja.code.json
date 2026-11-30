@@ -450,12 +450,6 @@
    "group": "decks"
   },
   {
-   "note": "top players sheet: dates in the chart 11/14",
-   "find": "`${MON[+dy.slice(5, 7) - 1]} ${+dy.slice(8)}`",
-   "replace": "`${+dy.slice(5, 7)}/${+dy.slice(8)}`",
-   "group": "decks"
-  },
-  {
    "note": "top players sheet: dates in the rows 11/14",
    "find": "MON[+dt.slice(5, 7) - 1] + \" \" + +dt.slice(8)",
    "replace": "+dt.slice(5, 7) + \"/\" + +dt.slice(8)",
