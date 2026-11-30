@@ -4,9 +4,10 @@
 
 Each run first reads the set list (pocket.limitlesstcg.com/cards). The current set = the newest set with a
 release date of today or earlier. --since defaults to its release date. data/sets.json keeps the list.
-Per new tournament: details, standings, every pairings round (Swiss + top cut) -> data/raw/YYYY/MM/<tid>.json.
-Then decklists of the top players (R11, R22: W > L or top 25 % in single-deck events) and "below the cut" lists -> data/decklists/<tid>.json ({pid: [{"i": builder code, "e": energy or null}]},
-kept forever; lists stored in the old format without energy are fetched again).
+The completed Standard events come from the HTML list page (1 page per run). Since Nov 30, 2026, everything else
+comes from the Limitless public API (3 calls per new tournament: details, standings with every decklist, pairings)
+-> data/raw/YYYY/MM/<tid>.json, and the decklists of the decklist rule (DECKLIST_RULE) -> data/decklists/<tid>.json
+({pid: [{"i": builder code, "e": energy or null}]}, kept forever). Queued lists: 1 standings call per event.
 The run stops at --max-requests; the next run continues. It exits with code 1 when a page does not parse.
 """
 import argparse, glob, json, os, re, sys, time
@@ -18,8 +19,11 @@ from bs4 import BeautifulSoup
 BASE = "https://play.limitlesstcg.com"
 SETS_URL = "https://pocket.limitlesstcg.com/cards"
 UA = "pocket-meta-qr/0.1 (+https://github.com/samy-baladram/pocket-meta-qr)"
-DELAY = 2.0                # seconds between requests
-RETRY_WAIT = (10, 30)      # backoff on HTTP 429 / 5xx
+API = BASE + "/api"       # Limitless public API (Nov 30, 2026; no key)
+DELAY = 2.0                # seconds between HTML requests (the 2 HTML pages: completed list, set list)
+API_DELAY = 6.5            # seconds between API calls: the API allows 50 calls / 5 min without a key (= 1 per 6 s)
+RETRY_WAIT = (10, 60)      # backoff on HTTP 429 / 5xx
+SETS_EVERY_H = 6           # the set list page is read again only after this many hours (data/sets.json "updated")
 LIST_SIZE = 150            # rows read from the completed-tournaments list
 MIN_PLAYERS = 8
 # Decklists fetched per tournament (decision Nov 11, 2026, request R11):
@@ -71,20 +75,33 @@ class Fetcher:
         self.s = requests.Session()
         self.s.headers["User-Agent"] = UA
 
-    def get(self, path):
+    def get(self, path, delay=DELAY):
         """path: a path on BASE, or a full https URL (the set list is on another Limitless host)."""
+        return self._get(path, delay).text
+
+    def json(self, path):
+        """1 API call (API + path). Pace API_DELAY; when the rate-limit header says 1 call is left, wait for the
+        window to reset (header "ratelimit": '"50-in-5min"; r=<left>; t=<seconds to reset>')."""
+        r = self._get(API + path, API_DELAY)
+        m = re.search(r"r=(\d+);\s*t=(\d+)", r.headers.get("ratelimit", ""))
+        if m and int(m.group(1)) <= 1:
+            print(f"  API limit: {m.group(1)} call left; waiting {int(m.group(2)) + 1} s")
+            time.sleep(int(m.group(2)) + 1)
+        return r.json()
+
+    def _get(self, path, delay):
         if self.count >= self.max:
             raise Budget()
         url = path if path.startswith("https://") else BASE + path
         for attempt in range(len(RETRY_WAIT) + 1):
-            wait = self.last + DELAY - time.monotonic()
+            wait = self.last + delay - time.monotonic()
             if wait > 0:
                 time.sleep(wait)
             self.count += 1
             self.last = time.monotonic()
-            r = self.s.get(url, timeout=30)
+            r = self.s.get(url, timeout=60)
             if r.status_code == 200:
-                return r.text
+                return r
             if r.status_code in (429, 500, 502, 503, 504) and attempt < len(RETRY_WAIT):
                 print(f"  HTTP {r.status_code} on {path}; retry in {RETRY_WAIT[attempt]} s")
                 time.sleep(RETRY_WAIT[attempt])
@@ -164,180 +181,112 @@ def parse_list(html):
     return out
 
 
-def parse_details(html):
-    """Details page -> {date, multi_deck, skip}. skip = reason string or None."""
-    s = soup(html)
-    t = s.find(attrs={"data-time": True})
-    date = None
-    if t and t["data-time"].isdigit():
-        date = datetime.fromtimestamp(int(t["data-time"]) / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    body = re.sub(r"\s+", " ", s.get_text(" ")).lower()
-    skip = next((p for p in SKIP_PHRASES if p in body), None)
-    return {"date": date, "multi_deck": "(multi-deck)" in body, "skip": skip}
+# ---------------------------------------------------------------- Limitless API (Nov 30, 2026)
+# Details, standings (with every decklist and its energy) and all pairings come from the public API
+# (https://docs.limitlesstcg.com/developer; no key; limit 50 calls / 5 min). Checked on 5 stored events (708 players,
+# 2,129 matches, 237 lists): the same places, records, decks, lists, energy and matches as the HTML pages.
+# The HTML "completed Standard events" list stays the selector: the API list has no format (custom formats too).
+
+HEX_ID = re.compile(r"^[0-9a-f]{24}$")
 
 
-RECORD = re.compile(r"(\d+)\s*-\s*(\d+)(?:\s*-\s*(\d+))?")
+def _iso(d):
+    """API date "2026-11-29T03:00:00.000Z" -> "2026-11-29T03:00:00Z" (the raw format)."""
+    return re.sub(r"\.\d+Z$", "Z", d) if d else d
 
 
-class NoDeckData(Exception):
-    """The standings have no deck column: the organizer did not track decks (Nov 14, 2026: first seen)."""
+def details_skip(det):
+    """API details -> skip reason or None (same reasons as the HTML rules text: banned = "suspended cards")."""
+    if det.get("specialRules"):
+        return "special rules"
+    if det.get("bannedCards"):
+        return "suspended cards"
+    return None
 
 
-def parse_standings(html):
-    """Standings table -> list of entries (spec 3.1). Columns are found by header name.
-    Raises NoDeckData when the table is a normal standings table (name + record) without a deck column."""
-    tb = soup(html).find("table", class_="striped")
-    if not tb:
-        raise ParseError("standings: no table.striped")
-    rows = tb.find_all("tr")
-    head = [text(c).lower() for c in rows[0].find_all(["th", "td"])]
-    col = {name: head.index(name) for name in ("name", "points", "record", "deck", "list") if name in head}
-    if not {"name", "record"} <= col.keys():
-        raise ParseError(f"standings: unexpected header {head}")
-    if "deck" not in col:
-        raise NoDeckData(f"standings header {head}")
-    entries = []
-    for tr in rows[1:]:
-        tds = tr.find_all("td")
-        if len(tds) < len(head):
+def _builder(dlist):
+    """API decklist {pokemon, trainer, energy} -> the Limitless builder code ("3" + count setLen numLen set num per
+    card, "P-A" written "P0A"), the same code as the decklist page's builder link."""
+    out = "3"
+    for part in ("pokemon", "trainer"):
+        for c in dlist.get(part) or []:
+            st = c["set"].replace("P-", "P0")
+            num = str(int(c["number"]))
+            out += f"{c['count']}{len(st)}{len(num)}{st}{num}"
+    return out
+
+
+def _deck_lists(s, multi):
+    """Standings row -> [{"i": code, "e": energy or None}] (1 per deck, deck order)."""
+    if multi:
+        dls = s.get("decklists") or {}
+        items = [dls[k] for k in sorted(dls, key=int)] if isinstance(dls, dict) else []
+    else:
+        items = [s["decklist"]] if s.get("decklist") else []
+    out = []
+    for d in items:
+        if not isinstance(d, dict) or not (d.get("pokemon") or d.get("trainer")):
             continue
-        name_a = tds[col["name"]].find("a", href=True)
-        pid = pid_of(name_a["href"]) if name_a else None
-        if not pid:
-            continue
-        rec = text(tds[col["record"]])
-        m = RECORD.search(rec)
-        decks = []
-        for a in tds[col["deck"]].find_all("a", href=True):
-            dm = re.search(r"/metagame/([^/?#]+)", a["href"])
-            if dm:
-                decks.append(dm.group(1))
-        has_list = bool("list" in col and tds[col["list"]].find("a", href=re.compile(r"/decklist")))
-        pts = text(tds[col["points"]]) if "points" in col else ""
+        en = [x.lower() for x in d.get("energy") or []] or None
+        out.append({"i": _builder(d), "e": en})
+    return out
+
+
+def api_entries(standings, multi):
+    """API standings -> (entries in the raw format, {pid: lists})."""
+    entries, lists = [], {}
+    for s in standings:
+        r = s.get("record") or {}
+        w, l, t = r.get("wins"), r.get("losses"), r.get("ties")
+        if multi:
+            dd = s.get("decks") or {}
+            decks = [dd[k]["id"] for k in sorted(dd, key=int) if isinstance(dd[k], dict) and dd[k].get("id")] \
+                if isinstance(dd, dict) else []
+        else:
+            d = s.get("deck")
+            decks = [d["id"]] if isinstance(d, dict) and d.get("id") else []
+        dl = _deck_lists(s, multi)
         entries.append({
-            "pid": pid,
-            "name": tr.get("data-name") or text(tds[col["name"]]),
-            "country": tr.get("data-country"),
-            "place": int(tr["data-placing"]) if (tr.get("data-placing") or "").isdigit() else None,
-            "points": int(pts) if pts.isdigit() else None,
-            "w": int(m.group(1)) if m else None,
-            "l": int(m.group(2)) if m else None,
-            "t": int(m.group(3) or 0) if m else None,
-            "drop": "drop" in rec.lower(),
-            "decks": decks,
-            "has_list": has_list,
+            "pid": s["player"], "name": s.get("name"), "country": s.get("country"),
+            "place": s.get("placing"), "points": 3 * w + t if w is not None and t is not None else None,
+            "w": w, "l": l, "t": t, "drop": bool(s.get("drop")), "decks": decks, "has_list": bool(dl),
         })
+        if dl:
+            lists[s["player"]] = dl
     if not entries:
         raise ParseError("standings: 0 rows")
-    return entries
+    # The HTML order: placed players by place, then the others (the API lists the unplaced first).
+    entries.sort(key=lambda e: (e["place"] is None, e["place"] or 0))
+    return entries, lists
 
 
-def parse_round_links(html):
-    """Any pairings page -> [(n, label)] for every round link, in order."""
-    out, seen = [], set()
-    for a in soup(html).find_all("a", href=re.compile(r"/pairings\?round=\d+")):
-        n = int(re.search(r"round=(\d+)", a["href"]).group(1))
-        if n not in seen:
-            seen.add(n)
-            out.append((n, text(a)))
-    return sorted(out)
-
-
-def _games(td):
-    t = text(td)
-    return int(t) if t.isdigit() else None
-
-
-def parse_swiss(html):
-    """Swiss round table -> matches. Returns None when the page has no Swiss table (top-cut page)."""
-    tb = soup(html).find("table", attrs={"data-round": True})
-    if not tb:
-        return None
-    out = []
-    for tr in tb.find_all("tr", attrs={"data-match": True}):
-        tds = tr.find_all("td")
-        players = [td for td in tds if "player" in (td.get("class") or [])]
-        games = [td for td in tds if "games" in (td.get("class") or [])]
-        pids = []
-        for td in players:
-            a = td.find("a", href=True)
-            pids.append(pid_of(a["href"]) if a else None)
-        # Rows with 1 player ("bye", "missed round") have only the first player cell; the rest is text.
-        tail = text(tds[-1]).lower() if tds else ""
-        a_pid = pids[0] if pids else None
-        b_pid = pids[1] if len(pids) > 1 else None
-        if not a_pid:  # some special rows put the player in the 2nd cell without the "player" class
-            for td in tds:
-                lk = td.find("a", href=re.compile(r"/player/"))
-                if lk:
-                    a_pid = pid_of(lk["href"]); break
-        w = tr.get("data-winner")
-        special = None
-        if b_pid is None:
-            special = "bye" if tail == "bye" else ("missed" if "missed" in tail else "single")
-        elif w == "-1":
-            special = "double_loss"
-        winner = {"0": "tie", "-1": None, None: None}.get(w, w)
-        out.append({
-            "id": tr["data-match"], "a": a_pid, "b": b_pid, "winner": winner,
-            "ga": _games(games[0]) if len(games) > 0 else None,
-            "gb": _games(games[1]) if len(games) > 1 else None,
-            "special": special, "done": tr.get("data-completed") == "1",
+def api_rounds(pairings, det):
+    """API pairings -> raw rounds [{n, kind, name, matches}]. kind: "swiss" for SWISS phases, else "top".
+    winner: player id, 0 = tie, -1 = double loss (2 players) or missed round (1 player)."""
+    kind_of = {p["phase"]: ("swiss" if p.get("type") == "SWISS" else "top") for p in det.get("phases") or []}
+    rounds = {}
+    for k, q in enumerate(pairings):
+        n, a, b, w = q["round"], q.get("player1"), q.get("player2"), q.get("winner")
+        kind = kind_of.get(q.get("phase"), "swiss")
+        rd = rounds.setdefault(n, {"n": n, "kind": kind, "name": str(n) if kind == "swiss" else "Top Cut", "matches": []})
+        special, winner = None, w
+        if b is None:
+            special, winner = ("bye", a) if w == a else ("missed", None)
+        elif w == 0:
+            winner = "tie"
+        elif w == -1:
+            special, winner = "double_loss", None
+        games = q.get("games") or {}
+        ga = sum(1 for g in games.values() if g.get("winner") == a) if games else None
+        gb = sum(1 for g in games.values() if g.get("winner") == b) if games and b else None
+        rd["matches"].append({
+            "id": q.get("match") or f"{n}-{q.get('table') or k}", "slot": q.get("match"),
+            "a": a, "b": b, "winner": winner, "ga": ga, "gb": gb, "special": special,
+            "done": w is not None,
         })
-    return out
-
-
-def parse_bracket(html):
-    """Top-cut bracket page -> matches (with slot). Empty slots (no players yet) are skipped."""
-    out = []
-    for m in soup(html).select("div.bracket-match[data-match]"):
-        ps = m.select(".live-bracket-player[data-id]")
-        if not ps:
-            continue
-        pids, scores, winner = [], [], None
-        for p in ps:
-            pids.append(p["data-id"])
-            num = re.search(r"(\d+)\s*$", text(p))
-            scores.append(int(num.group(1)) if num else None)
-            if "winner" in (p.get("class") or []):
-                winner = p["data-id"]
-        bye = len(pids) == 1 and "bye" in text(m).lower()
-        out.append({
-            "id": m["data-match"], "slot": m.get("data-slot"),
-            "a": pids[0], "b": pids[1] if len(pids) > 1 else None,
-            "winner": winner or (pids[0] if bye else None),
-            "ga": scores[0], "gb": scores[1] if len(scores) > 1 else None,
-            "special": "bye" if bye else None, "done": winner is not None or bye,
-        })
-    return out
-
-
-BUILDER = re.compile(r"builder/\?i=")
-
-
-def _code(a):
-    return re.search(r"[?&]i=([^&#]+)", a["href"]).group(1)
-
-
-def parse_decklist(html):
-    """Decklist page -> [{"i": builder code, "e": energy list or None}], 1 per deck.
-    Each deck is a div.pocket-dl with its builder link and, only in some events, a
-    div.decklist-pocket-energy block (img alt = "Lightning", ...). "e": None = the page shows no energy."""
-    s = soup(html)
-    out, seen = [], set()
-    for block in s.select("div.pocket-dl"):
-        a = block.find("a", href=BUILDER)
-        if not a or _code(a) in seen:
-            continue
-        en = block.select_one(".decklist-pocket-energy")
-        energy = [img.get("alt", "").strip().lower() for img in en.find_all("img")] if en else None
-        seen.add(_code(a))
-        out.append({"i": _code(a), "e": energy})
-    for a in s.find_all("a", href=BUILDER):  # fallback: builder links outside a div.pocket-dl
-        if _code(a) not in seen:
-            seen.add(_code(a))
-            out.append({"i": _code(a), "e": None})
-    return out
+    if not rounds:
+        raise ParseError("pairings: 0 matches")
+    return [rounds[n] for n in sorted(rounds)]
 
 
 def is_current(lists_value):
@@ -417,39 +366,46 @@ def queue_old_format(data, index):
 
 # ---------------------------------------------------------------- tournament assembly
 
-def fetch_tournament(f, item, set_code):
-    """Fetch and parse 1 tournament. Returns (raw dict, None) or (None, skip reason)."""
+def fetch_tournament(f, item, set_code, api):
+    """Fetch 1 tournament from the API (3 calls). Returns (raw dict, {pid: lists}, None) or (None, None, skip reason).
+    api = the API id (the 24-hex id; the list page can show a short name id instead, for example "pmpt53")."""
     tid = item["id"]
-    det = parse_details(f.get(f"/tournament/{tid}/details"))
-    if det["skip"]:
-        return None, f"rules: {det['skip']}"
-    try:
-        entries = parse_standings(f.get(f"/tournament/{tid}/standings"))
-    except NoDeckData as e:
+    det = f.json(f"/tournaments/{api}/details")
+    skip = details_skip(det)
+    if skip:
+        return None, None, f"rules: {skip}"
+    multi = bool(det.get("multideck"))
+    entries, lists = api_entries(f.json(f"/tournaments/{api}/standings"), multi)
+    if not any(e["decks"] for e in entries):
         # No archetypes and no decklists: nothing for share, win rate or lists. Skipped (like special rules), with a
-        # warning in the run summary so that a site-wide layout change would still be noticed.
-        print(f"::warning title=No deck data::{tid} ({item.get('name', '')}): {e}; skipped")
-        return None, "no deck data"
-    first = f.get(f"/tournament/{tid}/pairings?round=1")
-    links = parse_round_links(first) or [(1, "1")]
-    rounds = []
-    for n, label in links:
-        html = first if n == 1 else f.get(f"/tournament/{tid}/pairings?round={n}")
-        swiss = parse_swiss(html)
-        if swiss is not None:
-            kind, matches = "swiss", swiss
-        else:
-            kind, matches = "top", parse_bracket(html)
-        if not matches:
-            raise ParseError(f"{tid}: 0 matches in round {n} ({label})")
-        rounds.append({"n": n, "kind": kind, "name": label, "matches": matches})
-    multi = det["multi_deck"] or any(len(e["decks"]) > 1 for e in entries)
+        # warning in the run summary.
+        print(f"::warning title=No deck data::{tid} ({item.get('name', '')}): no decks in the standings; skipped")
+        return None, None, "no deck data"
+    rounds = api_rounds(f.json(f"/tournaments/{api}/pairings"), det)
+    multi = multi or any(len(e["decks"]) > 1 for e in entries)
     raw = {
         "v": RAW_VERSION, "id": tid, "name": item["name"], "organizer": item["organizer"],
-        "date": det["date"] or item["date"], "format": "STANDARD", "set": set_code, "multi_deck": multi,
+        "date": _iso(det.get("date")) or item["date"], "format": "STANDARD", "set": set_code, "multi_deck": multi,
         "players": len(entries), "fetched_at": now(), "entries": entries, "rounds": rounds,
     }
-    return raw, None
+    if api != tid:
+        raw["api_id"] = api
+    return raw, lists, None
+
+
+class ApiIds:
+    """Short name ids ("pmpt53") -> the API id, by name and start time in the API list (1 call, only when needed)."""
+    def __init__(self, f):
+        self.f, self.rows = f, None
+
+    def get(self, tid, name, when):
+        if HEX_ID.match(tid):
+            return tid
+        if self.rows is None:
+            self.rows = self.f.json(f"/tournaments?game=POCKET&limit={LIST_SIZE}")
+        hit = [x["id"] for x in self.rows if (x.get("name") or "").strip() == (name or "").strip()
+               and _iso(x.get("date")) == when]
+        return hit[0] if len(hit) == 1 else None
 
 
 def check(raw):
@@ -508,9 +464,16 @@ def run(args):
     f = Fetcher(args.max_requests)
     stats = {"new": 0, "skipped": 0, "decklists": 0, "decks": 0, "with_energy": 0, "warnings": 0}
     try:
-        sets = parse_sets(f.get(SETS_URL))
+        old = load(os.path.join(data, "sets.json"), None)
+        age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(old["updated"].replace("Z", "+00:00"))
+                 ).total_seconds() / 3600 if old and old.get("updated") else None
+        if age_h is not None and age_h < SETS_EVERY_H:
+            sets = old["sets"]   # Nov 30, 2026: the set list changes about once a month; read it every SETS_EVERY_H h
+        else:
+            sets = parse_sets(f.get(SETS_URL))
         cur = current_set(sets, now()[:10])
-        save(os.path.join(data, "sets.json"), {"updated": now(), "current": cur["code"], "sets": sets}, indent=1)
+        if sets is not (old or {}).get("sets"):
+            save(os.path.join(data, "sets.json"), {"updated": now(), "current": cur["code"], "sets": sets}, indent=1)
         # R15 (Nov 13, 2026): in the first week of a new set, also look 7 days back, so old-set events that started
         # before the release and ended after it are still fetched (they keep the old set: ev_set below).
         since = args.since or min(cur["release"], (date.fromisoformat(now()[:10]) - timedelta(days=WINDOW_DAYS)).isoformat())
@@ -522,6 +485,7 @@ def run(args):
         print(f"list: {len(items)} tournaments, {len(todo)} new since {since}")
         if items and items[-1]["date"][:10] > since:
             print(f"  warning: the list starts at {items[-1]['date'][:10]}, after {since}; raise LIST_SIZE to reach older events")
+        ids = ApiIds(f)
         for it in todo:
             if it["players"] < MIN_PLAYERS:
                 index["skipped"][it["id"]] = f"players: {it['players']}"
@@ -529,7 +493,11 @@ def run(args):
                 continue
             # Set = the newest set released on or before the event day (events of an older window keep their set).
             ev_set = current_set(sets, it["date"][:10])["code"]
-            raw, reason = fetch_tournament(f, it, ev_set)
+            api = ids.get(it["id"], it["name"], it["date"])
+            if not api:
+                print(f"  warning: no API id for {it['id']} ({it['name']}); the next run tries again")
+                continue
+            raw, lists, reason = fetch_tournament(f, it, ev_set, api)
             if reason:
                 index["skipped"][it["id"]] = reason
                 stats["skipped"] += 1
@@ -543,7 +511,15 @@ def run(args):
             save(path, raw)
             index["done"][raw["id"]] = {"date": raw["date"], "path": os.path.relpath(path, data),
                                         "players": raw["players"], "rule": DECKLIST_RULE}
-            index["decklists"][raw["id"]] = decklist_pids(raw)  # still to fetch
+            if api != raw["id"]:
+                index["done"][raw["id"]]["api"] = api
+            # The API standings hold every list: keep those of the decklist rule (no extra calls).
+            keep = {pid: lists[pid] for pid in decklist_pids(raw) if pid in lists}
+            if keep:
+                save(os.path.join(data, "decklists", f"{raw['id']}.json"), keep, indent=0)
+                stats["decklists"] += len(keep)
+                stats["decks"] += sum(len(v) for v in keep.values())
+                stats["with_energy"] += sum(1 for v in keep.values() for d in v if d["e"])
             save(ipath, index, indent=1)
             stats["new"] += 1
             print(f"  ok {raw['id']} {raw['date'][:10]} {raw['players']}p {len(raw['rounds'])} rounds"
@@ -558,21 +534,29 @@ def run(args):
         n_old = queue_old_format(data, index)
         if n_old:
             print(f"{n_old} stored decklists have the old format (no energy); fetching them again")
-        # Newest tournaments first (the page uses the last 7 days), best places first.
+        # Queued lists (a rule change, below the cut, old format): 1 standings call per event gives all its lists.
         for tid in sorted(index["decklists"], key=lambda t: index["done"].get(t, {}).get("date", ""), reverse=True):
+            info = index["done"].get(tid)
+            raw = load(os.path.join(data, info["path"]), None) if info else None
+            api = (info or {}).get("api") or (raw or {}).get("api_id") or \
+                (ids.get(tid, raw["name"], raw["date"]) if raw else None)
+            if not api:
+                print(f"  warning: no API id for the queued lists of {tid}; dropped from the queue")
+                del index["decklists"][tid]
+                continue
             dpath = os.path.join(data, "decklists", f"{tid}.json")
             lists = load(dpath, {})
-            for pid in list(index["decklists"][tid]):
+            _, got = api_entries(f.json(f"/tournaments/{api}/standings"), bool(raw and raw["multi_deck"]))
+            for pid in index["decklists"][tid]:
                 if not is_current(lists.get(pid)):
-                    decks = parse_decklist(f.get(f"/tournament/{tid}/player/{pid}/decklist"))
+                    decks = got.get(pid, [])
                     if not decks:
-                        print(f"  warning: no builder code for {tid}/{pid}")
+                        print(f"  warning: no list for {tid}/{pid}")
                     lists[pid] = decks
                     stats["decklists"] += 1
                     stats["with_energy"] += sum(1 for d in decks if d["e"])
                     stats["decks"] += len(decks)
-                    save(dpath, lists, indent=0)
-                index["decklists"][tid].remove(pid)
+            save(dpath, lists, indent=0)
             del index["decklists"][tid]
             save(ipath, index, indent=1)
     except Budget:
@@ -581,7 +565,7 @@ def run(args):
         save(ipath, index, indent=1)
         left = sum(len(v) for v in index["decklists"].values())
         print(f"requests: {f.count}, new tournaments: {stats['new']}, skipped: {stats['skipped']}, "
-              f"decklists: {stats['decklists']} pages / {stats['decks']} decks, {stats['with_energy']} with energy "
+              f"decklists: {stats['decklists']} players / {stats['decks']} decks, {stats['with_energy']} with energy "
               f"(waiting: {left}), record warnings: {stats['warnings']}")
 
 

@@ -13,6 +13,9 @@ on:
       tids:
         description: "Tournament ids (space-separated)"
         required: false
+      e2e:
+        description: "Run the end-to-end scraper test instead (1 = yes)"
+        required: false
 
 permissions:
   contents: write
@@ -31,7 +34,21 @@ jobs:
       # 4 single-deck events (14, 94, 71, 232 players) + 1 multi-deck event (PMPT #53, 297 players)
       TIDS: ${{ inputs.tids || '6b065bbeada8eea1c94d22b4 6b0c69cbe0b5cca158bc041b 6b0b59b5e0b5cca158bbfd14 6afa7795ee43ef7891475ee6 pmpt53' }}
     steps:
+      - uses: actions/checkout@v4
+        if: ${{ inputs.e2e == '1' }}
+      - uses: actions/setup-python@v5
+        if: ${{ inputs.e2e == '1' }}
+        with: { python-version: "3.12" }
+      - name: End-to-end test (scraper on a copy of data/ without 4 stored events; nothing is committed)
+        if: ${{ inputs.e2e == '1' }}
+        run: |
+          pip install -q requests beautifulsoup4
+          T="6b0b59b5e0b5cca158bbfd14 6b0c69cbe0b5cca158bc041b 6afa7795ee43ef7891475ee6 pmpt53"
+          python tools/api_e2e.py prepare data /tmp/d $T
+          python pipeline/scrape.py run --data /tmp/d --max-requests 40
+          python tools/api_e2e.py compare data /tmp/d $T
       - name: Read the API (1 request per 2 s)
+        if: ${{ inputs.e2e != '1' }}
         run: |
           set -u
           mkdir -p probe && cd probe
@@ -51,6 +68,7 @@ jobs:
           cat index.txt
 
       - name: Save the responses to branch api-probe
+        if: ${{ inputs.e2e != '1' }}
         run: |
           cd probe
           git init -q -b api-probe
