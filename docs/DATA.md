@@ -7,7 +7,27 @@ and matchups ourselves. We do not use the numbers on the Limitless deck table (`
 
 ## 1. Sources
 
-Base URL: `https://play.limitlesstcg.com`. All pages are plain HTML (no JavaScript needed).
+Base URL: `https://play.limitlesstcg.com`.
+
+**Since Nov 30, 2026 the tournament data comes from the Limitless public API** (`/api`, docs:
+https://docs.limitlesstcg.com/developer; no key needed; limit **50 calls per 5 minutes**, read from the `ratelimit`
+response header). Per new tournament: 3 calls, paced 6.5 s apart:
+
+| API call | Data we read |
+|---|---|
+| `/api/tournaments/<id>/details` | `date`, `multideck`, `phases` (`type` SWISS = Swiss, else top cut), `specialRules` (skip: "special rules"), `bannedCards` (skip: "suspended cards") |
+| `/api/tournaments/<id>/standings` | per player: `player` (pid), `name`, `country`, `placing` (null = not placed), `record` {wins, losses, ties}, `drop`, `deck.id` (single-deck) or `decks` {"1": {id}, ...} (multi-deck), and the **decklist**: `decklist` {pokemon, trainer, energy} or `decklists` {"1": ..., "2": ...}. The builder code is made from it (same code as the decklist page's builder link) |
+| `/api/tournaments/<id>/pairings` | per match: `round`, `phase`, `player1`, `player2` (missing = bye / missed round), `winner` (pid; 0 = tie; -1 = double loss, or missed round with 1 player), `match` (top-cut slot), `games` |
+| `/api/tournaments?game=POCKET` | only to find the API id of an event that the list page shows with a short name id (for example `pmpt53` -> `6b0473a6…`): same start time and the same name or player count. Stored in `index.json` `done[tid].api` and the raw file's `api_id` |
+
+Raw files keep the same format: `points` = 3 × W + T (true for every stored event); match `id` = the top-cut slot or
+`<round>-<table>`. Checked Nov 30, 2026 against the HTML data of 5 stored events (708 players, 2,129 matches, 237
+lists, 2 multi-deck): the same places, records, decks, lists (builder codes byte for byte), energy and matches; 1
+difference: a dropped player of a multi-deck event has no deck in the API (the HTML page showed one).
+The HTML list page stays the selector of **completed Standard** events (the API list has no format: `format` is
+null for Pocket, and custom-format events are in it). The set list page is read once every 6 hours.
+
+The HTML pages below were the source until Nov 29, 2026 (kept for history):
 
 | Page | Path | Data we read |
 |---|---|---|
@@ -268,12 +288,13 @@ The pairings do not say which deck a player used in a match. Thus:
 
 ## 6. Requests per run (estimate)
 
-About 3 new tournaments per day. Per tournament: details 1 + standings 1 + pairings about 8
-(Swiss rounds + top cut) + about 23 decklists = about 33. About 100 requests per day, about 4 minutes.
+About 3-10 new tournaments per day. Since Nov 30, 2026 (API): 3 calls per tournament (details, standings with all
+decklists, pairings), so about 20-40 requests per day plus 1 list page per run. Until Nov 29 (HTML): details 1 +
+standings 1 + pairings about 8 + 1 page per decklist (since R46 every placed player: about 100-300 per event).
 
 Schedule (`.github/workflows/scrape.yml`): every hour at xx:23 UTC (every 6 hours until Nov 10, 2026: GitHub dropped
-or delayed most scheduled runs, see the comment in scrape.yml). A run with nothing new makes 2 requests (set
-list + tournament list). The backfill (about 40 tournaments, about 1,100 requests) needs about 3 runs
+or delayed most scheduled runs, see the comment in scrape.yml). A run with nothing new makes 1 request (the
+tournament list; the set list only every 6 hours). The backfill (about 40 tournaments, about 1,100 requests) needs about 3 runs
 at the cap of 400.
 
 Size: a raw tournament file is about 100 KB (128 players, 9 rounds). About 3 per day = about 110 MB per
