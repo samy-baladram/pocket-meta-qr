@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796003456-5e79 -->
+<!-- ui: artifact version 1796005447-93de -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -1603,9 +1603,13 @@ a.dkev { text-decoration: none; }
 .slg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
 .slg i.x { background: #e8b52e; } .slg i.t { background: #f3dc9a; margin-left: 8px; } .slg i.g { background: #e8b52e; border-radius: 50%; }
 .slg.sl2 span { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
+.slg.sl2 { flex-wrap: wrap; row-gap: 2px; white-space: nowrap; } .slg.sl2 span { white-space: nowrap; } /* Nov 30: a narrow screen puts the legend on its own line (right), not "1st– / 3rd" */
 .swk { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 2px 0 10px; align-items: end; } /* all day labels on one line */
 .swd { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; color: var(--muted); }
 .swd.last { color: var(--ink); font-weight: 600; }
+.swn { position: relative; white-space: nowrap; line-height: 1.2; }
+.swm { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: 9.5px; line-height: 1.1; font-weight: 600; color: var(--muted); }
+.swk:has(.swm), .ipop.tpm .swk:has(.swm) { margin-bottom: 16px; } /* room for the month line */
 .swd.nol { font-size: 0; } /* R25: 14 days: a day label on every 2nd column */
 .sdots { display: flex; flex-direction: column-reverse; gap: 2px; min-height: 44px; }
 .sdots i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #bcd6f5; } /* other results: light blue (silver stays apart) */
@@ -3098,6 +3102,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   // Tournament dates are calendar days ("YYYY-MM-DD"); show them as is, with no time-zone shift.
+  // Nov 30: the month name in the page's language (ja 11月, ko 11월, de Nov., fr nov.); no i18n code rule needed
+  const monShort = (iso) => { try { return new Date(iso + "T00:00:00Z").toLocaleDateString(document.documentElement.lang || undefined, { month: "short", timeZone: "UTC" }); } catch (e) { return MON[+iso.slice(5, 7) - 1]; } };
   const fmtDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
   // "Top player" = our word for a data "finish" (not the Limitless meaning): R22: W - L >= 2 or a top 25% place (ties do not count) at a single-deck event in the last 7 days, with a public decklist (R11).
   // N = top players with this list (or one card away) of all M top players of the deck
@@ -3260,7 +3266,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const all = [...f.map((r, j) => ({ r, k: 0, key: `x${j}` })), ...A];
     const days = winDays(); // R25: 7, 10 or 14 days
     const hasT = A.length > 0;
-    const wk = days.length && all.length ? `<p class="slg sl2">Results ${winWk()} <span><i class="m p1"></i><i class="m p2"></i><i class="m p3"></i>1st\u20133rd <i class="q"></i>top 25%</span></p>${hasT ? '<p class="slg sl3"><span><i class="ld"></i><b>1</b><i class="ld"></i><b>2</b><i class="ld"></i><b>3</b>cards swapped</span></p>' : ""}<div class="swk" style="grid-template-columns:repeat(${days.length},1fr)">${days.map((dy, k) => `<div class="swd${k === days.length - 1 ? " last" : ""}${days.length > 10 && (days.length - 1 - k) % 2 ? " nol" : ""}"><span class="sdots">${all.filter((x) => x.r[5] === dy).sort((a, b) => b.r[0] / b.r[1] - a.r[0] / a.r[1]).map((x) => `<i${fCls(x.r[0], x.r[1])} data-k="${x.key}">${x.k ? `<b>${x.k}</b>` : ""}</i>`).join("")}</span>${k === 0 || dy.slice(5, 7) !== days[k - 1].slice(5, 7) ? `${MON[+dy.slice(5, 7) - 1]} ${+dy.slice(8)}` : +dy.slice(8)}</div>`).join("")}</div>` : "";
+    const wk = days.length && all.length ? `<p class="slg sl2">Results ${winWk()} <span><i class="m p1"></i><i class="m p2"></i><i class="m p3"></i>1st\u20133rd <i class="q"></i>top 25%</span></p>${hasT ? '<p class="slg sl3"><span><i class="ld"></i><b>1</b><i class="ld"></i><b>2</b><i class="ld"></i><b>3</b>cards swapped</span></p>' : ""}<div class="swk" style="grid-template-columns:repeat(${days.length},1fr)">${days.map((dy, k) => `<div class="swd${k === days.length - 1 ? " last" : ""}${days.length > 10 && (days.length - 1 - k) % 2 ? " nol" : ""}"><span class="sdots">${all.filter((x) => x.r[5] === dy).sort((a, b) => b.r[0] / b.r[1] - a.r[0] / a.r[1]).map((x) => `<i${fCls(x.r[0], x.r[1])} data-k="${x.key}">${x.k ? `<b>${x.k}</b>` : ""}</i>`).join("")}</span><span class="swn">${+dy.slice(8)}${k === 0 || dy.slice(5, 7) !== days[k - 1].slice(5, 7) ? `<small class="swm">${monShort(dy)}</small>` : ""}</span></div>`).join("")}</div>` : ""; // Nov 30: the month under the day number (was "Nov 21" in the label: 2 lines in a narrow column, so that column's dots sat higher)
     // R20: rows with an event (tid) and player (pid): the event name under the place, and a tap opens that player's list
     const evN = (tid) => (EV && EV.events || []).find((x) => x.tid === tid)?.name || "";
     const chgO = (a) => (a.out || []).map((c) => `<span class="cm">\u2212</span>${c.c > 1 ? c.c + " " : ""}${esc(c.n)}`).join(" ");
@@ -3286,8 +3292,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const sw = (k) => `${k} swap${k > 1 ? "s" : ""}`;
     const lvR = (k) => (v.alt || []).filter((a) => lvOf(a) === k).reduce((s, a) => s.map((x, j) => x + ((a.rec || [])[j] || 0)), [0, 0, 0]);
     const cell = (ic, lab, r, n) => `<div><span>${ic}${lab}</span><b>${wrPct(r)}%</b><small>${n} player${n === 1 ? "" : "s"}</small></div>`;
-    const top = `<p class="tpcap">Win rate by version</p><div class="tpw" style="--n:${1 + [1, 2, 3].filter((k) => T[k]).length}">${cell(EXACT_I, "Exact", rc, ex)}${[1, 2, 3].filter((k) => T[k]).map((k) => cell(SWX_I(k), sw(k), lvR(k), T[k])).join("")}
-</div>`; // Nov 19: no "Best" card (not very useful; the list shows every place)
+    // Nov 30 (owner): no "Win rate by version" cells: top players only (always high), not the real win rate (the Win rate tile, R46)
+    const top = ""; void (() => `<p class="tpcap">Win rate by version</p><div class="tpw" style="--n:${1 + [1, 2, 3].filter((k) => T[k]).length}">${cell(EXACT_I, "Exact", rc, ex)}${[1, 2, 3].filter((k) => T[k]).map((k) => cell(SWX_I(k), sw(k), lvR(k), T[k])).join("")}
+</div>`); // Nov 19: no "Best" card (not very useful; the list shows every place)
     const fold = `<div class="tpg"><div class="tpgl btile">${wk}</div><div class="tpgr btile">${list}</div></div>`; // Nov 17: wide: chart left, results right. Nov 21: tiles
     return `<h3 class="sh3">${TOPP_I}Top players ${hib("top players", 1)}</h3>${top}${fold}<p class="snote hh0">Top player: at least 2 more wins than losses at an event ${winWk()}.</p>`; };
   // Nov 29 (owner): Unproven / No top result in the small panel: the name, the best finish (score, place, event, day) and the missing rule
@@ -3356,7 +3363,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   let curDeck = null; // the deck whose lists are being drawn (for the "Most played" mark)
   // Nov 29 (owner): with top players for this list: the list level on top (Energy, Win rate), one result below (Best finish: score,
   // place, event, in one tile). Without (Unproven / No top result): Score and Event as before.
-  const info = (v, energyHtml, i = -1) => { const wr = i >= 0 ? wrTile(v) : "", tip = i === 0 ? ii(wr ? "Best finish" : "Score", scoreTip(v, !!wr)).replace('class="ii"', 'class="ii tpop"') : "";
+  const info = (v, energyHtml, i = -1) => { const wr = i >= 0 ? wrTile(v, true) : "", tip = i >= 0 ? ii(wr ? "Best finish" : "Score", scoreTip(v, !!wr)).replace('class="ii"', 'class="ii tpop"') : ""; // Nov 30: every list (was list 1)
     const scH = `<div class="sc"><span>${esc(v.sc || "\u2013")}</span>${v.plm ? `<span class="pill ppl">${v.plm <= 3 ? `<span class="md p${v.plm}"></span>` : ""}${esc(v.pl || "")}</span>` : v.pl ? `<span class="pill pl">${esc(v.pl)}</span>` : ""}</div>`;
     const evH = `<div class="ev" title="${esc(v.ev || "")}">${v.dt ? `<span class="dt">${fmtDate(v.dt)}</span> \u00b7 ` : ""}${v.ev ? esc(shortEv(v.ev)) : "\u2013"}</div>`;
     return `
@@ -3368,9 +3375,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ${swapBlock(v)}`; };
   // Nov 30 (R46): from ALL players with exactly this list (na, ra: pairings, no mirrors), like the deck win rate in Stats.
   // Older data (no na): the top players with this list (nx, rec).
-  const wrTile = (v) => { if (v.bc) return ""; const all = v.na != null && Array.isArray(v.ra), n = all ? v.na : nxOf(v); if (!n) return "";
-    const p = n >= 2 ? wrPct(all ? v.ra : v.rec) : null;
-    return `<div class="tile t-wr"><span class="tl">Win rate</span><div class="sc"><span>${p != null ? p + "%" : "\u2013"}</span><span class="pill pl">${n} player${n === 1 ? "" : "s"}</span></div></div>`; };
+  const wrTile = (v, tp) => { if (v.bc) return ""; const all = v.na != null && Array.isArray(v.ra), n = all ? v.na : nxOf(v); if (!n) return "";
+    const r = all ? v.ra : v.rec, p = n >= 2 ? wrPct(r) : null;
+    // Nov 30 (owner): a note, like Best finish
+    const tip = tp && all ? ii("Win rate", `<h3>Win rate</h3><p>The match record of all <b>${n} player${n === 1 ? "" : "s"}</b> who used exactly this list ${winWk()}: <b>${r.join("-")}</b>${p != null ? ` (<b>${p}%</b>)` : ""}.</p><p>Every player counts, not only top players. A tie counts as half a win; mirror matches aren\u2019t counted.${n < 2 ? " With 1 player, no rate is shown." : ""}</p>`).replace('class="ii"', 'class="ii tpop"') : "";
+    return `<div class="tile t-wr"><span class="tl">Win rate${tip}</span><div class="sc"><span>${p != null ? p + "%" : "\u2013"}</span><span class="pill pl">${n} player${n === 1 ? "" : "s"}</span></div></div>`; };
   // Legend icon: a tiny card with the same corner tag as the marked cards
   const MARK_ICON = '<svg viewBox="0 0 8 11" aria-hidden="true"><rect x="0" y="0" width="8" height="11" rx="1.2" fill="currentColor" opacity="0.45"/><path d="M3.2 0H6.8A1.2 1.2 0 0 1 8 1.2V4.8Z" fill="var(--mark)" stroke="var(--mark-edge)" stroke-width="0.9" stroke-linejoin="round"/></svg>';
   const CARET = '<svg class="dcar" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4 2.5 2.5L7.5 4"/></svg>';
