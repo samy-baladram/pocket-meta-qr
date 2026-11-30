@@ -438,12 +438,6 @@
    "group": "decks"
   },
   {
-   "note": "matchup preview: ピカチュウ戦 62%",
-   "find": "`${Math.round(mu[0].p)}% vs ${esc(nameOf(mu[0].o)).split(\" \")[0]}`",
-   "replace": "`${esc(nameOf(mu[0].o)).split(\" \")[0]}戦 ${Math.round(mu[0].p)}%`",
-   "group": "decks"
-  },
-  {
    "note": "top players sheet: 今週の成績",
    "find": "<p class=\"slg sl2\">Results ${winWk()} <span>",
    "replace": "<p class=\"slg sl2\">${winWk()}の成績 <span>",

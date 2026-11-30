@@ -195,10 +195,6 @@
 "Below the cut",
 "未達門檻"
 ],
-"1b45bdc8b5": [
-"best {0}%",
-"最高{0}%"
-],
 "aeb8c2d4f5": [
 "{0}: Which Meta Decks Play It ({1}) – Pokémon TCG Pocket | Pocket Meta QR",
 "{0}：哪些環境牌組有放這張卡（{1}）– Pokémon TCG Pocket | Pocket Meta QR"
@@ -899,10 +895,6 @@
 "· best",
 "· 最佳"
 ],
-"6d1b9da07c": [
-"worst {0}%",
-"最低{0}%"
-],
 "6d3ae60352": [
 "Popular + winning",
 "熱門＋好成績"
@@ -1307,9 +1299,9 @@
 "Dark mode",
 "深色模式"
 ],
-"9d6e7e027b": [
-"Not enough games against the top decks yet (a matchup needs 10+ games).",
-"與頂尖牌組的對戰數還不夠（對戰相性需要10場以上）。"
+"1e78daf61b": [
+"No games against the top decks yet.",
+"還沒有與頂尖牌組的對戰。"
 ],
 "9da8f1fa7d": [
 "place",
@@ -1835,10 +1827,6 @@
 "Latest",
 "最新"
 ],
-"df3749649f": [
-"{0}% vs",
-"{0}% 對"
-],
 "df39f61cf8": [
 "Newest event",
 "最新比賽"
@@ -1898,10 +1886,6 @@
 "e985a02c4a": [
 "Made by {t0}u/Myxas_",
 "製作：{t0}u/Myxas_"
-],
-"ea0bcd944e": [
-"not enough games",
-"對戰數不足"
 ],
 "ea2408d695": [
 "core · {0} flex",

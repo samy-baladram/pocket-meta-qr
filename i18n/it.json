@@ -195,10 +195,6 @@
 "Below the cut",
 "Fuori dal top cut"
 ],
-"1b45bdc8b5": [
-"best {0}%",
-"migliore {0}%"
-],
 "aeb8c2d4f5": [
 "{0}: Which Meta Decks Play It ({1}) – Pokémon TCG Pocket | Pocket Meta QR",
 "{0}: quali mazzi meta la giocano ({1}) – GCC Pokémon Pocket | Pocket Meta QR"
@@ -899,10 +895,6 @@
 "· best",
 "· migliore"
 ],
-"6d1b9da07c": [
-"worst {0}%",
-"peggiore {0}%"
-],
 "6d3ae60352": [
 "Popular + winning",
 "Popolare e vincente"
@@ -1307,9 +1299,9 @@
 "Dark mode",
 "Modalità scura"
 ],
-"9d6e7e027b": [
-"Not enough games against the top decks yet (a matchup needs 10+ games).",
-"Ancora troppo poche partite contro i mazzi top (un matchup richiede 10+ partite)."
+"1e78daf61b": [
+"No games against the top decks yet.",
+"Ancora nessuna partita contro i mazzi top."
 ],
 "9da8f1fa7d": [
 "place",
@@ -1835,10 +1827,6 @@
 "Latest",
 "Ultimi"
 ],
-"df3749649f": [
-"{0}% vs",
-"{0}% vs"
-],
 "df39f61cf8": [
 "Newest event",
 "Torneo più recente"
@@ -1898,10 +1886,6 @@
 "e985a02c4a": [
 "Made by {t0}u/Myxas_",
 "Creato da {t0}u/Myxas_"
-],
-"ea0bcd944e": [
-"not enough games",
-"partite insufficienti"
 ],
 "ea2408d695": [
 "core · {0} flex",

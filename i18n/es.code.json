@@ -391,18 +391,6 @@
    "group": "tooltips"
   },
   {
-   "note": "matchup preview: 62 % vs. Pikachu",
-   "find": "`${Math.round(mu[0].p)}% vs ${esc(nameOf(mu[0].o)).split(\" \")[0]}`",
-   "replace": "`${pn(Math.round(mu[0].p))}% vs. ${esc(nameOf(mu[0].o)).split(\" \")[0]}`",
-   "group": "decks"
-  },
-  {
-   "note": "matchup preview: mejor / peor",
-   "find": "`<span class=\"g\">best ${Math.round(mu[0].p)}%</span> \\u00b7 <span class=\"r\">worst ${Math.round(mu[mu.length - 1].p)}%</span>`",
-   "replace": "`<span class=\"g\">mejor ${pn(Math.round(mu[0].p))}%</span> \\u00b7 <span class=\"r\">peor ${pn(Math.round(mu[mu.length - 1].p))}%</span>`",
-   "group": "decks"
-  },
-  {
    "note": "numbers: top players tip (rec)",
    "find": "${wrPct(v.rec)}% win)",
    "replace": "${pn(wrPct(v.rec))}% win)",

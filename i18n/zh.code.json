@@ -463,12 +463,6 @@
    "group": "decks"
   },
   {
-   "note": "matchup preview (same rule as ja; zh text in replace)",
-   "find": "`${Math.round(mu[0].p)}% vs ${esc(nameOf(mu[0].o)).split(\" \")[0]}`",
-   "replace": "`對${esc(nameOf(mu[0].o)).split(\" \")[0]} ${Math.round(mu[0].p)}%`",
-   "group": "decks"
-  },
-  {
    "note": "top players sheet (same rule as ja; zh text in replace)",
    "find": "<p class=\"slg sl2\">Results ${winWk()} <span>",
    "replace": "<p class=\"slg sl2\">${winWk()}的成績 <span>",
