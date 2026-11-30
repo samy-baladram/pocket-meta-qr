@@ -1003,6 +1003,22 @@
 "Win rate",
 "% di vittorie"
 ],
+"6e6302d244": [
+"Win rate{0}",
+"% di vittorie{0}"
+],
+"f130e5cca5": [
+"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
+"Il bilancio di {t0}{0} giocator{1}{t1} con esattamente questa lista {2}: {t2}{3}{t3}{4}."
+],
+"a5f85c3b6a": [
+"Every player counts, not only top players. A tie counts as half a win; mirror matches aren’t counted.{0}",
+"Contano tutti i giocatori, non solo i giocatori top. Un pareggio vale mezza vittoria, e i mirror non sono contati.{0}"
+],
+"a706763d58": [
+"With 1 player, no rate is shown.",
+"Con un solo giocatore, la percentuale non viene mostrata."
+],
 "79f4d6da67": [
 "No events {0} yet.",
 "Ancora nessun torneo {0}."

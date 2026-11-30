@@ -1003,6 +1003,22 @@
 "Win rate",
 "승률"
 ],
+"6e6302d244": [
+"Win rate{0}",
+"승률{0}"
+],
+"f130e5cca5": [
+"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
+"{2} 이 레시피를 그대로 쓴 {t0}{0}명{1!}{t1}의 전적: {t2}{3}{t3}{4}."
+],
+"a5f85c3b6a": [
+"Every player counts, not only top players. A tie counts as half a win; mirror matches aren’t counted.{0}",
+"상위 플레이어만이 아니라 모든 플레이어를 세요. 무승부는 0.5승으로 계산하고, 미러전은 세지 않아요.{0}"
+],
+"a706763d58": [
+"With 1 player, no rate is shown.",
+"1명뿐일 때는 승률을 표시하지 않아요."
+],
 "79f4d6da67": [
 "No events {0} yet.",
 "{0} 대회가 아직 없어요."

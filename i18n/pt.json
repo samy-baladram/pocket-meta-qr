@@ -999,6 +999,22 @@
 "Win rate",
 "% de vitórias"
 ],
+"6e6302d244": [
+"Win rate{0}",
+"% de vitórias{0}"
+],
+"f130e5cca5": [
+"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
+"A campanha de {t0}{0} jogador{1}{t1} com esta mesma lista {2}: {t2}{3}{t3}{4}."
+],
+"a5f85c3b6a": [
+"Every player counts, not only top players. A tie counts as half a win; mirror matches aren’t counted.{0}",
+"Contam todos os jogadores, não só os jogadores top. Um empate vale meia vitória, e espelhos não entram na conta.{0}"
+],
+"a706763d58": [
+"With 1 player, no rate is shown.",
+"Com só 1 jogador, a porcentagem não é mostrada."
+],
 "79f4d6da67": [
 "No events {0} yet.",
 "Ainda não há torneios {0}."
