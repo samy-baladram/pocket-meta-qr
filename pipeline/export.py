@@ -38,7 +38,7 @@ BRK_PLAYERS, BRK_PLACE, BRK_FIELD = 64, 4, 32   # R33: a deck under MORE_SHARE w
                                   # Nov 29, 2026 (owner): "top 3 % of the field": 1st or 2nd at 64+ players, 3rd-4th at 128+
                                   # (was top 4 at 128+ only: a never-seen deck that won a 66-player event did not show)
 TREND_DAYS = 7    # R24: days in the stats.json trend (same as build_db.py)
-TOP_MU, MU_MIN = 10, 10   # R24: matchups against the TOP_MU decks with the highest share, with MU_MIN+ games
+TOP_MU, MU_MIN = 10, 1    # R24: matchups against the TOP_MU decks with the highest share, with MU_MIN+ games (owner, Nov 30: 1, was 10; the page shows the games and marks small samples)
 MAX_ROWS = 0      # finishes read per deck; 0 = all (build.mjs keeps up to 10 distinct lists from them)
 EVENT_SHARE, EVENT_MIN, EVENT_MAX = 0.25, 8, 32   # lists per event in the Latest Events tab (t/<tid>.json)
 # R46 (Nov 29, 2026): the scraper now keeps the list of every placed single-deck player with a list (any record).

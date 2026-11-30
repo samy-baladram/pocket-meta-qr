@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796021781-d37b -->
+<!-- ui: artifact version 1796034288-ba10 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -4203,12 +4203,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // Nov 20: simpler (B): no range line; the scale runs 20-80 % (a 75 % bar no longer hits the end); still light when the
     // likely range (80 %) includes 50 % (too few games to be sure)
     const MS = 30, mX = (v) => 50 + Math.max(-1, Math.min(1, (v - 50) / MS)) * 50;
-    const muRow = (m) => { const dlt = m.p - 50, wd = Math.abs(mX(m.p) - 50), q = m.p / 100, hw = 128 * Math.sqrt(q * (1 - q) / m.g), lo = m.p - hw, hi = m.p + hw;
+    const muRow = (m) => { const dlt = m.p - 50, wd = Math.abs(mX(m.p) - 50), q = (m.p / 100 * m.g + 1) / (m.g + 2), hw = 128 * Math.sqrt(q * (1 - q) / (m.g + 2)), lo = q * 100 - hw, hi = q * 100 + hw; // Nov 30: +1 win, +1 loss for the range (a 0% or 100% from 2 games is not "sure")
       const unsure = lo <= 50 && hi >= 50, cut = Math.abs(dlt) > MS;
       return `<button type="button" class="mur${unsure ? " mfz" : ""}" data-go="${esc(m.o)}" title="${Math.round(m.p)}% in ${m.g} games${unsure ? " (too few to be sure)" : ""}"><span class="mun">${esc(nameOf(m.o))}</span><span class="mub"><i class="${dlt >= 0 ? "g" : "r"}${cut ? " cut" : ""}" style="${dlt >= 0 ? "left" : "right"}:50%;width:${wd.toFixed(1)}%"></i><em></em></span><span class="mup ${dlt >= 0 ? "g" : "r"}">${Math.round(m.p)}%</span><span class="mug">${m.g}</span></button>`; };
-    const muBody = !mu.length ? `<p class="dnone">Not enough games against the top decks yet (a matchup needs 10+ games).</p>`
+    const muBody = !mu.length ? `<p class="dnone">No games against the top decks yet.</p>`
       : `<p class="dhint">Win rate against the 10 most-played decks ${winWk()} (games), best first. Bars run from 20% to 80%. A light bar means there are too few games to say that the result really differs from 50%. Tap a deck to open it.</p><div class="mur muax" aria-hidden="true"><span></span><span class="mub"><b style="left:16.67%">30</b><b style="left:50%">50%</b><b style="left:83.33%">70</b></span><span></span><span></span></div>${mu.map(muRow).join("")}`; // Nov 16: all top-10 rows
-    const muPv = mu.length ? (mu.length < 2 ? `${Math.round(mu[0].p)}% vs ${esc(nameOf(mu[0].o)).split(" ")[0]}` : `<span class="g">best ${Math.round(mu[0].p)}%</span> \u00b7 <span class="r">worst ${Math.round(mu[mu.length - 1].p)}%</span>`) : "not enough games";
+    const muPv = ""; // Nov 30 (owner): no "best · worst" summary (with no game minimum, it could come from 1 or 2 games)
     // 2. trend
     const days = st && st.days ? st.days.map((x, i) => i === 0 ? `${MON[+x.slice(5, 7) - 1]} ${+x.slice(8)}` : String(+x.slice(8))) : [];
     const trBody = tr ? `${trSay(tr)}${trChart(tr, days, fadeN)}<p class="dhint">Each day shows the period that ends on that day (7\u201314 days, longer when there are few events), so the numbers change slowly. Faded: under 30 players.${tr.wd && tr.wd.some((x) => x && x !== 7) ? " Days = how many days that period covered." : ""}</p>` : "";
