@@ -398,13 +398,14 @@ class ApiIds:
     def __init__(self, f):
         self.f, self.rows = f, None
 
-    def get(self, tid, name, when):
+    def get(self, tid, name, when, players=None):
+        """The same start time, and the same name or the same player count; exactly 1 hit, else None."""
         if HEX_ID.match(tid):
             return tid
         if self.rows is None:
             self.rows = self.f.json(f"/tournaments?game=POCKET&limit={LIST_SIZE}")
-        hit = [x["id"] for x in self.rows if (x.get("name") or "").strip() == (name or "").strip()
-               and _iso(x.get("date")) == when]
+        hit = [x["id"] for x in self.rows if _iso(x.get("date")) == _iso(when)
+               and ((x.get("name") or "").strip() == (name or "").strip() or (players and x.get("players") == players))]
         return hit[0] if len(hit) == 1 else None
 
 
@@ -493,7 +494,7 @@ def run(args):
                 continue
             # Set = the newest set released on or before the event day (events of an older window keep their set).
             ev_set = current_set(sets, it["date"][:10])["code"]
-            api = ids.get(it["id"], it["name"], it["date"])
+            api = ids.get(it["id"], it["name"], it["date"], it["players"])
             if not api:
                 print(f"  warning: no API id for {it['id']} ({it['name']}); the next run tries again")
                 continue
@@ -539,7 +540,7 @@ def run(args):
             info = index["done"].get(tid)
             raw = load(os.path.join(data, info["path"]), None) if info else None
             api = (info or {}).get("api") or (raw or {}).get("api_id") or \
-                (ids.get(tid, raw["name"], raw["date"]) if raw else None)
+                (ids.get(tid, raw["name"], raw["date"], raw["players"]) if raw else None)
             if not api:
                 print(f"  warning: no API id for the queued lists of {tid}; dropped from the queue")
                 del index["decklists"][tid]
