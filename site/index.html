@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796119305-cb72 -->
+<!-- ui: artifact version 1796120194-2209 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -1649,16 +1649,18 @@ a.dkev { text-decoration: none; }
 :root:not(#_) .swt .swv em::before, :root:not(#_) .swt .swv em::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 1.5px; border-radius: 1px; background: currentColor; translate: -50% -50%; }
 :root:not(#_) .swt .swv em::after { width: 1.5px; height: 5px; }
 @media (max-width: 380px) { :root:not(#_) .swt .swv em { width: 4px; height: 4px; } :root:not(#_) .swt .swv em::before { width: 4px; } :root:not(#_) .swt .swv em::after { height: 4px; } } /* Dec 1: the "+" does not push the 4 dots off center */
-:root .swt > .altb:not([aria-expanded="true"]) > .swi2 { translate: var(--gx, 0) 0; } /* Dec 1 (owner): the icon centered by its ink (swCenter) */
-/* Dec 1 (owner, M4): the buttons that are not chosen: icon on top, number under it (narrow, so 5 buttons fit); the chosen one grows 1.6x (was 2.3x)
+:root .swt > .altb:not([aria-expanded="true"]) > .swi2, :root .swt:not(:has(> .altb + .altb + .altb + .altb)) > .altb:not([aria-expanded="true"]) > b { translate: var(--gx, 0) 0; } /* Dec 1 (owner): centered by the ink (swCenter): icon + number, or the icon alone when it sits over the number */
+:root .swt:not(:has(> .altb + .altb + .altb + .altb)) > .altb:not([aria-expanded="true"]) { padding-bottom: 12px; } :root:not(#_) .swt:not(:has(> .altb + .altb + .altb + .altb)) > .altb:not([aria-expanded="true"]) .swv { bottom: 8px; } /* Dec 1 (owner): side by side: icon + number + dots centered as one block (they sat 3.7px low) */
+:root .swt:not(:has(> .altb + .altb + .altb + .altb)) > .altb:not([aria-expanded="true"]) > .swi2 { translate: var(--gx, 0) -1px; } /* the icon 1px up, level with the digits */
+/* Dec 1 (owner, M4), only when all 4 swap levels show (5 buttons): the buttons that are not chosen: icon on top, number under it (narrow, so 5 buttons fit); the chosen one grows 1.6x (was 2.3x)
    and its label ("with this exact list", "7 versions") may take 2 lines */
-:root .swt > .altb:not([aria-expanded="true"]) { grid-template-columns: auto; grid-template-rows: auto auto; justify-items: center; row-gap: 0; padding: 3px 2px 12px; }
-:root .swt > .altb:not([aria-expanded="true"]) > .swi2 { grid-column: 1; grid-row: 1; width: 22px; height: 22px; }
-:root .swt > .altb:not([aria-expanded="true"]) > b { grid-column: 1; grid-row: 2; font-size: 14px; line-height: 1; }
-:root:not(#_) .swt > .altb:not([aria-expanded="true"]) .swv { bottom: 5px; }
-:root .swb:not(:has(> .tph[aria-expanded="true"])) > .swt:not(:has(.altb[aria-expanded="true"])) > .swx, :root .swt > .altb[aria-expanded="true"] { flex-grow: 1.6; }
-:root .swb:not(:has(> .tph[aria-expanded="true"])) > .swt:not(:has(.altb[aria-expanded="true"])) > .swx .swpl, :root .swt > .altb[aria-expanded="true"] .swpl { white-space: normal; text-align: center; line-height: 1.15; max-width: 100%; padding: 0 3px; box-sizing: border-box; text-wrap: balance; }
-:root .swb:not(:has(> .tph[aria-expanded="true"])) > .swt:not(:has(.altb[aria-expanded="true"])) > .swx .swpl small, :root .swt > .altb[aria-expanded="true"] .swpl small, :root .swt .swpl span { white-space: normal; }
+:root .swt:has(> .altb + .altb + .altb + .altb) > .altb:not([aria-expanded="true"]) { grid-template-columns: auto; grid-template-rows: auto auto; justify-items: center; row-gap: 0; padding: 3px 2px 12px; }
+:root .swt:has(> .altb + .altb + .altb + .altb) > .altb:not([aria-expanded="true"]) > .swi2 { grid-column: 1; grid-row: 1; width: 22px; height: 22px; }
+:root .swt:has(> .altb + .altb + .altb + .altb) > .altb:not([aria-expanded="true"]) > b { grid-column: 1; grid-row: 2; font-size: 14px; line-height: 1; }
+:root:not(#_) .swt:has(> .altb + .altb + .altb + .altb) > .altb:not([aria-expanded="true"]) .swv { bottom: 5px; }
+:root .swb:not(:has(> .tph[aria-expanded="true"])) > .swt:has(> .altb + .altb + .altb + .altb):not(:has(.altb[aria-expanded="true"])) > .swx, :root .swt:has(> .altb + .altb + .altb + .altb) > .altb[aria-expanded="true"] { flex-grow: 1.6; }
+:root .swb:not(:has(> .tph[aria-expanded="true"])) > .swt:has(> .altb + .altb + .altb + .altb):not(:has(.altb[aria-expanded="true"])) > .swx .swpl, :root .swt:has(> .altb + .altb + .altb + .altb) > .altb[aria-expanded="true"] .swpl { white-space: normal; text-align: center; line-height: 1.15; max-width: 100%; padding: 0 3px; box-sizing: border-box; text-wrap: balance; }
+:root .swb:not(:has(> .tph[aria-expanded="true"])) > .swt:has(> .altb + .altb + .altb + .altb):not(:has(.altb[aria-expanded="true"])) > .swx .swpl small, :root .swt:has(> .altb + .altb + .altb + .altb) > .altb[aria-expanded="true"] .swpl small, :root .swt:has(> .altb + .altb + .altb + .altb) .swpl span { white-space: normal; }
 :root:not(#_) .swt button[aria-expanded="true"] .swv { display: none; }
 .swt .swvn { display: none; }
 @media (max-width: 380px) { .swt .swkn { display: none; } .swt .swvn { display: inline; } /* iPhone SE: "3 versions" only (the icon shows the cards swapped) */
@@ -4942,8 +4944,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" }); }
   // Nov 29 (owner): the stats band ("Stats · Win rate · Share · Matchups · Meta map"): when the text is too long (a longer language, a narrow phone), the font gets smaller, 13px down to 10px; past that the line ends with "…"
   // Dec 1 (owner): the swap icons have empty space on one side (it differs by level), so icon + number looked off center: shift them by their ink
-  const swCenter = (root) => (root || document).querySelectorAll(".swt > .altb:not([aria-expanded='true'])").forEach((el) => { const sv = el.querySelector("svg.swi2"); if (!sv || !el.offsetWidth) return;
-    try { el.style.removeProperty("--gx"); const g = sv.getBBox(), m = sv.getScreenCTM(); if (!m) return; const k = ZK().k || 1, L = g.x * m.a + m.e, Rr = (g.x + g.width) * m.a + m.e, r = el.getBoundingClientRect(); // M4: the icon alone (the number is under it)
+  const swCenter = (root) => (root || document).querySelectorAll(".swt > .altb:not([aria-expanded='true'])").forEach((el) => { const sv = el.querySelector("svg.swi2"), bb = el.querySelector(":scope > b"); if (!sv || !bb || !el.offsetWidth) return; const v4 = el.parentElement.querySelectorAll(":scope > .altb").length >= 4;
+    try { el.style.removeProperty("--gx"); const g = sv.getBBox(), m = sv.getScreenCTM(); if (!m) return; const k = ZK().k || 1, L = v4 ? g.x * m.a + m.e : Math.min(g.x * m.a + m.e, bb.getBoundingClientRect().left), Rr = v4 ? (g.x + g.width) * m.a + m.e : bb.getBoundingClientRect().right, r = el.getBoundingClientRect(); // M4 (4 levels): the icon alone (the number is under it); else icon + number
       const off = ((L + Rr) / 2 - (r.left + r.width / 2)) / k; if (Math.abs(off) > 0.3) el.style.setProperty("--gx", (-off).toFixed(1) + "px"); } catch (e) {} });
   new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches(".swt, .swb") || n.querySelector?.(".swt"))))) requestAnimationFrame(() => swCenter()); }).observe(document.body, { childList: true, subtree: true });
   function dpFit(root) { (root || document).querySelectorAll('.arow[aria-expanded="true"] > .dpst').forEach((b) => { const t = b.querySelector(".dpsec"); if (!t) return;
