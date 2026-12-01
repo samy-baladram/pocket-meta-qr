@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796121592-9f7f -->
+<!-- ui: artifact version 1796126018-0388 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3014,7 +3014,10 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
 .apop3.vsc .tcar { flex: 1; min-height: 0; flex-direction: column; gap: 6px; overflow-x: hidden; overflow-y: auto; scroll-snap-type: none; overscroll-behavior: contain; /* Dec 1 (owner): no snap (it felt heavy) */ padding: var(--vpad, 30px) 22px var(--vpad, 30px) 8px; }
 .apop3.vsc .tw { flex: none; width: auto; scroll-snap-align: none; padding: 6px 6px 4px; gap: 3px; transition: opacity 0.15s; }
 .apop3.vsc .tw .tsw { display: grid; grid-template-columns: 14px auto; justify-content: center; align-items: center; column-gap: 6px; row-gap: 3px; }
-.apop3.vsc .tw .tstk { gap: 3px; } .apop3.vsc.lv3 .tw .tstk { gap: 2px; } .apop3.vsc.lv4 .tw .tstk { gap: 1px; } .apop3.vsc.lv3 .tw, .apop3.vsc.lv4 .tw { padding-inline: 4px; } /* Dec 1 (owner): tighter for 3 and 4 swaps */
+.apop3.vsc .tw .tstk { gap: 3px; } .apop3.vsc.lv3 .tw .tstk, .apop3.vsc.lv4 .tw .tstk { gap: 0; }
+:root .apop3.vsc.lv3 .tw .tstk img + img { margin-left: calc(var(--cw) * -0.2) !important; } :root .apop3.vsc.lv4 .tw .tstk img + img { margin-left: calc(var(--cw) * -0.35) !important; }
+:root .apop3.vsc.lv3 .tw .tstk img:nth-child(2) { margin-top: 3.5px !important; } :root .apop3.vsc.lv3 .tw .tstk img:nth-child(3) { margin-top: 7px !important; }
+:root .apop3.vsc.lv4 .tw .tstk img:nth-child(2) { margin-top: 4.5px !important; } :root .apop3.vsc.lv4 .tw .tstk img:nth-child(3) { margin-top: 9px !important; } :root .apop3.vsc.lv4 .tw .tstk img:nth-child(4) { margin-top: 13.5px !important; } /* Dec 1 (owner): overlapped, stepped down (Swap stack test) */ .apop3.vsc.lv3 .tw, .apop3.vsc.lv4 .tw { padding-inline: 4px; } /* Dec 1 (owner): tighter for 3 and 4 swaps */
 .apop3.vsc .tw .tstk img { width: var(--cw); height: calc(var(--cw) * 209 / 150 * 0.6); aspect-ratio: auto; object-fit: cover; object-position: top; border-radius: 3px 3px 0 0; margin: 0 !important;
   -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), transparent); mask-image: linear-gradient(#000 calc(100% - 12px), transparent); box-shadow: none; }
 .apop3.vsc .tw .tstk:nth-of-type(2) img { filter: saturate(0.12); } /* the cards out: almost grey, as the old card in the deck */
@@ -5530,7 +5533,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     show(g0);
     { // Dec 1: the card width fits the row (out stack, arrow, in stack); room above the first / under the last row so each can sit in the middle
-      const gp = lv >= 4 ? 1 : lv === 3 ? 2 : 3, W = car.clientWidth - 30 - (lv >= 3 ? 8 : 12) - 20, n = lv, cwH = (car.clientHeight * 0.85 - 34) / (2 * 209 / 150 * 0.6), cw = Math.max(24, Math.min(cwH, (W - (n - 1) * gp) / n)); // Dec 1 (owner): 3 swaps: 2px between cards, 4 swaps: 1px (bigger cards) // Dec 1 (owner): 60% of each card shows; cards as big as the width allows, a row at most 85% of the panel height; out cards over in cards, one column per swap
+      const gp = lv >= 3 ? 0 : 3, ov = lv >= 4 ? 0.35 : lv === 3 ? 0.2 : 0, st = lv >= 4 ? 4.5 : lv === 3 ? 3.5 : 0, W = car.clientWidth - 30 - (lv >= 3 ? 8 : 12) - 20, n = lv, cwH = (car.clientHeight * 0.85 - 34 - 2 * (n - 1) * st) / (2 * 209 / 150 * 0.6), cw = Math.max(24, Math.min(cwH, (W - (n - 1) * gp) / (n - (n - 1) * ov))); // Dec 1 (owner): 3 swaps: cards overlap 20% and step down 3.5px each; 4 swaps: 35% and 4.5px (bigger cards) // Dec 1 (owner): 3 swaps: 2px between cards, 4 swaps: 1px (bigger cards) // Dec 1 (owner): 60% of each card shows; cards as big as the width allows, a row at most 85% of the panel height; out cards over in cards, one column per swap
       car.style.setProperty("--cw", cw.toFixed(1) + "px"); const it0 = car.querySelector(".tw");
       if (it0) car.style.setProperty("--vpad", Math.max(0, (car.clientHeight - it0.offsetHeight) / 2).toFixed(1) + "px"); car.scrollTop = 0; }
   }
