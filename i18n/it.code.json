@@ -214,12 +214,6 @@
    "group": "tooltips"
   },
   {
-   "note": "tip: no top player with k swapped",
-   "find": "title=\"No top player with ${k} card${k > 1 ? \"s\" : \"\"} swapped\"",
-   "replace": "title=\"Nessun giocatore top con ${k} cart${k > 1 ? \"e\" : \"a\"} cambiat${k > 1 ? \"e\" : \"a\"}\"",
-   "group": "tooltips"
-  },
-  {
    "note": "date range in a month: 9–14 nov",
    "find": "`${A.toLocaleDateString(undefined, o)} \\u2013 ${B.getUTCDate()}`",
    "replace": "`${A.getUTCDate()}\\u2013${B.toLocaleDateString(undefined, o)}`",
@@ -682,14 +676,14 @@
   },
   {
    "note": "top players tile: tip",
-   "find": "title=\"${T} top players: this list or 1\\u20133 cards swapped\"",
-   "replace": "title=\"${T} giocator${T === 1 ? \"e\" : \"i\"} top: questa lista o 1\\u20133 carte cambiate\"",
+   "find": "title=\"${T} top players: this list or 1\\u20134 cards swapped\"",
+   "replace": "title=\"${T} giocator${T === 1 ? \"e\" : \"i\"} top: questa lista o 1\\u20134 carte cambiate\"",
    "group": "tooltips"
   },
   {
    "note": "top players tile: label",
-   "find": "aria-label=\"Top players: ${T} with this list or 1 to 3 cards swapped, of ${v.of}\"",
-   "replace": "aria-label=\"Giocatori top: ${T} su ${v.of} con questa lista o con 1-3 carte cambiate\"",
+   "find": "aria-label=\"Top players: ${T} with this list or 1 to 4 cards swapped, of ${v.of}\"",
+   "replace": "aria-label=\"Giocatori top: ${T} su ${v.of} con questa lista o con 1-4 carte cambiate\"",
    "group": "tooltips"
   },
   {

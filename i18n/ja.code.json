@@ -208,12 +208,6 @@
    "group": "tooltips"
   },
   {
-   "note": "tip: no top player with k swapped",
-   "find": "title=\"No top player with ${k} card${k > 1 ? \"s\" : \"\"} swapped\"",
-   "replace": "title=\"${k}枚入れ替えの上位プレイヤーなし\"",
-   "group": "tooltips"
-  },
-  {
    "note": "date range in a month: 11月9日〜14日",
    "find": "} \\u2013 ${B.getUTCDate()}`",
    "replace": "}〜${B.getUTCDate()}日`",
@@ -463,14 +457,14 @@
   },
   {
    "note": "top players tile: tip",
-   "find": "title=\"${T} top players: this list or 1\\u20133 cards swapped\"",
-   "replace": "title=\"上位プレイヤー${T}人：このレシピまたは1〜3枚入れ替え\"",
+   "find": "title=\"${T} top players: this list or 1\\u20134 cards swapped\"",
+   "replace": "title=\"上位プレイヤー${T}人：このレシピまたは1〜4枚入れ替え\"",
    "group": "tooltips"
   },
   {
    "note": "top players tile: label",
-   "find": "aria-label=\"Top players: ${T} with this list or 1 to 3 cards swapped, of ${v.of}\"",
-   "replace": "aria-label=\"上位プレイヤー：${v.of}人中${T}人がこのレシピまたは1〜3枚入れ替えで使用\"",
+   "find": "aria-label=\"Top players: ${T} with this list or 1 to 4 cards swapped, of ${v.of}\"",
+   "replace": "aria-label=\"上位プレイヤー：${v.of}人中${T}人がこのレシピまたは1〜4枚入れ替えで使用\"",
    "group": "tooltips"
   },
   {

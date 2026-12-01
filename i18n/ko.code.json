@@ -281,12 +281,6 @@
    "group": "tooltips"
   },
   {
-   "note": "tip: no top player with k swapped",
-   "find": "title=\"No top player with ${k} card${k > 1 ? \"s\" : \"\"} swapped\"",
-   "replace": "title=\"${k}장 교체한 상위 플레이어 없음\"",
-   "group": "tooltips"
-  },
-  {
    "note": "date range in a month: 11月9日〜14日",
    "find": "} \\u2013 ${B.getUTCDate()}`",
    "replace": "}~${B.getUTCDate()}일`",
@@ -536,14 +530,14 @@
   },
   {
    "note": "top players tile: tip",
-   "find": "title=\"${T} top players: this list or 1\\u20133 cards swapped\"",
-   "replace": "title=\"상위 플레이어 ${T}명: 이 레시피 또는 1~3장 교체\"",
+   "find": "title=\"${T} top players: this list or 1\\u20134 cards swapped\"",
+   "replace": "title=\"상위 플레이어 ${T}명: 이 레시피 또는 1~4장 교체\"",
    "group": "tooltips"
   },
   {
    "note": "top players tile: label",
-   "find": "aria-label=\"Top players: ${T} with this list or 1 to 3 cards swapped, of ${v.of}\"",
-   "replace": "aria-label=\"상위 플레이어: ${v.of}명 중 ${T}명이 이 레시피 또는 1~3장 교체 버전 사용\"",
+   "find": "aria-label=\"Top players: ${T} with this list or 1 to 4 cards swapped, of ${v.of}\"",
+   "replace": "aria-label=\"상위 플레이어: ${v.of}명 중 ${T}명이 이 레시피 또는 1~4장 교체 버전 사용\"",
    "group": "tooltips"
   },
   {
