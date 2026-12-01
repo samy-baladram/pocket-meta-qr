@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796115753-78c3 -->
+<!-- ui: artifact version 1796119305-cb72 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -576,6 +576,9 @@ footer a { color: var(--muted); }
 .acc:not(.pod) > .arow > .dpill { left: auto; right: 12px; transform: none; } /* Nov 15: phones: on the right of the bottom edge (easy to reach with the thumb) */
 @media (max-width: 619px) { /* Nov 17: phones: the deck stats pill as tall as the status chips (23px, easier to tap), 3px lower */
   .acc:not(.pod) > .arow > .dpb { box-sizing: border-box; height: 23px; bottom: -14.5px; padding: 0 10px; font-size: 11px; line-height: 20px; } }
+/* Dec 1 (owner): for now, Stats is a plain pill like "Event stats": same size, place and color (the band rules use .dpst) */
+@media (max-width: 619px) { :root .acc:not(.pod) > .arow > .dpb.dpse { box-sizing: border-box; height: 20px; bottom: -10px; padding: 0 9px; font-size: var(--fs-xs); line-height: 1.3; } }
+.dpse { gap: 4px; } .dpse .dsti, .dpse .dpsec { display: none; } .dpse .spch { width: 7px; height: 10px; flex: none; color: var(--muted); margin-left: 1px; }
 .arow[aria-expanded="true"] .atext .asub { display: none; } /* open row: no share and win line (the closed row has it; the stats are one tap away) */
 /* Nov 29 (A): the stats pill is a full-width band at the bottom of the open deck head: one big tap target, away from the share button */
 .pcard > .dpill.dpst .dpsec { display: none; } /* podium tiles (off now): a plain "Stats" pill */
@@ -1641,11 +1644,25 @@ a.dkev { text-decoration: none; }
 :root:not(#_) .swt button.altb { position: relative; }
 :root:not(#_) .swt .swv { position: absolute; left: 0; right: 0; bottom: 7px; display: flex; justify-content: center; align-items: center; gap: 3px; pointer-events: none; margin: 0; padding: 0; width: auto; height: 5px; }
 :root:not(#_) .swt .swv s { display: block; flex: none; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .45; text-decoration: none; margin: 0; padding: 0; }
-:root:not(#_) .swt .swv em { font-style: normal; font-size: 9px; font-weight: 700; line-height: 5px; opacity: .6; }
+:root:not(#_) .swt .swv em { font-style: normal; font-size: 9px; font-weight: 700; line-height: 5px; opacity: .6; position: absolute; left: calc(50% + 16.5px); }
+:root:not(#_) .swt .swv em { position: relative; left: auto; top: auto; flex: none; width: 5px; height: 5px; font-size: 0; opacity: .5; } :root:not(#_) .swt .swv:has(> em) { translate: 4px 0; } /* the 4 dots stay centered (the "+" + gap = 8px on the right) */ /* Dec 1 (owner): the "+" drawn as 2 bars, centered on the dots (the font's "+" sat low) */
+:root:not(#_) .swt .swv em::before, :root:not(#_) .swt .swv em::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 1.5px; border-radius: 1px; background: currentColor; translate: -50% -50%; }
+:root:not(#_) .swt .swv em::after { width: 1.5px; height: 5px; }
+@media (max-width: 380px) { :root:not(#_) .swt .swv em { width: 4px; height: 4px; } :root:not(#_) .swt .swv em::before { width: 4px; } :root:not(#_) .swt .swv em::after { height: 4px; } } /* Dec 1: the "+" does not push the 4 dots off center */
+:root .swt > .altb:not([aria-expanded="true"]) > .swi2 { translate: var(--gx, 0) 0; } /* Dec 1 (owner): the icon centered by its ink (swCenter) */
+/* Dec 1 (owner, M4): the buttons that are not chosen: icon on top, number under it (narrow, so 5 buttons fit); the chosen one grows 1.6x (was 2.3x)
+   and its label ("with this exact list", "7 versions") may take 2 lines */
+:root .swt > .altb:not([aria-expanded="true"]) { grid-template-columns: auto; grid-template-rows: auto auto; justify-items: center; row-gap: 0; padding: 3px 2px 12px; }
+:root .swt > .altb:not([aria-expanded="true"]) > .swi2 { grid-column: 1; grid-row: 1; width: 22px; height: 22px; }
+:root .swt > .altb:not([aria-expanded="true"]) > b { grid-column: 1; grid-row: 2; font-size: 14px; line-height: 1; }
+:root:not(#_) .swt > .altb:not([aria-expanded="true"]) .swv { bottom: 5px; }
+:root .swb:not(:has(> .tph[aria-expanded="true"])) > .swt:not(:has(.altb[aria-expanded="true"])) > .swx, :root .swt > .altb[aria-expanded="true"] { flex-grow: 1.6; }
+:root .swb:not(:has(> .tph[aria-expanded="true"])) > .swt:not(:has(.altb[aria-expanded="true"])) > .swx .swpl, :root .swt > .altb[aria-expanded="true"] .swpl { white-space: normal; text-align: center; line-height: 1.15; max-width: 100%; padding: 0 3px; box-sizing: border-box; text-wrap: balance; }
+:root .swb:not(:has(> .tph[aria-expanded="true"])) > .swt:not(:has(.altb[aria-expanded="true"])) > .swx .swpl small, :root .swt > .altb[aria-expanded="true"] .swpl small, :root .swt .swpl span { white-space: normal; }
 :root:not(#_) .swt button[aria-expanded="true"] .swv { display: none; }
 .swt .swvn { display: none; }
 @media (max-width: 380px) { .swt .swkn { display: none; } .swt .swvn { display: inline; } /* iPhone SE: "3 versions" only (the icon shows the cards swapped) */
-  :root:not(#_) .swt .swv { gap: 2px; } :root:not(#_) .swt .swv s { width: 4px; height: 4px; } }
+  :root:not(#_) .swt .swv { gap: 2px; } :root:not(#_) .swt .swv s { width: 4px; height: 4px; } :root:not(#_) .swt .swv:has(> em) { translate: 3px 0; } }
 .slg.sl2 { flex-wrap: wrap; row-gap: 2px; white-space: nowrap; } .slg.sl2 span { white-space: nowrap; } /* Nov 30: a narrow screen puts the legend on its own line (right), not "1st– / 3rd" */
 .swk { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 2px 0 10px; align-items: end; } /* all day labels on one line */
 .swd { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; color: var(--muted); }
@@ -2992,7 +3009,7 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
 .apop3.vsc .tcar { flex: 1; min-height: 0; flex-direction: column; gap: 6px; overflow-x: hidden; overflow-y: auto; scroll-snap-type: none; overscroll-behavior: contain; /* Dec 1 (owner): no snap (it felt heavy) */ padding: var(--vpad, 30px) 22px var(--vpad, 30px) 8px; }
 .apop3.vsc .tw { flex: none; width: auto; scroll-snap-align: none; padding: 6px 6px 4px; gap: 3px; transition: opacity 0.15s; }
 .apop3.vsc .tw .tsw { display: grid; grid-template-columns: 14px auto; justify-content: center; align-items: center; column-gap: 6px; row-gap: 3px; }
-.apop3.vsc .tw .tstk { gap: 3px; }
+.apop3.vsc .tw .tstk { gap: 3px; } .apop3.vsc.lv3 .tw .tstk { gap: 2px; } .apop3.vsc.lv4 .tw .tstk { gap: 1px; } .apop3.vsc.lv3 .tw, .apop3.vsc.lv4 .tw { padding-inline: 4px; } /* Dec 1 (owner): tighter for 3 and 4 swaps */
 .apop3.vsc .tw .tstk img { width: var(--cw); height: calc(var(--cw) * 209 / 150 * 0.6); aspect-ratio: auto; object-fit: cover; object-position: top; border-radius: 3px 3px 0 0; margin: 0 !important;
   -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), transparent); mask-image: linear-gradient(#000 calc(100% - 12px), transparent); box-shadow: none; }
 .apop3.vsc .tw .tstk:nth-of-type(2) img { filter: saturate(0.12); } /* the cards out: almost grey, as the old card in the deck */
@@ -4220,7 +4237,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Nov 14: the deck stats pill is one button (share + win + ›); the rest is in its sheet (hero + tiles, like Top players)
   // Nov 29 (A): the stats band at the bottom of the open deck head: "Stats" + what is inside; the share and win line is not shown (the closed row has it)
   const DST_I = '<svg class="dsti" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="7" width="2.6" height="5.5" rx="1"/><rect x="5.7" y="3.5" width="2.6" height="9" rx="1"/><rect x="9.9" y="1.5" width="2.6" height="11" rx="1"/></svg>';
-  const dpill = (d) => `<span class="dpill dpb dpst" role="button" tabindex="0" data-dk="${esc(d.id)}" aria-haspopup="dialog" aria-label="Deck stats: win rate, share, matchups and meta map">${DST_I}<b>Stats</b><span class="dpsec">Win rate \u00b7 Share \u00b7 Matchups \u00b7 Meta map</span>${SPCH}</span>`;
+  const dpill = (d) => `<span class="dpill dpb dpse" role="button" tabindex="0" data-dk="${esc(d.id)}" aria-haspopup="dialog" aria-label="Deck stats: win rate, share, matchups and meta map">${DST_I}<b>Stats</b><span class="dpsec">Win rate \u00b7 Share \u00b7 Matchups \u00b7 Meta map</span>${SPCH}</span>`;
   // Nov 15: the trend in one sentence, then one chart: win rate (line, 50 % dashed) above, share (bars, from 0) below
   const trSay = (t) => { const f = (a) => { const v = a.map((x, i) => [x, i]).filter((x) => x[0] != null); return v.length ? [v[0][0], v[v.length - 1][0]] : null; };
     const s = f(t.s), w = f(t.w), r = f(t.r.map((x) => x || null)); if (!s) return "";
@@ -4924,6 +4941,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (top > max) tail.style.height = Math.ceil((top - max) / ZK().k) + "px";
     scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" }); }
   // Nov 29 (owner): the stats band ("Stats · Win rate · Share · Matchups · Meta map"): when the text is too long (a longer language, a narrow phone), the font gets smaller, 13px down to 10px; past that the line ends with "…"
+  // Dec 1 (owner): the swap icons have empty space on one side (it differs by level), so icon + number looked off center: shift them by their ink
+  const swCenter = (root) => (root || document).querySelectorAll(".swt > .altb:not([aria-expanded='true'])").forEach((el) => { const sv = el.querySelector("svg.swi2"); if (!sv || !el.offsetWidth) return;
+    try { el.style.removeProperty("--gx"); const g = sv.getBBox(), m = sv.getScreenCTM(); if (!m) return; const k = ZK().k || 1, L = g.x * m.a + m.e, Rr = (g.x + g.width) * m.a + m.e, r = el.getBoundingClientRect(); // M4: the icon alone (the number is under it)
+      const off = ((L + Rr) / 2 - (r.left + r.width / 2)) / k; if (Math.abs(off) > 0.3) el.style.setProperty("--gx", (-off).toFixed(1) + "px"); } catch (e) {} });
+  new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches(".swt, .swb") || n.querySelector?.(".swt"))))) requestAnimationFrame(() => swCenter()); }).observe(document.body, { childList: true, subtree: true });
   function dpFit(root) { (root || document).querySelectorAll('.arow[aria-expanded="true"] > .dpst').forEach((b) => { const t = b.querySelector(".dpsec"); if (!t) return;
     b.style.fontSize = ""; let f = parseFloat(getComputedStyle(b).fontSize) || 13; while (t.scrollWidth > t.clientWidth + 0.5 && f > 10) { f -= 0.5; b.style.fontSize = f + "px"; } }); }
   addEventListener("resize", () => { clearTimeout(dpFit.t); dpFit.t = setTimeout(() => dpFit(), 120); });
@@ -5503,7 +5525,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     show(g0);
     { // Dec 1: the card width fits the row (out stack, arrow, in stack); room above the first / under the last row so each can sit in the middle
-      const W = car.clientWidth - 30 - 12 - 20, n = lv, cwH = (car.clientHeight * 0.85 - 34) / (2 * 209 / 150 * 0.6), cw = Math.max(24, Math.min(cwH, (W - (n - 1) * 3) / n)); // Dec 1 (owner): 60% of each card shows; cards as big as the width allows, a row at most 85% of the panel height; out cards over in cards, one column per swap
+      const gp = lv >= 4 ? 1 : lv === 3 ? 2 : 3, W = car.clientWidth - 30 - (lv >= 3 ? 8 : 12) - 20, n = lv, cwH = (car.clientHeight * 0.85 - 34) / (2 * 209 / 150 * 0.6), cw = Math.max(24, Math.min(cwH, (W - (n - 1) * gp) / n)); // Dec 1 (owner): 3 swaps: 2px between cards, 4 swaps: 1px (bigger cards) // Dec 1 (owner): 60% of each card shows; cards as big as the width allows, a row at most 85% of the panel height; out cards over in cards, one column per swap
       car.style.setProperty("--cw", cw.toFixed(1) + "px"); const it0 = car.querySelector(".tw");
       if (it0) car.style.setProperty("--vpad", Math.max(0, (car.clientHeight - it0.offsetHeight) / 2).toFixed(1) + "px"); car.scrollTop = 0; }
   }
