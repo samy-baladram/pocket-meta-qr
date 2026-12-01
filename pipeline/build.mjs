@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const QRCode = require("qrcode"); // the QR library that ptcgp-deckcode uses (deckCodeToSVG = QRCode.toString)
 
 const MAX_VARIATIONS = 10;  // lists kept per deck (the page shows them as a carousel with 1 dot per list)
-const NEAR = 3;             // R18: lists that differ by this many cards or fewer are 1 group (the others: "tweaks"). Nov 17: 3 (was 2)
+const NEAR = 4;             // R18: lists that differ by this many cards or fewer are 1 group (the others: "tweaks"). Nov 17: 3 (was 2). Dec 1 (owner): 4 (4 changed cards are mostly tech cards)
 // R18b (Nov 13, 2026): a group after list 1 is shown only with SHOW_MIN_PLAYERS+ top players, or with 1 top player
 // whose finish is in the top SHOW_TOP of an event with SHOW_MIN_EVENT+ players. MAX_VARIATIONS stays the hard limit.
 const SHOW_MIN_PLAYERS = 2, SHOW_TOP = 8, SHOW_MIN_EVENT = 32;

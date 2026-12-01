@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 30 (Nov 29, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 31 (Dec 1, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,9 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 31 (owner, Dec 1): a group holds lists up to **4 cards** apart (`NEAR` 3 -> 4 in `build.mjs`), so `alt[].k`
+  can be 1 to 4. Lists 4 cards from a group's representative are now its versions, not separate lists (fewer lists;
+  their players count in the group's `nu`, `alt`, `grec`). No field is new or removed.
 - Version 30 (request R46 of the UI chat, Nov 29): **all players with this exact list**. The scraper now keeps the
   decklist of every placed player with a public list in single-deck events (any record; rule `all1`; was: W > L or top
   25 %). New fields: **`na`** and **`ra`** on every list that has `nx` (not on `bc` lists) and on every `alt` entry,
@@ -251,7 +254,7 @@ The list's `ev`, `pl`, `sc`, `dt`, energy, QR, `tid`, `pid` come from the repres
 | Field | Meaning |
 |---|---|
 | `in` | cards that the change has and the shown list does not ({id, n, c}; v21: up to 2 cards: 2 different cards, or 1 card with `c: 2`) |
-| `k` | **new in v21.** cards changed: 1 or 2 (= the sum of `in[].c` = the sum of `out[].c`) |
+| `k` | **new in v21.** cards changed: 1 to 4 since v31 (3 since Nov 17, 2 before) (= the sum of `in[].c` = the sum of `out[].c`) |
 | `out` | cards of the shown list that the change does not have |
 | `u` | finishes ("top players") with exactly this change |
 | `pl` | the best place among them (same format as `pl`) |
