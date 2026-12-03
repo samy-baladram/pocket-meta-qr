@@ -1015,6 +1015,10 @@
 "The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
 "{2} 이 레시피를 그대로 쓴 {t0}{0}명{1!}{t1}의 전적: {t2}{3}{t3}{4}."
 ],
+"7a04d2f4d5": [
+"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3} in {t4}{4} game{5}{t5}{6}.",
+"{2} 이 레시피를 그대로 쓴 {t0}{0}명{1!}{t1}의 전적: {t2}{3}{t3}, {t4}{4}전{5!}{t5}{6}."
+],
 "a5f85c3b6a": [
 "Every player counts, not only top players. A tie counts as half a win; mirror matches aren’t counted.{0}",
 "상위 플레이어만이 아니라 모든 플레이어를 세요. 무승부는 0.5승으로 계산하고, 미러전은 세지 않아요.{0}"
@@ -2103,6 +2107,10 @@
 "Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
 "{t0}레시피 1{t1}부터 시작하세요. {t2}정석{t3} 표시가 붙은, 상위 플레이어가 가장 많이 기본으로 삼는 버전이에요. '정석'을 탭하면 레시피마다 상위 플레이어가 몇 명 쓰는지 비교할 수 있어요. 아래 타일에서는 1~3장 정도의 작은 차이를 볼 수 있고, 많이 다른 버전도 좋은 성적을 내면 따로 레시피가 생겨요. 덱을 짜는 방식은 사람마다 다르니까, 내 스타일대로 바꿔 볼 여지도 있어요."
 ],
+"45388ce075": [
+"Start with the list that opens first: it’s the one most top players used. Then make it yours. Cards with a {t0}⇄{t1} have other versions that top players used, so tap one and pick the card you like. The buttons under the QR code are the most played versions, and {t2}Top players{t3} shows all of them with their numbers. Whatever you pick, it’s always a real list with its own QR code.",
+"처음 열리는 레시피부터 시작하세요. 상위 플레이어가 가장 많이 쓴 레시피예요. 그다음 내 스타일로 바꿔 보세요. {t0}⇄{t1} 표시가 있는 카드에는 상위 플레이어가 쓴 다른 버전이 있어요. 탭해서 마음에 드는 카드를 고르면 돼요. QR 코드 아래 버튼은 가장 많이 쓰인 버전이고, {t2}상위 플레이어{t3}에서 모든 버전을 숫자와 함께 볼 수 있어요. 무엇을 고르든 실제로 쓰인 레시피라서 각각 QR 코드가 있어요."
+],
 "f4d6cdfda0": [
 "How do I know a list actually wins?",
 "그 레시피가 정말 이기는지 어떻게 알아요?"
@@ -2191,6 +2199,10 @@
 "Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
 "{t0}QR 코드{t1}를 쓰세요. 코드를 탭해서 이미지를 저장하고, 게임에서 {t2}덱 → + → 코드 읽기 → 저장한 이미지를 읽기{t3}를 선택하면 돼요. 컴퓨터로 보고 있다면 휴대폰의 '코드 읽기'로 화면을 비추기만 하면 돼요. 20장을 하나하나 넣는 것보다 훨씬 빨라요."
 ],
+"133931cd64": [
+"Use its {t0}QR code{t1}. It always matches the list on screen, so pick your version first. Then tap the code, save the image, and in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
+"{t0}QR 코드{t1}를 쓰세요. QR 코드는 항상 화면의 레시피와 같으니, 먼저 버전을 고르세요. 그다음 코드를 탭해서 이미지를 저장하고, 게임에서 {t2}덱 → + → 코드 읽기 → 저장한 이미지를 읽기{t3}를 선택하면 돼요. 컴퓨터로 보고 있다면 휴대폰의 '코드 읽기'로 화면을 비추기만 하면 돼요. 20장을 하나하나 넣는 것보다 훨씬 빨라요."
+],
 "99036f9adb": [
 "How do I send a deck to a friend?",
 "친구에게 덱을 보내려면요?"
@@ -2239,6 +2251,10 @@
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
 "사이트마다 세는 방식이 조금씩 달라요. 여기서는 미러전은 세지 않고, 무승부는 0.5승으로 계산하고, 한 사람이 덱을 여러 개 쓰는 대회는 빼요."
 ],
+"df09659480": [
+"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out. A list’s win rate counts every player who used exactly that list, not only top players, and the number of games is always shown next to it. Few games means the number can still move a lot.",
+"사이트마다 세는 방식이 조금씩 달라요. 여기서는 미러전은 세지 않고, 무승부는 0.5승으로 계산하고, 한 사람이 덱을 여러 개 쓰는 대회는 빼요. 레시피의 승률은 상위 플레이어만이 아니라 그 레시피를 그대로 쓴 모든 플레이어를 세고, 대전 수도 항상 옆에 보여 줘요. 대전 수가 적으면 숫자가 아직 크게 바뀔 수 있어요."
+],
 "0d4f5e23b1": [
 "Where are older results or the full card list?",
 "지난 결과나 전체 카드 목록은 어디서 보나요?"
@@ -2274,6 +2290,10 @@
 "9fdb59c50b": [
 "No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
 "아니요. 광고도, 계정도, 쿠키도 없어요. 방문과 탭은 GoatCounter로 익명으로만 세고, 브라우저는 라이트/다크 모드, 언어, 마지막으로 연 탭 같은 몇 가지 설정만 기억해요."
+],
+"2e653b507a": [
+"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, animations on or off, the language and the last tab opened.",
+"아니요. 광고도, 계정도, 쿠키도 없어요. 방문과 탭은 GoatCounter로 익명으로만 세고, 브라우저는 라이트/다크 모드, 애니메이션 켜기/끄기, 언어, 마지막으로 연 탭 같은 몇 가지 설정만 기억해요."
 ],
 "bd48b0c678": [
 "How do I report a bug or suggest an idea?",
@@ -2334,5 +2354,129 @@
 "23c6db2573": [
 "Core &amp; flex cards",
 "고정·자유 카드"
+],
+"a2ec3a8997": [
+"game{0}",
+"{^}전{0!}"
+],
+"9b71a72da6": [
+"(tap for other versions)",
+"(탭하면 다른 버전)"
+],
+"fbe20a24d6": [
+"(and {0} more card{1})",
+"(외 {0}장{1!})"
+],
+"cf1216a2e2": [
+"{0}% · {1} game{2}",
+"{0}% · {1}전{2!}"
+],
+"adc4e96a47": [
+"Sort",
+"정렬"
+],
+"4973f4c599": [
+"Win",
+"승률"
+],
+"77003d0727": [
+"Best",
+"최고"
+],
+"34b8c60c89": [
+"This list",
+"이 레시피"
+],
+"f2e2160bb1": [
+"open the player's list",
+"이 플레이어의 레시피 열기"
+],
+"9d633cefb8": [
+"show this list",
+"이 레시피 보기"
+],
+"0cee4d4381": [
+"Each row is one version of this deck that top players used. Tap a row to show that version. Tap {t0}This list{t1} to close.",
+"한 줄이 상위 플레이어가 쓴 이 덱의 버전 하나예요. 줄을 탭하면 그 버전을 보여 주고, {t0}이 레시피{t1}를 탭하면 닫혀요."
+],
+"b4600df8d6": [
+"How many top players used it (a red {t0}1{t1} = 1 player).",
+"쓴 상위 플레이어 수(빨간 {t0}1{t1} = 1명)."
+],
+"9ab392f20e": [
+"Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
+"승률{t0} 이 버전을 쓴 플레이어의 승률과, 그 바탕이 된 대전 수(대전이 적을수록 덜 확실해요)."
+],
+"a939967182": [
+"Best{t0} Their best finish: place / players in the event (a large event counts more).",
+"최고{t0} 최고 성적: 순위 / 대회 참가 인원(큰 대회일수록 더 높게 쳐요)."
+],
+"6b84a9158a": [
+"Cards{t0} The cards that this version adds to the list on screen.",
+"카드{t0} 이 버전에서 화면의 레시피에 더해지는 카드."
+],
+"c391cf0599": [
+"this list",
+"이 레시피"
+],
+"b97a22fe67": [
+"View card ›",
+"카드 보기 ›"
+],
+"c77dcdedc0": [
+"Animations",
+"애니메이션"
+],
+"df31297f67": [
+"What do the ⇄ marks on the cards mean?",
+"카드의 ⇄ 표시는 무슨 뜻인가요?"
+],
+"cfe59c6a0c": [
+"That top players also used other cards in that spot. Tap the card to see them, with how many top players used each one and their win rate. Pick one, and the deck changes right away. A grey ⇄ means each of those versions comes from just 1 player.",
+"상위 플레이어가 그 자리에 다른 카드도 썼다는 뜻이에요. 카드를 탭하면 각 카드를 쓴 상위 플레이어 수와 승률을 볼 수 있어요. 하나를 고르면 덱이 바로 바뀌어요. 회색 ⇄는 그 버전들이 모두 1명만 쓴 것이라는 뜻이에요."
+],
+"fd2120617e": [
+"Why did 2 cards change when I picked 1?",
+"1장을 골랐는데 왜 2장이 바뀌었나요?"
+],
+"1ef9322f62": [
+"Because no top player used that card with the rest of your list as it is. The closest real list also changes another card or two, so the site loads that list. You can see this before you tap: the extra cards fan out behind the option.",
+"그 카드를 지금 레시피의 나머지와 그대로 함께 쓴 상위 플레이어가 없어서예요. 실제로 쓰인 가장 가까운 레시피는 다른 카드도 한두 장 바뀌기 때문에, 사이트가 그 레시피를 불러와요. 탭하기 전에 미리 알 수 있어요. 함께 바뀌는 카드가 선택지 뒤에 부채꼴로 겹쳐 보여요."
+],
+"343816fd22": [
+"What does the Top players table show?",
+"상위 플레이어 표에는 무엇이 나오나요?"
+],
+"feac06acd0": [
+"Every version of the deck that top players used, one row each. You see how many top players used it, its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t0}1{t1} means only 1 player used it. Tap a row to load it, or tap {t2}This list{t3} to close the table.",
+"상위 플레이어가 쓴 이 덱의 모든 버전을 한 줄에 하나씩 보여 줘요. 쓴 상위 플레이어 수, 대전 수와 함께 승률, 최고 성적, 그리고 화면의 레시피와 다른 카드를 볼 수 있어요. 빨간 {t0}1{t1}은 1명만 썼다는 뜻이에요. 줄을 탭하면 그 버전을 불러오고, {t2}이 레시피{t3}를 탭하면 표가 닫혀요."
+],
+"bb06bae88f": [
+"How do I see a card up close?",
+"카드를 크게 보려면?"
+],
+"a4b087ea42": [
+"Tap it. The card opens big, with its name, its code and the booster pack it comes from. Tap {t0}View card ›{t1} for the full card page, or tap the card again to close.",
+"탭하세요. 카드가 크게 열리고, 이름, 코드, 수록된 팩이 보여요. {t0}카드 보기 ›{t1}를 탭하면 카드 페이지로 가고, 카드를 다시 탭하면 닫혀요."
+],
+"fa47a42023": [
+"Can I turn off the animations?",
+"애니메이션을 끌 수 있나요?"
+],
+"0325ed2655": [
+"Yes. Open the menu at the top of the page and turn off {t0}Animations{t1}. The site then changes cards and panels at once, with no motion. If your phone or computer is set to reduce motion, the site does that on its own.",
+"네. 페이지 위쪽 메뉴를 열고 {t0}애니메이션{t1}을 끄세요. 그러면 카드와 패널이 움직임 없이 바로 바뀌어요. 휴대폰이나 컴퓨터가 동작 줄이기로 설정되어 있으면 자동으로 그렇게 돼요."
+],
+"661ac5c7d9": [
+"What does “Best” mean?",
+"'최고'는 무슨 뜻인가요?"
+],
+"62c6431036": [
+"It’s the best finish of the players with that list: their place and how many players were in that event, like {t0}2nd/325{t1}. A big event counts more, so a 12th place out of 325 can rank above a 1st place out of 14.",
+"그 레시피를 쓴 플레이어의 최고 성적으로, 순위와 그 대회 참가 인원을 {t0}2위/325명{t1}처럼 보여 줘요. 큰 대회일수록 더 높게 치기 때문에, 325명 중 12위가 14명 중 1위보다 위에 올 수도 있어요."
+],
+"22a4ed66c6": [
+"Since",
+"이후"
 ]
 }

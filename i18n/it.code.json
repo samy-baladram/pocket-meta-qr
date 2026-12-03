@@ -1241,6 +1241,25 @@
    "note": "R42: Live chip short time (durTxt, no \"ago\"): now / 45 min / 1 h",
    "find": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"now\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };",
    "replace": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"ora\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };"
+  },
+  {
+   "note": "R51 plural: game${wg.g …} -> partita/partite (the Italian text writes partit{n})",
+   "find": "game${wg.g === 1 ? \"\" : \"s\"}",
+   "replace": "game${wg.g === 1 ? \"a\" : \"e\"}",
+   "group": "grammar",
+   "all": true
+  },
+  {
+   "note": "R51 plural: in N game${r[0]+r[1]+r[2] …} -> partita/partite",
+   "find": "game${r[0] + r[1] + r[2] === 1 ? \"\" : \"s\"}",
+   "replace": "game${r[0] + r[1] + r[2] === 1 ? \"a\" : \"e\"}",
+   "group": "grammar"
+  },
+  {
+   "note": "R51 plural: more card${exA.length …} -> carta/carte (the Italian text writes cart{n})",
+   "find": "card${exA.length > 1 ? \"s\" : \"\"}",
+   "replace": "card${exA.length > 1 ? \"e\" : \"a\"}",
+   "group": "grammar"
   }
  ]
 }

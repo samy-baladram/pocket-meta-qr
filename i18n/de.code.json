@@ -1119,6 +1119,25 @@
    "note": "R42: Live chip short time (durTxt, no \"ago\"): now / 45 min / 1 h",
    "find": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"now\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };",
    "replace": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"jetzt\" : m < 60 ? `${m} Min.` : `${Math.round(m / 60)} Std.`; };"
+  },
+  {
+   "note": "R51 plural: game${wg.g …} -> Spiel/Spiele",
+   "find": "game${wg.g === 1 ? \"\" : \"s\"}",
+   "replace": "game${wg.g === 1 ? \"\" : \"e\"}",
+   "group": "grammar",
+   "all": true
+  },
+  {
+   "note": "R51 plural: in N game${r[0]+r[1]+r[2] …} -> in 1 Spiel / in N Spielen",
+   "find": "game${r[0] + r[1] + r[2] === 1 ? \"\" : \"s\"}",
+   "replace": "game${r[0] + r[1] + r[2] === 1 ? \"\" : \"en\"}",
+   "group": "grammar"
+  },
+  {
+   "note": "R51 plural: more card${exA.length …} -> Karte/Karten",
+   "find": "card${exA.length > 1 ? \"s\" : \"\"}",
+   "replace": "card${exA.length > 1 ? \"n\" : \"\"}",
+   "group": "grammar"
   }
  ]
 }

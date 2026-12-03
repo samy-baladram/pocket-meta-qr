@@ -1018,6 +1018,10 @@
 "The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
 "{2}、このレシピをそのまま使った{t0}{0}名{1!}{t1}の戦績：{t2}{3}{t3}{4}。"
 ],
+"7a04d2f4d5": [
+"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3} in {t4}{4} game{5}{t5}{6}.",
+"{2}、このレシピをそのまま使った{t0}{0}名{1!}{t1}の戦績：{t2}{3}{t3}・{t4}{4}戦{5!}{t5}{6}。"
+],
 "a5f85c3b6a": [
 "Every player counts, not only top players. A tie counts as half a win; mirror matches aren’t counted.{0}",
 "上位プレイヤーだけでなく、全プレイヤーを数えています。引き分けは0.5勝として計算し、ミラー対戦は数えません。{0}"
@@ -2113,6 +2117,10 @@
 "Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
 "まずは{t0}レシピ1{t1}から。{t2}定番{t3}のマークが付いた、いちばん多くの上位プレイヤーがベースにしているバージョンです。「定番」をタップすると、それぞれのレシピを使っている上位プレイヤーの数を比べられます。その下のタイルでは1〜3枚の小さな違いがわかり、大きく違うバージョンも結果を出せば別のレシピとして載ります。組み方は人それぞれなので、自分好みにアレンジする余地もあります。"
 ],
+"45388ce075": [
+"Start with the list that opens first: it’s the one most top players used. Then make it yours. Cards with a {t0}⇄{t1} have other versions that top players used, so tap one and pick the card you like. The buttons under the QR code are the most played versions, and {t2}Top players{t3} shows all of them with their numbers. Whatever you pick, it’s always a real list with its own QR code.",
+"まずは最初に開くレシピから。いちばん多くの上位プレイヤーが使ったレシピです。そこから自分好みにしましょう。{t0}⇄{t1}の付いたカードには、上位プレイヤーが使った別のバージョンがあります。タップして好きなカードを選んでください。QRコードの下のボタンはよく使われているバージョンで、{t2}上位プレイヤー{t3}ではすべてのバージョンを数字つきで見られます。どれを選んでも実際に使われたレシピなので、それぞれにQRコードがあります。"
+],
 "f4d6cdfda0": [
 "How do I know a list actually wins?",
 "そのレシピが本当に勝てるかどうかは？"
@@ -2201,6 +2209,10 @@
 "Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
 "{t0}QRコード{t1}を使いましょう。コードをタップして画像を保存し、ゲームで{t2}「マイデッキ → 新規作成 → コードを読み取る → 保存した画像から読み取る」{t3}を選びます。パソコンなら、スマホの「コードを読み取る」で画面を写すだけです。20枚を1枚ずつ入れるより、ずっと早く済みます。"
 ],
+"133931cd64": [
+"Use its {t0}QR code{t1}. It always matches the list on screen, so pick your version first. Then tap the code, save the image, and in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
+"{t0}QRコード{t1}を使いましょう。QRコードはいつも画面のレシピと同じなので、先にバージョンを選んでください。次にコードをタップして画像を保存し、ゲームで{t2}「マイデッキ → 新規作成 → コードを読み取る → 保存した画像から読み取る」{t3}を選びます。パソコンなら、スマホの「コードを読み取る」で画面を写すだけです。20枚を1枚ずつ入れるより、ずっと早く済みます。"
+],
 "99036f9adb": [
 "How do I send a deck to a friend?",
 "友だちにデッキを送るには？"
@@ -2249,6 +2261,10 @@
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
 "サイトごとに数え方が少しずつ違うからです。このサイトでは、ミラー対戦は数えず、引き分けは0.5勝とし、1人で複数のデッキを使う大会は除いています。"
 ],
+"df09659480": [
+"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out. A list’s win rate counts every player who used exactly that list, not only top players, and the number of games is always shown next to it. Few games means the number can still move a lot.",
+"サイトごとに数え方が少しずつ違うからです。このサイトでは、ミラー対戦は数えず、引き分けは0.5勝とし、1人で複数のデッキを使う大会は除いています。レシピの勝率は、上位プレイヤーだけでなく、そのレシピをそのまま使った全プレイヤーを数えていて、対戦数もいつも横に出しています。対戦数が少ないうちは、数字がまだ大きく動くことがあります。"
+],
 "0d4f5e23b1": [
 "Where are older results or the full card list?",
 "過去の結果や全カードの一覧はどこ？"
@@ -2284,6 +2300,10 @@
 "9fdb59c50b": [
 "No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
 "かかりません。広告も、アカウントも、Cookieもありません。訪問とタップはGoatCounterで匿名で数えるだけで、ブラウザが覚えるのは、ライト／ダークモード、言語、最後に開いたタブなど、いくつかの設定だけです。"
+],
+"2e653b507a": [
+"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, animations on or off, the language and the last tab opened.",
+"かかりません。広告も、アカウントも、Cookieもありません。訪問とタップはGoatCounterで匿名で数えるだけで、ブラウザが覚えるのは、ライト／ダークモード、アニメーションのオン／オフ、言語、最後に開いたタブなど、いくつかの設定だけです。"
 ],
 "bd48b0c678": [
 "How do I report a bug or suggest an idea?",
@@ -2344,5 +2364,129 @@
 "23c6db2573": [
 "Core &amp; flex cards",
 "確定枠と自由枠"
+],
+"a2ec3a8997": [
+"game{0}",
+"{^}戦{0!}"
+],
+"9b71a72da6": [
+"(tap for other versions)",
+"（タップで別のバージョン）"
+],
+"fbe20a24d6": [
+"(and {0} more card{1})",
+"（ほか{0}枚{1!}）"
+],
+"cf1216a2e2": [
+"{0}% · {1} game{2}",
+"{0}% · {1}戦{2!}"
+],
+"adc4e96a47": [
+"Sort",
+"並べ替え"
+],
+"4973f4c599": [
+"Win",
+"勝率"
+],
+"77003d0727": [
+"Best",
+"最高"
+],
+"34b8c60c89": [
+"This list",
+"このレシピ"
+],
+"f2e2160bb1": [
+"open the player's list",
+"このプレイヤーのレシピを開く"
+],
+"9d633cefb8": [
+"show this list",
+"このレシピを表示"
+],
+"0cee4d4381": [
+"Each row is one version of this deck that top players used. Tap a row to show that version. Tap {t0}This list{t1} to close.",
+"1行が、上位プレイヤーが使ったこのデッキの1つのバージョンです。行をタップするとそのバージョンを表示し、{t0}このレシピ{t1}をタップすると閉じます。"
+],
+"b4600df8d6": [
+"How many top players used it (a red {t0}1{t1} = 1 player).",
+"使った上位プレイヤーの数（赤い{t0}1{t1}は1名だけ）。"
+],
+"9ab392f20e": [
+"Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
+"勝率{t0} このバージョンを使ったプレイヤーの勝率と、そのもとになった対戦数（対戦数が少ないほど不確か）。"
+],
+"a939967182": [
+"Best{t0} Their best finish: place / players in the event (a large event counts more).",
+"最高{t0} 最高成績：順位／大会の参加人数（大きな大会ほど重く見ます）。"
+],
+"6b84a9158a": [
+"Cards{t0} The cards that this version adds to the list on screen.",
+"カード{t0} このバージョンで、画面のレシピに入るカード。"
+],
+"c391cf0599": [
+"this list",
+"このレシピ"
+],
+"b97a22fe67": [
+"View card ›",
+"カードを見る ›"
+],
+"c77dcdedc0": [
+"Animations",
+"アニメーション"
+],
+"df31297f67": [
+"What do the ⇄ marks on the cards mean?",
+"カードの⇄マークは何？"
+],
+"cfe59c6a0c": [
+"That top players also used other cards in that spot. Tap the card to see them, with how many top players used each one and their win rate. Pick one, and the deck changes right away. A grey ⇄ means each of those versions comes from just 1 player.",
+"その枠に、上位プレイヤーが別のカードを入れていたという印です。カードをタップすると、それぞれのカードを使った上位プレイヤーの数と勝率が見られます。1枚選ぶと、デッキがすぐに切り替わります。グレーの⇄は、どのバージョンも1名だけが使ったものという意味です。"
+],
+"fd2120617e": [
+"Why did 2 cards change when I picked 1?",
+"1枚選んだのに2枚変わったのはなぜ？"
+],
+"1ef9322f62": [
+"Because no top player used that card with the rest of your list as it is. The closest real list also changes another card or two, so the site loads that list. You can see this before you tap: the extra cards fan out behind the option.",
+"そのカードを、今のレシピの残りとそのまま組み合わせて使った上位プレイヤーがいないからです。実際に使われた中でいちばん近いレシピでは、ほかにも1〜2枚が変わるので、そのレシピを読み込みます。タップする前にわかります。一緒に変わるカードは、選択肢の後ろに扇形に重なって表示されます。"
+],
+"343816fd22": [
+"What does the Top players table show?",
+"上位プレイヤーの表には何が出ている？"
+],
+"feac06acd0": [
+"Every version of the deck that top players used, one row each. You see how many top players used it, its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t0}1{t1} means only 1 player used it. Tap a row to load it, or tap {t2}This list{t3} to close the table.",
+"上位プレイヤーが使ったこのデッキのバージョンを、1行ずつすべて表示します。使った上位プレイヤーの数、対戦数つきの勝率、最高成績、そして画面のレシピとの違いになるカードがわかります。赤い{t0}1{t1}は、使ったのが1名だけという意味です。行をタップするとそのバージョンを読み込み、{t2}このレシピ{t3}をタップすると表を閉じます。"
+],
+"bb06bae88f": [
+"How do I see a card up close?",
+"カードを大きく見るには？"
+],
+"a4b087ea42": [
+"Tap it. The card opens big, with its name, its code and the booster pack it comes from. Tap {t0}View card ›{t1} for the full card page, or tap the card again to close.",
+"タップしてください。カードが大きく開き、名前、コード、収録パックが表示されます。{t0}カードを見る ›{t1}をタップするとカードのページへ、もう一度カードをタップすると閉じます。"
+],
+"fa47a42023": [
+"Can I turn off the animations?",
+"アニメーションはオフにできる？"
+],
+"0325ed2655": [
+"Yes. Open the menu at the top of the page and turn off {t0}Animations{t1}. The site then changes cards and panels at once, with no motion. If your phone or computer is set to reduce motion, the site does that on its own.",
+"できます。ページ上部のメニューを開き、{t0}アニメーション{t1}をオフにしてください。カードやパネルが、動きなしですぐに切り替わります。スマホやパソコンで動きを減らす設定にしている場合は、自動でそうなります。"
+],
+"661ac5c7d9": [
+"What does “Best” mean?",
+"「最高」とは？"
+],
+"62c6431036": [
+"It’s the best finish of the players with that list: their place and how many players were in that event, like {t0}2nd/325{t1}. A big event counts more, so a 12th place out of 325 can rank above a 1st place out of 14.",
+"そのレシピを使ったプレイヤーの最高成績で、順位とその大会の参加人数を{t0}2位/325名{t1}のように表します。大きな大会ほど重く見るので、325名中12位が14名中1位より上に来ることもあります。"
+],
+"22a4ed66c6": [
+"Since",
+"以降"
 ]
 }

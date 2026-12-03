@@ -1189,6 +1189,12 @@
    "note": "R42: Live chip, old data: <time>확인 (the fresh part is now durTxt)",
    "find": ": `<span class=\"mu\">${agoTxt(data.updatedAt)}`}",
    "replace": ": `<span class=\"mu\">${agoTxt(data.updatedAt)} 확인`}"
+  },
+  {
+   "note": "R51 Top players chart axis: Since -> 11월 21일~",
+   "find": "<span>Since ${a0}</span>",
+   "replace": "<span>${a0}~</span>",
+   "group": "grammar"
   }
  ]
 }

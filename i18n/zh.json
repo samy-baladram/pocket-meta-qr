@@ -1015,6 +1015,10 @@
 "The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
 "{2}原封不動使用這份卡表的{t0}{0}名玩家{1!}{t1}，戰績為{t2}{3}{t3}{4}。"
 ],
+"7a04d2f4d5": [
+"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3} in {t4}{4} game{5}{t5}{6}.",
+"{2}原封不動使用這份卡表的{t0}{0}名玩家{1!}{t1}，戰績為{t2}{3}{t3}，共{t4}{4}場{5!}{t5}{6}。"
+],
 "a5f85c3b6a": [
 "Every player counts, not only top players. A tie counts as half a win; mirror matches aren’t counted.{0}",
 "計算所有玩家，不只頂尖玩家。平手算0.5勝，鏡像對戰不計。{0}"
@@ -2103,6 +2107,10 @@
 "Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
 "先從{t0}卡表1{t1}開始，它標有{t2}主流{t3}，是最多頂尖玩家拿來當基礎的版本。點選「主流」就能比較每份卡表有多少頂尖玩家使用。下方的方塊會顯示只差1～3張的小改動，差很多的版本只要打出好成績，也會有自己的卡表。每個人組牌的方式不同，所以也可以加入自己的想法。"
 ],
+"45388ce075": [
+"Start with the list that opens first: it’s the one most top players used. Then make it yours. Cards with a {t0}⇄{t1} have other versions that top players used, so tap one and pick the card you like. The buttons under the QR code are the most played versions, and {t2}Top players{t3} shows all of them with their numbers. Whatever you pick, it’s always a real list with its own QR code.",
+"先從最先打開的卡表開始，它是最多頂尖玩家用過的卡表。接著把它調整成你自己的版本。帶有{t0}⇄{t1}的卡牌，還有頂尖玩家用過的其他版本：點選後挑你喜歡的卡牌就好。QR碼下方的按鈕是最常用的版本，{t2}頂尖玩家{t3}則會列出所有版本和它們的數據。不管選哪個，都是真實存在的卡表，也都有自己的QR碼。"
+],
 "f4d6cdfda0": [
 "How do I know a list actually wins?",
 "怎麼知道一份卡表真的能贏？"
@@ -2191,6 +2199,10 @@
 "Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
 "用它的{t0}QR碼{t1}。點選QR碼並儲存圖片，接著在遊戲中依序點選{t2}我的牌組 → ＋ → 讀取條碼 → 讀取已儲存的圖片{t3}。用電腦的話，只要用手機的「讀取條碼」對準螢幕就好。比一張一張加入20張卡快多了。"
 ],
+"133931cd64": [
+"Use its {t0}QR code{t1}. It always matches the list on screen, so pick your version first. Then tap the code, save the image, and in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
+"用它的{t0}QR碼{t1}。QR碼一定和畫面上的卡表一致，所以請先選好版本。接著點選QR碼並儲存圖片，然後在遊戲中依序點選{t2}我的牌組 → ＋ → 讀取條碼 → 讀取已儲存的圖片{t3}。用電腦的話，只要用手機的「讀取條碼」對準螢幕就好。比一張一張加入20張卡快多了。"
+],
 "99036f9adb": [
 "How do I send a deck to a friend?",
 "怎麼把牌組傳給朋友？"
@@ -2239,6 +2251,10 @@
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
 "每個網站的算法都有點不一樣。這裡不計鏡像對戰，平手算0.5勝，每人帶多副牌組的比賽也不列入。"
 ],
+"df09659480": [
+"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out. A list’s win rate counts every player who used exactly that list, not only top players, and the number of games is always shown next to it. Few games means the number can still move a lot.",
+"每個網站的算法都有點不一樣。這裡不計鏡像對戰，平手算0.5勝，每人帶多副牌組的比賽也不列入。卡表的勝率會計算所有原封不動使用該卡表的玩家，不只頂尖玩家，旁邊也一定會標出場數。場數少的時候，數字還可能大幅變動。"
+],
 "0d4f5e23b1": [
 "Where are older results or the full card list?",
 "過去的結果或完整卡牌列表在哪裡？"
@@ -2274,6 +2290,10 @@
 "9fdb59c50b": [
 "No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
 "不用。沒有廣告、不用帳號、也沒有Cookie。造訪和點選次數只用GoatCounter匿名統計，瀏覽器也只會記住幾項設定，例如淺色或深色模式、語言和最後開啟的分頁。"
+],
+"2e653b507a": [
+"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, animations on or off, the language and the last tab opened.",
+"不用。沒有廣告、不用帳號、也沒有Cookie。造訪和點選次數只用GoatCounter匿名統計，瀏覽器也只會記住幾項設定，例如淺色或深色模式、動畫開或關、語言和最後開啟的分頁。"
 ],
 "bd48b0c678": [
 "How do I report a bug or suggest an idea?",
@@ -2334,5 +2354,129 @@
 "23c6db2573": [
 "Core &amp; flex cards",
 "固定與彈性卡牌"
+],
+"a2ec3a8997": [
+"game{0}",
+"{^}場{0!}"
+],
+"9b71a72da6": [
+"(tap for other versions)",
+"（點選查看其他版本）"
+],
+"fbe20a24d6": [
+"(and {0} more card{1})",
+"（另有{0}張{1!}）"
+],
+"cf1216a2e2": [
+"{0}% · {1} game{2}",
+"{0}% · {1}場{2!}"
+],
+"adc4e96a47": [
+"Sort",
+"排序"
+],
+"4973f4c599": [
+"Win",
+"勝率"
+],
+"77003d0727": [
+"Best",
+"最佳"
+],
+"34b8c60c89": [
+"This list",
+"這份卡表"
+],
+"f2e2160bb1": [
+"open the player's list",
+"開啟這名玩家的卡表"
+],
+"9d633cefb8": [
+"show this list",
+"顯示這份卡表"
+],
+"0cee4d4381": [
+"Each row is one version of this deck that top players used. Tap a row to show that version. Tap {t0}This list{t1} to close.",
+"每一列是頂尖玩家用過的這副牌組的一個版本。點選一列即可顯示該版本，點選{t0}這份卡表{t1}即可關閉。"
+],
+"b4600df8d6": [
+"How many top players used it (a red {t0}1{t1} = 1 player).",
+"使用過的頂尖玩家人數（紅色{t0}1{t1}＝只有1人）。"
+],
+"9ab392f20e": [
+"Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
+"勝率{t0} 使用這個版本的玩家勝率，以及計算依據的場數（場數越少越不準）。"
+],
+"a939967182": [
+"Best{t0} Their best finish: place / players in the event (a large event counts more).",
+"最佳{t0} 最佳成績：名次／比賽人數（大型比賽的份量更重）。"
+],
+"6b84a9158a": [
+"Cards{t0} The cards that this version adds to the list on screen.",
+"卡牌{t0} 這個版本在畫面上的卡表中加入的卡牌。"
+],
+"c391cf0599": [
+"this list",
+"這份卡表"
+],
+"b97a22fe67": [
+"View card ›",
+"查看卡牌 ›"
+],
+"c77dcdedc0": [
+"Animations",
+"動畫"
+],
+"df31297f67": [
+"What do the ⇄ marks on the cards mean?",
+"卡牌上的⇄是什麼意思？"
+],
+"cfe59c6a0c": [
+"That top players also used other cards in that spot. Tap the card to see them, with how many top players used each one and their win rate. Pick one, and the deck changes right away. A grey ⇄ means each of those versions comes from just 1 player.",
+"表示頂尖玩家在那個位置也用過其他卡牌。點選卡牌就能看到它們，以及每張有多少頂尖玩家使用和勝率。選一張，牌組就會立刻換好。灰色的⇄表示那些版本都只有1名玩家用過。"
+],
+"fd2120617e": [
+"Why did 2 cards change when I picked 1?",
+"為什麼我只選了1張，卻換了2張？"
+],
+"1ef9322f62": [
+"Because no top player used that card with the rest of your list as it is. The closest real list also changes another card or two, so the site loads that list. You can see this before you tap: the extra cards fan out behind the option.",
+"因為沒有頂尖玩家在其餘卡牌完全不變的情況下用過那張卡。最接近的真實卡表還會多換一兩張，所以網站會載入那份卡表。點選前就看得出來：多換的卡牌會以扇形疊在選項後面。"
+],
+"343816fd22": [
+"What does the Top players table show?",
+"頂尖玩家表格顯示什麼？"
+],
+"feac06acd0": [
+"Every version of the deck that top players used, one row each. You see how many top players used it, its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t0}1{t1} means only 1 player used it. Tap a row to load it, or tap {t2}This list{t3} to close the table.",
+"頂尖玩家用過的這副牌組的每個版本，一個版本一列。你可以看到有多少頂尖玩家使用、勝率和場數、最佳成績，以及和畫面上卡表不同的卡牌。紅色的{t0}1{t1}表示只有1名玩家用過。點選一列即可載入，點選{t2}這份卡表{t3}即可關閉表格。"
+],
+"bb06bae88f": [
+"How do I see a card up close?",
+"怎麼放大看卡牌？"
+],
+"a4b087ea42": [
+"Tap it. The card opens big, with its name, its code and the booster pack it comes from. Tap {t0}View card ›{t1} for the full card page, or tap the card again to close.",
+"點選它就好。卡牌會放大顯示，並附上名稱、編號和收錄的擴充包。點選{t0}查看卡牌 ›{t1}可開啟完整的卡牌頁面，再點一次卡牌即可關閉。"
+],
+"fa47a42023": [
+"Can I turn off the animations?",
+"可以關閉動畫嗎？"
+],
+"0325ed2655": [
+"Yes. Open the menu at the top of the page and turn off {t0}Animations{t1}. The site then changes cards and panels at once, with no motion. If your phone or computer is set to reduce motion, the site does that on its own.",
+"可以。打開頁面上方的選單，關閉{t0}動畫{t1}。之後卡牌和面板會直接切換，不會有動態效果。如果你的手機或電腦設定了減少動態效果，網站也會自動這樣做。"
+],
+"661ac5c7d9": [
+"What does “Best” mean?",
+"「最佳」是什麼意思？"
+],
+"62c6431036": [
+"It’s the best finish of the players with that list: their place and how many players were in that event, like {t0}2nd/325{t1}. A big event counts more, so a 12th place out of 325 can rank above a 1st place out of 14.",
+"是使用那份卡表的玩家的最佳成績，以名次和該比賽人數表示，例如{t0}第2名/325人{t1}。大型比賽的份量更重，所以325人中的第12名可能排在14人中的第1名前面。"
+],
+"22a4ed66c6": [
+"Since",
+"以來"
 ]
 }

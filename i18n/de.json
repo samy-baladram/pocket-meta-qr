@@ -1026,6 +1026,10 @@
 "The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
 "Die Match-Bilanz aller {t0}{0} Spieler{1!}{t1}, die genau diese Liste {2} genutzt haben: {t2}{3}{t3}{4}."
 ],
+"7a04d2f4d5": [
+"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3} in {t4}{4} game{5}{t5}{6}.",
+"Die Match-Bilanz aller {t0}{0} Spieler{1!}{t1}, die genau diese Liste {2} genutzt haben: {t2}{3}{t3} in {t4}{4} Spiel{5}{t5}{6}."
+],
 "a5f85c3b6a": [
 "Every player counts, not only top players. A tie counts as half a win; mirror matches aren’t counted.{0}",
 "Hier zählen alle Spieler, nicht nur die Top-Spieler. Ein Unentschieden zählt als halber Sieg, Spiegel-Matches zählen nicht.{0}"
@@ -2154,6 +2158,10 @@
 "Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
 "Fang mit {t0}Liste 1{t1} an, markiert als {t2}Favorit{t3}: die Version, von der die meisten Top-Spieler ausgehen. Tippe auf „Favorit“, um zu vergleichen, wie viele Top-Spieler jede Liste nutzen. Die Kacheln darunter zeigen kleine Änderungen von 1 bis 3 Karten, und eine wirklich andere Version bekommt eine eigene Liste, sobald sie gut abgeschnitten hat. Nicht jeder baut ein Deck gleich, also bring ruhig deine eigene Note rein."
 ],
+"45388ce075": [
+"Start with the list that opens first: it’s the one most top players used. Then make it yours. Cards with a {t0}⇄{t1} have other versions that top players used, so tap one and pick the card you like. The buttons under the QR code are the most played versions, and {t2}Top players{t3} shows all of them with their numbers. Whatever you pick, it’s always a real list with its own QR code.",
+"Fang mit der Liste an, die sich zuerst öffnet: Die nutzen die meisten Top-Spieler. Dann mach sie zu deiner. Karten mit {t0}⇄{t1} haben andere Versionen, die Top-Spieler genutzt haben: Tippe auf eine und wähl die Karte, die dir gefällt. Die Buttons unter dem QR-Code sind die meistgespielten Versionen, und {t2}Top-Spieler{t3} zeigt alle mit ihren Zahlen. Egal, was du wählst: Es ist immer eine echte Liste mit eigenem QR-Code."
+],
 "f4d6cdfda0": [
 "How do I know a list actually wins?",
 "Woran sehe ich, dass eine Liste wirklich gewinnt?"
@@ -2242,6 +2250,10 @@
 "Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
 "Mit seinem {t0}QR-Code{t1}. Tippe auf den Code, speichere das Bild und geh dann im Spiel auf {t2}Meine Decks → + → Code scannen → Gespeichertes Bild scannen{t3}. Am Computer öffnest du einfach „Code scannen“ auf dem Handy und hältst es auf den Bildschirm. Das geht viel schneller, als 20 Karten von Hand einzutragen."
 ],
+"133931cd64": [
+"Use its {t0}QR code{t1}. It always matches the list on screen, so pick your version first. Then tap the code, save the image, and in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
+"Mit seinem {t0}QR-Code{t1}. Er passt immer zur Liste auf dem Bildschirm, also wähl zuerst deine Version. Tippe dann auf den Code, speichere das Bild und geh im Spiel auf {t2}Meine Decks → + → Code scannen → Gespeichertes Bild scannen{t3}. Am Computer öffnest du einfach „Code scannen“ auf dem Handy und hältst es auf den Bildschirm. Das geht viel schneller, als 20 Karten von Hand einzutragen."
+],
 "99036f9adb": [
 "How do I send a deck to a friend?",
 "Wie schicke ich einem Freund ein Deck?"
@@ -2290,6 +2302,10 @@
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
 "Jede Seite zählt ein bisschen anders. Hier zählen Spiegel-Matches nicht, ein Unentschieden ist ein halber Sieg, und Turniere, bei denen Spieler mehr als ein Deck mitbringen, fallen weg."
 ],
+"df09659480": [
+"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out. A list’s win rate counts every player who used exactly that list, not only top players, and the number of games is always shown next to it. Few games means the number can still move a lot.",
+"Jede Seite zählt ein bisschen anders. Hier zählen Spiegel-Matches nicht, ein Unentschieden ist ein halber Sieg, und Turniere, bei denen Spieler mehr als ein Deck mitbringen, fallen weg. Die Siegquote einer Liste zählt alle Spieler, die genau diese Liste genutzt haben, nicht nur die Top-Spieler, und die Zahl der Spiele steht immer daneben. Bei wenigen Spielen kann sich die Zahl noch stark ändern."
+],
 "0d4f5e23b1": [
 "Where are older results or the full card list?",
 "Wo finde ich ältere Ergebnisse oder alle Karten?"
@@ -2325,6 +2341,10 @@
 "9fdb59c50b": [
 "No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
 "Nein. Keine Werbung, kein Konto, keine Cookies. Besuche und Fingertipps werden anonym mit GoatCounter gezählt, und der Browser merkt sich nur ein paar Einstellungen, zum Beispiel den hellen oder dunklen Modus, die Sprache und den zuletzt geöffneten Tab."
+],
+"2e653b507a": [
+"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, animations on or off, the language and the last tab opened.",
+"Nein. Keine Werbung, kein Konto, keine Cookies. Besuche und Fingertipps werden anonym mit GoatCounter gezählt, und der Browser merkt sich nur ein paar Einstellungen, zum Beispiel den hellen oder dunklen Modus, ob Animationen an oder aus sind, die Sprache und den zuletzt geöffneten Tab."
 ],
 "bd48b0c678": [
 "How do I report a bug or suggest an idea?",
@@ -2385,5 +2405,129 @@
 "23c6db2573": [
 "Core &amp; flex cards",
 "Kern- und Flex-Karten"
+],
+"a2ec3a8997": [
+"game{0}",
+"Spiel{0}"
+],
+"9b71a72da6": [
+"(tap for other versions)",
+"(antippen für andere Versionen)"
+],
+"fbe20a24d6": [
+"(and {0} more card{1})",
+"(und {0} weitere Karte{1})"
+],
+"cf1216a2e2": [
+"{0}% · {1} game{2}",
+"{0}% · {1} Spiel{2}"
+],
+"adc4e96a47": [
+"Sort",
+"Sortieren"
+],
+"4973f4c599": [
+"Win",
+"Quote"
+],
+"77003d0727": [
+"Best",
+"Bestes"
+],
+"34b8c60c89": [
+"This list",
+"Diese Liste"
+],
+"f2e2160bb1": [
+"open the player's list",
+"Liste des Spielers öffnen"
+],
+"9d633cefb8": [
+"show this list",
+"diese Liste zeigen"
+],
+"0cee4d4381": [
+"Each row is one version of this deck that top players used. Tap a row to show that version. Tap {t0}This list{t1} to close.",
+"Jede Zeile ist eine Version dieses Decks, die Top-Spieler genutzt haben. Tippe auf eine Zeile, um diese Version zu zeigen. Tippe auf {t0}Diese Liste{t1}, um zu schließen."
+],
+"b4600df8d6": [
+"How many top players used it (a red {t0}1{t1} = 1 player).",
+"Wie viele Top-Spieler sie genutzt haben (eine rote {t0}1{t1} = 1 Spieler)."
+],
+"9ab392f20e": [
+"Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
+"Quote{t0} Die Match-Siegquote der Spieler mit dieser Version und aus wie vielen Spielen sie stammt (wenige Spiele = weniger sicher)."
+],
+"a939967182": [
+"Best{t0} Their best finish: place / players in the event (a large event counts more).",
+"Bestes{t0} Ihr bestes Ergebnis: Platz / Spieler im Turnier (ein großes Turnier zählt mehr)."
+],
+"6b84a9158a": [
+"Cards{t0} The cards that this version adds to the list on screen.",
+"Karten{t0} Die Karten, die diese Version zur Liste auf dem Bildschirm hinzufügt."
+],
+"c391cf0599": [
+"this list",
+"diese Liste"
+],
+"22a4ed66c6": [
+"Since",
+"Seit"
+],
+"b97a22fe67": [
+"View card ›",
+"Karte ansehen ›"
+],
+"c77dcdedc0": [
+"Animations",
+"Animationen"
+],
+"df31297f67": [
+"What do the ⇄ marks on the cards mean?",
+"Was bedeuten die ⇄ auf den Karten?"
+],
+"cfe59c6a0c": [
+"That top players also used other cards in that spot. Tap the card to see them, with how many top players used each one and their win rate. Pick one, and the deck changes right away. A grey ⇄ means each of those versions comes from just 1 player.",
+"Dass Top-Spieler an dieser Stelle auch andere Karten gespielt haben. Tippe auf die Karte, um sie zu sehen, mit der Zahl der Top-Spieler und ihrer Siegquote. Wähl eine aus, und das Deck ändert sich sofort. Ein graues ⇄ heißt, dass jede dieser Versionen von nur 1 Spieler stammt."
+],
+"fd2120617e": [
+"Why did 2 cards change when I picked 1?",
+"Warum haben sich 2 Karten geändert, obwohl ich nur 1 gewählt habe?"
+],
+"1ef9322f62": [
+"Because no top player used that card with the rest of your list as it is. The closest real list also changes another card or two, so the site loads that list. You can see this before you tap: the extra cards fan out behind the option.",
+"Weil kein Top-Spieler diese Karte mit dem Rest deiner Liste genau so gespielt hat. Die nächste echte Liste ändert noch ein oder zwei andere Karten, also lädt die Seite diese Liste. Das siehst du schon vor dem Tippen: Die zusätzlichen Karten fächern sich hinter der Option auf."
+],
+"343816fd22": [
+"What does the Top players table show?",
+"Was zeigt die Top-Spieler-Tabelle?"
+],
+"feac06acd0": [
+"Every version of the deck that top players used, one row each. You see how many top players used it, its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t0}1{t1} means only 1 player used it. Tap a row to load it, or tap {t2}This list{t3} to close the table.",
+"Jede Version des Decks, die Top-Spieler genutzt haben, je eine Zeile. Du siehst, wie viele Top-Spieler sie genutzt haben, ihre Siegquote mit der Zahl der Spiele, ihr bestes Ergebnis und die Karten, mit denen sie sich von der Liste auf dem Bildschirm unterscheidet. Eine rote {t0}1{t1} heißt, dass nur 1 Spieler sie genutzt hat. Tippe auf eine Zeile, um sie zu laden, oder auf {t2}Diese Liste{t3}, um die Tabelle zu schließen."
+],
+"bb06bae88f": [
+"How do I see a card up close?",
+"Wie sehe ich eine Karte groß?"
+],
+"a4b087ea42": [
+"Tap it. The card opens big, with its name, its code and the booster pack it comes from. Tap {t0}View card ›{t1} for the full card page, or tap the card again to close.",
+"Tippe darauf. Die Karte öffnet sich groß, mit Namen, Code und dem Boosterpack, aus dem sie stammt. Tippe auf {t0}Karte ansehen ›{t1} für die ganze Kartenseite, oder tippe noch einmal auf die Karte, um sie zu schließen."
+],
+"fa47a42023": [
+"Can I turn off the animations?",
+"Kann ich die Animationen ausschalten?"
+],
+"0325ed2655": [
+"Yes. Open the menu at the top of the page and turn off {t0}Animations{t1}. The site then changes cards and panels at once, with no motion. If your phone or computer is set to reduce motion, the site does that on its own.",
+"Ja. Öffne das Menü oben auf der Seite und schalte {t0}Animationen{t1} aus. Dann wechselt die Seite Karten und Fenster sofort, ohne Bewegung. Wenn dein Handy oder Computer auf „Bewegung reduzieren“ eingestellt ist, macht die Seite das von selbst."
+],
+"661ac5c7d9": [
+"What does “Best” mean?",
+"Was bedeutet „Bestes“?"
+],
+"62c6431036": [
+"It’s the best finish of the players with that list: their place and how many players were in that event, like {t0}2nd/325{t1}. A big event counts more, so a 12th place out of 325 can rank above a 1st place out of 14.",
+"Das beste Ergebnis der Spieler mit dieser Liste: ihr Platz und wie viele Spieler bei dem Turnier waren, zum Beispiel {t0}2./325{t1}. Ein großes Turnier zählt mehr, daher kann ein 12. Platz von 325 vor einem 1. Platz von 14 stehen."
 ]
 }
