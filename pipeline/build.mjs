@@ -159,7 +159,7 @@ function finRow(x) {
   const t = src(x.row);
   return [...placeOf(x.row.pl), ...x.rec, x.row.dt, ...(t.tid ? [t.tid, t.pid] : [])];
 }
-function changes(g) {
+function changes(g, anyTop = true) {
   const by = new Map();
   g.members.forEach((x, order) => {
     const ins = [], outs = [];
@@ -172,13 +172,18 @@ function changes(g) {
     const key = JSON.stringify([ins.map((c) => [c.id, c.c]).sort(), outs.map((c) => [c.id, c.c]).sort()]);
     const e = by.get(key);
     // R21 (Nov 14, 2026): fin = all u finishes of the tweak (members come best place first), as a list's fin.
-    if (e) { e.u++; e.rec = addRec(e.rec, x.rec); e.fin.push(finRow(x)); }
-    else by.set(key, { in: ins, out: outs, k: ins.reduce((t, c) => t + c.c, 0), u: 1, pl: x.row.pl, order, row: x.row,
-      rec: [...x.rec], fin: [finRow(x)] });
+    // Dec 3, 2026 (owner): t = top players, n = players (any record); members come top players first, so pl / row is a
+    // top player's best finish when there is one. fin = the top players' finishes (a tweak with none: its players').
+    const top = !anyTop || x.tp;
+    if (e) { e.n++; e.rec = addRec(e.rec, x.rec); if (top) { e.t++; e.fin.push(finRow(x)); } else if (!e.t) e.fz.push(finRow(x)); }
+    else by.set(key, { in: ins, out: outs, k: ins.reduce((t, c) => t + c.c, 0), t: top ? 1 : 0, n: 1, pl: x.row.pl, order, row: x.row,
+      rec: [...x.rec], fin: top ? [finRow(x)] : [], fz: top ? [] : [finRow(x)] });
   });
+  for (const e of by.values()) { e.u = anyTop ? e.t : e.n; if (!e.t && anyTop) { e.z = 1; e.fin = e.fz; } delete e.fz; delete e.t; }
+  for (const [key, e] of by) if (anyTop && e.z && e.n < 2) by.delete(key);   // a version no top player used: 2+ players
   // R17: rec = [w, l, t] of the u finishes. R18: k = cards changed (1 to 3); sort by k, then u, then win rate, then
   // best place.
-  return [...by.values()].sort((a, b) => a.k - b.k || b.u - a.u || winRate(b.rec) - winRate(a.rec) || a.order - b.order)
+  return [...by.values()].sort((a, b) => a.k - b.k || b.u - a.u || b.n - a.n || winRate(b.rec) - winRate(a.rec) || a.order - b.order)
     .map(({ order, ...a }) => a);
 }
 
@@ -313,12 +318,16 @@ for (const [rank, d] of input.decks.entries()) {
     // Several lists on 1 page: take the list whose Pokémon best match the deck name.
     const pick = cands.map((x) => ({ ...x, score: attackers(name, x.l).length })).sort((a, b) => b.score - a.score)[0];
     if (pick.score === 0) { problems.push(`${id}: no list on ${row.key} matches the deck name "${name}"`); continue; }
-    of++;
-    members.push({ m: counts(pick.l), list: pick.l, energy: pick.energy, row, idx, rec: rec3(row.sc) });
+    members.push({ m: counts(pick.l), list: pick.l, energy: pick.energy, row, idx, rec: rec3(row.sc), tp: row.tp ?? (d.bc ? 0 : 1) });
   }
+  // Dec 3, 2026 (owner): rows are every finish with a list; tp = a top player (W - L >= 3, export.py). A deck with a top
+  // player counts top players (nu, nx, u) and keeps the versions no top player used when 2+ players used them (z: they
+  // are marked on the page); a deck with none (Unproven / No top result) counts players and keeps every version.
+  const anyTop = members.some((x) => x.tp), cnt = (a) => (anyTop ? a.filter((x) => x.tp).length : a.length);
+  of = cnt(members);
   if (!d.bc) {   // R24: card usage of the deck's top players (1 per finish with a readable list = "of")
     const u = new Map();
-    for (const x of members) {
+    for (const x of members.filter((y) => y.tp)) {
       const mine = new Map();
       for (const [pid, n] of x.m) {
         const k = cardKey(pid), e = mine.get(k) || { n: 0, prints: [] };
@@ -331,7 +340,7 @@ for (const [rank, d] of input.decks.entries()) {
         u.set(k, c);
       }
     }
-    usage.set(id, { of: members.length, u });
+    usage.set(id, { of: cnt(members), u });
   }
   const versions = new Map();
   for (const x of members) {
@@ -340,7 +349,9 @@ for (const [rank, d] of input.decks.entries()) {
     if (v) { v.members.push(x); v.rec = addRec(v.rec, x.rec); }
     else versions.set(key, { m: x.m, best: x, members: [x], rec: [...x.rec] });
   }
-  const order = [...versions.values()].sort((a, b) => b.members.length - a.members.length ||
+  for (const v of versions.values()) v.best = v.members.find((x) => x.tp) || v.members[0];   // a top player's finish first
+  const order = [...versions.values()].filter((v) => !anyTop || cnt(v.members) > 0 || v.members.length >= 2)
+    .sort((a, b) => cnt(b.members) - cnt(a.members) || b.members.length - a.members.length ||
     winRate(b.rec) - winRate(a.rec) || a.best.idx - b.best.idx);
   const groups = [];
   for (const v of order) {
@@ -349,7 +360,7 @@ for (const [rank, d] of input.decks.entries()) {
     else groups.push({ list: v.best.list, energy: v.best.energy, m: v.m, row: v.best.row, rep: v,
       members: [...v.members], rec: [...v.rec], bestIdx: v.best.idx });
   }
-  groups.forEach((g) => g.members.sort((a, b) => a.idx - b.idx));   // best place first (alt pl/sc = best finish)
+  groups.forEach((g) => g.members.sort((a, b) => b.tp - a.tp || a.idx - b.idx));   // top players first, best place first (alt pl/sc = best finish)
   if (!groups.length) {
     waiting++;
     const x = await noListInfo(d, name);
@@ -362,10 +373,10 @@ for (const [rank, d] of input.decks.entries()) {
   printGuard(id, groups.flatMap((g) => g.members.map((x) => x.list)), problems);
   // Step 3: most top players first; then the group's win rate; then its best place. R18b: show list 1 always, then the
   // groups that pass the show rule, at most MAX_VARIATIONS.
-  const sorted = groups.map((g, i) => ({ ...g, used: g.members.length, i }))
-    .sort((a, b) => b.used - a.used || winRate(b.rec) - winRate(a.rec) || a.bestIdx - b.bestIdx);
+  const sorted = groups.map((g, i) => ({ ...g, used: cnt(g.members), np: g.members.length, i }))
+    .sort((a, b) => b.used - a.used || b.np - a.np || winRate(b.rec) - winRate(a.rec) || a.bestIdx - b.bestIdx);
   const showable = (g) => {
-    if (g.used >= SHOW_MIN_PLAYERS) return true;
+    if (g.used >= SHOW_MIN_PLAYERS || (anyTop && !g.used && g.np >= SHOW_MIN_PLAYERS)) return true;
     const [place, players] = placeOf(g.members[0].row.pl);
     return place <= SHOW_TOP && players >= SHOW_MIN_EVENT;
   };
@@ -393,17 +404,19 @@ for (const [rank, d] of input.decks.entries()) {
     }
     v.nu = c.used; // finishes ("top players") in the group: exact copies + 1-card changes
     v.of = of;     // all finishes with a readable list (also those of groups that are not kept)
-    v.nx = c.rep.members.length;   // R17b: finishes with exactly this list
+    v.nx = cnt(c.rep.members);     // R17b: finishes with exactly this list (top players; players on a deck with none)
+    v.np = c.rep.members.length;   // Dec 3: players with exactly this list in the rows (any record)
+    if (anyTop && !v.nx) v.z = 1;  // Dec 3: a version no top player used
     v.rec = c.rep.rec;             // R17b: their combined [w, l, t]
     v.grec = c.rec;                // R18c: the combined [w, l, t] of the whole group (exact copies + tweaks)
     addAll(v, new Map(v.cards.map((x) => [x.id, x.c])), d.all || []);   // R46b: na, ra (any record)
     allLog.lists++;
     if (v.na < v.nx) allLog.under.push(`${id}: na ${v.na} < nx ${v.nx}`);
     // R18c, R19 (Nov 14, 2026): ALL finishes with exactly this list, best place first: [place, players, w, l, t, day].
-    if (v.nx >= 2) v.fin = [...c.rep.members].sort((a, b) => a.idx - b.idx)
-      .map(finRow);
+    { const fm = anyTop && v.nx ? c.rep.members.filter((x) => x.tp) : c.rep.members;   // Dec 3: top players' finishes (a version with none: its players')
+      if (fm.length >= 2) v.fin = [...fm].sort((a, b) => a.idx - b.idx).map(finRow); }
     // R20 (Nov 14, 2026): + tid, pid of each finish (the page links the player's Limitless decklist).
-    const alt = changes(c);
+    const alt = changes(c, anyTop);
     if (alt.length) v.alt = await Promise.all(alt.map((a) => altVersion(a, v, name, problems, id, d.all || [])));
     vars.push(v);
   }
@@ -414,7 +427,7 @@ for (const [rank, d] of input.decks.entries()) {
   if (vars.length > 1) writeFileSync(`site/v/${id}.json`, JSON.stringify({ id, vars: vars.slice(1).map(({ art, ...v }) => v) }));
   // For the search index (R6): every finish of the deck (all groups) and the shown lists + alt versions.
   // R11: top players only, so a "below the cut" deck is not in search.json.
-  if (!d.bc) searchDecks.push({ id, finishes: groups.flatMap((g) => g.members.map((x) => x.m)),
+  if (!d.bc) searchDecks.push({ id, finishes: groups.flatMap((g) => g.members.filter((x) => x.tp).map((x) => x.m)),
     shown: vars.map((v) => new Map(v.cards.map((c) => [c.id, c.c]))),
     altIn: vars.flatMap((v) => (v.alt || []).flatMap((a) => a.in.map((c) => c.id))) });
   const { art, ...best } = vars[0];

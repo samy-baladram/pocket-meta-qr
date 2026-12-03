@@ -182,7 +182,8 @@ def main():
         # R22: level 0 = any record, 1 = W > L, 2 = W - L >= TOP_MIN_NET or place <= players * TOP_PCT (top player).
         def finishes(level, limit):
             return [{"key": f"{tid}/{pid}", "ev": ev, "pl": f"{ordinal(place)} of {size}",
-                     "sc": f"{ew}-{el}-{et}", "dt": day, "lists": lists_of(tid, pid)}
+                     "sc": f"{ew}-{el}-{et}", "dt": day, "lists": lists_of(tid, pid),
+                     "tp": int(ew - el >= TOP_MIN_NET)}   # Dec 3, 2026: 1 = a top player
                     for tid, pid, place, ew, el, et, ev, size, day in db.execute(f"""
                 SELECT e.tid, e.pid, e.place, e.w, e.l, e.t, t.name, t.players, t.day
                 FROM entry_decks d JOIN entries e USING (tid, pid) JOIN tournaments t ON t.id = e.tid
@@ -205,9 +206,10 @@ def main():
             bc = 1 if rows else 0
             if rows:   # R46: the below-the-cut list is one the scraper fetched before R46 too (scrape.py queue_below_cut)
                 core.add(tuple(rows[0]["key"].split("/", 1)))
-        if bc and rows:
-            # Dec 3, 2026 (owner): an Unproven / No top result deck gets every finish with a list (any record, best place
-            # first), so build.mjs makes its versions, options and chips like a deck with top players ("players" there).
+        if rows:
+            # Dec 3, 2026 (owner): every deck gets every finish with a list (any record, best place first; "tp" = top
+            # player). build.mjs counts top players and adds the versions no top player used (2+ players; all of them on
+            # an Unproven / No top result deck, whose counts are players).
             rows = finishes(0, a.rows or -1) or rows
         deck = {"id": arch, "count": players, "share": round(share, 2), "w": w, "l": l, "t": t,
                 "win": round(win, 2) if win is not None else None, "rows": rows, "votes": energy_votes(arch), "more": more,
