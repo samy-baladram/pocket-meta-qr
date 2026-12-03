@@ -32,6 +32,7 @@ MORE_SHARE = 0.2  # % for the "Show more decks" file (more.json, R9)
 WINDOW_DAYS = 7   # the page's window (7d), also for rk0 / nw (R14)
 TOP_MIN_NET, TOP_PCT = 3, 0      # Dec 3, 2026 (owner): top player = W - L >= 3 (R23, Nov 14: >= 2; TOP_PCT 0 turns the top 25 % part off; R22 had 0.25)
 MAX_DECKS = 40
+BRK_HOURS = 24   # Dec 4, 2026 (owner): a Breakout shows for 24 h after its event is stored
 BRK_PLAYERS, BRK_PLACE, BRK_FIELD = 64, 4, 32   # R33: a deck under MORE_SHARE with a top-BRK_PLACE finish at a BRK_PLAYERS+
                                   # event, in the top 1/BRK_FIELD of the field (place <= players / BRK_FIELD)
                                   # Nov 27, 2026 (owner): top 4 (was top 8): a 7th place alone was too weak a signal
@@ -164,12 +165,15 @@ def main():
     # R33 (Nov 23, 2026): Breakout decks = decks under MORE_SHARE with a top-BRK_PLACE finish at a single-deck event of
     # the window with BRK_PLAYERS+ players, in the top 1/BRK_FIELD of the field (Nov 29). They go to more.json (after the
     # others: fewer players) with "brk".
+    # Dec 4, 2026 (owner): only events stored in the last BRK_HOURS (a Breakout stays 24 h, not the whole window).
+    brk_since = (datetime.now(timezone.utc) - timedelta(hours=BRK_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     brk = {}
     for arch, tid, place, size, name in db.execute(f"""
             SELECT d.archetype, e.tid, e.place, t.players, t.name
             FROM entry_decks d JOIN entries e USING (tid, pid) JOIN tournaments t ON t.id = e.tid
-            WHERE t.multi_deck = 0 AND e.place IS NOT NULL AND e.place <= ? AND t.players >= ? AND e.place * ? <= t.players AND d.tid IN ({q})""",
-            (BRK_PLACE, BRK_PLAYERS, BRK_FIELD, *tids)):
+            WHERE t.multi_deck = 0 AND e.place IS NOT NULL AND e.place <= ? AND t.players >= ? AND e.place * ? <= t.players
+              AND t.fetched_at >= ? AND d.tid IN ({q})""",
+            (BRK_PLACE, BRK_PLAYERS, BRK_FIELD, brk_since, *tids)):
         brk.setdefault(arch, []).append([tid, place, size, name])
     for v in brk.values():
         v.sort(key=lambda x: (x[1], -x[2]))
