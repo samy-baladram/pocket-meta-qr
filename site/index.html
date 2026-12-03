@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796288560-c69a -->
+<!-- ui: artifact version 1796296257-e863 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3220,6 +3220,7 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
 .cards.fxg > :is(.fxs, .fxm) { top: 70%; left: 50%; right: auto; width: 22px; height: 22px; transform: translate(-50%, -50%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.6), 0 2px 6px rgba(0,0,0,.35); }
 .cards.fxg > .fxs { background: var(--fxsb); color: var(--fxsa); } .cards.fxg > .fxs.rare { opacity: .6; color: #8794a3; } /* Dec 2 (owner): 1-player switches: grey arrows */ .cards.fxg > :is(.fxs, .fxm) { box-shadow: 0 2px 8px rgba(0,0,0,.4); } .cards.fxg > .fxm { background: var(--fxsb); } /* Dec 2 (owner): no edge line; the + on the same light / dark circle */
 .cards.fxg { --fxpc: #00a9d6; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cards.fxg { --fxpc: #1fd4f5; } } :root[data-theme="dark"] .cards.fxg { --fxpc: #1fd4f5; } .cards.fxg > .fxm { color: var(--fxpc); } /* Dec 2 (owner): a deeper, full cyan for the thin + */
+.evlh small.evwin { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); margin-top: 1px; } /* Dec 3 (owner): the window dates on the Events page */
 </style>
 
 <div class="wrap"><div class="pbd" id="pbd" aria-hidden="true"><i><b></b></i></div>
@@ -3575,6 +3576,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const winDays = () => { const n = (data && data.wd) || 7, e = data && data.updatedAt ? Date.parse(data.updatedAt.slice(0, 10) + "T00:00:00Z") : data && data.span ? Date.parse(data.span[1] + "T00:00:00Z") : Date.now();
     if (!data || !data.wd) { const sp = (data && data.span) || []; if (sp[0] && sp[1]) { const k = Math.round((Date.parse(sp[1]) - Date.parse(sp[0])) / 864e5) + 1; return Array.from({ length: k }, (_, i) => new Date(Date.parse(sp[0] + "T00:00:00Z") + i * 864e5).toISOString().slice(0, 10)); } }
     return Array.from({ length: n }, (_, i) => new Date(e - (n - 1 - i) * 864e5).toISOString().slice(0, 10)); };
+  // Dec 3 (owner): the dates of the window itself (what the numbers count), not of the first and last event: "Nov 24 – Dec 3"
+  const winSpan = () => { const d = winDays(); if (!d.length) return ""; const o = { month: "short", day: "numeric", timeZone: "UTC" }, A = new Date(d[0] + "T00:00:00Z"), B = new Date(d[d.length - 1] + "T00:00:00Z");
+    return d.length === 1 ? A.toLocaleDateString(undefined, o) : A.getUTCMonth() === B.getUTCMonth() ? `${A.toLocaleDateString(undefined, o)} \u2013 ${B.getUTCDate()}` : `${A.toLocaleDateString(undefined, o)} \u2013 ${B.toLocaleDateString(undefined, o)}`; };
   const winCap = () => EARLY() ? `Since the ${esc(data.set)} release` : WD() === 7 ? "This week" : `Last ${WD()} days`; // titles
   const TOP_PCT = 0.25; const topRule = () => `A top result: at least 2 more wins than losses at an event ${winWk()}.`; // Nov 14: the top 25 % part is dropped (user) // R22
   const finOf = (v) => v.fin && v.fin.length ? v.fin : v.pl ? [[...((String(v.pl).match(/\d+/g) || [0, 0]).slice(0, 2).map(Number)), ...(v.rec || [0, 0, 0]), v.dt || "", ...(v.tid ? [v.tid, v.pid || ""] : [])]] : []; // Dec 2: shared
@@ -5150,14 +5154,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     let outTxt = "";
     if (nd) { const mine = fxM(v.cards), ch = ([id, k]) => `<span class="chip" role="button" tabindex="0" data-cid="${id}" data-cn="${esc(nm(id))}"><img class="tcard" src="c/${id}.webp" alt="" width="150" height="209">${cName({ id, n: nm(id) })}${k > 1 ? ` <span class="x">&times;${k}</span>` : ""}</span>`;
       outTxt = [...base].map(([t, k]) => [t, k - (mine.get(t) || 0)]).filter(([, k]) => k > 0).map(ch).join(""); }
-    // Dec 2 (owner): a chip shows the cards that set it apart: score = how many other chips have fewer copies of the card; most first, then the list order; at most 2
-    const C = X.CH, show = (k) => { const me = X.L[C[k]], oth = C.filter((_, q) => q !== k).map((c) => X.L[c].m);
-      // Dec 3 (owner): greedy, so 2 chips never show the same label: card 1 sets this chip apart from the most other chips; card 2 from the ones still left
-      const L = []; let rest = oth; const cut = (m, t) => (m.get(t) || 0) < me.m.get(t);
-      while (L.length < 2 && rest.length) { let bt = null, bn = 0; for (const t of me.order) { if (L.includes(t)) continue; const n = rest.filter((m) => cut(m, t)).length; if (n > bn) { bn = n; bt = t; } }
-        if (!bt) break; L.push(bt); rest = rest.filter((m) => !cut(m, bt)); }
-      if (L.length < 2) for (const t of me.order) { if (L.length >= 2) break; if (!L.includes(t) && oth.some((m) => cut(m, t))) L.push(t); }
-      const tr = (t) => (CMAPV && CMAPV.byId.has(t) ? +(CMAPV.byId.get(t) >= 1e5) : 0); // Dec 3 (owner): a Pokémon (in-game number < 100000) goes left, a Trainer right
+    // Dec 3 (owner): the 2 cards on a chip. Chip 1 (the most played list): the cards the other chips drop most often (what the usual list plays);
+    // a tie: the card more top players keep, then the list order. Chips 2+: only the cards this list ADDS to chip 1, ranked by:
+    // added by no other chip first; a new card before an extra copy or a same-name card; Pokemon first; fewer top players use it; list order.
+    // A chip of another island (no road from chip 1): Pokemon before the new-card rule. A list that adds 1 card shows 1 card.
+    const C = X.CH, b0 = X.L[C[0]].m, tot = X.L.reduce((s, r) => s + r.k, 0) || 1;
+    const tr = (t) => (CMAPV && CMAPV.byId.has(t) ? +(CMAPV.byId.get(t) >= 1e5) : 0); // a Pokemon (in-game number < 100000) = 0, a Trainer = 1
+    const rare = (t, c) => X.L.reduce((s, r) => s + ((r.m.get(t) || 0) >= c ? r.k : 0), 0) / tot;
+    const bnm = new Set([...b0.keys()].map(nm)), near = new Set([C[0]]);
+    { const q = [C[0]]; while (q.length) { const v = q.shift(); for (const w of X.ADJ[v] || []) if (!near.has(w)) { near.add(w); q.push(w); } } }
+    const show = (k) => { const me = X.L[C[k]]; let L;
+      if (k === 0) { const oth = C.slice(1).map((c) => X.L[c].m), sc = (t) => oth.filter((m) => (m.get(t) || 0) < me.m.get(t)).length;
+        L = me.order.map((t, i) => ({ t, i, s: sc(t), r: rare(t, me.m.get(t)) })).filter((o) => o.s > 0).sort((a, b) => b.s - a.s || b.r - a.r || a.i - b.i).map((o) => o.t); }
+      else { const far = !near.has(C[k]), add = (t) => me.m.get(t) - (b0.get(t) || 0), oth = C.slice(1).filter((c) => c !== C[k]).map((c) => X.L[c].m);
+        const shared = (t) => oth.filter((m) => (m.get(t) || 0) - (b0.get(t) || 0) >= add(t)).length;
+        L = me.order.filter((t) => add(t) > 0).map((t, i) => ({ t, i, u: shared(t), nw: +bnm.has(nm(t)), p: tr(t), r: rare(t, me.m.get(t)) }))
+          .sort((a, b) => a.u - b.u || (far ? a.p - b.p || a.nw - b.nw : a.nw - b.nw || a.p - b.p) || a.r - b.r || a.i - b.i).map((o) => o.t); }
       return (L.length ? L : [me.order[0]]).slice(0, 2).sort((a, b) => tr(a) - tr(b)).map((t) => [t, me.m.get(t)]); };
     const tpb = `<button class="sp tpb" type="button" data-sk="tp" aria-expanded="${!!s.tp}" title="${v.nu} top players: this list and its versions" aria-label="Top players: ${v.nu}">${FXT_I}<b>${v.nu}</b>${FXUP_I}</button>`; // Dec 2 (owner): at the right end; the up chevron = it opens up
     const chips = C.length < 2 ? `<div class="fxc solo"><button class="sp tpb" type="button" data-sk="tp" aria-expanded="${!!s.tp}" aria-label="Top players: ${v.nu}">${FXT_I}<span class="tpu">Used by</span><b>${v.nu}</b><span>top player${v.nu === 1 ? "" : "s"}</span>${FXUP_I}</button></div>` : `<div class="fxc n${C.length}${C.length <= 3 ? " fill" : ""}" role="group" aria-label="Popular versions">${C.map((ci, k) => { const sh = show(k); return `<button class="fxk${ci === s.c ? " on" : ""}${sh.length < 2 ? " one" : ""}" type="button" data-k="${k}" aria-pressed="${ci === s.c}"><span class="fxkc">${sh.map(([t, c]) => `<span class="fxkd"><img src="c/${t}.webp" alt="${esc(nm(t))}${c > 1 ? ` \u00d7${c}` : ""}" width="150" height="209">${c > 1 ? `<span class="fxkn" aria-hidden="true">${"<i></i>".repeat(Math.min(c, 4))}</span>` : ""}</span>`).join("")}</span><span class="fxkf" aria-hidden="true"></span><b aria-label="${X.L[ci].k} top player${X.L[ci].k === 1 ? "" : "s"}">${FXT_I}${X.L[ci].k}</b></button>`; }).join("")}${tpb}</div>`;
@@ -6645,7 +6657,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const wl = Object.values(wins).map((t) => ({ ...t, t8: t8(t.w.deck) })).sort((a, b) => b.n - a.n || b.t8 - a.t8);
     const mrow = (t) => { const on = evWin === t.w.deck; return `<button type="button" class="t1s-r evmr${on ? " on" : ""}" data-wd="${esc(t.w.deck)}" aria-pressed="${on}">${t2c(t.w, 26, 42, 34, 15, 5)}<span class="t1s-n2"><span class="t1s-n">${esc(t.w.name)}</span><small class="t1s-x">${t.t8} top 8 finish${t.t8 > 1 ? "es" : ""}</small></span><span class="evmn"><b>${t.n}</b> win${t.n > 1 ? "s" : ""}</span></button>`; };
     const mAll = !!evWin && wl.findIndex((t) => t.w.deck === evWin) > 2, mw = SHOW_MOSTWINS && wl.length > 1 && !q && !evMin && !evDk ? `<div class="t1s-mp evmw"><p class="t1s-k">Most wins<small>tap a deck to see its wins</small></p><div class="t1s-col${mAll ? " all" : ""}"><div class="t1s-rows">${wl.map(mrow).join("")}</div>${wl.length > 3 ? `<button type="button" class="t1s-all" data-n="${wl.length}"${wl.length > 6 ? "" : ' data-w6="1"'}>${mAll ? "Show less" : "Show all " + wl.length}</button>` : ""}</div></div>` : "";
-    const cnt = !anyF ? `<div class="lsh evlh"><span>All events<b> &middot; ${all.length} &middot; ${pl.toLocaleString("en-US")} players</b></span>${big ? `<button type="button" class="evbg" data-go="${big.tid}" aria-label="Open the biggest event">Biggest <b>${big.players}</b>${SPCH}</button>` : ""}</div>` : "";
+    const cnt = !anyF ? `<div class="lsh evlh"><span>All events<b> &middot; ${all.length} &middot; ${pl.toLocaleString("en-US")} players</b>${data && data.wd ? `<small class="evwin">${winSpan()} &middot; ${WD()} days</small>` : ""}</span>${big ? `<button type="button" class="evbg" data-go="${big.tid}" aria-label="Open the biggest event">Biggest <b>${big.players}</b>${SPCH}</button>` : ""}</div>` : "";
     const strip = `${shelf}${mw}${cnt}
       ${anyF ? `<p class="evnote">${L.length ? `${L.length} event${L.length > 1 ? "s" : ""}` : "No events"}${evWin ? ` won by ${esc((wins[evWin] || {}).w ? wins[evWin].w.name : "")}` : ""}${evDk ? ` with ${esc(dn(evDk))} in the top 8` : ""}${evMin ? ` with ${evMin}+ players` : ""}${q && !evDk ? ` for &ldquo;${esc(evQ.trim())}&rdquo;` : ""} &middot; <button class="evclr" type="button">Show all events</button></p>` : ""}`;
     const justL = just.length && !anyF ? `<p class="evjust"><b>Just added</b>${just.map((e) => `<button type="button" data-go="${e.tid}">${esc(shortEv(e.name))} <span>${addAgo(e.at)}</span></button>`).join("")}</p>` : "";
@@ -7143,7 +7155,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const fmtSpan = (a, b) => { const o = { month: "short", day: "numeric", timeZone: "UTC" }, A = new Date(a + "T00:00:00Z"), B = new Date(b + "T00:00:00Z");
         return A.getUTCMonth() === B.getUTCMonth() ? `${A.toLocaleDateString(undefined, o)} \u2013 ${B.getUTCDate()}` : `${A.toLocaleDateString(undefined, o)} \u2013 ${B.toLocaleDateString(undefined, o)}`; };
       const win = data.window === "7d" ? "Last 7 days" : data.window === "3d" ? "Last 3 days" : data.window === "set" ? "Whole set" : "";
-      if (sp) spanTxt = fmtSpan(sp[0], sp[1]);
+      if (sp) spanTxt = data.wd ? winSpan() : fmtSpan(sp[0], sp[1]); /* Dec 3: the window dates */
       // One quiet line: set, events, dates, age ("C1 Dual Fusion · 17 events · Nov 3 – 8 · updated 2 h ago")
       $("meta").innerHTML = [`<b>${esc(data.set)}</b>${data.setName ? `<span class="snm"> ${esc(data.setName)}</span>` : ""}`,
         sm ? `<span id="mEv" title="${sm.players.toLocaleString()} players, ${sm.matches.toLocaleString()} matches"><b>${sm.tournaments}</b> events</span>` : "",
