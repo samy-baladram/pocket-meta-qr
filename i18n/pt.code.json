@@ -1069,10 +1069,11 @@
    "replace": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"agora\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };"
   },
   {
-   "note": "R53 plural: top player${F.length …} with this list",
+   "note": "R53/R57 plural: ${F.length} (top) player${…} with this list (2 places)",
    "find": "player${F.length === 1 ? \"\" : \"s\"}",
    "replace": "player${F.length === 1 ? \"\" : \"es\"}",
-   "group": "grammar"
+   "group": "grammar",
+   "all": true
   },
   {
    "note": "R53 best place 1st/110: local ordinal (ordN) + /size",
@@ -1080,6 +1081,20 @@
    "replace": "esc(String(v.pl).replace(/^(\\d+)\\D+(\\d+)$/, (m, a, b) => ordN(+a) + \"/\" + b))",
    "all": true,
    "group": "decks"
+  },
+  {
+   "note": "R55/R57 plural: player${r.u …} (table rows, all places)",
+   "find": "player${r.u === 1 ? \"\" : \"s\"}",
+   "replace": "player${r.u === 1 ? \"\" : \"es\"}",
+   "all": true,
+   "group": "grammar"
+  },
+  {
+   "note": "R55/R57 plural: player${naOf(r) …} (table rows, all places)",
+   "find": "player${naOf(r) === 1 ? \"\" : \"s\"}",
+   "replace": "player${naOf(r) === 1 ? \"\" : \"es\"}",
+   "all": true,
+   "group": "grammar"
   }
  ]
 }

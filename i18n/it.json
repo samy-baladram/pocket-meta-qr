@@ -31,10 +31,6 @@
 "{0}Top players",
 "{0}Giocatori top"
 ],
-"0345f0f3d0": [
-"2+ more wins than losses",
-"2+ vittorie più delle sconfitte"
-],
 "08eda4d475": [
 "3+ more wins than losses",
 "3+ vittorie più delle sconfitte"
@@ -871,10 +867,6 @@
 "change in 24 hours",
 "variazione in 24 ore"
 ],
-"dc537b6a53": [
-"The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 2 more wins than losses.",
-"Il numero grande è l’{t0}utilizzo{t1} del mazzo: quanti, tra {t2}tutti i giocatori{t3} di quei tornei (conta ogni iscrizione, qualunque sia il risultato), hanno giocato questo mazzo. 12,0% vuol dire circa 1 giocatore su 8. Non c’entra con i «giocatori top»: il numero sotto ogni lista conta solo chi ha chiuso con almeno 2 vittorie in più delle sconfitte."
-],
 "0f2f3ac8fa": [
 "The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 3 more wins than losses.",
 "Il numero grande è l’{t0}utilizzo{t1} del mazzo: quanti, tra {t2}tutti i giocatori{t3} di quei tornei (conta ogni iscrizione, qualunque sia il risultato), hanno giocato questo mazzo. 12,0% vuol dire circa 1 giocatore su 8. Non c’entra con i «giocatori top»: il numero sotto ogni lista conta solo chi ha chiuso con almeno 3 vittorie in più delle sconfitte."
@@ -1167,10 +1159,6 @@
 "Which days count?",
 "Quali giorni contano?"
 ],
-"892ce04a73": [
-"A top result: at least 2 more wins than losses at an event {0}.",
-"Un risultato top: almeno 2 vittorie in più delle sconfitte in un torneo {0}."
-],
 "049baabf49": [
 "A top result: at least 3 more wins than losses at an event {0}.",
 "Un risultato top: almeno 3 vittorie in più delle sconfitte in un torneo {0}."
@@ -1250,10 +1238,6 @@
 "9342efff03": [
 "· {0} players",
 "· {0} giocatori"
-],
-"a197a95929": [
-"A {t0}top player{t1} finished a single-deck event {0} with at least 2 more wins than losses (ties don’t count).",
-"Un {t0}giocatore top{t1} ha chiuso un torneo a mazzo singolo {0} con almeno 2 vittorie in più delle sconfitte (i pareggi non contano)."
 ],
 "830a9efe7f": [
 "A {t0}top player{t1} finished a single-deck event {0} with at least 3 more wins than losses (ties don’t count).",
@@ -1651,10 +1635,6 @@
 "Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Limited Battle",
 "Mazzi meta{t0}{t1}Ultimi tornei{t2}{t3}Quale busta aprire{t4}{t5}Lotte esclusive"
 ],
-"6448ac5f3f": [
-"players won more than they lost with this deck {0}, but none got to 2 wins ahead. This is the best of their lists.",
-"giocatori hanno vinto più di quanto hanno perso con questo mazzo {0}, ma nessuno è arrivato a 2 vittorie di vantaggio. Questa è la lista del migliore di loro."
-],
 "79ed59d1f7": [
 "players won more than they lost with this deck {0}, but none got to 3 wins ahead. This is the best of their lists.",
 "giocatori hanno vinto più di quanto hanno perso con questo mazzo {0}, ma nessuno è arrivato a 3 vittorie di vantaggio. Questa è la lista del migliore di loro."
@@ -1682,10 +1662,6 @@
 "cc8998d99b": [
 "in {0} deck{1}",
 "in {0} mazz{1}"
-],
-"cd708dcb83": [
-"Top player: at least 2 more wins than losses at an event {0}.",
-"Giocatore top: almeno 2 vittorie in più delle sconfitte in un torneo {0}."
 ],
 "161c7fc7f7": [
 "Top player: at least 3 more wins than losses at an event {0}.",
@@ -1927,6 +1903,10 @@
 "Best first. Tap a player to see their list on Limitless.",
 "Prima i migliori. Tocca un giocatore per vedere la sua lista su Limitless."
 ],
+"69bcb762f6": [
+"{0}Best first. Tap a player to see their list on Limitless.",
+"{0}Prima i migliori. Tocca un giocatore per vedere la sua lista su Limitless."
+],
 "c5f5e4d752": [
 "best",
 "migliore"
@@ -1962,6 +1942,10 @@
 "7d3b471dcd": [
 "Close the top players list",
 "Chiudi l’elenco dei giocatori top"
+],
+"47ff32f49b": [
+"Close the list of versions",
+"Chiudi l’elenco delle versioni"
 ],
 "eabe30a8f2": [
 "No ex",
@@ -2091,10 +2075,6 @@
 "Booster packs for this week’s meta",
 "Buste per il meta di questa settimana"
 ],
-"5d2e9d9b35": [
-"1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
-"1 giocatore ha vinto più di quanto ha perso con questo mazzo {0}, ma senza arrivare a 2 vittorie di vantaggio. Questa è la sua lista."
-],
 "ad224d947d": [
 "1 player won more than they lost with this deck {0}, but didn’t get to 3 wins ahead. This is their list.",
 "1 giocatore ha vinto più di quanto ha perso con questo mazzo {0}, ma senza arrivare a 3 vittorie di vantaggio. Questa è la sua lista."
@@ -2179,10 +2159,6 @@
 "How do I know a list actually wins?",
 "Come faccio a sapere se una lista vince davvero?"
 ],
-"d951146f8a": [
-"Every list comes from a {t0}top player{t1}: someone who ended an event with at least 2 more wins than losses, like 5-3 or 4-2. A popular deck isn’t always a winning one, so only top players count.",
-"Ogni lista viene da un {t0}giocatore top{t1}: qualcuno che ha chiuso un torneo con almeno 2 vittorie in più delle sconfitte, come un 5-3 o un 4-2. Un mazzo popolare non sempre vince, per questo contano solo i giocatori top."
-],
 "87215608fc": [
 "Every list comes from a {t0}top player{t1}: someone who ended an event with at least 3 more wins than losses, like 6-3 or 5-2. A popular deck isn’t always a winning one, so only top players count.",
 "Ogni lista viene da un {t0}giocatore top{t1}: qualcuno che ha chiuso un torneo con almeno 3 vittorie in più delle sconfitte, come un 6-3 o un 5-2. Un mazzo popolare non sempre vince, per questo contano solo i giocatori top."
@@ -2214,10 +2190,6 @@
 "1e9e7129b5": [
 "Why does a deck say “Unproven” or “No top result”?",
 "Perché un mazzo dice «Da confermare» o «Nessun risultato top»?"
-],
-"7f78847ffd": [
-"No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
-"Questa settimana nessuno è arrivato a 2 vittorie di vantaggio con questo mazzo. {t0}Da confermare{t1} vuol dire che alcuni giocatori hanno comunque vinto più partite di quante ne hanno perse, {t2}Nessun risultato top{t3} che non ci è riuscito nessuno. La migliore lista disponibile c’è sempre, ma prendila come una lista da provare per divertimento, non come una scommessa sicura."
 ],
 "49cb4a251b": [
 "No one got 3 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
@@ -2403,10 +2375,6 @@
 "Best-placed",
 "Miglior piazzamento"
 ],
-"2107193a23": [
-"Needs 2+ more wins than losses{t0}{t1}This list:",
-"Servono 2+ vittorie in più delle sconfitte{t0}{t1}Questa lista:"
-],
 "2a1ba4e20d": [
 "Needs 3+ more wins than losses{t0}{t1}This list:",
 "Servono 3+ vittorie in più delle sconfitte{t0}{t1}Questa lista:"
@@ -2462,6 +2430,14 @@
 "0cee4d4381": [
 "Each row is one version of this deck that top players used. Tap a row to show that version. Tap {t0}This list{t1} to close.",
 "Ogni riga è una versione di questo mazzo usata da giocatori top. Tocca una riga per vedere quella versione. Tocca {t0}Questa lista{t1} per chiudere."
+],
+"e7c0f9d761": [
+"Each row is one version of this deck that top players used. Tap a row to show that version, or tap {t0}Close{t1}.",
+"Ogni riga è una versione di questo mazzo usata da giocatori top. Tocca una riga per vedere quella versione, oppure tocca {t0}Chiudi{t1}."
+],
+"b5bb3c64d4": [
+"4{t0} of 17: 4 of the 17 players with this version were top players. Many players but few top players means a popular version that wins less.",
+"4{t0} su 17: 4 dei 17 giocatori con questa versione erano giocatori top. Tanti giocatori ma pochi giocatori top vuol dire una versione popolare che vince meno."
 ],
 "b4600df8d6": [
 "How many top players used it (a red {t0}1{t1} = 1 player).",
@@ -2519,6 +2495,10 @@
 "Every version of the deck that top players used, one row each. You see how many top players used it, its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t0}1{t1} means only 1 player used it. Tap a row to load it, or tap {t2}This list{t3} to close the table.",
 "Ogni versione del mazzo usata dai giocatori top, una per riga. Vedi quanti giocatori top l’hanno usata, la sua % di vittorie con il numero di partite, il suo miglior risultato e le carte che la rendono diversa dalla lista sullo schermo. Un {t0}1{t1} rosso significa che l’ha usata un solo giocatore. Tocca una riga per caricarla, oppure {t2}Questa lista{t3} per chiudere la tabella."
 ],
+"99e9d862c4": [
+"Every version of the deck that top players used, one row each. You see how many top players used it and how many players used it in all ({t0}4{t1} of 17), its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t2}1{t3} means only 1 player used it. Tap a row to load it, or tap {t4}Close{t5} to close the table.",
+"Ogni versione del mazzo usata dai giocatori top, una per riga. Vedi quanti giocatori top l’hanno usata e quanti giocatori l’hanno usata in tutto ({t0}4{t1} su 17), la sua % di vittorie con il numero di partite, il suo miglior risultato e le carte che la rendono diversa dalla lista sullo schermo. Un {t2}1{t3} rosso significa che l’ha usata un solo giocatore. Tocca una riga per caricarla, oppure {t4}Chiudi{t5} per chiudere la tabella."
+],
 "bb06bae88f": [
 "How do I see a card up close?",
 "Come vedo una carta da vicino?"
@@ -2542,5 +2522,37 @@
 "62c6431036": [
 "It’s the best finish of the players with that list: their place and how many players were in that event, like {t0}2nd/325{t1}. A big event counts more, so a 12th place out of 325 can rank above a 1st place out of 14.",
 "È il miglior risultato dei giocatori con quella lista: la posizione e quanti giocatori c’erano nel torneo, come {t0}2º/325{t1}. Un torneo grande conta di più, quindi un 12º posto su 325 può stare sopra un 1º posto su 14."
+],
+"4f5bbcd322": [
+"top player{0} of {1} player{2}",
+"giocator{0} top su {1} giocator{2}"
+],
+"a239107ef2": [
+"Versions",
+"Versioni"
+],
+"82c023795a": [
+"No top player used this deck, so each row is a version that players used: how many players, their win rate, their best finish and the cards it adds to the list on screen. Tap a row to show that version, or tap {t0}Close{t1}.",
+"Nessun giocatore top ha usato questo mazzo, quindi ogni riga è una versione usata dai giocatori: quanti giocatori, la loro % di vittorie, il loro miglior risultato e le carte che aggiunge alla lista sullo schermo. Tocca una riga per vedere quella versione, oppure tocca {t0}Chiudi{t1}."
+],
+"0d725852c4": [
+"See all versions: {0} players",
+"Vedi tutte le versioni: {0} giocatori"
+],
+"0394b3555f": [
+"Also tried",
+"Altre versioni"
+],
+"62aa1a6626": [
+"{0}Not a top player list",
+"{0}Lista senza giocatori top"
+],
+"b08c294f3a": [
+"player{0} with this list",
+"giocator{0} con questa lista"
+],
+"09061b85de": [
+"No top player used this list.",
+"Nessun giocatore top ha usato questa lista."
 ]
 }

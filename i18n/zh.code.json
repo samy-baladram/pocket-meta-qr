@@ -1144,6 +1144,12 @@
    "replace": "esc(String(v.pl).replace(/^(\\d+)\\D+(\\d+)$/, (m, a, b) => ordN(+a) + \"/\" + b))",
    "all": true,
    "group": "decks"
+  },
+  {
+   "note": "R57 popup note: no space between the 2 sentences",
+   "find": "${z ? \"No top player used this list. \" : \"\"}",
+   "replace": "${z ? \"No top player used this list.\" : \"\"}",
+   "group": "decks"
   }
  ]
 }
