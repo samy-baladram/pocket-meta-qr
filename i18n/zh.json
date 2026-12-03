@@ -683,6 +683,10 @@
 "days",
 "天"
 ],
+"75fe18b56c": [
+"&middot; {0} days",
+"&middot; {0}天"
+],
 "55b1c3fa21": [
 "No public lists for this event.",
 "這場比賽沒有公開卡表。"
@@ -1010,10 +1014,6 @@
 "6e6302d244": [
 "Win rate{0}",
 "勝率{0}"
-],
-"f130e5cca5": [
-"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
-"{2}原封不動使用這份卡表的{t0}{0}名玩家{1!}{t1}，戰績為{t2}{3}{t3}{4}。"
 ],
 "7a04d2f4d5": [
 "The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3} in {t4}{4} game{5}{t5}{6}.",
@@ -2103,10 +2103,6 @@
 "Which version of a deck should I build?",
 "牌組該組哪個版本？"
 ],
-"558d214e10": [
-"Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
-"先從{t0}卡表1{t1}開始，它標有{t2}主流{t3}，是最多頂尖玩家拿來當基礎的版本。點選「主流」就能比較每份卡表有多少頂尖玩家使用。下方的方塊會顯示只差1～3張的小改動，差很多的版本只要打出好成績，也會有自己的卡表。每個人組牌的方式不同，所以也可以加入自己的想法。"
-],
 "45388ce075": [
 "Start with the list that opens first: it’s the one most top players used. Then make it yours. Cards with a {t0}⇄{t1} have other versions that top players used, so tap one and pick the card you like. The buttons under the QR code are the most played versions, and {t2}Top players{t3} shows all of them with their numbers. Whatever you pick, it’s always a real list with its own QR code.",
 "先從最先打開的卡表開始，它是最多頂尖玩家用過的卡表。接著把它調整成你自己的版本。帶有{t0}⇄{t1}的卡牌，還有頂尖玩家用過的其他版本：點選後挑你喜歡的卡牌就好。QR碼下方的按鈕是最常用的版本，{t2}頂尖玩家{t3}則會列出所有版本和它們的數據。不管選哪個，都是真實存在的卡表，也都有自己的QR碼。"
@@ -2195,10 +2191,6 @@
 "How do I get a deck into the game fast?",
 "怎麼快速把牌組匯入遊戲？"
 ],
-"1e38e00563": [
-"Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
-"用它的{t0}QR碼{t1}。點選QR碼並儲存圖片，接著在遊戲中依序點選{t2}我的牌組 → ＋ → 讀取條碼 → 讀取已儲存的圖片{t3}。用電腦的話，只要用手機的「讀取條碼」對準螢幕就好。比一張一張加入20張卡快多了。"
-],
 "133931cd64": [
 "Use its {t0}QR code{t1}. It always matches the list on screen, so pick your version first. Then tap the code, save the image, and in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
 "用它的{t0}QR碼{t1}。QR碼一定和畫面上的卡表一致，所以請先選好版本。接著點選QR碼並儲存圖片，然後在遊戲中依序點選{t2}我的牌組 → ＋ → 讀取條碼 → 讀取已儲存的圖片{t3}。用電腦的話，只要用手機的「讀取條碼」對準螢幕就好。比一張一張加入20張卡快多了。"
@@ -2247,10 +2239,6 @@
 "Why is a win rate different from other sites?",
 "為什麼勝率和其他網站不同？"
 ],
-"ce8aeee1f6": [
-"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
-"每個網站的算法都有點不一樣。這裡不計鏡像對戰，平手算0.5勝，每人帶多副牌組的比賽也不列入。"
-],
 "df09659480": [
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out. A list’s win rate counts every player who used exactly that list, not only top players, and the number of games is always shown next to it. Few games means the number can still move a lot.",
 "每個網站的算法都有點不一樣。這裡不計鏡像對戰，平手算0.5勝，每人帶多副牌組的比賽也不列入。卡表的勝率會計算所有原封不動使用該卡表的玩家，不只頂尖玩家，旁邊也一定會標出場數。場數少的時候，數字還可能大幅變動。"
@@ -2286,10 +2274,6 @@
 "16cb13aeb8": [
 "Does it cost anything?",
 "需要付費嗎？"
-],
-"9fdb59c50b": [
-"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
-"不用。沒有廣告、不用帳號、也沒有Cookie。造訪和點選次數只用GoatCounter匿名統計，瀏覽器也只會記住幾項設定，例如淺色或深色模式、語言和最後開啟的分頁。"
 ],
 "2e653b507a": [
 "No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, animations on or off, the language and the last tab opened.",

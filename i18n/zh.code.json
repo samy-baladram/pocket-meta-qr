@@ -236,13 +236,15 @@
    "note": "date range in a month: 11月9日〜14日",
    "find": "} \\u2013 ${B.getUTCDate()}`",
    "replace": "}～${B.getUTCDate()}日`",
-   "group": "grammar"
+   "group": "grammar",
+   "all": true
   },
   {
    "note": "date range: 11月9日〜12月2日",
    "find": "} \\u2013 ${B.toLocaleDateString(undefined, o)}`",
    "replace": "}～${B.toLocaleDateString(undefined, o)}`",
-   "group": "grammar"
+   "group": "grammar",
+   "all": true
   },
   {
    "note": "date, time: no comma",

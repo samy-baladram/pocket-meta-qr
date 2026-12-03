@@ -683,6 +683,10 @@
 "days",
 "{^}일간"
 ],
+"75fe18b56c": [
+"&middot; {0} days",
+"&middot; {0}일간"
+],
 "55b1c3fa21": [
 "No public lists for this event.",
 "이 대회에는 공개된 레시피가 없어요."
@@ -1010,10 +1014,6 @@
 "6e6302d244": [
 "Win rate{0}",
 "승률{0}"
-],
-"f130e5cca5": [
-"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
-"{2} 이 레시피를 그대로 쓴 {t0}{0}명{1!}{t1}의 전적: {t2}{3}{t3}{4}."
 ],
 "7a04d2f4d5": [
 "The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3} in {t4}{4} game{5}{t5}{6}.",
@@ -2103,10 +2103,6 @@
 "Which version of a deck should I build?",
 "어떤 버전으로 덱을 짜면 되나요?"
 ],
-"558d214e10": [
-"Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
-"{t0}레시피 1{t1}부터 시작하세요. {t2}정석{t3} 표시가 붙은, 상위 플레이어가 가장 많이 기본으로 삼는 버전이에요. '정석'을 탭하면 레시피마다 상위 플레이어가 몇 명 쓰는지 비교할 수 있어요. 아래 타일에서는 1~3장 정도의 작은 차이를 볼 수 있고, 많이 다른 버전도 좋은 성적을 내면 따로 레시피가 생겨요. 덱을 짜는 방식은 사람마다 다르니까, 내 스타일대로 바꿔 볼 여지도 있어요."
-],
 "45388ce075": [
 "Start with the list that opens first: it’s the one most top players used. Then make it yours. Cards with a {t0}⇄{t1} have other versions that top players used, so tap one and pick the card you like. The buttons under the QR code are the most played versions, and {t2}Top players{t3} shows all of them with their numbers. Whatever you pick, it’s always a real list with its own QR code.",
 "처음 열리는 레시피부터 시작하세요. 상위 플레이어가 가장 많이 쓴 레시피예요. 그다음 내 스타일로 바꿔 보세요. {t0}⇄{t1} 표시가 있는 카드에는 상위 플레이어가 쓴 다른 버전이 있어요. 탭해서 마음에 드는 카드를 고르면 돼요. QR 코드 아래 버튼은 가장 많이 쓰인 버전이고, {t2}상위 플레이어{t3}에서 모든 버전을 숫자와 함께 볼 수 있어요. 무엇을 고르든 실제로 쓰인 레시피라서 각각 QR 코드가 있어요."
@@ -2195,10 +2191,6 @@
 "How do I get a deck into the game fast?",
 "덱을 게임에 빨리 넣으려면요?"
 ],
-"1e38e00563": [
-"Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
-"{t0}QR 코드{t1}를 쓰세요. 코드를 탭해서 이미지를 저장하고, 게임에서 {t2}덱 → + → 코드 읽기 → 저장한 이미지를 읽기{t3}를 선택하면 돼요. 컴퓨터로 보고 있다면 휴대폰의 '코드 읽기'로 화면을 비추기만 하면 돼요. 20장을 하나하나 넣는 것보다 훨씬 빨라요."
-],
 "133931cd64": [
 "Use its {t0}QR code{t1}. It always matches the list on screen, so pick your version first. Then tap the code, save the image, and in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
 "{t0}QR 코드{t1}를 쓰세요. QR 코드는 항상 화면의 레시피와 같으니, 먼저 버전을 고르세요. 그다음 코드를 탭해서 이미지를 저장하고, 게임에서 {t2}덱 → + → 코드 읽기 → 저장한 이미지를 읽기{t3}를 선택하면 돼요. 컴퓨터로 보고 있다면 휴대폰의 '코드 읽기'로 화면을 비추기만 하면 돼요. 20장을 하나하나 넣는 것보다 훨씬 빨라요."
@@ -2247,10 +2239,6 @@
 "Why is a win rate different from other sites?",
 "승률이 다른 사이트와 다른 건 왜인가요?"
 ],
-"ce8aeee1f6": [
-"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
-"사이트마다 세는 방식이 조금씩 달라요. 여기서는 미러전은 세지 않고, 무승부는 0.5승으로 계산하고, 한 사람이 덱을 여러 개 쓰는 대회는 빼요."
-],
 "df09659480": [
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out. A list’s win rate counts every player who used exactly that list, not only top players, and the number of games is always shown next to it. Few games means the number can still move a lot.",
 "사이트마다 세는 방식이 조금씩 달라요. 여기서는 미러전은 세지 않고, 무승부는 0.5승으로 계산하고, 한 사람이 덱을 여러 개 쓰는 대회는 빼요. 레시피의 승률은 상위 플레이어만이 아니라 그 레시피를 그대로 쓴 모든 플레이어를 세고, 대전 수도 항상 옆에 보여 줘요. 대전 수가 적으면 숫자가 아직 크게 바뀔 수 있어요."
@@ -2286,10 +2274,6 @@
 "16cb13aeb8": [
 "Does it cost anything?",
 "돈이 드나요?"
-],
-"9fdb59c50b": [
-"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
-"아니요. 광고도, 계정도, 쿠키도 없어요. 방문과 탭은 GoatCounter로 익명으로만 세고, 브라우저는 라이트/다크 모드, 언어, 마지막으로 연 탭 같은 몇 가지 설정만 기억해요."
 ],
 "2e653b507a": [
 "No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, animations on or off, the language and the last tab opened.",

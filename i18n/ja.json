@@ -690,6 +690,10 @@
 "days",
 "日間"
 ],
+"75fe18b56c": [
+"&middot; {0} days",
+"&middot; {0}日間"
+],
 "55b1c3fa21": [
 "No public lists for this event.",
 "この大会の公開レシピはありません。"
@@ -1013,10 +1017,6 @@
 "6e6302d244": [
 "Win rate{0}",
 "勝率{0}"
-],
-"f130e5cca5": [
-"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
-"{2}、このレシピをそのまま使った{t0}{0}名{1!}{t1}の戦績：{t2}{3}{t3}{4}。"
 ],
 "7a04d2f4d5": [
 "The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3} in {t4}{4} game{5}{t5}{6}.",
@@ -2113,10 +2113,6 @@
 "Which version of a deck should I build?",
 "どのバージョンを組めばいい？"
 ],
-"558d214e10": [
-"Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
-"まずは{t0}レシピ1{t1}から。{t2}定番{t3}のマークが付いた、いちばん多くの上位プレイヤーがベースにしているバージョンです。「定番」をタップすると、それぞれのレシピを使っている上位プレイヤーの数を比べられます。その下のタイルでは1〜3枚の小さな違いがわかり、大きく違うバージョンも結果を出せば別のレシピとして載ります。組み方は人それぞれなので、自分好みにアレンジする余地もあります。"
-],
 "45388ce075": [
 "Start with the list that opens first: it’s the one most top players used. Then make it yours. Cards with a {t0}⇄{t1} have other versions that top players used, so tap one and pick the card you like. The buttons under the QR code are the most played versions, and {t2}Top players{t3} shows all of them with their numbers. Whatever you pick, it’s always a real list with its own QR code.",
 "まずは最初に開くレシピから。いちばん多くの上位プレイヤーが使ったレシピです。そこから自分好みにしましょう。{t0}⇄{t1}の付いたカードには、上位プレイヤーが使った別のバージョンがあります。タップして好きなカードを選んでください。QRコードの下のボタンはよく使われているバージョンで、{t2}上位プレイヤー{t3}ではすべてのバージョンを数字つきで見られます。どれを選んでも実際に使われたレシピなので、それぞれにQRコードがあります。"
@@ -2205,10 +2201,6 @@
 "How do I get a deck into the game fast?",
 "デッキをすぐにゲームに入れるには？"
 ],
-"1e38e00563": [
-"Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
-"{t0}QRコード{t1}を使いましょう。コードをタップして画像を保存し、ゲームで{t2}「マイデッキ → 新規作成 → コードを読み取る → 保存した画像から読み取る」{t3}を選びます。パソコンなら、スマホの「コードを読み取る」で画面を写すだけです。20枚を1枚ずつ入れるより、ずっと早く済みます。"
-],
 "133931cd64": [
 "Use its {t0}QR code{t1}. It always matches the list on screen, so pick your version first. Then tap the code, save the image, and in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
 "{t0}QRコード{t1}を使いましょう。QRコードはいつも画面のレシピと同じなので、先にバージョンを選んでください。次にコードをタップして画像を保存し、ゲームで{t2}「マイデッキ → 新規作成 → コードを読み取る → 保存した画像から読み取る」{t3}を選びます。パソコンなら、スマホの「コードを読み取る」で画面を写すだけです。20枚を1枚ずつ入れるより、ずっと早く済みます。"
@@ -2257,10 +2249,6 @@
 "Why is a win rate different from other sites?",
 "勝率がほかのサイトと違うのはなぜ？"
 ],
-"ce8aeee1f6": [
-"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
-"サイトごとに数え方が少しずつ違うからです。このサイトでは、ミラー対戦は数えず、引き分けは0.5勝とし、1人で複数のデッキを使う大会は除いています。"
-],
 "df09659480": [
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out. A list’s win rate counts every player who used exactly that list, not only top players, and the number of games is always shown next to it. Few games means the number can still move a lot.",
 "サイトごとに数え方が少しずつ違うからです。このサイトでは、ミラー対戦は数えず、引き分けは0.5勝とし、1人で複数のデッキを使う大会は除いています。レシピの勝率は、上位プレイヤーだけでなく、そのレシピをそのまま使った全プレイヤーを数えていて、対戦数もいつも横に出しています。対戦数が少ないうちは、数字がまだ大きく動くことがあります。"
@@ -2296,10 +2284,6 @@
 "16cb13aeb8": [
 "Does it cost anything?",
 "お金はかかる？"
-],
-"9fdb59c50b": [
-"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
-"かかりません。広告も、アカウントも、Cookieもありません。訪問とタップはGoatCounterで匿名で数えるだけで、ブラウザが覚えるのは、ライト／ダークモード、言語、最後に開いたタブなど、いくつかの設定だけです。"
 ],
 "2e653b507a": [
 "No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, animations on or off, the language and the last tab opened.",

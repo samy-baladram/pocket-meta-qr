@@ -683,6 +683,10 @@
 "days",
 "dias"
 ],
+"75fe18b56c": [
+"&middot; {0} days",
+"&middot; {0} dias"
+],
 "55b1c3fa21": [
 "No public lists for this event.",
 "Nenhuma lista pública para este torneio."
@@ -1006,10 +1010,6 @@
 "6e6302d244": [
 "Win rate{0}",
 "% de vitórias{0}"
-],
-"f130e5cca5": [
-"The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3}{4}.",
-"A campanha de {t0}{0} jogador{1}{t1} com esta mesma lista {2}: {t2}{3}{t3}{4}."
 ],
 "7a04d2f4d5": [
 "The match record of all {t0}{0} player{1}{t1} who used exactly this list {2}: {t2}{3}{t3} in {t4}{4} game{5}{t5}{6}.",
@@ -2103,10 +2103,6 @@
 "Which version of a deck should I build?",
 "Qual versão de um baralho eu monto?"
 ],
-"558d214e10": [
-"Start with {t0}List 1{t1}, marked {t2}Favorite{t3}: the version most top players build from. Tap Favorite to compare how many top players use each list. The tiles under it show small 1 to 3 card changes, and a really different version gets its own list once it has done well. Not everyone builds a deck the same way, so there’s room to make it yours.",
-"Comece pela {t0}Lista 1{t1}, marcada como {t2}Favorita{t3}: a versão que a maioria dos jogadores top usa como base. Toque em «Favorita» para comparar quantos jogadores top usam cada lista. Os blocos embaixo mostram pequenas mudanças de 1 a 3 cartas, e uma versão bem diferente ganha uma lista própria assim que vai bem. Nem todo mundo monta um baralho do mesmo jeito, então dá para deixar com a sua cara."
-],
 "45388ce075": [
 "Start with the list that opens first: it’s the one most top players used. Then make it yours. Cards with a {t0}⇄{t1} have other versions that top players used, so tap one and pick the card you like. The buttons under the QR code are the most played versions, and {t2}Top players{t3} shows all of them with their numbers. Whatever you pick, it’s always a real list with its own QR code.",
 "Comece pela lista que abre primeiro: é a que mais jogadores top usaram. Depois, deixe com a sua cara. Cartas com {t0}⇄{t1} têm outras versões que jogadores top usaram: toque numa e escolha a carta que preferir. Os botões embaixo do código QR são as versões mais jogadas, e {t2}Jogadores top{t3} mostra todas com seus números. Seja qual for a escolha, é sempre uma lista real com o próprio código QR."
@@ -2195,10 +2191,6 @@
 "How do I get a deck into the game fast?",
 "Como levo um baralho rápido para o jogo?"
 ],
-"1e38e00563": [
-"Use its {t0}QR code{t1}. Tap the code, save the image, then in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
-"Com o {t0}código QR{t1} dele. Toque no código, salve a imagem e, no jogo, vá em «{t2}Meus baralhos → + → Escanear código → Escanear imagem salva{t3}». No computador, é só apontar o «Escanear código» do celular para a tela. É muito mais rápido do que adicionar 20 cartas à mão."
-],
 "133931cd64": [
 "Use its {t0}QR code{t1}. It always matches the list on screen, so pick your version first. Then tap the code, save the image, and in the game go to {t2}My Decks &rarr; + &rarr; Scan Code &rarr; Scan Saved Image{t3}. On a computer, just point Scan Code on your phone at the screen. It’s a lot faster than adding 20 cards by hand.",
 "Com o {t0}código QR{t1} dele. Ele sempre corresponde à lista na tela, então escolha a sua versão primeiro. Depois toque no código, salve a imagem e, no jogo, vá em «{t2}Meus baralhos → + → Escanear código → Escanear imagem salva{t3}». No computador, é só apontar o «Escanear código» do celular para a tela. É muito mais rápido do que adicionar 20 cartas à mão."
@@ -2247,10 +2239,6 @@
 "Why is a win rate different from other sites?",
 "Por que a % de vitórias é diferente da de outros sites?"
 ],
-"ce8aeee1f6": [
-"Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out.",
-"Cada site conta de um jeito um pouco diferente. Aqui, espelhos não contam, um empate vale meia vitória e os torneios em que os jogadores levam mais de um baralho ficam de fora."
-],
 "df09659480": [
 "Every site counts a little differently. Here, mirror matches don’t count, a tie is half a win, and events where players bring more than one deck are left out. A list’s win rate counts every player who used exactly that list, not only top players, and the number of games is always shown next to it. Few games means the number can still move a lot.",
 "Cada site conta de um jeito um pouco diferente. Aqui, espelhos não contam, um empate vale meia vitória e os torneios em que os jogadores levam mais de um baralho ficam de fora. A % de vitórias de uma lista conta todos os jogadores que usaram exatamente essa lista, não só os jogadores top, e o número de partidas sempre aparece ao lado. Com poucas partidas, o número ainda pode mudar bastante."
@@ -2286,10 +2274,6 @@
 "16cb13aeb8": [
 "Does it cost anything?",
 "Custa alguma coisa?"
-],
-"9fdb59c50b": [
-"No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, the language and the last tab opened.",
-"Não. Sem anúncios, sem conta, sem cookies. As visitas e os toques são contados de forma anônima com o GoatCounter, e o navegador só guarda algumas configurações, como o modo claro ou escuro, o idioma e a última aba aberta."
 ],
 "2e653b507a": [
 "No. No ads, no account, no cookies. Visits and taps are counted anonymously with GoatCounter, and the browser remembers only a few settings, like light or dark mode, animations on or off, the language and the last tab opened.",
