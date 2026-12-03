@@ -205,6 +205,10 @@ def main():
             bc = 1 if rows else 0
             if rows:   # R46: the below-the-cut list is one the scraper fetched before R46 too (scrape.py queue_below_cut)
                 core.add(tuple(rows[0]["key"].split("/", 1)))
+        if bc and rows:
+            # Dec 3, 2026 (owner): an Unproven / No top result deck gets every finish with a list (any record, best place
+            # first), so build.mjs makes its versions, options and chips like a deck with top players ("players" there).
+            rows = finishes(0, a.rows or -1) or rows
         deck = {"id": arch, "count": players, "share": round(share, 2), "w": w, "l": l, "t": t,
                 "win": round(win, 2) if win is not None else None, "rows": rows, "votes": energy_votes(arch), "more": more,
                 "bc": bc,

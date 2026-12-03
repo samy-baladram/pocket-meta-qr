@@ -387,9 +387,9 @@ for (const [rank, d] of input.decks.entries()) {
       // R11b (Nov 11, 2026), R22 (Nov 14): the deck has no top player in the window, so its only list is its best
       // finish with W > L ("close", bc 2) or else its best finish (bc 1). Earlier text: the only list is
       // its best-placed finish. Not a top player: nu = of = 0, no alt.
-      v.bc = d.bc === 2 ? 2 : 1; v.bn = d.bn ?? 0; v.nu = 0; v.of = 0;   // R22: bc 2 = close, bn = W > L finishes
-      vars.push(v);
-      continue;
+      v.bc = d.bc === 2 ? 2 : 1; v.bn = d.bn ?? 0;   // R22: bc 2 = close, bn = W > L finishes
+      // Dec 3, 2026 (owner): + all its finishes (export.py), grouped as for any deck below: nu / nx / alt count players
+      // (not top players). Older input (1 row): nu = 1, no alt.
     }
     v.nu = c.used; // finishes ("top players") in the group: exact copies + 1-card changes
     v.of = of;     // all finishes with a readable list (also those of groups that are not kept)
