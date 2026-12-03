@@ -35,6 +35,10 @@
 "2+ more wins than losses",
 "승이 패보다 2번 이상 많음"
 ],
+"08eda4d475": [
+"3+ more wins than losses",
+"승이 패보다 3번 이상 많음"
+],
 "03733db7eb": [
 "+ {0} more card{1} under 10%.",
 "그 외 10% 미만 카드 {0}장{1!}."
@@ -871,6 +875,10 @@
 "The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 2 more wins than losses.",
 "큰 숫자는 덱의 {t0}사용률{t1}이에요. 이 대회들의 {t2}전체 참가자{t3}(성적과 상관없이 모두) 중 이 덱을 쓴 사람의 비율이에요. 12.0%면 대략 8명 중 1명이에요. '상위 플레이어' 수와는 달라요(각 레시피 아래 인원은 승이 패보다 2번 이상 많은 플레이어만 세요)."
 ],
+"0f2f3ac8fa": [
+"The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 3 more wins than losses.",
+"큰 숫자는 덱의 {t0}사용률{t1}이에요. 이 대회들의 {t2}전체 참가자{t3}(성적과 상관없이 모두) 중 이 덱을 쓴 사람의 비율이에요. 12.0%면 대략 8명 중 1명이에요. '상위 플레이어' 수와는 달라요(각 레시피 아래 인원은 승이 패보다 3번 이상 많은 플레이어만 세요)."
+],
 "6cb6084c7f": [
 "Deck List ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
 "덱 레시피({0}) – 포켓몬 카드 게임 Pocket | Pocket Meta QR"
@@ -1163,6 +1171,10 @@
 "A top result: at least 2 more wins than losses at an event {0}.",
 "상위 성적: {0} 대회에서 승이 패보다 2번 이상 많은 것."
 ],
+"049baabf49": [
+"A top result: at least 3 more wins than losses at an event {0}.",
+"상위 성적: {0} 대회에서 승이 패보다 3번 이상 많은 것."
+],
 "1288c8b51b": [
 "Each finish is weighed against the event size: 5th of 547 ranks above 2nd of 153. The other lists show which cards they change compared with it.",
 "순위는 대회 참가 인원도 같이 따져서 비교해요. 예를 들어 547명 중 5위가 153명 중 2위보다 높아요. 다른 레시피는 이 레시피와 다른 카드를 보여 줘요."
@@ -1242,6 +1254,10 @@
 "a197a95929": [
 "A {t0}top player{t1} finished a single-deck event {0} with at least 2 more wins than losses (ties don’t count).",
 "{t0}상위 플레이어{t1}는 {0} 1인 1덱 대회에서 승이 패보다 2번 이상 많은 플레이어예요(무승부는 세지 않아요)."
+],
+"830a9efe7f": [
+"A {t0}top player{t1} finished a single-deck event {0} with at least 3 more wins than losses (ties don’t count).",
+"{t0}상위 플레이어{t1}는 {0} 1인 1덱 대회에서 승이 패보다 3번 이상 많은 플레이어예요(무승부는 세지 않아요)."
 ],
 "961d9b56f9": [
 "All decks",
@@ -1639,6 +1655,10 @@
 "players won more than they lost with this deck {0}, but none got to 2 wins ahead. This is the best of their lists.",
 "명이 {0} 이 덱으로 승이 패보다 많았지만, 2승 이상 앞서지는 못했어요. 그중 성적이 가장 좋은 레시피예요."
 ],
+"79ed59d1f7": [
+"players won more than they lost with this deck {0}, but none got to 3 wins ahead. This is the best of their lists.",
+"명이 {0} 이 덱으로 승이 패보다 많았지만, 3승 이상 앞서지는 못했어요. 그중 성적이 가장 좋은 레시피예요."
+],
 "c9b4332dc1": [
 "has no data",
 "데이터 없음"
@@ -1666,6 +1686,10 @@
 "cd708dcb83": [
 "Top player: at least 2 more wins than losses at an event {0}.",
 "상위 플레이어: {0} 대회에서 승이 패보다 2번 이상 많은 플레이어."
+],
+"161c7fc7f7": [
+"Top player: at least 3 more wins than losses at an event {0}.",
+"상위 플레이어: {0} 대회에서 승이 패보다 3번 이상 많은 플레이어."
 ],
 "cdc3ce9c70": [
 "Top 10 packs",
@@ -2071,6 +2095,10 @@
 "1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
 "1명이 {0} 이 덱으로 승이 패보다 많았지만, 2승 이상 앞서지는 못했어요. 그 사람의 레시피예요."
 ],
+"ad224d947d": [
+"1 player won more than they lost with this deck {0}, but didn’t get to 3 wins ahead. This is their list.",
+"1명이 {0} 이 덱으로 승이 패보다 많았지만, 3승 이상 앞서지는 못했어요. 그 사람의 레시피예요."
+],
 "ffa4f00cd6": [
 "slot{0}",
 "슬롯{0!}"
@@ -2155,6 +2183,10 @@
 "Every list comes from a {t0}top player{t1}: someone who ended an event with at least 2 more wins than losses, like 5-3 or 4-2. A popular deck isn’t always a winning one, so only top players count.",
 "모든 레시피는 {t0}상위 플레이어{t1}의 레시피예요. 상위 플레이어는 대회를 승이 패보다 2번 이상 많은 성적(5승 3패, 4승 2패 등)으로 끝낸 사람이에요. 인기 있는 덱이 꼭 이기는 건 아니어서, 상위 플레이어의 결과만 봐요."
 ],
+"87215608fc": [
+"Every list comes from a {t0}top player{t1}: someone who ended an event with at least 3 more wins than losses, like 6-3 or 5-2. A popular deck isn’t always a winning one, so only top players count.",
+"모든 레시피는 {t0}상위 플레이어{t1}의 레시피예요. 상위 플레이어는 대회를 승이 패보다 3번 이상 많은 성적(6승 3패, 5승 2패 등)으로 끝낸 사람이에요. 인기 있는 덱이 꼭 이기는 건 아니어서, 상위 플레이어의 결과만 봐요."
+],
 "6e0d5f2a96": [
 "Is there an off-meta deck worth trying?",
 "해 볼 만한 비주류 덱이 있나요?"
@@ -2186,6 +2218,10 @@
 "7f78847ffd": [
 "No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
 "이번 주에 그 덱으로 승이 패보다 2번 이상 많은 사람이 없어서예요. {t0}검증 전{t1}은 승이 패보다 많은 사람은 있다는 뜻이고, {t2}상위 입상 없음{t3}은 그런 사람도 없다는 뜻이에요. 가장 성적이 좋은 레시피는 그대로 있지만, 확실한 레시피라기보다 재미로 해 볼 레시피로 봐 주세요."
+],
+"49cb4a251b": [
+"No one got 3 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
+"이번 주에 그 덱으로 승이 패보다 3번 이상 많은 사람이 없어서예요. {t0}검증 전{t1}은 승이 패보다 많은 사람은 있다는 뜻이고, {t2}상위 입상 없음{t3}은 그런 사람도 없다는 뜻이에요. 가장 성적이 좋은 레시피는 그대로 있지만, 확실한 레시피라기보다 재미로 해 볼 레시피로 봐 주세요."
 ],
 "c79ad8ba1c": [
 "Follow the tournaments",
@@ -2370,6 +2406,10 @@
 "2107193a23": [
 "Needs 2+ more wins than losses{t0}{t1}This list:",
 "승이 패보다 2번 이상 많아야 해요{t0}{t1}이 레시피:"
+],
+"2a1ba4e20d": [
+"Needs 3+ more wins than losses{t0}{t1}This list:",
+"승이 패보다 3번 이상 많아야 해요{t0}{t1}이 레시피:"
 ],
 "df10b04a33": [
 "{0}: why",

@@ -35,6 +35,10 @@
 "2+ more wins than losses",
 "2+ vittorie più delle sconfitte"
 ],
+"08eda4d475": [
+"3+ more wins than losses",
+"3+ vittorie più delle sconfitte"
+],
 "03733db7eb": [
 "+ {0} more card{1} under 10%.",
 "+ {0} cart{1} in più sotto il 10%."
@@ -871,6 +875,10 @@
 "The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 2 more wins than losses.",
 "Il numero grande è l’{t0}utilizzo{t1} del mazzo: quanti, tra {t2}tutti i giocatori{t3} di quei tornei (conta ogni iscrizione, qualunque sia il risultato), hanno giocato questo mazzo. 12,0% vuol dire circa 1 giocatore su 8. Non c’entra con i «giocatori top»: il numero sotto ogni lista conta solo chi ha chiuso con almeno 2 vittorie in più delle sconfitte."
 ],
+"0f2f3ac8fa": [
+"The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 3 more wins than losses.",
+"Il numero grande è l’{t0}utilizzo{t1} del mazzo: quanti, tra {t2}tutti i giocatori{t3} di quei tornei (conta ogni iscrizione, qualunque sia il risultato), hanno giocato questo mazzo. 12,0% vuol dire circa 1 giocatore su 8. Non c’entra con i «giocatori top»: il numero sotto ogni lista conta solo chi ha chiuso con almeno 3 vittorie in più delle sconfitte."
+],
 "6cb6084c7f": [
 "Deck List ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
 "Lista del mazzo ({0}) – GCC Pokémon Pocket | Pocket Meta QR"
@@ -1163,6 +1171,10 @@
 "A top result: at least 2 more wins than losses at an event {0}.",
 "Un risultato top: almeno 2 vittorie in più delle sconfitte in un torneo {0}."
 ],
+"049baabf49": [
+"A top result: at least 3 more wins than losses at an event {0}.",
+"Un risultato top: almeno 3 vittorie in più delle sconfitte in un torneo {0}."
+],
 "1288c8b51b": [
 "Each finish is weighed against the event size: 5th of 547 ranks above 2nd of 153. The other lists show which cards they change compared with it.",
 "Ogni piazzamento viene pesato sulla grandezza del torneo: 5º su 547 viene prima di 2º su 153. Le altre liste mostrano quali carte cambiano rispetto a questa."
@@ -1242,6 +1254,10 @@
 "a197a95929": [
 "A {t0}top player{t1} finished a single-deck event {0} with at least 2 more wins than losses (ties don’t count).",
 "Un {t0}giocatore top{t1} ha chiuso un torneo a mazzo singolo {0} con almeno 2 vittorie in più delle sconfitte (i pareggi non contano)."
+],
+"830a9efe7f": [
+"A {t0}top player{t1} finished a single-deck event {0} with at least 3 more wins than losses (ties don’t count).",
+"Un {t0}giocatore top{t1} ha chiuso un torneo a mazzo singolo {0} con almeno 3 vittorie in più delle sconfitte (i pareggi non contano)."
 ],
 "961d9b56f9": [
 "All decks",
@@ -1639,6 +1655,10 @@
 "players won more than they lost with this deck {0}, but none got to 2 wins ahead. This is the best of their lists.",
 "giocatori hanno vinto più di quanto hanno perso con questo mazzo {0}, ma nessuno è arrivato a 2 vittorie di vantaggio. Questa è la lista del migliore di loro."
 ],
+"79ed59d1f7": [
+"players won more than they lost with this deck {0}, but none got to 3 wins ahead. This is the best of their lists.",
+"giocatori hanno vinto più di quanto hanno perso con questo mazzo {0}, ma nessuno è arrivato a 3 vittorie di vantaggio. Questa è la lista del migliore di loro."
+],
 "c9b4332dc1": [
 "has no data",
 "non ha dati"
@@ -1666,6 +1686,10 @@
 "cd708dcb83": [
 "Top player: at least 2 more wins than losses at an event {0}.",
 "Giocatore top: almeno 2 vittorie in più delle sconfitte in un torneo {0}."
+],
+"161c7fc7f7": [
+"Top player: at least 3 more wins than losses at an event {0}.",
+"Giocatore top: almeno 3 vittorie in più delle sconfitte in un torneo {0}."
 ],
 "cdc3ce9c70": [
 "Top 10 packs",
@@ -2071,6 +2095,10 @@
 "1 player won more than they lost with this deck {0}, but didn’t get to 2 wins ahead. This is their list.",
 "1 giocatore ha vinto più di quanto ha perso con questo mazzo {0}, ma senza arrivare a 2 vittorie di vantaggio. Questa è la sua lista."
 ],
+"ad224d947d": [
+"1 player won more than they lost with this deck {0}, but didn’t get to 3 wins ahead. This is their list.",
+"1 giocatore ha vinto più di quanto ha perso con questo mazzo {0}, ma senza arrivare a 3 vittorie di vantaggio. Questa è la sua lista."
+],
 "ffa4f00cd6": [
 "slot{0}",
 "slot{0!}"
@@ -2155,6 +2183,10 @@
 "Every list comes from a {t0}top player{t1}: someone who ended an event with at least 2 more wins than losses, like 5-3 or 4-2. A popular deck isn’t always a winning one, so only top players count.",
 "Ogni lista viene da un {t0}giocatore top{t1}: qualcuno che ha chiuso un torneo con almeno 2 vittorie in più delle sconfitte, come un 5-3 o un 4-2. Un mazzo popolare non sempre vince, per questo contano solo i giocatori top."
 ],
+"87215608fc": [
+"Every list comes from a {t0}top player{t1}: someone who ended an event with at least 3 more wins than losses, like 6-3 or 5-2. A popular deck isn’t always a winning one, so only top players count.",
+"Ogni lista viene da un {t0}giocatore top{t1}: qualcuno che ha chiuso un torneo con almeno 3 vittorie in più delle sconfitte, come un 6-3 o un 5-2. Un mazzo popolare non sempre vince, per questo contano solo i giocatori top."
+],
 "6e0d5f2a96": [
 "Is there an off-meta deck worth trying?",
 "C’è un mazzo fuori dal meta che vale la pena provare?"
@@ -2186,6 +2218,10 @@
 "7f78847ffd": [
 "No one got 2 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
 "Questa settimana nessuno è arrivato a 2 vittorie di vantaggio con questo mazzo. {t0}Da confermare{t1} vuol dire che alcuni giocatori hanno comunque vinto più partite di quante ne hanno perse, {t2}Nessun risultato top{t3} che non ci è riuscito nessuno. La migliore lista disponibile c’è sempre, ma prendila come una lista da provare per divertimento, non come una scommessa sicura."
+],
+"49cb4a251b": [
+"No one got 3 wins ahead with it this week. {t0}Unproven{t1} means some players still had a winning record, and {t2}No top result{t3} means no one did. The best available list is still there, but treat it as one to try for fun, not a sure thing.",
+"Questa settimana nessuno è arrivato a 3 vittorie di vantaggio con questo mazzo. {t0}Da confermare{t1} vuol dire che alcuni giocatori hanno comunque vinto più partite di quante ne hanno perse, {t2}Nessun risultato top{t3} che non ci è riuscito nessuno. La migliore lista disponibile c’è sempre, ma prendila come una lista da provare per divertimento, non come una scommessa sicura."
 ],
 "c79ad8ba1c": [
 "Follow the tournaments",
@@ -2370,6 +2406,10 @@
 "2107193a23": [
 "Needs 2+ more wins than losses{t0}{t1}This list:",
 "Servono 2+ vittorie in più delle sconfitte{t0}{t1}Questa lista:"
+],
+"2a1ba4e20d": [
+"Needs 3+ more wins than losses{t0}{t1}This list:",
+"Servono 3+ vittorie in più delle sconfitte{t0}{t1}Questa lista:"
 ],
 "df10b04a33": [
 "{0}: why",
