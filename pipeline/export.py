@@ -9,7 +9,7 @@ Window: "adaptive" by default (request R25, Nov 15, 2026; pipeline/window.py): 7
 Decks : archetypes with share >= MIN_SHARE in the window (max MAX_DECKS), most players first (data.json), then
         (R9, Nov 11, 2026) the archetypes with MORE_SHARE <= share < MIN_SHARE, flag "more" (more.json, loaded on tap).
 Rows  : per deck, all its top-player finishes in the window (--rows 0) or the best N: single-deck tournaments, a
-        decklist, and a top-player result: W - L >= 2 (request R23, Nov 14, 2026; R22 also had "or a place in the
+        decklist, and a top-player result: W - L >= TOP_MIN_NET = 3 (Dec 3, 2026; 2 from request R23, Nov 14, 2026; R22 also had "or a place in the
         top 25 %"; R11 had W > L):
         best place relative to the event size first (place / players: 3rd of 547 before 1st of 12),
         then the better place, then the newer event.
@@ -30,7 +30,7 @@ from datetime import date as Date, datetime, timedelta, timezone
 MIN_SHARE = 0.5   # % of all decks in the window (data.json)
 MORE_SHARE = 0.2  # % for the "Show more decks" file (more.json, R9)
 WINDOW_DAYS = 7   # the page's window (7d), also for rk0 / nw (R14)
-TOP_MIN_NET, TOP_PCT = 2, 0      # R23 (Nov 14, 2026, user): top player = W - L >= 2 only (TOP_PCT 0 turns the top 25 % part off; R22 had 0.25)
+TOP_MIN_NET, TOP_PCT = 3, 0      # Dec 3, 2026 (owner): top player = W - L >= 3 (R23, Nov 14: >= 2; TOP_PCT 0 turns the top 25 % part off; R22 had 0.25)
 MAX_DECKS = 40
 BRK_PLAYERS, BRK_PLACE, BRK_FIELD = 64, 4, 32   # R33: a deck under MORE_SHARE with a top-BRK_PLACE finish at a BRK_PLAYERS+
                                   # event, in the top 1/BRK_FIELD of the field (place <= players / BRK_FIELD)

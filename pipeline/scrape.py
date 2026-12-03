@@ -28,7 +28,7 @@ LIST_SIZE = 150            # rows read from the completed-tournaments list
 MIN_PLAYERS = 8
 # Decklists fetched per tournament (decision Nov 11, 2026, request R11):
 #   single-deck events: every placed player with a winning record (W > L; ties do not count), and (R22, rule wl2)
-#   every player in the top 25 %. A "top player" (R22) is W - L >= 2 or top 25 %; W > L also gives the "close" lists;
+#   every player in the top 25 %. A "top player" (R22) is W - L >= 2 or top 25 % (now export.py TOP_MIN_NET, 3 since Dec 3, 2026); W > L also gives the "close" lists;
 #   multi-deck events (lists used only for energy votes): the old rule, top 25 % of the players, at least 8, at most 32.
 # Before Nov 11 it was the top-25 % rule for all events (and a fixed top 16 before Nov 9); those lists stay.
 # R46 (Nov 29, 2026, rule all1): single-deck events: EVERY placed player with a public list (any record), for the
