@@ -1139,6 +1139,13 @@
    "find": "card${exA.length > 1 ? \"s\" : \"\"}",
    "replace": "card${exA.length > 1 ? \"n\" : \"\"}",
    "group": "grammar"
+  },
+  {
+   "note": "R53 best place 1st/110: local ordinal (ordN) + /size",
+   "find": "esc(String(v.pl).replace(\" of \", \"/\"))",
+   "replace": "esc(String(v.pl).replace(/^(\\d+)\\D+(\\d+)$/, (m, a, b) => ordN(+a) + \"/\" + b))",
+   "all": true,
+   "group": "decks"
   }
  ]
 }

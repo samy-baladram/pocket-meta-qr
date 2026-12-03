@@ -1073,6 +1073,19 @@
    "note": "R42: Live chip short time (durTxt, no \"ago\"): now / 45 min / 1 h",
    "find": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"now\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };",
    "replace": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"ahora\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };"
+  },
+  {
+   "note": "R53 plural: top player${F.length …} with this list",
+   "find": "player${F.length === 1 ? \"\" : \"s\"}",
+   "replace": "player${F.length === 1 ? \"\" : \"es\"}",
+   "group": "grammar"
+  },
+  {
+   "note": "R53 best place 1st/110: local ordinal (ordN) + /size",
+   "find": "esc(String(v.pl).replace(\" of \", \"/\"))",
+   "replace": "esc(String(v.pl).replace(/^(\\d+)\\D+(\\d+)$/, (m, a, b) => ordN(+a) + \"/\" + b))",
+   "all": true,
+   "group": "decks"
   }
  ]
 }
