@@ -175,11 +175,11 @@ function changes(g, anyTop = true) {
     // Dec 3, 2026 (owner): t = top players, n = players (any record); members come top players first, so pl / row is a
     // top player's best finish when there is one. fin = the top players' finishes (a tweak with none: its players').
     const top = !anyTop || x.tp;
-    if (e) { e.n++; e.rec = addRec(e.rec, x.rec); if (top) { e.t++; e.fin.push(finRow(x)); } else if (!e.t) e.fz.push(finRow(x)); }
+    if (e) { e.n++; e.rz = addRec(e.rz, x.rec); if (top) { e.t++; e.rec = addRec(e.rec, x.rec); e.fin.push(finRow(x)); } else if (!e.t) e.fz.push(finRow(x)); }
     else by.set(key, { in: ins, out: outs, k: ins.reduce((t, c) => t + c.c, 0), t: top ? 1 : 0, n: 1, pl: x.row.pl, order, row: x.row,
-      rec: [...x.rec], fin: top ? [finRow(x)] : [], fz: top ? [] : [finRow(x)] });
+      rec: top ? [...x.rec] : [0, 0, 0], rz: [...x.rec], fin: top ? [finRow(x)] : [], fz: top ? [] : [finRow(x)] });
   });
-  for (const e of by.values()) { e.u = anyTop ? e.t : e.n; if (!e.t && anyTop) { e.z = 1; e.fin = e.fz; } delete e.fz; delete e.t; }
+  for (const e of by.values()) { e.u = anyTop ? e.t : e.n; if (!e.t) e.rec = e.rz; if (!e.t && anyTop) { e.z = 1; e.fin = e.fz; } delete e.fz; delete e.rz; delete e.t; } // Dec 4: rec = the top players' record (a tweak with none: its players')
   for (const [key, e] of by) if (anyTop && e.z && e.n < 2) by.delete(key);   // a version no top player used: 2+ players
   // R17: rec = [w, l, t] of the u finishes. R18: k = cards changed (1 to 3); sort by k, then u, then win rate, then
   // best place.
@@ -407,8 +407,9 @@ for (const [rank, d] of input.decks.entries()) {
     v.nx = cnt(c.rep.members);     // R17b: finishes with exactly this list (top players; players on a deck with none)
     v.np = c.rep.members.length;   // Dec 3: players with exactly this list in the rows (any record)
     if (anyTop && !v.nx) v.z = 1;  // Dec 3: a version no top player used
-    v.rec = c.rep.rec;             // R17b: their combined [w, l, t]
-    v.grec = c.rec;                // R18c: the combined [w, l, t] of the whole group (exact copies + tweaks)
+    const recOf = (ms) => { const t = anyTop && ms.some((x) => x.tp) ? ms.filter((x) => x.tp) : ms; return t.reduce((r, x) => addRec(r, x.rec), [0, 0, 0]); };
+    v.rec = recOf(c.rep.members);  // R17b: their combined [w, l, t]; Dec 4: the top players only (all players: na / ra)
+    v.grec = recOf(c.members);     // R18c: the combined [w, l, t] of the whole group (exact copies + tweaks); Dec 4: top players only
     addAll(v, new Map(v.cards.map((x) => [x.id, x.c])), d.all || []);   // R46b: na, ra (any record)
     allLog.lists++;
     if (v.na < v.nx) allLog.under.push(`${id}: na ${v.na} < nx ${v.nx}`);
