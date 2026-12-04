@@ -532,7 +532,7 @@ const eventLog = { events: 0, lists: 0, qr: 0, none: 0 };
       if (pick) {
         const v = await variation(name, pick.l, [], arch, pick.energy, energyVote(name, votesOf.get(arch)));
         r = { name, art: v.art, energy: v.energy };
-      } else problems.push(`events: no list for deck ${arch}`);
+      } // Dec 4, 2026: else its art comes from the event's own list (below)
     }
     r.art.forEach((a) => images.add(a));
     info.set(arch, r);
@@ -547,7 +547,7 @@ const eventLog = { events: 0, lists: 0, qr: 0, none: 0 };
       if (!pick) { problems.push(`events: no valid list for ${ev.tid}/${e.pid}`); continue; }
       const v = await variation(name, pick.l, problems, `${ev.tid}/${e.pid}`, pick.energy,
         e.deck ? energyVote(name, votesOf.get(e.deck)) : null);
-      if (e.deck) await deckInfo(e.deck);
+      if (e.deck) { const r = await deckInfo(e.deck); if (!r.art.length && v.art && v.art.length) { r.art = v.art; r.energy = r.energy.length ? r.energy : v.energy; v.art.forEach((a) => images.add(a)); } } // Dec 4, 2026: every list is in the event file now (rare decks: the art of their own list)
       v.cards.forEach((c) => images.add(c.id));
       lists.push({ pl: e.pl, place: e.place, deck: e.deck, sc: e.sc, p: e.p, pid: e.pid, energy: v.energy,
         ...(v.eg ? { eg: v.eg } : {}), cards: v.cards, q: v.q });
