@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796362098-5746 -->
+<!-- ui: artifact version 1796365935-dcd2 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3086,7 +3086,7 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
 .fxo b { margin-top: 3px; font-size: 11.5px; font-weight: 700; white-space: nowrap; } .fxo small { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
 .fxo.rare .fxkc1 { color: #f13e45; } /* Dec 2 (owner): 1 top player: no fade; the number is red (the game's "not enough" color) */
 .fxti { width: 15px; height: 15px; flex: none; display: block; }
-.fxo b .shd { width: 15px; height: 15px; display: block; } /* Dec 4 (owner): the tray count = a small cyan shield + the number (the number keeps the text color) */
+.fxo b .shd { width: 15px; height: 15px; display: block; } .fxo b.fxkp { gap: 3px; } .fxo b.fxkp > span:last-child { font-weight: 600; } /* Dec 4 (owner): decks with no top player: the count is players, no shield */ /* Dec 4 (owner): the tray count = a small cyan shield + the number (the number keeps the text color) */
 .fxqh .fxq1 .shd { width: 17px; height: 17px; display: block; }
 .fxo b, .fxk b { display: inline-flex; align-items: center; gap: 2px; }
 /* Dec 2 (owner): bigger, cut cards (64px wide, the top part shows, a fade at the cut); selected = a 3px lift, a deeper shadow and a dark pill on the count (no outline) */
@@ -5298,7 +5298,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (s.open != null && order[s.open]) { const t = order[s.open], O = [{ n: t, k: s.c, cur: 1 }, ...(M[t] || [])];
       tray = `<div class="fxt sb${O.length <= 3 ? " c" : ""}" role="group" aria-label="Other versions for this card">${O.map((o) => { const r = X.L[o.k], wr = fxWr(r);
           const no = o.cur ? order : fxPlace(r.m, order, s.open, o.n), exA = o.cur ? [] : no.filter((c, q) => q !== s.open && c !== order[q]), ex = exA.slice(0, 2), exN = exA.length - ex.length; /* Dec 2 (owner): the other cards this pick also changes, stacked behind */
-        return `<button class="fxo${o.cur ? " cur" : ""}" type="button" data-k="${o.k}" data-n="${o.n}"${o.cur ? ' data-cur="1"' : ""}${ex.length ? ` data-ex="${ex.length}"` : ""}><span class="fxos">${ex.map((c, q) => `<img class="fxob b${q + 1}" src="c/${c}.webp" alt="" width="150" height="209">`).reverse().join("")}<img src="c/${o.n}.webp" alt="${esc(nm(o.n))}${exA.length ? ` (and ${exA.length} more card${exA.length > 1 ? "s" : ""})` : ""}" width="150" height="209"></span><b aria-label="${r.k} top player${r.k === 1 ? "" : "s"}">${shI(r.k ? "top" : "ntr")}<span class="fxkc1">${r.k}</span></b><small>${(() => { const wg = fxWG(r); return wg ? `${wg.p}% \u00b7 ${wg.g} game${wg.g === 1 ? "" : "s"}` : "\u2013"; })()}</small></button>`; }).join("")}</div>`; }
+        return `<button class="fxo${o.cur ? " cur" : ""}" type="button" data-k="${o.k}" data-n="${o.n}"${o.cur ? ' data-cur="1"' : ""}${ex.length ? ` data-ex="${ex.length}"` : ""}><span class="fxos">${ex.map((c, q) => `<img class="fxob b${q + 1}" src="c/${c}.webp" alt="" width="150" height="209">`).reverse().join("")}<img src="c/${o.n}.webp" alt="${esc(nm(o.n))}${exA.length ? ` (and ${exA.length} more card${exA.length > 1 ? "s" : ""})` : ""}" width="150" height="209"></span>${d && d.bc ? `<b class="fxkp" aria-label="${r.k} player${r.k === 1 ? "" : "s"}"><span class="fxkc1">${r.k}</span><span>player${r.k === 1 ? "" : "s"}</span></b>` : `<b aria-label="${r.k} top player${r.k === 1 ? "" : "s"}">${shI(r.k ? "top" : "ntr")}<span class="fxkc1">${r.k}</span></b>`}<small>${(() => { const wg = fxWG(r); return wg ? `${wg.p}% \u00b7 ${wg.g} game${wg.g === 1 ? "" : "s"}` : "\u2013"; })()}</small></button>`; }).join("")}</div>`; }
     let cmp = "";
     if (nd) cmp = `<button class="altb cmpb stc" type="button" aria-expanded="false" aria-label="${nd} card${nd > 1 ? "s" : ""} swapped versus list 1"><span class="cml">List 1</span><svg class="cmch" viewBox="0 0 8 10" aria-hidden="true"><path d="M2 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>${FAN3_I}${SWN_I(nd)}</button>`;
     const chip = i === 0 && popular(d) ? `<button class="sp stc pop" type="button" data-sk="pop" aria-expanded="false">${STAR_I}Favorite${SPCH}</button>` : cmp;
