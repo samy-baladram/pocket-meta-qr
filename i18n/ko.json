@@ -455,10 +455,6 @@
 "in {0} pack{1}",
 "팩 {0}개{1!}"
 ],
-"3a46f4e05d": [
-"Event stats",
-"대회 통계"
-],
 "3afa94025a": [
 "since the {0} release",
 "{0} 출시 이후"
@@ -1895,17 +1891,9 @@
 "Top players",
 "상위 플레이어"
 ],
-"1ee1ea9e81": [
-"top player{0} with this list",
-"{^}명의 상위 플레이어가 이 레시피를 사용{0!}"
-],
-"17c77fb757": [
-"Best first. Tap a player to see their list on Limitless.",
-"성적순이에요. 플레이어를 탭하면 Limitless에서 그 레시피를 볼 수 있어요."
-],
-"69bcb762f6": [
-"{0}Best first. Tap a player to see their list on Limitless.",
-"{0}성적순이에요. 플레이어를 탭하면 Limitless에서 그 레시피를 볼 수 있어요."
+"24b5e1b2aa": [
+"Best first. Tap a player to see their list.",
+"성적순이에요. 플레이어를 탭하면 그 레시피를 볼 수 있어요."
 ],
 "c5f5e4d752": [
 "best",
@@ -1938,10 +1926,6 @@
 "25f4af115d": [
 "See all versions: {0} top players",
 "모든 버전 보기: 상위 플레이어 {0}명"
-],
-"7d3b471dcd": [
-"Close the top players list",
-"상위 플레이어 목록 닫기"
 ],
 "47ff32f49b": [
 "Close the list of versions",
@@ -2111,9 +2095,9 @@
 "A rare deck (under 0.2% share {0}) that won or came 2nd at an event of 64+ players, or made the top 4 at 128+: {t0}{1}{t1}.",
 "64명 이상 대회에서 우승이나 준우승을 했거나, 128명 이상 대회에서 TOP 4에 든, {0} 사용률 0.2% 미만의 드문 덱: {t0}{1}{t1}."
 ],
-"ad4f4cdbe8": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players)",
-"랭킹에 새로 오른 덱(확장팩 출시 이후 처음, 3일간)과 급부상 덱(64명 이상 대회에서 상위에 든 드문 덱)"
+"782b6080af": [
+"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players; shown for 24 hours)",
+"랭킹에 새로 오른 덱(확장팩 출시 이후 처음, 3일간)과 급부상 덱(64명 이상 대회에서 상위에 든 드문 덱, 24시간)"
 ],
 "d4116e71eb": [
 "Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
@@ -2427,10 +2411,6 @@
 "show this list",
 "이 레시피 보기"
 ],
-"0cee4d4381": [
-"Each row is one version of this deck that top players used. Tap a row to show that version. Tap {t0}This list{t1} to close.",
-"한 줄이 상위 플레이어가 쓴 이 덱의 버전 하나예요. 줄을 탭하면 그 버전을 보여 주고, {t0}이 레시피{t1}를 탭하면 닫혀요."
-],
 "e7c0f9d761": [
 "Each row is one version of this deck that top players used. Tap a row to show that version, or tap {t0}Close{t1}.",
 "한 줄이 상위 플레이어가 쓴 이 덱의 버전 하나예요. 줄을 탭하면 그 버전을 보여 주고, {t0}닫기{t1}를 탭하면 닫혀요."
@@ -2439,9 +2419,9 @@
 "4{t0} of 17: 4 of the 17 players with this version were top players. Many players but few top players means a popular version that wins less.",
 "4{t0}/17: 이 버전을 쓴 17명 중 4명이 상위 플레이어였어요. 쓴 사람은 많은데 상위 플레이어가 적다면, 인기는 있어도 덜 이기는 버전이에요."
 ],
-"b4600df8d6": [
-"How many top players used it (a red {t0}1{t1} = 1 player).",
-"쓴 상위 플레이어 수(빨간 {t0}1{t1} = 1명)."
+"1a6291dd05": [
+"How many top players used it.",
+"쓴 상위 플레이어 수."
 ],
 "9ab392f20e": [
 "Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
@@ -2487,10 +2467,6 @@
 "What does the Top players table show?",
 "상위 플레이어 표에는 무엇이 나오나요?"
 ],
-"feac06acd0": [
-"Every version of the deck that top players used, one row each. You see how many top players used it, its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t0}1{t1} means only 1 player used it. Tap a row to load it, or tap {t2}This list{t3} to close the table.",
-"상위 플레이어가 쓴 이 덱의 모든 버전을 한 줄에 하나씩 보여 줘요. 쓴 상위 플레이어 수, 대전 수와 함께 승률, 최고 성적, 그리고 화면의 레시피와 다른 카드를 볼 수 있어요. 빨간 {t0}1{t1}은 1명만 썼다는 뜻이에요. 줄을 탭하면 그 버전을 불러오고, {t2}이 레시피{t3}를 탭하면 표가 닫혀요."
-],
 "99e9d862c4": [
 "Every version of the deck that top players used, one row each. You see how many top players used it and how many players used it in all ({t0}4{t1} of 17), its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t2}1{t3} means only 1 player used it. Tap a row to load it, or tap {t4}Close{t5} to close the table.",
 "상위 플레이어가 쓴 이 덱의 모든 버전을 한 줄에 하나씩 보여 줘요. 쓴 상위 플레이어 수와 전체 사용자 수({t0}4{t1}/17), 대전 수와 함께 승률, 최고 성적, 그리고 화면의 레시피와 다른 카드를 볼 수 있어요. 빨간 {t2}1{t3}은 1명만 썼다는 뜻이에요. 줄을 탭하면 그 버전을 불러오고, {t4}닫기{t5}를 탭하면 표가 닫혀요."
@@ -2531,9 +2507,9 @@
 "Versions",
 "버전"
 ],
-"82c023795a": [
-"No top player used this deck, so each row is a version that players used: how many players, their win rate, their best finish and the cards it adds to the list on screen. Tap a row to show that version, or tap {t0}Close{t1}.",
-"이 덱을 쓴 상위 플레이어가 없어서, 각 줄은 플레이어들이 쓴 버전이에요. 사용한 인원, 승률, 최고 성적, 화면의 레시피에 더해지는 카드를 볼 수 있어요. 줄을 탭하면 그 버전을 보여 주고, {t0}닫기{t1}를 탭하면 닫혀요."
+"edc690f1a0": [
+"No top player used this deck, so each row is a version that players used: their win rate, their best finish and the cards it adds to the list on screen. Tap a row to show that version, or tap {t0}Close{t1}.",
+"이 덱을 쓴 상위 플레이어가 없어서, 각 줄은 플레이어들이 쓴 버전이에요. 승률, 최고 성적, 화면의 레시피에 더해지는 카드를 볼 수 있어요. 줄을 탭하면 그 버전을 보여 주고, {t0}닫기{t1}를 탭하면 닫혀요."
 ],
 "0d725852c4": [
 "See all versions: {0} players",
@@ -2543,16 +2519,92 @@
 "Also tried",
 "그 밖의 버전"
 ],
-"62aa1a6626": [
-"{0}Not a top player list",
-"{0}상위 플레이어가 안 쓴 레시피"
+"5deb432070": [
+"Not a top player list",
+"상위 플레이어가 안 쓴 레시피"
 ],
 "b08c294f3a": [
 "player{0} with this list",
 "{^}명이 이 레시피를 사용{0!}"
 ],
-"09061b85de": [
-"No top player used this list.",
-"이 레시피를 쓴 상위 플레이어는 없어요."
+"50217db1a5": [
+"1 top player uses this list",
+"상위 플레이어 1명이 사용"
+],
+"5ddb5e0aa6": [
+"top players use this list",
+"{^}명의 상위 플레이어가 사용"
+],
+"2901b49fca": [
+"Unproven deck",
+"검증 전 덱"
+],
+"2d0e45ccfa": [
+"A top player won at least 3 more matches than they lost in an event.",
+"상위 플레이어는 한 대회에서 승이 패보다 3번 이상 많은 플레이어예요."
+],
+"04e80089b9": [
+"1{t0} of the players with exactly this list {0} was a top player.",
+"1{t0}명이 {0} 이 레시피를 그대로 쓴 플레이어 중 상위 플레이어였어요."
+],
+"0a8940db93": [
+"of the players with exactly this list {0} were top players.",
+"{^}명이 {0} 이 레시피를 그대로 쓴 플레이어 중 상위 플레이어였어요."
+],
+"9bf2e051df": [
+"No player with exactly this list {0} won 3 or more matches more than they lost. Top players use other versions of this deck.",
+"{0} 이 레시피를 그대로 써서 승이 패보다 3번 이상 많은 플레이어는 없어요. 상위 플레이어는 이 덱의 다른 버전을 써요."
+],
+"f63f5f1b1e": [
+"No player with this deck {0} won 3 or more matches more than they lost. Some players won more than they lost.",
+"{0} 이 덱으로 승이 패보다 3번 이상 많은 플레이어는 없어요. 승이 패보다 많은 플레이어는 있어요."
+],
+"0c3111eb65": [
+"No player with this deck {0} won more matches than they lost.",
+"{0} 이 덱으로 승이 패보다 많은 플레이어는 없어요."
+],
+"9868ba8f5f": [
+"best {0}/{1}",
+"최고 {0}/{1}"
+],
+"eddfa1d489": [
+"Winning record",
+"승이 패보다 많음"
+],
+"839f58c6ba": [
+"No winning record",
+"승이 패보다 많지 않음"
+],
+"fd6689c686": [
+"Show {0} more with a winning record",
+"승이 패보다 많은 플레이어 {0}명 더 보기"
+],
+"072d0379b3": [
+"Show {0} more without a winning record",
+"승이 패보다 많지 않은 플레이어 {0}명 더 보기"
+],
+"f7ac733a13": [
+"0{t0} of 4: none of the 4 players with this version was a top player (3+ more wins than losses).",
+"0{t0}/4: 이 버전을 쓴 4명 중 상위 플레이어(승이 패보다 3번 이상 많음)는 없었어요."
+],
+"0a0784c25d": [
+"0 top players of {0} player{1}",
+"{0}명 중 상위 플레이어 0명{1!}"
+],
+"4351487fb5": [
+"Show {0} more top player{1}",
+"상위 플레이어 {0}명 더 보기{1!}"
+],
+"4acf689ffc": [
+"· Players",
+"· 참가자"
+],
+"83caeebc89": [
+"How the lists work",
+"레시피가 만들어지는 방식"
+],
+"56bdc8676f": [
+"How the lists work ›",
+"레시피가 만들어지는 방식 ›"
 ]
 }

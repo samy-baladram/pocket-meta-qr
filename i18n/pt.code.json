@@ -172,12 +172,6 @@
    "group": "shell"
   },
   {
-   "note": "tip: no top player",
-   "find": "title=\"No top player ${winWk()}\"",
-   "replace": "title=\"Sem jogadores top ${winWk()}\"",
-   "group": "decks"
-  },
-  {
    "note": "tip: few players",
    "find": "title=\"Only ${d.count} players: this win rate is less certain\"",
    "replace": "title=\"Só ${d.count} jogadores: esta % de vitórias é menos confiável\"",
@@ -1069,9 +1063,9 @@
    "replace": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"agora\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };"
   },
   {
-   "note": "R53/R57 plural: ${F.length} (top) player${…} with this list (2 places)",
-   "find": "player${F.length === 1 ? \"\" : \"s\"}",
-   "replace": "player${F.length === 1 ? \"\" : \"es\"}",
+   "note": "R53/R57/R59 plural: ${R.length} player${…} with this list (Players popup title)",
+   "find": "player${R.length === 1 ? \"\" : \"s\"}",
+   "replace": "player${R.length === 1 ? \"\" : \"es\"}",
    "group": "grammar",
    "all": true
   },
@@ -1095,6 +1089,12 @@
    "replace": "player${naOf(r) === 1 ? \"\" : \"es\"}",
    "all": true,
    "group": "grammar"
+  },
+  {
+   "note": "R60 Deck tile label: Open {deck} in Meta Decks",
+   "find": "aria-label=\"Open ${esc(dk.name || evName(v.deck))} in Meta Decks\"",
+   "replace": "aria-label=\"Abrir ${esc(dk.name || evName(v.deck))} em Baralhos meta\"",
+   "group": "events"
   }
  ]
 }

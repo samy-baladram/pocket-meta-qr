@@ -202,12 +202,6 @@
    "group": "shell"
   },
   {
-   "note": "tip: no top player",
-   "find": "title=\"No top player ${winWk()}\"",
-   "replace": "title=\"Aucun top joueur ${winWk()}\"",
-   "group": "decks"
-  },
-  {
    "note": "tip: few players",
    "find": "title=\"Only ${d.count} players: this win rate is less certain\"",
    "replace": "title=\"Seulement ${d.count} joueurs\\u00a0: ce % de victoires est moins fiable\"",
@@ -1077,6 +1071,12 @@
    "replace": "esc(String(v.pl).replace(/^(\\d+)\\D+(\\d+)$/, (m, a, b) => ordN(+a) + \"/\" + b))",
    "all": true,
    "group": "decks"
+  },
+  {
+   "note": "R60 Deck tile label: Open {deck} in Meta Decks",
+   "find": "aria-label=\"Open ${esc(dk.name || evName(v.deck))} in Meta Decks\"",
+   "replace": "aria-label=\"Ouvrir ${esc(dk.name || evName(v.deck))} dans Decks méta\"",
+   "group": "events"
   }
  ]
 }

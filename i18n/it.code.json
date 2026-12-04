@@ -202,12 +202,6 @@
    "group": "shell"
   },
   {
-   "note": "tip: no top player",
-   "find": "title=\"No top player ${winWk()}\"",
-   "replace": "title=\"Nessun giocatore top ${winWk()}\"",
-   "group": "decks"
-  },
-  {
    "note": "tip: few players",
    "find": "title=\"Only ${d.count} players: this win rate is less certain\"",
    "replace": "title=\"Solo ${d.count} giocatori: questa % di vittorie è meno affidabile\"",
@@ -1263,9 +1257,9 @@
    "group": "grammar"
   },
   {
-   "note": "R53/R57 plural: ${F.length} (top) player${…} with this list (2 places)",
-   "find": "player${F.length === 1 ? \"\" : \"s\"}",
-   "replace": "player${F.length === 1 ? \"e\" : \"i\"}",
+   "note": "R53/R57/R59 plural: ${R.length} player${…} with this list (Players popup title)",
+   "find": "player${R.length === 1 ? \"\" : \"s\"}",
+   "replace": "player${R.length === 1 ? \"e\" : \"i\"}",
    "group": "grammar",
    "all": true
   },
@@ -1289,6 +1283,12 @@
    "replace": "player${naOf(r) === 1 ? \"e\" : \"i\"}",
    "all": true,
    "group": "grammar"
+  },
+  {
+   "note": "R60 Deck tile label: Open {deck} in Meta Decks",
+   "find": "aria-label=\"Open ${esc(dk.name || evName(v.deck))} in Meta Decks\"",
+   "replace": "aria-label=\"Apri ${esc(dk.name || evName(v.deck))} in Mazzi meta\"",
+   "group": "events"
   }
  ]
 }

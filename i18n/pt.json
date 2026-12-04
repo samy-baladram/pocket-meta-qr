@@ -455,10 +455,6 @@
 "in {0} pack{1}",
 "em {0} pacote{1}"
 ],
-"3a46f4e05d": [
-"Event stats",
-"Estatísticas do torneio"
-],
 "3afa94025a": [
 "since the {0} release",
 "desde o lançamento de {0}"
@@ -1891,17 +1887,9 @@
 "Top players",
 "Jogadores top"
 ],
-"1ee1ea9e81": [
-"top player{0} with this list",
-"jogador{0} top com esta lista"
-],
-"17c77fb757": [
-"Best first. Tap a player to see their list on Limitless.",
-"Os melhores primeiro. Toque num jogador para ver a lista dele no Limitless."
-],
-"69bcb762f6": [
-"{0}Best first. Tap a player to see their list on Limitless.",
-"{0}Os melhores primeiro. Toque num jogador para ver a lista dele no Limitless."
+"24b5e1b2aa": [
+"Best first. Tap a player to see their list.",
+"Os melhores primeiro. Toque num jogador para ver a lista dele."
 ],
 "c5f5e4d752": [
 "best",
@@ -1934,10 +1922,6 @@
 "25f4af115d": [
 "See all versions: {0} top players",
 "Ver todas as versões: {0} jogadores top"
-],
-"7d3b471dcd": [
-"Close the top players list",
-"Fechar a lista de jogadores top"
 ],
 "47ff32f49b": [
 "Close the list of versions",
@@ -2111,9 +2095,9 @@
 "A rare deck (under 0.2% share {0}) that won or came 2nd at an event of 64+ players, or made the top 4 at 128+: {t0}{1}{t1}.",
 "Um baralho raro (menos de 0,2% de uso {0}) que venceu ou ficou em 2º em um torneio de 64+ jogadores, ou chegou ao top 4 em um de 128+: {t0}{1}{t1}."
 ],
-"ad4f4cdbe8": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players)",
-"Novos no ranking (a primeira vez desde o lançamento da coleção, por 3 dias) e baralhos revelação (baralhos raros com um resultado top em um torneio de 64+ jogadores)"
+"782b6080af": [
+"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players; shown for 24 hours)",
+"Novos no ranking (a primeira vez desde o lançamento da coleção, por 3 dias) e baralhos revelação (baralhos raros com um resultado top em um torneio de 64+ jogadores, por 24 horas)"
 ],
 "d4116e71eb": [
 "Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
@@ -2427,10 +2411,6 @@
 "show this list",
 "mostrar esta lista"
 ],
-"0cee4d4381": [
-"Each row is one version of this deck that top players used. Tap a row to show that version. Tap {t0}This list{t1} to close.",
-"Cada linha é uma versão deste baralho que jogadores top usaram. Toque numa linha para ver essa versão. Toque em {t0}Esta lista{t1} para fechar."
-],
 "e7c0f9d761": [
 "Each row is one version of this deck that top players used. Tap a row to show that version, or tap {t0}Close{t1}.",
 "Cada linha é uma versão deste baralho que jogadores top usaram. Toque numa linha para ver essa versão, ou toque em {t0}Fechar{t1}."
@@ -2439,9 +2419,9 @@
 "4{t0} of 17: 4 of the 17 players with this version were top players. Many players but few top players means a popular version that wins less.",
 "4{t0} de 17: 4 dos 17 jogadores com esta versão foram jogadores top. Muitos jogadores e poucos jogadores top indicam uma versão popular que vence menos."
 ],
-"b4600df8d6": [
-"How many top players used it (a red {t0}1{t1} = 1 player).",
-"Quantos jogadores top a usaram (um {t0}1{t1} vermelho = 1 jogador)."
+"1a6291dd05": [
+"How many top players used it.",
+"Quantos jogadores top a usaram."
 ],
 "9ab392f20e": [
 "Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
@@ -2491,10 +2471,6 @@
 "What does the Top players table show?",
 "O que a tabela Jogadores top mostra?"
 ],
-"feac06acd0": [
-"Every version of the deck that top players used, one row each. You see how many top players used it, its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t0}1{t1} means only 1 player used it. Tap a row to load it, or tap {t2}This list{t3} to close the table.",
-"Cada versão do baralho que jogadores top usaram, uma por linha. Você vê quantos jogadores top a usaram, a % de vitórias com o número de partidas, o melhor resultado e as cartas que a diferenciam da lista na tela. Um {t0}1{t1} vermelho quer dizer que só 1 jogador a usou. Toque numa linha para carregá-la ou em {t2}Esta lista{t3} para fechar a tabela."
-],
 "99e9d862c4": [
 "Every version of the deck that top players used, one row each. You see how many top players used it and how many players used it in all ({t0}4{t1} of 17), its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t2}1{t3} means only 1 player used it. Tap a row to load it, or tap {t4}Close{t5} to close the table.",
 "Cada versão do baralho que jogadores top usaram, uma por linha. Você vê quantos jogadores top a usaram e quantos jogadores a usaram no total ({t0}4{t1} de 17), a % de vitórias com o número de partidas, o melhor resultado e as cartas que a diferenciam da lista na tela. Um {t2}1{t3} vermelho quer dizer que só 1 jogador a usou. Toque numa linha para carregá-la ou em {t4}Fechar{t5} para fechar a tabela."
@@ -2531,9 +2507,9 @@
 "Versions",
 "Versões"
 ],
-"82c023795a": [
-"No top player used this deck, so each row is a version that players used: how many players, their win rate, their best finish and the cards it adds to the list on screen. Tap a row to show that version, or tap {t0}Close{t1}.",
-"Nenhum jogador top usou este baralho, então cada linha é uma versão que jogadores usaram: quantos jogadores, a % de vitórias, o melhor resultado e as cartas que ela adiciona à lista na tela. Toque numa linha para ver essa versão, ou toque em {t0}Fechar{t1}."
+"edc690f1a0": [
+"No top player used this deck, so each row is a version that players used: their win rate, their best finish and the cards it adds to the list on screen. Tap a row to show that version, or tap {t0}Close{t1}.",
+"Nenhum jogador top usou este baralho, então cada linha é uma versão que jogadores usaram: a % de vitórias, o melhor resultado e as cartas que ela adiciona à lista na tela. Toque numa linha para ver essa versão, ou toque em {t0}Fechar{t1}."
 ],
 "0d725852c4": [
 "See all versions: {0} players",
@@ -2543,16 +2519,92 @@
 "Also tried",
 "Outras versões"
 ],
-"62aa1a6626": [
-"{0}Not a top player list",
-"{0}Lista sem jogadores top"
+"5deb432070": [
+"Not a top player list",
+"Lista sem jogadores top"
 ],
 "b08c294f3a": [
 "player{0} with this list",
 "jogador{0} com esta lista"
 ],
-"09061b85de": [
-"No top player used this list.",
-"Nenhum jogador top usou esta lista."
+"50217db1a5": [
+"1 top player uses this list",
+"1 jogador top usa esta lista"
+],
+"5ddb5e0aa6": [
+"top players use this list",
+"jogadores top usam esta lista"
+],
+"2901b49fca": [
+"Unproven deck",
+"Baralho não comprovado"
+],
+"2d0e45ccfa": [
+"A top player won at least 3 more matches than they lost in an event.",
+"Um jogador top venceu pelo menos 3 partidas a mais do que perdeu em um torneio."
+],
+"04e80089b9": [
+"1{t0} of the players with exactly this list {0} was a top player.",
+"1{t0} dos jogadores com esta mesma lista {0} foi jogador top."
+],
+"0a8940db93": [
+"of the players with exactly this list {0} were top players.",
+"dos jogadores com esta mesma lista {0} foram jogadores top."
+],
+"9bf2e051df": [
+"No player with exactly this list {0} won 3 or more matches more than they lost. Top players use other versions of this deck.",
+"Nenhum jogador com esta mesma lista {0} venceu 3 ou mais partidas a mais do que perdeu. Os jogadores top usam outras versões deste baralho."
+],
+"f63f5f1b1e": [
+"No player with this deck {0} won 3 or more matches more than they lost. Some players won more than they lost.",
+"Nenhum jogador com este baralho {0} venceu 3 ou mais partidas a mais do que perdeu. Alguns jogadores venceram mais do que perderam."
+],
+"0c3111eb65": [
+"No player with this deck {0} won more matches than they lost.",
+"Nenhum jogador com este baralho {0} venceu mais partidas do que perdeu."
+],
+"9868ba8f5f": [
+"best {0}/{1}",
+"melhor {0}/{1}"
+],
+"eddfa1d489": [
+"Winning record",
+"Saldo positivo"
+],
+"839f58c6ba": [
+"No winning record",
+"Sem saldo positivo"
+],
+"fd6689c686": [
+"Show {0} more with a winning record",
+"Mostrar mais {0} com saldo positivo"
+],
+"072d0379b3": [
+"Show {0} more without a winning record",
+"Mostrar mais {0} sem saldo positivo"
+],
+"f7ac733a13": [
+"0{t0} of 4: none of the 4 players with this version was a top player (3+ more wins than losses).",
+"0{t0} de 4: nenhum dos 4 jogadores com esta versão foi jogador top (3+ vitórias a mais que derrotas)."
+],
+"0a0784c25d": [
+"0 top players of {0} player{1}",
+"0 jogadores top de {0} jogador{1}"
+],
+"4351487fb5": [
+"Show {0} more top player{1}",
+"Mostrar mais {0} jogador{1} top"
+],
+"4acf689ffc": [
+"· Players",
+"· Jogadores"
+],
+"83caeebc89": [
+"How the lists work",
+"Como funcionam as listas"
+],
+"56bdc8676f": [
+"How the lists work ›",
+"Como funcionam as listas ›"
 ]
 }

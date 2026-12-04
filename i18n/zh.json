@@ -455,10 +455,6 @@
 "in {0} pack{1}",
 "{0}種擴充包{1!}"
 ],
-"3a46f4e05d": [
-"Event stats",
-"比賽統計"
-],
 "3afa94025a": [
 "since the {0} release",
 "{0}推出以來"
@@ -1895,17 +1891,9 @@
 "Top players",
 "頂尖玩家"
 ],
-"1ee1ea9e81": [
-"top player{0} with this list",
-"{^}名頂尖玩家使用這份卡表{0!}"
-],
-"17c77fb757": [
-"Best first. Tap a player to see their list on Limitless.",
-"依成績排序。點選玩家即可在Limitless查看他的卡表。"
-],
-"69bcb762f6": [
-"{0}Best first. Tap a player to see their list on Limitless.",
-"{0}依成績排序。點選玩家即可在Limitless查看他的卡表。"
+"24b5e1b2aa": [
+"Best first. Tap a player to see their list.",
+"依成績排序。點選玩家即可查看他的卡表。"
 ],
 "c5f5e4d752": [
 "best",
@@ -1938,10 +1926,6 @@
 "25f4af115d": [
 "See all versions: {0} top players",
 "查看所有版本：{0}名頂尖玩家"
-],
-"7d3b471dcd": [
-"Close the top players list",
-"關閉頂尖玩家列表"
 ],
 "47ff32f49b": [
 "Close the list of versions",
@@ -2111,9 +2095,9 @@
 "A rare deck (under 0.2% share {0}) that won or came 2nd at an event of 64+ players, or made the top 4 at 128+: {t0}{1}{t1}.",
 "在64人以上的比賽拿下冠軍或亞軍，或在128人以上的比賽進入四強、{0}使用率低於0.2%的少見牌組：{t0}{1}{t1}。"
 ],
-"ad4f4cdbe8": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players)",
-"新上榜的牌組（擴充包推出以來首次上榜，顯示3天）與黑馬牌組（在64人以上的比賽打出頂尖成績的少見牌組）"
+"782b6080af": [
+"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players; shown for 24 hours)",
+"新上榜的牌組（擴充包推出以來首次上榜，顯示3天）與黑馬牌組（在64人以上的比賽打出頂尖成績的少見牌組，顯示24小時）"
 ],
 "d4116e71eb": [
 "Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
@@ -2427,10 +2411,6 @@
 "show this list",
 "顯示這份卡表"
 ],
-"0cee4d4381": [
-"Each row is one version of this deck that top players used. Tap a row to show that version. Tap {t0}This list{t1} to close.",
-"每一列是頂尖玩家用過的這副牌組的一個版本。點選一列即可顯示該版本，點選{t0}這份卡表{t1}即可關閉。"
-],
 "e7c0f9d761": [
 "Each row is one version of this deck that top players used. Tap a row to show that version, or tap {t0}Close{t1}.",
 "每一列是頂尖玩家用過的這副牌組的一個版本。點選一列即可顯示該版本，或點選{t0}關閉{t1}。"
@@ -2439,9 +2419,9 @@
 "4{t0} of 17: 4 of the 17 players with this version were top players. Many players but few top players means a popular version that wins less.",
 "4{t0}／17：使用這個版本的17名玩家中，有4名是頂尖玩家。使用的人多、頂尖玩家卻少，表示這是熱門但比較難贏的版本。"
 ],
-"b4600df8d6": [
-"How many top players used it (a red {t0}1{t1} = 1 player).",
-"使用過的頂尖玩家人數（紅色{t0}1{t1}＝只有1人）。"
+"1a6291dd05": [
+"How many top players used it.",
+"使用過的頂尖玩家人數。"
 ],
 "9ab392f20e": [
 "Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
@@ -2487,10 +2467,6 @@
 "What does the Top players table show?",
 "頂尖玩家表格顯示什麼？"
 ],
-"feac06acd0": [
-"Every version of the deck that top players used, one row each. You see how many top players used it, its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t0}1{t1} means only 1 player used it. Tap a row to load it, or tap {t2}This list{t3} to close the table.",
-"頂尖玩家用過的這副牌組的每個版本，一個版本一列。你可以看到有多少頂尖玩家使用、勝率和場數、最佳成績，以及和畫面上卡表不同的卡牌。紅色的{t0}1{t1}表示只有1名玩家用過。點選一列即可載入，點選{t2}這份卡表{t3}即可關閉表格。"
-],
 "99e9d862c4": [
 "Every version of the deck that top players used, one row each. You see how many top players used it and how many players used it in all ({t0}4{t1} of 17), its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t2}1{t3} means only 1 player used it. Tap a row to load it, or tap {t4}Close{t5} to close the table.",
 "頂尖玩家用過的這副牌組的每個版本，一個版本一列。你可以看到有多少頂尖玩家使用、總共有多少人使用（{t0}4{t1}／17）、勝率和場數、最佳成績，以及和畫面上卡表不同的卡牌。紅色的{t2}1{t3}表示只有1名玩家用過。點選一列即可載入，點選{t4}關閉{t5}即可關閉表格。"
@@ -2531,9 +2507,9 @@
 "Versions",
 "版本"
 ],
-"82c023795a": [
-"No top player used this deck, so each row is a version that players used: how many players, their win rate, their best finish and the cards it adds to the list on screen. Tap a row to show that version, or tap {t0}Close{t1}.",
-"沒有頂尖玩家用過這副牌組，所以每一列是玩家用過的版本：使用人數、勝率、最佳成績，以及它在畫面上的卡表中加入的卡牌。點選一列即可顯示該版本，或點選{t0}關閉{t1}。"
+"edc690f1a0": [
+"No top player used this deck, so each row is a version that players used: their win rate, their best finish and the cards it adds to the list on screen. Tap a row to show that version, or tap {t0}Close{t1}.",
+"沒有頂尖玩家用過這副牌組，所以每一列是玩家用過的版本：勝率、最佳成績，以及它在畫面上的卡表中加入的卡牌。點選一列即可顯示該版本，或點選{t0}關閉{t1}。"
 ],
 "0d725852c4": [
 "See all versions: {0} players",
@@ -2543,16 +2519,92 @@
 "Also tried",
 "其他版本"
 ],
-"62aa1a6626": [
-"{0}Not a top player list",
-"{0}非頂尖玩家卡表"
+"5deb432070": [
+"Not a top player list",
+"非頂尖玩家卡表"
 ],
 "b08c294f3a": [
 "player{0} with this list",
 "{^}名玩家使用這份卡表{0!}"
 ],
-"09061b85de": [
-"No top player used this list.",
-"沒有頂尖玩家用過這份卡表。"
+"50217db1a5": [
+"1 top player uses this list",
+"1名頂尖玩家使用"
+],
+"5ddb5e0aa6": [
+"top players use this list",
+"{^}名頂尖玩家使用"
+],
+"2901b49fca": [
+"Unproven deck",
+"待驗證牌組"
+],
+"2d0e45ccfa": [
+"A top player won at least 3 more matches than they lost in an event.",
+"頂尖玩家是指在一場比賽中勝場比敗場多3場以上的玩家。"
+],
+"04e80089b9": [
+"1{t0} of the players with exactly this list {0} was a top player.",
+"1{t0}名是{0}原封不動使用這份卡表的玩家中的頂尖玩家。"
+],
+"0a8940db93": [
+"of the players with exactly this list {0} were top players.",
+"{^}名是{0}原封不動使用這份卡表的玩家中的頂尖玩家。"
+],
+"9bf2e051df": [
+"No player with exactly this list {0} won 3 or more matches more than they lost. Top players use other versions of this deck.",
+"{0}沒有玩家原封不動使用這份卡表做到淨勝3場以上。頂尖玩家用的是這副牌組的其他版本。"
+],
+"f63f5f1b1e": [
+"No player with this deck {0} won 3 or more matches more than they lost. Some players won more than they lost.",
+"{0}沒有玩家用這副牌組做到淨勝3場以上，但有些玩家勝多於敗。"
+],
+"0c3111eb65": [
+"No player with this deck {0} won more matches than they lost.",
+"{0}沒有玩家用這副牌組勝多於敗。"
+],
+"9868ba8f5f": [
+"best {0}/{1}",
+"最佳{0}/{1}"
+],
+"eddfa1d489": [
+"Winning record",
+"勝多於敗"
+],
+"839f58c6ba": [
+"No winning record",
+"未勝多於敗"
+],
+"fd6689c686": [
+"Show {0} more with a winning record",
+"再顯示{0}名勝多於敗的玩家"
+],
+"072d0379b3": [
+"Show {0} more without a winning record",
+"再顯示{0}名未勝多於敗的玩家"
+],
+"f7ac733a13": [
+"0{t0} of 4: none of the 4 players with this version was a top player (3+ more wins than losses).",
+"0{t0}／4：使用這個版本的4名玩家中，沒有人是頂尖玩家（淨勝3場以上）。"
+],
+"0a0784c25d": [
+"0 top players of {0} player{1}",
+"{0}人中頂尖玩家0名{1!}"
+],
+"4351487fb5": [
+"Show {0} more top player{1}",
+"再顯示{0}名頂尖玩家{1!}"
+],
+"4acf689ffc": [
+"· Players",
+"· 玩家"
+],
+"83caeebc89": [
+"How the lists work",
+"卡表的運作方式"
+],
+"56bdc8676f": [
+"How the lists work ›",
+"卡表的運作方式 ›"
 ]
 }

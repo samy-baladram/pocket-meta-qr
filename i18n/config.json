@@ -7,6 +7,10 @@
   "EN_IDS"
  ],
  "skipText": [
+  "zero",
+  "translate({0}px, {1}px) rotate({2}deg) scale({3})",
+  "translateY(18px) scale(.92)",
+  "translateY(0) scale(1)",
   "fxtp",
   "grid-area:{0}/{1}/{2}/{3}",
   "fxf",

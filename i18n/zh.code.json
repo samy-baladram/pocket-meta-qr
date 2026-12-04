@@ -221,12 +221,6 @@
    "group": "shell"
   },
   {
-   "note": "tip: no top player",
-   "find": "title=\"No top player ${winWk()}\"",
-   "replace": "title=\"${winWk()}沒有頂尖玩家\"",
-   "group": "decks"
-  },
-  {
    "note": "tip: few players",
    "find": "title=\"Only ${d.count} players: this win rate is less certain\"",
    "replace": "title=\"僅${d.count}人：這個勝率較不可靠\"",
@@ -1146,10 +1140,10 @@
    "group": "decks"
   },
   {
-   "note": "R57 popup note: no space between the 2 sentences",
-   "find": "${z ? \"No top player used this list. \" : \"\"}",
-   "replace": "${z ? \"No top player used this list.\" : \"\"}",
-   "group": "decks"
+   "note": "R60 Deck tile label: Open {deck} in Meta Decks",
+   "find": "aria-label=\"Open ${esc(dk.name || evName(v.deck))} in Meta Decks\"",
+   "replace": "aria-label=\"在環境牌組中開啟${esc(dk.name || evName(v.deck))}\"",
+   "group": "events"
   }
  ]
 }

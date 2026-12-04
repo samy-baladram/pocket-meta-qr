@@ -462,10 +462,6 @@
 "in {0} pack{1}",
 "{0}パック{1!}"
 ],
-"3a46f4e05d": [
-"Event stats",
-"大会の統計"
-],
 "3afa94025a": [
 "since the {0} release",
 "{0}の発売以降"
@@ -1901,17 +1897,9 @@
 "Top players",
 "上位プレイヤー"
 ],
-"1ee1ea9e81": [
-"top player{0} with this list",
-"{^}名の上位プレイヤーがこのレシピを使用{0!}"
-],
-"17c77fb757": [
-"Best first. Tap a player to see their list on Limitless.",
-"成績順。プレイヤーをタップすると、Limitlessでそのレシピが見られます。"
-],
-"69bcb762f6": [
-"{0}Best first. Tap a player to see their list on Limitless.",
-"{0}成績順。プレイヤーをタップすると、Limitlessでそのレシピが見られます。"
+"24b5e1b2aa": [
+"Best first. Tap a player to see their list.",
+"成績順。プレイヤーをタップすると、そのレシピが見られます。"
 ],
 "c5f5e4d752": [
 "best",
@@ -1944,10 +1932,6 @@
 "25f4af115d": [
 "See all versions: {0} top players",
 "すべてのバージョンを見る：上位プレイヤー{0}名"
-],
-"7d3b471dcd": [
-"Close the top players list",
-"上位プレイヤーの一覧を閉じる"
 ],
 "47ff32f49b": [
 "Close the list of versions",
@@ -2121,9 +2105,9 @@
 "A rare deck (under 0.2% share {0}) that won or came 2nd at an event of 64+ players, or made the top 4 at 128+: {t0}{1}{t1}.",
 "64人以上の大会で優勝か準優勝、または128人以上の大会でベスト4に入った、{0}の使用率が0.2%未満の珍しいデッキ：{t0}{1}{t1}。"
 ],
-"ad4f4cdbe8": [
-"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players)",
-"ランキングに新登場したデッキ（拡張パックの発売以降で初めて、3日間）と躍進デッキ（64人以上の大会で上位に入った珍しいデッキ）"
+"782b6080af": [
+"New in the list (for the first time since the set came out; shown for 3 days) and Breakout decks (rare decks with a top finish at an event of 64+ players; shown for 24 hours)",
+"ランキングに新登場したデッキ（拡張パックの発売以降で初めて、3日間）と躍進デッキ（64人以上の大会で上位に入った珍しいデッキ、24時間）"
 ],
 "d4116e71eb": [
 "Pocket Meta QR shows what’s winning in Pok&eacute;mon TCG Pocket tournaments {t0}this week{t1}. Every deck list comes with a {t2}QR code{t3}, so it goes from the site into the game in a few taps.",
@@ -2437,10 +2421,6 @@
 "show this list",
 "このレシピを表示"
 ],
-"0cee4d4381": [
-"Each row is one version of this deck that top players used. Tap a row to show that version. Tap {t0}This list{t1} to close.",
-"1行が、上位プレイヤーが使ったこのデッキの1つのバージョンです。行をタップするとそのバージョンを表示し、{t0}このレシピ{t1}をタップすると閉じます。"
-],
 "e7c0f9d761": [
 "Each row is one version of this deck that top players used. Tap a row to show that version, or tap {t0}Close{t1}.",
 "1行が、上位プレイヤーが使ったこのデッキの1つのバージョンです。行をタップするとそのバージョンを表示します。{t0}閉じる{t1}で表を閉じます。"
@@ -2449,9 +2429,9 @@
 "4{t0} of 17: 4 of the 17 players with this version were top players. Many players but few top players means a popular version that wins less.",
 "4{t0}／17：このバージョンを使った17名のうち、4名が上位プレイヤーでした。使った人が多いのに上位プレイヤーが少なければ、人気はあっても勝ちにくいバージョンです。"
 ],
-"b4600df8d6": [
-"How many top players used it (a red {t0}1{t1} = 1 player).",
-"使った上位プレイヤーの数（赤い{t0}1{t1}は1名だけ）。"
+"1a6291dd05": [
+"How many top players used it.",
+"使った上位プレイヤーの数。"
 ],
 "9ab392f20e": [
 "Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
@@ -2497,10 +2477,6 @@
 "What does the Top players table show?",
 "上位プレイヤーの表には何が出ている？"
 ],
-"feac06acd0": [
-"Every version of the deck that top players used, one row each. You see how many top players used it, its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t0}1{t1} means only 1 player used it. Tap a row to load it, or tap {t2}This list{t3} to close the table.",
-"上位プレイヤーが使ったこのデッキのバージョンを、1行ずつすべて表示します。使った上位プレイヤーの数、対戦数つきの勝率、最高成績、そして画面のレシピとの違いになるカードがわかります。赤い{t0}1{t1}は、使ったのが1名だけという意味です。行をタップするとそのバージョンを読み込み、{t2}このレシピ{t3}をタップすると表を閉じます。"
-],
 "99e9d862c4": [
 "Every version of the deck that top players used, one row each. You see how many top players used it and how many players used it in all ({t0}4{t1} of 17), its win rate with the number of games, its best finish, and the cards that make it different from the list on screen. A red {t2}1{t3} means only 1 player used it. Tap a row to load it, or tap {t4}Close{t5} to close the table.",
 "上位プレイヤーが使ったこのデッキのバージョンを、1行ずつすべて表示します。使った上位プレイヤーの数と使った人の総数（{t0}4{t1}／17）、対戦数つきの勝率、最高成績、そして画面のレシピとの違いになるカードがわかります。赤い{t2}1{t3}は、使ったのが1名だけという意味です。行をタップするとそのバージョンを読み込み、{t4}閉じる{t5}で表を閉じます。"
@@ -2541,9 +2517,9 @@
 "Versions",
 "バージョン"
 ],
-"82c023795a": [
-"No top player used this deck, so each row is a version that players used: how many players, their win rate, their best finish and the cards it adds to the list on screen. Tap a row to show that version, or tap {t0}Close{t1}.",
-"このデッキを使った上位プレイヤーはいないので、各行はプレイヤーが使ったバージョンです。使った人数、勝率、最高成績、画面のレシピに入るカードがわかります。行をタップするとそのバージョンを表示します。{t0}閉じる{t1}で表を閉じます。"
+"edc690f1a0": [
+"No top player used this deck, so each row is a version that players used: their win rate, their best finish and the cards it adds to the list on screen. Tap a row to show that version, or tap {t0}Close{t1}.",
+"このデッキを使った上位プレイヤーはいないので、各行はプレイヤーが使ったバージョンです。勝率、最高成績、画面のレシピに入るカードがわかります。行をタップするとそのバージョンを表示します。{t0}閉じる{t1}で表を閉じます。"
 ],
 "0d725852c4": [
 "See all versions: {0} players",
@@ -2553,16 +2529,92 @@
 "Also tried",
 "ほかのバージョン"
 ],
-"62aa1a6626": [
-"{0}Not a top player list",
-"{0}上位プレイヤー以外のレシピ"
+"5deb432070": [
+"Not a top player list",
+"上位プレイヤー以外のレシピ"
 ],
 "b08c294f3a": [
 "player{0} with this list",
 "{^}名がこのレシピを使用{0!}"
 ],
-"09061b85de": [
-"No top player used this list.",
-"このレシピを使った上位プレイヤーはいません。"
+"50217db1a5": [
+"1 top player uses this list",
+"上位プレイヤー1名が使用"
+],
+"5ddb5e0aa6": [
+"top players use this list",
+"{^}名の上位プレイヤーが使用"
+],
+"2901b49fca": [
+"Unproven deck",
+"実績なしのデッキ"
+],
+"2d0e45ccfa": [
+"A top player won at least 3 more matches than they lost in an event.",
+"上位プレイヤーとは、大会で3勝以上勝ち越したプレイヤーです。"
+],
+"04e80089b9": [
+"1{t0} of the players with exactly this list {0} was a top player.",
+"1{t0}名が、{0}このレシピをそのまま使ったプレイヤーの中で上位プレイヤーでした。"
+],
+"0a8940db93": [
+"of the players with exactly this list {0} were top players.",
+"{^}名が、{0}このレシピをそのまま使ったプレイヤーの中で上位プレイヤーでした。"
+],
+"9bf2e051df": [
+"No player with exactly this list {0} won 3 or more matches more than they lost. Top players use other versions of this deck.",
+"{0}、このレシピをそのまま使って3勝以上勝ち越したプレイヤーはいません。上位プレイヤーはこのデッキの別のバージョンを使っています。"
+],
+"f63f5f1b1e": [
+"No player with this deck {0} won 3 or more matches more than they lost. Some players won more than they lost.",
+"{0}、このデッキで3勝以上勝ち越したプレイヤーはいません。勝ち越したプレイヤーはいます。"
+],
+"0c3111eb65": [
+"No player with this deck {0} won more matches than they lost.",
+"{0}、このデッキで勝ち越したプレイヤーはいません。"
+],
+"9868ba8f5f": [
+"best {0}/{1}",
+"最高{0}/{1}"
+],
+"eddfa1d489": [
+"Winning record",
+"勝ち越し"
+],
+"839f58c6ba": [
+"No winning record",
+"勝ち越しなし"
+],
+"fd6689c686": [
+"Show {0} more with a winning record",
+"勝ち越しのプレイヤーをあと{0}名表示"
+],
+"072d0379b3": [
+"Show {0} more without a winning record",
+"勝ち越しなしのプレイヤーをあと{0}名表示"
+],
+"f7ac733a13": [
+"0{t0} of 4: none of the 4 players with this version was a top player (3+ more wins than losses).",
+"0{t0}／4：このバージョンを使った4名のうち、上位プレイヤー（3勝以上の勝ち越し）はいませんでした。"
+],
+"0a0784c25d": [
+"0 top players of {0} player{1}",
+"{0}名中、上位プレイヤー0名{1!}"
+],
+"4351487fb5": [
+"Show {0} more top player{1}",
+"上位プレイヤーをあと{0}名表示{1!}"
+],
+"4acf689ffc": [
+"· Players",
+"· 参加者"
+],
+"83caeebc89": [
+"How the lists work",
+"レシピのしくみ"
+],
+"56bdc8676f": [
+"How the lists work ›",
+"レシピのしくみ ›"
 ]
 }
