@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the Lists Work · Pocket Meta QR</title>
+<meta name="description" content="How Pocket Meta QR turns many tournament lists of one deck into a map that you can move on, one card at a time.">
+<link rel="canonical" href="https://pocketmetaqr.com/how-the-lists-work.html">
+<meta name="theme-color" content="#e6eef6">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = localStorage.getItem("pmq-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+@font-face { font-family: "Figtree"; src: url("/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+html { -webkit-text-size-adjust: 100%; } body { margin: 0; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+[hidden] { display: none !important; } img { max-width: 100%; }
+.lwtop { max-width: 1100px; margin: 0 auto; padding: 14px max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 10px; }
+.lwtop a.lwback { align-self: flex-start; font-weight: 700; font-size: 14px; color: var(--ink); text-decoration: none; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.lwtop .lwen { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="lwtop"><a class="lwback" id="lwBack" href="/">‹ Pocket Meta QR</a><p class="lwen" id="lwEn" hidden></p></div>
+<script>
+/* the site is in English and in 8 languages; this page is in English only for now: a short note (the same text as EN_ONLY_T of the language pages) */
+(() => { const T = { de: "Dieser Bereich ist vorerst nur auf Englisch verfügbar.", ja: "このセクションは今のところ英語のみです。",
+    es: "Esta sección solo está disponible en inglés por ahora.", pt: "Por enquanto, esta seção só está disponível em inglês.",
+    fr: "Pour l’instant, cette section n’est disponible qu’en anglais.", it: "Per ora questa sezione è disponibile solo in inglese.",
+    ko: "이 섹션은 아직 영어로만 볼 수 있어요.", zh: "這個區塊目前只有英文版。" };
+  let l = null; try { const m = new URL(document.referrer).pathname.match(/^\/([a-z]{2})\//); if (m && T[m[1]]) l = m[1]; } catch (e) {}
+  if (!l) try { const s = localStorage.getItem("pmq-lang"); if (s && T[s]) l = s; } catch (e) {}
+  if (!l) return; const p = document.getElementById("lwEn"); p.textContent = T[l]; p.lang = l; p.hidden = false; document.getElementById("lwBack").href = `/${l}/`; })();
+</script>
+<style>
+/* VOICE everyday explainer, for players who want to know how it works
+   IDEA a trainer's field map: every real deck list is a stop, roads join lists a few cards apart
+   PICTURE the real map of a deck (Hoopa, Suicune, Charizard), drawn live from this week's data; tap a stop
+   COLOUR the site's own tokens: pale blue ground, white panels, cyan accent, red "1"
+   TYPE Figtree (the site's face) for all
+   LAYOUT laptop: title + map side by side, then steps with a drawing each; phone: title, map, steps */
+:root { --amber: #d48a1c; --green: #2e9e5b; --bg: #e6eef6; --surface: #f4f8fb; --tile: #e8f0f7; --ink: #253140; --muted: #5a6d7f; --line: #d3e2ec; --accent: #07a9c9; --acc2: #07c0e2; --red: #f13e45; --note: #fff6dc; --noteink: #6b5513; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --amber: #f0b24a; --green: #4cc27e; --bg: #141b24; --surface: #1d252f; --tile: #19202a; --ink: #e8eef2; --muted: #95a6b2; --line: #2c3846; --accent: #22c7e6; --acc2: #07c0e2; --note: #2b2616; --noteink: #e6cf8a; color-scheme: dark; } }
+:root[data-theme="dark"] { --amber: #f0b24a; --green: #4cc27e; --bg: #141b24; --surface: #1d252f; --tile: #19202a; --ink: #e8eef2; --muted: #95a6b2; --line: #2c3846; --accent: #22c7e6; --acc2: #07c0e2; --note: #2b2616; --noteink: #e6cf8a; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Figtree, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+.band { padding-block: clamp(24px, 4vw, 56px); padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 800; text-wrap: balance; }
+h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 10px; font-weight: 800; text-wrap: balance; }
+h3 { font-size: 18px; margin: 18px 0 4px; font-weight: 700; }
+p { margin: 0 0 12px; max-width: 64ch; } .lead { font-size: 18px; color: var(--muted); }
+.draft { background: var(--note); color: var(--noteink); border-radius: 14px; padding: 14px 18px; font-size: 14.5px; margin-bottom: 26px; }
+.draft b { font-weight: 700; } .draft ul { margin: 6px 0 0; padding-left: 20px; } .draft li { margin: 2px 0; }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: stretch; }
+.panel { background: var(--surface); border-radius: 18px; box-shadow: 0 1px 2px rgba(30,50,80,.06), 0 8px 24px rgba(30,50,80,.08); }
+.map { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 99px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--tile); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.fig { position: relative; min-height: 360px; flex: 1; border-radius: 12px; background: var(--tile); overflow: hidden; }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+svg text { paint-order: stroke; stroke: var(--tile); stroke-width: 4px; font: 700 12px Figtree, sans-serif; fill: var(--ink); }
+.info { min-height: 64px; font-size: 14.5px; padding: 4px 4px 2px; color: var(--muted); } .info b { color: var(--ink); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.key i { display: inline-block; width: 26px; height: 0; border-top: 2.5px solid var(--muted); vertical-align: middle; margin-right: 6px; }
+.key i.d2 { border-top: 7px double var(--muted); } .key i.d3 { height: 9px; border: 0; background: linear-gradient(var(--muted) 0 2px, transparent 2px 3.5px, var(--muted) 3.5px 5.5px, transparent 5.5px 7px, var(--muted) 7px 9px); }
+.key s { text-decoration: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; background: var(--accent); }
+.key s.mp { background: var(--surface); box-shadow: 0 0 0 2px var(--ink), 0 0 0 3.5px var(--surface), 0 0 0 5px var(--ink); margin: 0 7px 0 3px; } .key s.ch { background: var(--surface); box-shadow: 0 0 0 2.5px var(--accent); } .key s.lo { background: var(--surface); box-shadow: 0 0 0 1.5px var(--red); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: 10px; margin: 18px 0 0; }
+.facts div { background: var(--surface); border-radius: 12px; padding: 10px 12px; } .facts b { display: block; font-size: 24px; line-height: 1.1; } .facts span { font-size: 13px; color: var(--muted); }
+.step { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 300px); gap: 22px; padding: 26px 0; border-top: 1px solid var(--line); align-items: start; }
+.num { width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 20px; box-shadow: 0 0 0 2px var(--accent) inset; }
+.ph { border: 2px dashed var(--line); border-radius: 14px; min-height: 170px; padding: 14px; font-size: 13.5px; color: var(--muted); display: flex; flex-direction: column; justify-content: center; gap: 4px; background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.ph b { color: var(--ink); font-size: 14px; }
+.rule { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 10px 0 12px; font-size: 15px; max-width: 64ch; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; font-size: 15px; width: 100%; min-width: 440px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; } th { font-size: 13px; color: var(--muted); font-weight: 600; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+.red { color: var(--red); font-weight: 800; }
+.never { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: 12px; margin-top: 10px; }
+.never div { background: var(--surface); border-radius: 14px; padding: 14px 16px; } .never b { display: block; margin-bottom: 2px; }
+footer { color: var(--muted); font-size: 14px; }
+.why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr)); gap: 12px; margin-top: 10px; }
+.why > div { background: var(--surface); border-radius: 14px; padding: 14px 16px 12px; display: flex; flex-direction: column; } .why b { font-size: 16px; } .why p { font-size: 15px; margin: 4px 0 8px; } .why small { margin-top: auto; font-size: 12.5px; color: var(--accent); font-weight: 600; }
+.eqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30em), 1fr)); gap: 14px; margin-top: 18px; }
+.eq { background: var(--surface); border-radius: 14px; padding: 4px 18px 14px; overflow-x: auto; } .eq h3 { margin-top: 12px; } .eq p { font-size: 15px; } .sm { font-size: 14px !important; color: var(--muted); }
+math[display="block"] { font-size: 19px; margin: 10px 0 8px; color: var(--ink); } math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
+@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); } .step { grid-template-columns: 44px minmax(0, 1fr); } .step .ph { grid-column: 2; } }
+@media (max-width: 520px) { .step { grid-template-columns: minmax(0, 1fr); gap: 12px; } .step .ph { grid-column: 1; } .num { width: 38px; height: 38px; font-size: 17px; } .fig { min-height: 320px; } }
+
+/* ===== story chapters (Dec 3) ===== */
+.hero2 { max-width: 760px; } .hero2 p { max-width: 64ch; }
+.chap { padding: 30px 0 26px; border-top: 1px solid var(--line); } .chap:first-child { border-top: 0; padding-top: 0; }
+.chh { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; align-items: start; }
+.chh h3 { margin-top: 6px; font-size: 21px; }
+.sf { margin: 16px 0 0; background: var(--surface); border-radius: 18px; padding: 16px; box-shadow: 0 1px 2px rgba(30,50,80,.06), 0 8px 24px rgba(30,50,80,.07); }
+.sf figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+.cd { position: relative; display: inline-block; flex: none; width: var(--cw, 24px); aspect-ratio: 150 / 209; border-radius: 3px; background: var(--tile); overflow: hidden; vertical-align: middle; }
+.cd img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cd i { display: none; }
+.cd.noimg { border: 1px solid var(--line); } .cd.noimg i { display: grid; place-items: center; position: absolute; inset: 0; padding: 2px; font: 600 8px/1.1 Figtree, sans-serif; font-style: normal; text-align: center; color: var(--muted); overflow: hidden; }
+.cd.big.noimg i { font-size: 11px; }
+/* 1 */
+.stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(7em, 1fr)); gap: 10px; margin-bottom: 12px; }
+.stat div, .facts div { background: var(--tile); border-radius: 12px; padding: 8px 12px; } .stat b { display: block; font-size: 24px; line-height: 1.15; } .stat span { font-size: 13px; color: var(--muted); }
+.evs { display: flex; gap: 8px; padding-bottom: 6px; scroll-snap-type: x proximity; }
+.ev { flex: none; width: 168px; background: var(--tile); border-radius: 12px; padding: 9px 11px; display: flex; flex-direction: column; gap: 2px; scroll-snap-align: start; }
+.ev small { font-size: 12px; color: var(--muted); font-weight: 600; } .ev b { font-size: 13.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; } .ev span { font-size: 12.5px; color: var(--accent); font-weight: 700; }
+/* 2 */
+.fun { display: grid; gap: 8px; }
+.fr { position: relative; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; }
+.fr .fb { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 10px; background: color-mix(in srgb, var(--muted) 22%, transparent); }
+.fr.m .fb { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.fr b, .fr span { position: relative; } .fr b { font-size: 18px; min-width: 3.4em; } .fr span { font-size: 14.5px; color: var(--muted); }
+.recs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .recs span { padding: 3px 10px; border-radius: 99px; font-weight: 700; font-size: 14px; } .recs .ok { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); } .recs .no { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); }
+/* 3, 4 */
+.rows, #pairs { --cw: 24px; display: grid; gap: 5px; min-width: max-content; }
+.lrow { display: flex; align-items: center; gap: 8px; } .lrow .slots { display: flex; gap: 2px; } .lrow small { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.kb { flex: none; min-width: 28px; height: 24px; padding: 0 6px; border-radius: 99px; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: var(--tile); color: var(--ink); }
+.kb.one { color: inherit; }
+.lrow.sm { --cw: 15px; gap: 6px; } .lrow.sm .kb { min-width: 22px; height: 20px; font-size: 12px; } .lrow.sm .slots { gap: 1px; }
+.pair { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); } .pair:first-child { border-top: 0; padding-top: 0; }
+.ph2 { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .ph2 .arr { color: var(--muted); }
+.dist { background: var(--ink); color: var(--surface); border-radius: 99px; padding: 1px 9px; font-size: 13px; font-weight: 800; }
+.cd.dim { opacity: .35; } .cd.out { box-shadow: 0 0 0 2px var(--red); } .cd.in { box-shadow: 0 0 0 2px var(--green); }
+/* 5 */
+.ruler { padding: 6px 0 12px; } .rl { position: relative; height: 172px; margin: 0 6px; }
+.rl .zone { position: absolute; top: 0; bottom: 30px; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; font-size: 12.5px; font-weight: 700; border-radius: 10px; }
+.rl .tw { left: 0; width: 60%; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.rl .pl { left: 60%; right: 0; background: color-mix(in srgb, var(--muted) 12%, transparent); color: var(--muted); border-left: 2px dashed var(--muted); border-radius: 0 10px 10px 0; }
+.rl .tk { position: absolute; bottom: 4px; transform: translateX(-50%); font-weight: 800; font-size: 14px; }
+.rl .mk { position: absolute; transform: translateX(-9px); margin-top: 32px; font-size: 12.5px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 5px; background: var(--surface); padding: 1px 8px 1px 4px; border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.rl .mk { white-space: normal !important; line-height: 1.2; } .rl .mk.far { max-width: calc(40% - 16px); } .rl .mk i { flex: none;  width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.isl { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 8px; }
+.ig { display: grid; gap: 4px; background: var(--tile); border-radius: 14px; padding: 10px; overflow-x: auto; } .ig > b { font-size: 13.5px; margin-bottom: 2px; } .ig.i2 { box-shadow: inset 0 0 0 2px var(--accent); }
+.gap { display: grid; place-items: center; } .gap span { font-weight: 800; font-size: 14px; border: 2px dashed var(--muted); border-radius: 99px; padding: 4px 10px; white-space: nowrap; }
+/* 6 */
+.chain { position: relative; padding-bottom: 14px; overflow-x: auto; } .chain > .crow:not(.c2), .chain > .arc { min-width: 470px; } .chain + .chain { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.crow { display: flex; align-items: center; justify-content: space-between; gap: 6px; } .crow.c2 { justify-content: flex-start; flex-wrap: wrap; gap: 10px 6px; }
+.stop { flex: none; display: grid; justify-items: center; gap: 3px; width: 96px; } .stop .cd.big { --cw: 62px; border-radius: 5px; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.stop.main .cd.big { box-shadow: 0 0 0 3px var(--accent), 0 2px 6px rgba(0,0,0,.18); } .stop small { font-size: 12px; color: var(--muted); text-align: center; line-height: 1.2; }
+.lk { flex: 1; min-width: 40px; display: grid; justify-items: center; gap: 1px; } .lk span { font-weight: 800; font-size: 13px; } .lk em { font-style: normal; } .lk small { font-size: 11.5px; color: var(--muted); }
+.lk::before { content: ""; width: 100%; height: 3px; background: var(--muted); grid-row: 2; } /* Dec 3 (owner): 1 line per card */
+.lk.d2::before { height: 9px; background: linear-gradient(var(--muted) 0 3px, transparent 3px 6px, var(--muted) 6px 9px); }
+.lk.d3::before { height: 15px; background: linear-gradient(var(--muted) 0 3px, transparent 3px 6px, var(--muted) 6px 9px, transparent 9px 12px, var(--muted) 12px 15px); }
+.arc { position: relative; height: 34px; margin: 2px 48px 0; border: 9px double var(--accent); border-top: 0; border-radius: 0 0 20px 20px; } .arc span { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); background: var(--surface); padding: 0 8px; font-size: 13px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.cnote { flex: 1 1 220px; font-size: 14px; color: var(--muted); margin: 0 0 0 10px; }
+/* 7 */
+.deckfig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: center; } .deckfig figcaption { grid-column: 1 / -1; }
+.mgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; max-width: 330px; } .gslot { position: relative; } .gslot .cd { --cw: 100%; width: 100%; border-radius: 4px; }
+.gslot.on .cd { box-shadow: 0 0 0 3px var(--accent); } .gslot em { position: absolute; left: 50%; top: 70%; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 800; background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.mgrid .gslot:not(.on) { opacity: .55; }
+.mtray { display: flex; gap: 8px; justify-content: center; background: var(--surface); border-radius: 12px; padding: 12px 8px 8px; box-shadow: 0 2px 6px rgba(var(--shc, 120,140,160),.25), 0 8px 24px rgba(120,140,160,.22); }
+.mo { display: grid; justify-items: center; gap: 2px; padding: 4px 6px; border-radius: 10px; transition: transform .2s; } .mo.cur { transform: translateY(-3px); }
+.mcut { display: block; width: 64px; height: 60px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent); } .mcut .cd { --cw: 64px; border-radius: 4px; }
+.mo.cur .mcut .cd { box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+.mo b { font-size: 12.5px; font-weight: 800; } .mo b.one { color: inherit; } .mo b { display: inline-flex; align-items: center; gap: 3px; } .mo b .shc { width: 13px; height: 13px; color: #07b4d4; } .mo b .shc.z { color: #7d8a99; } .mo.cur b { background: var(--ink); color: var(--surface); padding: 0 8px; border-radius: 99px; } .mo small { font-size: 11px; color: var(--muted); }
+/* 8 */
+.mchips { display: flex; gap: 8px; align-items: flex-end; padding-top: 26px; flex-wrap: wrap; }
+.mc { position: relative; width: 100px; height: 66px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); }
+.mc.on { background: var(--tile); transform: translateY(-4px) scale(1.05); } .mc.on::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 2px; height: 3px; border-radius: 3px; background: var(--accent); }
+.mcd { position: absolute; top: -18px; width: 44px; transform-origin: 50% 100%; } .mcd .cd { --cw: 44px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.mcd.l { left: 10px; transform: rotate(-8deg); z-index: 2; } .mcd.r { right: 10px; transform: rotate(8deg); z-index: 1; }
+.mcd u { position: absolute; top: -7px; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); } .mcd u:first-of-type { left: 38%; } .mcd u:last-of-type { left: 56%; }
+.mc > b { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 4; background: var(--surface); border-radius: 99px; padding: 0 8px; font-size: 13px; font-weight: 800; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.mtp { width: 70px; height: 66px; border-radius: 12px; border: 1.5px solid var(--line); display: grid; place-items: center; align-content: center; } .mtp span { font-size: 10.5px; color: var(--muted); } .mtp b { font-size: 16px; }
+/* 9 */
+.sf.map { padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 520px; }
+.chh .facts { margin-top: 12px; }
+@media (max-width: 760px) { .deckfig { grid-template-columns: minmax(0, 1fr); } .isl { grid-template-columns: minmax(0, 1fr); } .gap { padding: 2px 0; } .rows, #pairs { --cw: 21px; min-width: 0; } .lrow .slots { display: grid; grid-template-columns: repeat(10, var(--cw)); gap: 2px 1px; } .lrow.sm { --cw: 20px; } } /* Dec 3 (owner): phone: 2 rows of 10 */
+@media (max-width: 520px) { .chh { grid-template-columns: minmax(0, 1fr); gap: 8px; } .stop { width: 72px; } .stop .cd.big { --cw: 48px; } .arc { margin: 2px 36px 0; } .lk small { display: none; } .mc { width: 86px; } .sf.map { min-height: 460px; } }
+
+/* Dec 3 (owner): card rows scale with the space they have (container units) */
+.sf, .ig { container-type: inline-size; }
+.rows, #pairs { --cw: clamp(20px, calc((100cqw - 130px) / 20 - 2px), 46px); }
+.lrow.sm { --cw: clamp(14px, calc((100cqw - 100px) / 20 - 1px), 40px); }
+.isl { grid-template-columns: minmax(0, 1fr) !important; } /* islands stacked: each gets the full width */
+.stop .cd.big { --cw: clamp(48px, 9cqw, 84px); } .stop { width: clamp(72px, 12cqw, 120px); }
+@media (max-width: 760px) {
+  .rows, #pairs, .lrow.sm { --cw: min(36px, calc(100cqw / 10 - 2px)); min-width: 0; }
+  .lrow { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; align-items: center; }
+  .lrow .slots { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(10, var(--cw)); gap: 2px; }
+  .lrow .kb { grid-column: 1; grid-row: 1; justify-self: start; } .lrow small { grid-column: 2; grid-row: 1; }
+  .rows { gap: 12px; } .pair .lrow + .lrow { margin-top: 4px; } .ig { gap: 10px; }
+}
+
+/* Dec 3 (owner): step 6 as a network */
+.net { position: relative; min-width: 600px; height: clamp(400px, 44cqw, 480px); margin: 6px 0 0; }
+.net > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.net > svg text { font: 700 12px Figtree, sans-serif; fill: var(--accent); stroke: none; }
+.nst { position: absolute; transform: translate(-50%, -50%); z-index: 1; } .nst .stop { width: 96px; } .nst .stop .cd.big { --cw: clamp(48px, 7cqw, 70px); }
+.nst .stop small { background: color-mix(in srgb, var(--surface) 85%, transparent); border-radius: 6px; padding: 0 3px; }
+.nkey { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.nkey i { display: inline-block; width: 26px; vertical-align: middle; margin-right: 6px; height: 2px; background: var(--muted); }
+.nkey i.l2 { height: 7px; background: linear-gradient(var(--accent) 0 2px, transparent 2px 5px, var(--accent) 5px 7px); } .nkey i.l3 { height: 12px; background: linear-gradient(var(--accent) 0 2px, transparent 2px 5px, var(--accent) 5px 7px, transparent 7px 10px, var(--accent) 10px 12px); }
+@media (max-width: 560px) { .net { min-width: 0; height: 540px; } .nst .stop { width: 62px; } .nst .stop .cd.big { --cw: 40px; } .nst .stop small { font-size: 10.5px; } .nst .kb { min-width: 22px; height: 20px; font-size: 12px; } .net > svg text { font-size: 10.5px; } }
+
+/* Dec 3 (owner): step 6, tap a stop */
+.nhint { font-size: 14.5px; color: var(--muted); margin: 0 0 4px; max-width: none; } .nhint b { color: var(--ink); }
+.nst { cursor: pointer; transition: opacity .2s; border-radius: 10px; } .nst.dim { opacity: .4; } .nst:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.net .stop.main .cd.big { box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.nst.on .stop .cd.big { box-shadow: 0 0 0 3px var(--accent), 0 6px 16px rgba(0,0,0,.3); transform: translateY(-3px) scale(1.06); } .nst .cd.big { transition: transform .2s, box-shadow .2s; }
+.nst.on .stop small { color: var(--ink); font-weight: 700; }
+.netd { margin-top: 14px; background: var(--tile); border-radius: 14px; padding: 14px; box-shadow: inset 3px 0 0 var(--accent); }
+.ndh { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; } .ndh > b { font-size: 17px; } .ndh > span { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.nrow { --cw: clamp(20px, calc((100cqw - 40px) / 20 - 2px), 44px); } .nrow .slots { flex-wrap: nowrap; }
+.ndiff { font-size: 14.5px; margin: 10px 0 8px; max-width: none; } .pin { color: var(--green); font-weight: 700; } .pout { color: var(--red); font-weight: 700; margin-left: 6px; } .nrd .nsw { display: block; } .nsw .pout { margin-left: 0; } .nsw .pin { margin-left: 4px; }
+.nroads { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px; } .nroads > b { grid-column: 1 / -1; font-size: 14px; }
+.nrd { display: flex; align-items: center; gap: 10px; text-align: left; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 8px 10px; font: inherit; font-size: 13.5px; cursor: pointer; }
+.nrd:hover { border-color: var(--accent); } .nrd span { display: grid; gap: 1px; } .nrd small { font-size: 12px; color: var(--muted); } .nrd em { font-style: normal; color: var(--ink); font-weight: 600; }
+.nrd i { flex: none; width: 22px; height: 2px; background: var(--ink); } .nrd.d2 i { height: 7px; background: linear-gradient(var(--accent) 0 2px, transparent 2px 5px, var(--accent) 5px 7px); } .nrd.d3 i { height: 12px; background: linear-gradient(var(--accent) 0 2px, transparent 2px 5px, var(--accent) 5px 7px, transparent 7px 10px, var(--accent) 10px 12px); }
+@media (max-width: 760px) { .nrow { --cw: min(36px, calc(100cqw / 10 - 3px)); } }
+
+/* Dec 3 (owner): counts and key inside the map box */
+.fig .ffacts { position: absolute; z-index: 2; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.fig .ffacts div { background: color-mix(in srgb, var(--surface) 88%, transparent); border-radius: 99px; padding: 3px 11px; display: flex; align-items: baseline; gap: 5px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.fig .ffacts b { font-size: 16px; display: inline; } .fig .ffacts span { font-size: 12.5px; color: var(--muted); }
+.fig .key { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 10px; pointer-events: none; }
+.sf.map .fig { min-height: 460px; }
+@media (max-width: 520px) { .sf.map .fig { min-height: 520px; } .fig .ffacts b { font-size: 14px; } .fig .ffacts div { padding: 2px 9px; } }
+
+/* Dec 3 (owner): story v6 */
+.tt { border-collapse: collapse; width: 100%; font-size: 14px; } .tt th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 700; padding: 0 10px 6px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+.tt td { padding: 6px 10px; border-bottom: 1px solid var(--line); } .tt tbody tr:last-child td { border-bottom: 0; } .tt .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tt .dt { white-space: nowrap; color: var(--muted); font-weight: 600; width: 1%; } .tt .en { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tt.sh { width: auto !important; min-width: min(100%, 380px); margin: 0 auto; } .tt.sh tr.z td { color: var(--muted); } .tt .mz { font-weight: 800; color: var(--accent); } .tt tr.z .mz { color: var(--muted); font-weight: 400; }
+.tt tfoot td { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 800; padding-top: 8px; }
+.s20 { display: flex; gap: 2px; }
+.rows { --cw: clamp(20px, calc((100cqw - 20px) / 20 - 2px), 40px); justify-content: center; gap: 14px; }
+.r3 { display: grid; gap: 5px; } .lhd { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 14px; } .lhd > b { font-size: 14.5px; } .lhd > span { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); } .lhd small { color: var(--muted); font-size: 13px; }
+.isle .lhd .kb { background: var(--surface); } .hop small b { color: var(--ink); font-weight: 600; }
+.lhd .kb { min-width: 24px; height: 21px; font-size: 12.5px; }
+.pair2 { padding: 14px 0; border-top: 1px solid var(--line); } .pair2:first-child { border-top: 0; padding-top: 2px; } .pair2:last-child { padding-bottom: 0; }
+.pair2 .ph2 { justify-content: center; margin-bottom: 10px; } .ph2 .pout, .ph2 .pin { margin-left: 0; }
+.pg { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: end; max-width: 620px; margin: 0 auto; }
+.pd { display: grid; gap: 5px; min-width: 0; } .pd small { font-size: 12.5px; color: var(--muted); text-align: center; } .pd small b { color: var(--ink); }
+.g45 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; background: var(--tile); padding: 5px; border-radius: 10px; }
+.g45 .cd { --cw: 100%; width: 100%; border-radius: 4px; } .g45 .cd.dim { opacity: .45; }
+.chev { align-self: center; font-size: 34px; line-height: 1; color: var(--muted); font-weight: 300; margin-top: 18px; }
+.i5 { --cw: clamp(15px, calc((100cqw - 44px) / 20 - 2px), 38px); display: grid; gap: 0; }
+.isle { display: grid; gap: 6px; background: var(--tile); border-radius: 14px; padding: 10px 12px 12px; } .isle.i2 { box-shadow: inset 0 0 0 2px var(--accent); } .ilab { font-size: 13px; color: var(--accent); }
+.hop { display: flex; align-items: center; gap: 6px; padding-left: 4px; } .hop .dist { font-size: 12px; padding: 0 8px; } .hop small { font-size: 12px; color: var(--muted); }
+.hop::before { content: ""; width: 2px; height: 14px; background: var(--muted); margin-right: 2px; order: -1; }
+.sep { position: relative; display: grid; place-items: center; margin: 14px 0; border-top: 2px dashed var(--muted); height: 0; } .sep span { position: relative; top: -1px; transform: translateY(-50%); background: var(--surface); padding: 2px 12px; border: 2px dashed var(--muted); border-radius: 99px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+.i5n { font-size: 14px; color: var(--muted); margin: 10px 2px 0; max-width: none; }
+.chh.mid { margin-top: 22px; } .chh.mid p { margin-top: 0; }
+@media (max-width: 760px) {
+  .rows { --cw: min(34px, calc(100cqw / 10 - 3px)); } .i5 { --cw: min(32px, calc((100cqw - 26px) / 10 - 3px)); }
+  .s20 { display: grid; grid-template-columns: repeat(10, var(--cw)); gap: 2px; }
+  .pg { gap: 6px; } .chev { font-size: 26px; } .g45 { gap: 2px; padding: 3px; border-radius: 8px; } .g45 .cd { border-radius: 3px; }
+}
+@media (max-width: 520px) { .chh.mid > span { display: none; } .tt td, .tt th { padding-left: 6px; padding-right: 6px; } }
+
+/* Dec 3 (owner): story v7: text after a picture */
+.after { margin: 16px 0 0 74px; max-width: 64ch; } .after p { margin: 0 0 10px; } .after.mid2 { margin-bottom: 16px; }
+.tt .dn { position: relative; min-width: 12em; } .tt .dn .bar { display: block; height: 4px; border-radius: 2px; margin-top: 4px; background: color-mix(in srgb, var(--muted) 35%, transparent); }
+.tt tr.hi td { font-weight: 800; } .tt tr.hi .dn .bar { background: var(--accent); } .tt tr.hi .dt, .tt tr.hi .n { color: var(--accent); }
+@media (max-width: 520px) { .after { margin-left: 0; } }
+
+/* Dec 3 (owner): step 6 in 4 parts */
+.chap.sub { border-top: 1px dashed var(--line); padding-top: 22px; } .chap.sub .num { font-size: 14px; width: 40px; height: 40px; margin-left: 8px; } .chap.sub h3 { font-size: 19px; }
+.pg.rg { grid-template-columns: minmax(0, 1fr) minmax(76px, auto) minmax(0, 1fr); align-items: center; } .pg.rg .pd { align-self: end; }
+.road { display: grid; justify-items: center; gap: 4px; text-align: center; margin-top: 18px; } .road b { font-size: 13px; color: var(--accent); } .road small { font-size: 12px; color: var(--muted); font-weight: 700; }
+.road i { width: 100%; min-width: 60px; height: 3px; background: var(--ink); border-radius: 2px; }
+.road.d2 i { height: 9px; border-radius: 0; background: linear-gradient(var(--ink) 0 3px, transparent 3px 6px, var(--ink) 6px 9px); }
+.road.d3 i { height: 15px; border-radius: 0; background: linear-gradient(var(--ink) 0 3px, transparent 3px 6px, var(--ink) 6px 9px, transparent 9px 12px, var(--ink) 12px 15px); }
+.road em { font-style: normal; font-size: 11.5px; line-height: 1.25; color: var(--red); border: 1.5px dashed color-mix(in srgb, var(--red) 55%, transparent); border-radius: 8px; padding: 3px 6px; margin-top: 4px; }
+.swl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; } .swl > span { background: var(--surface); border-radius: 99px; padding: 4px 12px; font-size: 13.5px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); } .swl small { color: var(--muted); font-weight: 500; margin-left: 4px; } .swl .pout { margin-left: 0; }
+.after .rule { margin-top: 0; }
+#r6d .stop small { min-height: 2.4em; }
+@media (max-width: 520px) { #r6d > .crow, #r6d > .arc { min-width: 0; } #r6d .crow { gap: 2px; } #r6d .stop { width: 62px; } #r6d .stop .cd.big { --cw: 42px !important; width: 42px; } #r6d .lk em { display: none; } #r6d .lk { min-width: 14px; } #r6d .stop small { font-size: 10.5px; } #r6d .lk { min-width: 18px; } #r6d .lk span { font-size: 11px; } #r6d .arc { margin: 2px 30px 0; } #r6d .arc span { font-size: 11.5px; } .chap.sub .num { margin-left: 0; } .pg.rg { grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr); gap: 4px; } .road b { font-size: 11.5px; } .road small { font-size: 11px; } .road i { min-width: 40px; } .road em { font-size: 10px; padding: 2px 3px; } }
+
+/* Dec 3 (owner): v9 */
+.chap.sub .never { margin-top: 16px; } .fig .ffacts { display: none; }
+.sum { margin: 8px 0 14px; padding-left: 1.2em; max-width: 72ch; } .sum li { margin: 6px 0; } .sum small { color: var(--muted); }
+.segue { margin-top: 18px; font-weight: 600; }
+.cd.noimg i small { display: block; font-weight: 500; font-size: 7px; opacity: .8; }
+
+/* Dec 3 (owner): step 9 playground */
+.pgw { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.pgw .fig { min-height: 520px !important; }
+.dp { background: var(--tile); border-radius: 14px; padding: 12px; container-type: inline-size; }
+.dph { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; } .dph b { font-size: 16px; } .dph span { font-size: 13px; color: var(--muted); }
+.dpd { font-size: 13.5px; margin: 4px 0 8px; max-width: none; min-height: 1.4em; } .dpd small { color: var(--muted); margin-left: 4px; }
+.dpi { font-size: 13px; margin: -2px 0 8px; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, transparent); max-width: none; }
+.dgr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.ds { position: relative; transition: opacity .2s; } .ds .cd { --cw: 100%; width: 100%; border-radius: 4px; display: block; }
+.ds.has { cursor: pointer; } .ds em { position: absolute; left: auto; right: 3px; top: 3px; transform: none; width: 15px; height: 15px; font-size: 10px !important; opacity: .92; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 800; background: var(--surface); color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.35); pointer-events: none; }
+.ds.on .cd { box-shadow: 0 0 0 3px var(--accent); } .ds.dim { opacity: .45; } .ds.new .cd { box-shadow: 0 0 0 3px var(--accent); animation: dsin .5s ease-out; }
+@keyframes dsin { from { filter: brightness(1.45) saturate(1.1); } to { filter: none; } } /* Dec 4: a light passes, the card does not move (as on the site) */
+@media (prefers-reduced-motion: reduce) { .ds.new .cd { animation: none; } }
+.ds:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.dph2 { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; text-align: center; max-width: none; }
+.dtr { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 10px; background: var(--surface); border-radius: 12px; padding: 12px 6px 8px; box-shadow: 0 2px 6px rgba(120,140,160,.25), 0 8px 24px rgba(120,140,160,.22); }
+.dtr .mo { border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; } .dtr button.mo:hover .mcut .cd { box-shadow: 0 0 0 2px var(--accent); }
+.mfan { position: relative; display: block; } .mbk { position: absolute; top: -4px; width: 64px; height: 62px; overflow: hidden; transform-origin: 100% 100%; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); } .mbk .cd { --cw: 60px; border-radius: 4px; } .mbk.b0 { left: 6px; transform: rotate(8deg) scale(.95); } .mbk.b1 { left: 10px; transform: rotate(15deg) scale(.9); }
+.mfan .mcut { position: relative; }
+@media (max-width: 760px) { .pgw { grid-template-columns: minmax(0, 1fr); } .pgw .fig { min-height: 420px !important; } }
+
+/* Dec 3 (owner): key on top of the map; list info under the deck (the tray covers it) */
+.fig .key { top: 10px; bottom: auto !important; }
+.dpb { margin-top: 10px; min-height: 128px; } .dpb .dtr { margin-top: 0; } .dpinfo .dph2 { margin-top: 6px; }
+@media (max-width: 760px) {
+  .pgw { gap: 0; background: var(--tile); border-radius: 14px; overflow: hidden; }
+  .pgw .fig, .pgw .dp { background: transparent; border-radius: 0; } .pgw .dp { padding-top: 0; }
+}
+
+/* Dec 3 (owner): step 9 dots, step 10 cards */
+.ds.new .cd { animation-delay: var(--dl, 0ms); animation-fill-mode: both; }
+.cardsmode .psvg { pointer-events: none; }
+
+/* Dec 3 (owner): phone map: compact key, taller box */
+.key .kl i { margin-right: 3px; width: 18px; } .key .kl i:last-of-type { margin-right: 6px; }
+@media (max-width: 520px) { .fig .key { font-size: 11.5px; gap: 3px 10px; left: 10px; right: 10px; top: 8px; } .key s { width: 10px; height: 10px; } .pgw .fig { min-height: 500px !important; } }
+
+/* Dec 3 (owner): step 11: the full panel with buttons */
+.kch { display: none; } .fullmode .kch { display: inline; }
+.pch { display: flex; gap: 8px; justify-content: center; align-items: flex-end; padding-top: 24px; margin-top: 10px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.pch .mc { cursor: pointer; font: inherit; color: var(--ink); padding: 0; transition: transform .2s; } .pch .mc:hover { border-color: var(--accent); }
+.pch .mc .cd { --cw: 44px; } .pch .mc > b.one { color: inherit; }
+.preach { font-size: 13px; color: var(--muted); text-align: center; margin: 10px 0 0; max-width: none; } .preach b { color: var(--ink); }
+@media (max-width: 520px) { .pch .mc { width: 92px; } }
+
+/* Dec 3 (owner): colors: cyan = selected only; amber = buttons; green = cards that come in; changed cards flash cyan, then settle */
+.fullmode .key s.ch { box-shadow: 0 0 0 2.5px var(--amber); }
+.pch .mc.on::after { background: var(--amber); } .pch .mc:hover { border-color: var(--amber); } .pch .mc.on { border-color: var(--amber); }
+.ds.on .cd { box-shadow: 0 0 0 3px var(--ink); }
+.ds.new .cd { box-shadow: none; animation: dsin .5s ease-out var(--dl, 0ms) both, dsflash 1.6s ease-out var(--dl, 0ms) both; }
+@keyframes dsflash { 0%, 45% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) { .ds.new .cd { animation: dsflash 1.6s ease-out both; } }
+.dtr button.mo:hover .mcut .cd { box-shadow: 0 0 0 2px var(--ink); }
+
+/* Dec 3 (owner): math in story order + worked example */
+.eq h3 small { font-size: 12px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+h2.wh { margin-top: 34px; }
+.wx { display: grid; gap: 12px; margin-top: 12px; }
+.wxs { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; background: var(--surface); border-radius: 14px; padding: 12px 16px; container-type: inline-size; }
+.wxs h3 { margin: 4px 0 4px; font-size: 17px; } .wxs p { margin: 4px 0 8px; max-width: 72ch; }
+.wxn { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; border: 2px solid var(--ink); }
+.tt.wl { min-width: 0; } .tt.wl td { font-size: 13.5px; } .tt.wl td:last-child { white-space: normal; }
+.dm { width: auto !important; min-width: 0 !important; margin: 0 auto; border-collapse: separate; border-spacing: 3px; font-variant-numeric: tabular-nums; } .dm th { font-size: 12px; color: var(--muted); padding: 0 4px; border: 0 !important; text-align: center; vertical-align: middle; } .dm td { border: 0 !important; padding: 0 !important; }
+.dm td { width: 30px; height: 30px; text-align: center !important; vertical-align: middle !important; border-radius: 6px; font-size: 13px; font-weight: 700; }
+.dm .d1 { background: color-mix(in srgb, var(--ink) 30%, var(--surface)); color: var(--surface); } .dm .d2 { background: color-mix(in srgb, var(--ink) 18%, var(--surface)); } .dm .d3 { background: color-mix(in srgb, var(--ink) 9%, var(--surface)); } .dm .d4 { color: var(--muted); font-weight: 500; }
+.dm .rd { box-shadow: inset 0 0 0 2.5px var(--ink); }
+.dmk { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); margin-top: 6px; } .dmk i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; }
+.dmk i.d1 { background: color-mix(in srgb, var(--ink) 30%, var(--surface)); } .dmk i.d2 { background: color-mix(in srgb, var(--ink) 18%, var(--surface)); } .dmk i.d3 { background: color-mix(in srgb, var(--ink) 9%, var(--surface)); } .dmk i.d4 { border: 1px solid var(--line); } .dmk i.rd { box-shadow: inset 0 0 0 2px var(--ink); }
+@media (max-width: 520px) { .wxs { grid-template-columns: minmax(0, 1fr); } .dm td { width: 24px; height: 24px; font-size: 11.5px; } .dm { border-spacing: 2px; } }
+
+/* Dec 3 (owner): the distance table, round by round */
+.dm td.fd { opacity: .35; } .dm td.od { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); }
+.dm td.nw { box-shadow: inset 0 0 0 2.5px var(--ink); opacity: 1; } .dm td.sk { outline: 1.5px dashed var(--muted); outline-offset: -3px; }
+.dmk i.nw { box-shadow: inset 0 0 0 2.5px var(--ink); } .dmk i.od { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); } .dmk i.sk { outline: 1.5px dashed var(--muted); outline-offset: -2px; }
+
+/* Dec 3 (owner): part 4: the lists with no 1 */
+.dm th.hl { background: var(--ink); color: var(--surface); border-radius: 6px; }
+.dm tr.hlr td:not(.d0) { background-image: linear-gradient(color-mix(in srgb, var(--ink) 6%, transparent), color-mix(in srgb, var(--ink) 6%, transparent)); }
+.dmk i.hl { background: var(--ink); }
+
+/* Dec 3 (owner): no shading by distance: every cell looks the same until a part marks it */
+.dm td.d1, .dm td.d2, .dm td.d3, .dm td.d4 { background: var(--tile); color: var(--ink); font-weight: 700; }
+.dm td.in { background: color-mix(in srgb, var(--ink) 22%, var(--surface)); } .dmk i.in { background: color-mix(in srgb, var(--ink) 22%, var(--surface)); } .dmk i.d4 { background: var(--tile); border: 0; opacity: .5; }
+.dm td { position: relative; } .dm td sup { position: absolute; top: 1px; right: 3px; font-size: 9px; line-height: 1; font-weight: 800; color: var(--muted); }
+.dm td.nw sup { color: var(--ink); }
+
+.dm td em { font-style: normal; } .dm td.sk em { color: var(--muted); } .dm td.nw em { color: var(--ink); font-size: 15px; }
+
+/* Dec 4 (owner): draft 7: Also tried (dashed), step 9 numbers */
+.key s.zz { background: var(--surface); box-shadow: none; border: 1.5px dashed var(--muted); width: 10px; height: 10px; }
+.kb.zb { color: var(--muted); }
+.mo b.z, .dp b.ztag { color: var(--muted); } .dp b.ztag { font-weight: 700; }
+.mc.z { border-style: dashed !important; }
+.tt tr.zr td { color: var(--muted); }
+.stat3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5em, 1fr)); gap: 10px; margin: 0 0 12px; }
+.stat3 div { background: var(--surface); border-radius: 12px; padding: 10px 12px; display: grid; gap: 1px; }
+.stat3 b { font-size: 22px; font-weight: 800; } .stat3 span { font-weight: 600; } .stat3 small { color: var(--muted); font-size: 12px; }
+.mc { display: inline-block; width: 22px; aspect-ratio: 5 / 7; border-radius: 3px; background: var(--line, #ccc) center / cover; vertical-align: middle; margin: 0 2px; } .pin .mc { box-shadow: 0 0 0 2px var(--green); } .pout .mc { box-shadow: 0 0 0 2px var(--red); }
+</style>
+
+<div class="band"><div class="wrap">
+
+  <section class="hero2">
+    <h1>How the Lists Work</h1>
+    <p class="lead">The deck panel turns many tournament lists into a map that you can move on, one card at a time.</p>
+    <p>You found a deck that you like, but which list of 20 cards should you play? Is the list at the top of a meta site really the one that most top players use? What can you play if you do not have one of the cards yet? And when you see a list with one different card, is it a new idea that wins, or only one player's choice?</p>
+<p>These are the questions that I asked myself, and they are not easy to answer, because top players do not all play the same list: in a few days of results, the same deck often shows up in 12 or more versions that are only a little different. This site tries to answer these questions for you. It shows all of these versions, it tells you which ones top players trust, and it helps you find the one that fits you, without a long list of lists. To do this, it treats the lists as a map. This page shows how the map works with one real deck, the most played deck from Nov 24 to Dec 3.</p>
+  </section>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>How does it work?</h2>
+
+  <article class="chap"><div class="chh"><span class="num">1</span><div>
+    <h3>Where do the lists come from?</h3>
+    <p>All the lists come from Limitless TCG, where most online Pocket tournaments take place. There are new events every day, from small events with 8 players to big ones with more than 200, and before round 1 each player must send their list of 20 cards. This is important, because it means that each list on this site was fixed before the event started: nobody can change a list after they see the results.</p>
+  </div></div>
+  <figure class="sf"><div class="scroll"><table class="tt" id="evt"></table></div><figcaption id="evcap"></figcaption></figure></article>
+
+  <article class="chap"><div class="chh"><span class="num">2</span><div>
+    <h3>Which deck do we follow?</h3>
+    <p>Each list also tells us its deck, so we can count the players of each deck. In these 10 days, players used 56 different decks, and the most played one had 303 players. We call it <b>Deck A</b>, and we follow it on the rest of the page.</p>
+  </div></div>
+  <figure class="sf"><div class="scroll"><table class="tt sh" id="dtt"></table></div><figcaption id="dcap"></figcaption></figure></article>
+
+  <article class="chap"><div class="chh"><span class="num">3</span><div>
+    <h3>Which players count?</h3>
+    <p>303 players give a lot of lists, but a list that went 2-5 is not a good list to copy. So the site trusts the lists of the <b>top players</b> most: a top player is a player with at least 3 more wins than losses in an event, so 6-3 and 5-2 count, but 5-3 does not. This is about the top 10% of an event. The site also uses only public Standard events with at least 8 players where each player uses one deck, because in events with more decks for each player, we cannot know which deck won which match.</p>
+  </div></div>
+  <figure class="sf"><div class="scroll"><table class="tt sh" id="mtt"></table></div><figcaption id="mcap"></figcaption></figure>
+  <div class="after"><p>Until now, this is like a deck page on Limitless: the lists of the players with good results. But here is the problem. When a site shows only the first 20 lists of 24 top players (or of 50, in a busy week), it loses good lists, and you still have 20 lists to read. There is a better way. (The other players are not lost: they come back in step 9.)</p></div>
+</article>
+
+  <article class="chap"><div class="chh"><span class="num">4</span><div>
+    <h3>How many lists does a deck have?</h3>
+    <p>The first surprise is that 24 top players do not give 24 different lists. Many players send the same 20 cards, usually because they copy a list that had good results, which is completely normal. The site puts these players together as one list that counts all of them, so for Deck A, the 24 top players used 12 different lists, and 5 of them used the most played list.</p>
+  </div></div>
+  <figure class="sf"><div class="scroll"><div class="rows" id="rows"></div></div><figcaption>Each row is one real list of 20 cards from a top player. The most used list is first.</figcaption></figure>
+  <div class="after"><p>An earlier version of this site stopped here: it showed these lists, the most played list first, and you picked one. This is honest, and no list is lost. But can you see what List 6 changes from List 1? It is hard work to compare 12 lists of 20 cards, and many decks have 30 lists.</p></div>
+</article>
+
+  <article class="chap"><div class="chh"><span class="num">5</span><div>
+    <h3>How do you compare two lists?</h3>
+    <p>So we compare the lists with a number. The simplest method is also the best one: count how many cards you must change to make one list into the other. Each copy counts as 1 card, so a change from 1 copy of a card to 2 copies is 1 card. This number is the <b>distance</b>, and almost all the other rules on this page use it.</p>
+  </div></div>
+  <figure class="sf"><div id="pairs"></div><figcaption>Left: the most played list. Right: another real list, with its new cards in the same places. Red cards go out. Green cards come in.</figcaption></figure>
+  <div class="after"><p>When you put 2 lists side by side, they do not look like different decks. They have the same 16 cards or so, and they are different only in a few flexible cards, which you can see in red and green below. So the site does not need a better list of lists; it needs a good way to show these swaps.</p></div>
+</article>
+
+  <article class="chap"><div class="chh"><span class="num">6</span><div>
+    <h3>How do you get from one list to another?</h3>
+    <p>Now that we can measure the distance between 2 lists, the idea is simple: when 2 real lists are close, you can go from one to the other with one tap. This tap is a <b>road</b>. Most roads change 1 card, but some change more, and the reasons are interesting. The next parts explain them one by one.</p>
+  </div></div>
+  </article>
+
+  <article class="chap sub"><div class="chh"><span class="num">6a</span><div>
+    <h3>The usual road: 1 card</h3>
+    <p>Usually, 2 lists are different by only 1 card. This road is a <b>swap</b>, and each pair of real lists at a distance of 1 card gets one. On the deck panel, it is exactly that: you tap the card, then you pick the other card.</p>
+  </div></div>
+  <figure class="sf"><div id="r6a"></div><figcaption>A swap: List 1 and List 5 are the same, but for 1 card. One line = 1 card.</figcaption></figure>
+  <div class="after"><p>There are many swaps. The most played list of Deck A has 2 swaps that take a card out:</p><div class="swl" id="r6a2"></div></div>
+</article>
+
+  <article class="chap sub"><div class="chh"><span class="num">6b</span><div>
+    <h3>Why some roads change 2 cards</h3>
+    <p>But some lists have no other list at a distance of 1 card. List 2 is the second most played list (4 top players, best finish 3rd of 51), and it changes 2 cards of List 1 at the same time. No list on the map is between List 2 and List 1.</p>
+    <p>If roads changed only 1 card, you could not get from the most played list to List 2. So when the swaps leave the map in separate parts, the site adds a <b>bridge</b>: the smallest change that joins 2 parts, here 2 cards, starting from the most played lists.</p>
+  </div></div>
+  <figure class="sf"><div id="r6b"></div><figcaption>A bridge of 2 cards. Two lines = 2 cards. No list is between these 2 lists, so no swap goes there.</figcaption></figure></article>
+
+  <article class="chap sub"><div class="chh"><span class="num">6c</span><div>
+    <h3>And sometimes 3 cards</h3>
+    <p>List 7 goes further. It uses another print of its first Pokémon, and it also changes one Supporter card. That is a distance of 3 cards from the most played list, and no other list is closer, so the bridge goes there.</p>
+    <p>A bridge changes 3 cards at most, because when 2 lists are more different than that, they start to be different decks. Step 8 explains this.</p>
+  </div></div>
+  <figure class="sf"><div id="r6c"></div><figcaption>A bridge of 3 cards to List 7. Three lines = 3 cards.</figcaption></figure></article>
+
+  <article class="chap sub"><div class="chh"><span class="num">6d</span><div>
+    <h3>Shortcuts: when the way is too long</h3>
+    <p>Swaps and bridges are enough to get to each list, but sometimes it takes many taps. List 2 and List 3 are at a distance of only 2 cards, but with only swaps and bridges you need 3 taps to go from one to the other, through 2 lists that you did not ask for.</p>
+    <p>So when 2 lists are at a distance of 2 cards but more than 2 taps apart, the site adds a <b>shortcut</b>: one tap that changes 2 cards.</p>
+  </div></div>
+  <figure class="sf"><div class="chain" id="r6d"></div><figcaption>The long way: 3 taps through other lists. The shortcut: 1 tap that changes both cards.</figcaption></figure>
+  <div class="after"><div class="rule">One more check: a road stays only when a card at each end can show it in the ⇄ tray. So there are no hidden roads: when you can get to a list, a card always takes you there.</div></div>
+</article>
+
+  <article class="chap"><div class="chh"><span class="num">7</span><div>
+    <h3>Can you get to each list?</h3>
+    <p>With swaps, bridges and shortcuts together, you can go from each list of Deck A to each other list on the same island. Here is one example, from the most played list to List 9, which finished 9th of 51: a bridge, then a shortcut, then a swap.</p>
+  </div></div>
+  <figure class="sf"><div class="i5" id="i5m"></div><figcaption>One way across the map of Deck A: bridge, shortcut, swap. Between 2 rows: the distance from the list above to the list below. Green cards are new.</figcaption></figure></article>
+
+  <article class="chap"><div class="chh"><span class="num">8</span><div>
+    <h3>Is it still the same deck?</h3>
+    <p>But some lists are <i>very</i> different. One top player (List 8, 8th of 92) used other prints for the evolution line and also changed 2 Supporter cards. This list is at a distance of 6 cards from the most played list, and even its closest list is 4 cards away, which is more than a bridge can change.</p>
+  </div></div>
+  <figure class="sf"><div class="i5" id="i5v"></div><figcaption>3 lists of Deck A. The last list is at a distance of 4 cards from even its closest list, so it starts a second island.</figcaption></figure>
+  <div class="after">
+    <p>The site could add a road of 4 cards to join them, but it does not, and this is a decision. A road is one tap, and one tap must be a small change: you change a card, you see what changed, and the deck still plays the same way. With 4 cards, this is no longer true, because the main cards of the deck change, so the option in the tray is really a different plan with the same name. Also, with roads of 4 cards, almost all lists would join all other lists, and the ⇄ trays would have too many changes to read quickly.</p>
+    <p>So the limit is 3 cards. Lists at a distance of 3 cards or less are small changes of the same idea, and a group of lists that join this way, also through other lists, is an <b>island</b>. Roads go only inside an island.</p>
+    <p>This does not mean that the site hides a second island. On the contrary, a second island is exactly what people want to compare: "Do I play the usual list or the other one?" is a better question than "Which card do I play in this slot?". So when at least 2 top players use another island, the site shows it right next to the most played list. This island had only 1 top player, so it is in <b>See more</b>, with its result.</p></div>
+</article>
+
+  <article class="chap"><div class="chh"><span class="num">9</span><div>
+    <h3>What about the other players?</h3>
+    <p>Until now, each list came from a top player. But only 24 of the 101 players of Deck A with a public list were top players, and the other 77 players also tried different things, some of them many times. For example, 7 players used the same list with 4 changed cards (List 13), and none of them got 3 more wins than losses.</p>
+    <p>If the site leaves these lists out, you cannot see what players tried and how it went. But if the site shows them like top player lists, they look as good as lists that won. So these lists join the map with 2 rules:</p>
+    <p><b>Only ideas that more players had.</b> A version joins the map when at least 2 players used it, because the idea of one player is not a trend. With this rule, 30 lists of Deck A stay out.</p>
+    <p><b>Always last, always marked.</b> In <b>See more</b>, these lists come after a line called <b>Also tried</b>, with "0 of 7" (no top player of 7 players). Their quick pick has a dashed edge, and when you load one, the line under the QR code turns red and says <b>Not a top player list</b>.</p>
+  </div></div>
+  <figure class="sf"><div class="stat3" id="st9"></div><div class="scroll"><div class="rows" id="rowsz"></div></div><figcaption>The Also tried lists of Deck A: no top player, and 2 or more players each. The number is all their players.</figcaption></figure>
+  <div class="after"><p>The same rule covers the decks with no top player at all. For these decks, the line under the QR code says <b>Unproven deck</b> (a player had more wins than losses) or <b>No top result</b> (no player did). Their map is made of the lists of all players: the most played version opens first, and each number counts players, not top players.</p>
+    <p>You can also see each player of a list. The <b>Players</b> tile next to the win rate counts all players who used exactly this list and shows their best finish. When you tap it, the players come in 3 groups: the top players first, then the players with more wins than losses, then the others, and each group opens with one tap. When you tap a name, the list of that player opens in Latest Events.</p></div>
+</article>
+
+  <article class="chap"><div class="chh"><span class="num">10</span><div>
+    <h3>What does the full map look like?</h3>
+    <p>Here is everything together. This is Deck A again, seen from above: each dot is one of the 18 lists from steps 4 and 9 (the dashed dots are Also tried lists), each line is a road from step 6, and a group alone is an island from step 8. There are no buttons and no stats yet, only the lists and the roads between them.</p>
+    <p>You can play with this map: tap a dot, and the deck shows that list, with the cards that change flying in. When you jump between 2 lists that are far apart, 4 or more cards change at once. Then try the other decks: Deck B is small and simple, Deck C has a second island, Deck D has many lists, and Deck E is an Unproven deck, where each number counts players.</p>
+  </div></div>
+  <figure class="sf map pgf" id="play9"><div class="tabs" role="group" aria-label="Example decks"></div><div class="pgw">
+      <div class="fig"><div class="ffacts"></div><div class="key"><span><s class="mp"></s>★ most played</span><span><s></s>selected</span><span><s class="zz"></s>Also tried</span><span><s class="lo"></s>1-player island</span><span class="kl"><i></i><i class="d2"></i><i class="d3"></i>1 · 2 · 3 cards</span><span>number = top players</span></div><svg class="psvg" role="img" aria-label="The map of a deck: each dot is a real list, each line is a road"></svg></div>
+      <div class="dp" aria-live="polite"></div></div>
+</figure></article>
+
+  <article class="chap sub"><div class="chh"><span class="num">10a</span><div>
+    <h3>What does the map never do?</h3>
+    <p>Before we continue, here are 4 rules that the map always follows. Because of them, you can trust each list that the map shows you.</p>
+  </div></div>
+  <div class="never">
+    <div><b>No made-up lists</b>Each list on the map is a real list that a player sent. A tap never gives a mix of cards that nobody played.</div>
+    <div><b>No new QR codes</b>Each list has the QR code from its own tournament entry. What you scan is exactly what the player played.</div>
+    <div><b>No hidden roads</b>When you can get to a list, a card shows the way. When no card can show a road, the road is not on the map.</div>
+    <div><b>No false trust</b>A list that no top player used is always marked, and it always comes after the lists of the top players.</div>
+  </div></article>
+
+  <article class="chap"><div class="chh"><span class="num">11</span><div>
+    <h3>What does this look like on the deck?</h3>
+    <p>It is fun to jump around the map, but this is not how people think about a deck. Nobody says "show me List 7"; people say "what if I play this card in place of that one?". A map is also hard to read on a phone, and one jump on the map can change many cards at once, which is the same long list of differences that we had in step 4.</p>
+    <p>So the deck panel never shows the map: you move on it <b>one card at a time</b>. A card with <b>⇄</b> has at least one road that takes it out. When you tap it, a tray shows the cards that can go in its place, each with a small cyan shield and the number of top players who used that version (a grey 0 is an Also tried version). When you pick one, the card flies from the tray into its place, and a light passes over each card that changed, so you see exactly what changed. If a road changes more than one card, the tray shows the other cards behind the option, so you know before you tap.</p>
+    <p>Try it below. This time it works the other way around: you can only tap cards, and the map follows, so you can see where each change takes you.</p>
+  </div></div>
+  <figure class="sf map pgf cardsmode" id="play10"><div class="tabs" role="group" aria-label="Example decks"></div><div class="pgw">
+      <div class="fig"><div class="ffacts"></div><div class="key"><span><s class="mp"></s>★ most played</span><span><s></s>selected</span><span><s class="zz"></s>Also tried</span><span><s class="lo"></s>1-player island</span><span class="kl"><i></i><i class="d2"></i><i class="d3"></i>1 · 2 · 3 cards</span><span>number = top players</span></div><svg class="psvg" role="img" aria-label="The map of a deck: each dot is a real list, each line is a road"></svg></div>
+      <div class="dp" aria-live="polite"></div></div>
+</figure></article>
+
+  <article class="chap"><div class="chh"><span class="num">12</span><div>
+    <h3>Where do I start?</h3>
+    <p>Now we have a map. But when people open a deck, they do not want to see 18 lists or a map, so there are up to 3 quick picks under the QR code, and their order shows what matters most:</p>
+    <p><b>First, the most played list.</b> Most top players trusted this list, so this is where everyone starts.</p>
+    <p><b>Next, the other islands.</b> When a deck has another way to play, that is the comparison people really want, and no road goes there. So it comes right after the most played list, if at least 2 top players used it. The second island of Deck A had only 1 top player, so it does not get a quick pick.</p>
+    <p><b>Then the other common ideas.</b> The other quick picks of Deck A go to the most played lists that are far apart on the map (List 2 and List 3), and not to 2 lists that are different by only one card.</p>
+    <p>Each quick pick shows the cards that make it different, so you can tell them apart quickly. The first quick pick shows the cards that the others usually take out, and the others show the cards that they add. Bigger decks get a third quick pick:</p>
+    <div class="scroll"><table id="chips"><thead><tr><th>Top players in the deck</th><th>Quick picks, at most (more when it has other islands)</th></tr></thead><tbody></tbody></table></div>
+    <p>Two kinds of small decks have a rule of their own. A deck with fewer than 2 quick picks from top players gets one from Also tried (2 or more players), with a dashed edge. And a deck with only one version still keeps its one quick pick, so that all decks look the same: it shows the card that the other versions take out most, or the main Pokémon of the deck.</p>
+    <p>Here is everything together, almost exactly like the deck panel on the site. The quick picks are the rings on the map: tap one, and the deck goes there. From there, tap a card with ⇄, or tap any dot. Note how close everything is: from the quick picks, each list on the main island is only 1 or 2 taps away, and this is the reason why the quick picks go to these lists.</p>
+  </div></div>
+  <figure class="sf map pgf fullmode" id="play11"><div class="tabs" role="group" aria-label="Example decks"></div><div class="pgw">
+      <div class="fig"><div class="ffacts"></div><div class="key"><span><s class="mp"></s>★ most played</span><span><s></s>selected</span><span><s class="zz"></s>Also tried</span><span><s class="lo"></s>1-player island</span><span class="kch"><s class="ch"></s>a quick pick</span><span class="kl"><i></i><i class="d2"></i><i class="d3"></i>1 · 2 · 3 cards</span><span>number = top players</span></div><svg class="psvg" role="img" aria-label="The map of a deck: each dot is a real list, each line is a road"></svg></div>
+      <div class="dp" aria-live="polite"></div></div>
+</figure></article>
+</div></div>
+
+
+
+<div class="band"><div class="wrap">
+  <h2>Why do the rules work like this?</h2>
+  <p>If you came straight to this part, here is the short version. Each rule in the story started as a question about people, not about math: what do people need when they choose a deck, how much can they take in at one time, and what would make them stop trusting the site?</p>
+  <ul class="sum">
+    <li><b>Only real lists.</b> A real player sent each list, and each list has its own QR code, so you never get a mix of cards that nobody played. <small>(steps 1–4)</small></li>
+    <li><b>Groups, not long lists.</b> 24 top players become 12 lists, and the lists become one map, so there is less to read. <small>(steps 4–5)</small></li>
+    <li><b>One tap, one small change.</b> The new card flies into its place and a light passes over it, so you see the change right away. <small>(steps 6, 11)</small></li>
+    <li><b>A tap never gives a new deck.</b> A road changes 3 cards at most. A bigger change is another island, and the site shows it as a quick pick instead of hiding it. <small>(steps 7–8)</small></li>
+    <li><b>Top players first, other players marked.</b> You can learn from what other players tried, but their lists never look like top player lists. <small>(step 9)</small></li>
+    <li><b>Few starting points, all different.</b> At most 3 quick picks, and each one shows something new. <small>(step 12)</small></li>
+  </ul>
+  <p>Along the way, there were also some smaller decisions that you may not notice, but they all come from the same questions:</p>
+  <div class="why">
+    <div><b>Why do bigger decks get only a few more quick picks?</b><p>Twice the players does not give twice the ideas, because big decks mostly have more copies of the same lists. So the number of quick picks grows with the log of the number of players.</p><small>Math: 1 + ⌊log₂(N/6)⌋</small></div>
+    <div><b>Why only 2 cards on a quick pick?</b><p>People can keep only a few new things in mind at one time. Two cards are enough to recognise a version ("the one with that Supporter"), and more cards would turn a quick pick into a list to read.</p><small>Math: the 2 cards that set it apart from the other picks</small></div>
+    <div><b>Why is the Pokémon on the left?</b><p>Players name decks by their Pokémon, so they look for the Pokémon first. We read from left to right, so the Pokémon card goes first, on the left.</p><small>Math: in-game number &lt; 100000 first</small></div>
+    <div><b>Why does a list of 1 top player get no quick pick?</b><p>The result of one player is not a trend. A quick pick says "players use this", so it needs at least 2 top players. The list is not hidden: it is in See more, with its result.</p><small>Math: w ≥ 2</small></div>
+    <div><b>Why show lists with bad results?</b><p>Bad results are useful too: 8 players tried one Tool card in another deck and went 18-30, which is good to know before you try it. So these lists are on the site, but last and marked, and only when 2 or more players had the same idea.</p><small>Math: on the map ⇔ w ≥ 1 or n ≥ 2</small></div>
+    <div><b>Why show the cards behind an option?</b><p>No surprises: if a tap changes more than one card, you see it before you tap, because an unexpected change makes people stop trusting the map.</p><small>Math: every road is visible from both ends</small></div>
+    <div><b>Why show the number of games and not a minimum?</b><p>A minimum number of games (30? 50?) would be a guess, and most decks rarely get there. "58% · 92 games" lets you decide for yourself, and it is honest when there are few games.</p><small>Math: p and W + L + T, side by side</small></div>
+  </div>
+  <p class="segue">You do not need math to understand these rules, but all of them are exact. Each rule is a formula that the site uses each time you open a deck, and if you are curious, here is how it looks on paper.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>What is the math?</h2>
+  <p>The map is a weighted graph, and each rule in the story is one exact formula. The formulas are in the same order as the story, and each one points to the step that explains it. At the end, there is a full example for a smaller deck, Deck C, worked out by hand.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>On the site</th><th>In graph theory</th><th>Step</th></tr></thead>
+    <tbody>
+      <tr><td>A list, its top players and its players</td><td>Node <i>v</i> with weights <i>w(v)</i> and <i>n(v)</i></td><td>3–4, 9</td></tr>
+      <tr><td>Cards to swap</td><td>Multiset distance <i>d</i></td><td>5</td></tr>
+      <tr><td>Swaps, bridges, shortcuts</td><td>Edges: <i>E</i><sub>1</sub>, a minimum spanning forest (Kruskal), and extra edges by shortest path (BFS)</td><td>6</td></tr>
+      <tr><td>Island</td><td>Connected component of the graph of pairs within 3 cards (union-find)</td><td>8</td></tr>
+      <tr><td>The ⇄ tray, and the place of the new card</td><td>The edges at a node, grouped by the card they take out</td><td>11</td></tr>
+      <tr><td>Quick picks</td><td>Greedy farthest-point choice among heavy nodes</td><td>12</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="eqs">
+    <div class="eq"><h3>1 · Top players and lists <small>steps 3–4, 9</small></h3><p>A player with <i>W</i> wins, <i>L</i> losses and <i>T</i> ties is a top player when <i>W</i> − <i>L</i> ≥ 3. Players with exactly the same 20 cards have one list <i>v</i>: <i>w(v)</i> counts its top players, and <i>n(v)</i> counts all its players. A list is on the map when a top player used it, or when 2 players used it (in a deck with no top player: all lists). The order of the lists is by <i>w</i>, then by <i>n</i>.</p>
+      <math display="block"><mtext>top</mtext><mo>⇔</mo><mi>W</mi><mo>−</mo><mi>L</mi><mo>≥</mo><mn>3</mn><mspace width="1.5em"/><mi>v</mi><mo>∈</mo><mi>V</mi><mo>⇔</mo><mi>w</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>1</mn><mspace width="0.4em"/><mo>∨</mo><mspace width="0.4em"/><mi>n</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>2</mn></math></div>
+
+    <div class="eq"><h3>2 · Distance <small>step 5</small></h3><p>A list <i>A</i> is a multiset of cards: <i>A(c)</i> = the number of copies of card <i>c</i>. The distance counts the cards that are in <i>A</i> and not in <i>B</i>. Both lists have 20 cards, so the distance is the same in both directions.</p>
+      <math display="block"><mi>d</mi><mo stretchy="false">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>c</mi></munder><mi>max</mi><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>A</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>−</mo><mi>B</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math></div>
+
+    <div class="eq"><h3>3 · Roads <small>step 6</small></h3><p>The site makes the roads in 3 steps. <b>Swaps</b> <i>E</i><sub>1</sub>: each pair at a distance of 1 card. <b>Bridges</b> <i>B</i>: the pairs at a distance of 2 or 3 cards, the shortest first and then the most players first. A bridge stays only when it joins 2 parts that the swaps did not join (Kruskal). <b>Shortcuts</b> <i>S</i>: the pairs at a distance of 2 cards that are still more than 2 taps apart.</p>
+      <math display="block"><mi>E</mi><mo>=</mo><msub><mi>E</mi><mn>1</mn></msub><mo>∪</mo><mi>B</mi><mo>∪</mo><mi>S</mi><mo>,</mo><mspace width="1em"/><mi>S</mi><mo>=</mo><mo stretchy="false">{</mo><mi>A</mi><mi>B</mi><mo>:</mo><mi>d</mi><mo stretchy="false">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="0.3em"/><msub><mi>δ</mi><mi>E</mi></msub><mo stretchy="false">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>2</mn><mo stretchy="false">}</mo></math>
+      <p class="sm"><i>δ<sub>E</sub></i> = the number of taps between 2 lists on the roads that exist at that time (breadth-first search). A bridge or a shortcut must also be <b>visible</b>: it must show in the ⇄ tray at both ends. If not, the site does not use it.</p></div>
+
+    <div class="eq"><h3>4 · Islands <small>step 8</small></h3><p>Join each pair at a distance of 3 cards or less. The islands are the connected components. Each road changes 3 cards or less, so no road goes from one island to another.</p>
+      <math display="block"><msub><mi>G</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>V</mi><mo>,</mo><mo stretchy="false">{</mo><mi>A</mi><mi>B</mi><mo>:</mo><mi>d</mi><mo stretchy="false">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>≤</mo><mn>3</mn><mo stretchy="false">}</mo><mo stretchy="false">)</mo><mspace width="1em"/><mi>w</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>C</mi></mrow></munder><mi>w</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></math></div>
+
+    <div class="eq"><h3>5 · The tray <small>step 11</small></h3><p>For the list <i>A</i> on the screen and a card <i>c</i> in it, the tray has one option for each road that takes <i>c</i> out. No card is in the tray two times:</p>
+      <math display="block"><mi>M</mi><mo stretchy="false">(</mo><mi>A</mi><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">{</mo><mi>B</mi><mo>:</mo><mi>A</mi><mi>B</mi><mo>∈</mo><mi>E</mi><mo>,</mo><mspace width="0.3em"/><mi>B</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mi>A</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></math>
+      <p class="sm">The card that you pick goes into the place that you tapped. The cards that stay keep their places. The other new cards go into the places that are now empty.</p></div>
+
+    <div class="eq"><h3>6 · Quick picks <small>step 12</small></h3><p><i>N</i> = the number of top players in the deck. <i>k</i> = the number of other islands with a weight of 2 or more. Pick 1 is the list with the largest weight. Then the list with the largest weight on each of these islands. Then the lists with the largest weight and 2 or more top players. When 2 lists have the same weight, the list with more taps from the other picks wins. When there are fewer than 2 picks, one pick goes to the list with the most players of the lists with <i>w</i> = 0 and <i>n</i> ≥ 2.</p>
+      <math display="block"><mi>m</mi><mo>=</mo><mi>min</mi><mo stretchy="false">(</mo><mn>3</mn><mo>,</mo><mi>max</mi><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>+</mo><mo>⌊</mo><msub><mi>log</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>N</mi><mo>/</mo><mn>6</mn><mo stretchy="false">)</mo><mo>⌋</mo><mo>,</mo><mn>1</mn><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math>
+      <math display="block"><msub><mi>s</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><munder><mi>argmax</mi><mrow><mi>v</mi><mo>:</mo><mi>w</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>2</mn></mrow></munder><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="0.3em"/><munder><mi>min</mi><mrow><mi>i</mi><mo>≤</mo><mi>j</mi></mrow></munder><msub><mi>δ</mi><mi>E</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo>,</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math>
+      <p class="sm">The cards on a quick pick: pick 1 shows the cards that the other picks take out most. Picks 2 and more show the cards that they add to pick 1. A deck with one pick shows the card that the other lists take out most (weighted by <i>w</i>, then by <i>n</i>), or the main Pokémon of the deck. The line under the quick picks in step 12 is the reach: <i>max<sub>v</sub> min<sub>i</sub> δ<sub>E</sub>(v, s<sub>i</sub>)</i>, for the lists that a road can get to.</p></div>
+
+    <div class="eq"><h3>7 · The numbers on the panel</h3><p>The win rate uses all players with exactly this list, without mirror matches. "Best" is the finish with the smallest place for the size of the event. In See more, "4 of 17" is <i>w(v)</i> of <i>n(v)</i>. <b>Players</b> is <i>n</i>(<i>v</i>) with its best finish. Its list shows all players of <i>v</i> in 3 groups: <i>W</i> − <i>L</i> ≥ 3, <i>W</i> &gt; <i>L</i>, and the other players. The line under the QR code: when <i>w</i>(<i>v</i>) ≥ 1, it says "<i>w</i> top players use this list". When <i>w</i> = 0 in a deck with top players, it says <b>Not a top player list</b>. In a deck with no top player, it says <b>Unproven deck</b> when a player has <i>W</i> &gt; <i>L</i>, and <b>No top result</b> when no player does.</p>
+      <math display="block"><mi>p</mi><mo>=</mo><mfrac><mrow><mi>W</mi><mo>+</mo><mfrac><mi>T</mi><mn>2</mn></mfrac></mrow><mrow><mi>W</mi><mo>+</mo><mi>L</mi><mo>+</mo><mi>T</mi></mrow></mfrac><mspace width="1.5em"/><mtext>best</mtext><mo>=</mo><munder><mi>argmin</mi><mtext>finishes</mtext></munder><mfrac><mtext>place</mtext><mtext>players</mtext></mfrac></math></div>
+  </div>
+
+  <h2 class="wh">Full example: Deck C, by hand</h2>
+  <p>Here are all the numbers for a smaller deck, worked out in the same way as the site does it: <b>Deck C</b>, from the same 10 days. It has all the parts of the story (swaps, bridges, a shortcut, an Also tried list and a second island), in tables that fit on a phone.</p>
+  <div class="wx">
+    <div class="wxs"><span class="wxn">1</span><div><h3>The lists and their weights</h3><p>10 top players and 8 lists on the map: 7 lists with a top player, and List 8, which only other players used (0 of 3). <i>N</i> = 10.</p>
+      <div class="scroll"><table class="tt wl" id="wxl"></table></div></div></div>
+    <div class="wxs"><span class="wxn">2</span><div><h3>All the distances</h3><p>The distance of each pair of lists, in cards: how many cards you must change to make one list into the other. This is the only table we need, and the next parts mark it, one step at a time.</p>
+      <div class="scroll"><table class="dm" id="wxd"></table></div></div></div>
+    <div class="wxs"><span class="wxn">3</span><div><h3>Swaps</h3><p>4 pairs are at a distance of 1 card, so all 4 become roads: List 1 – 2, 1 – 8, 2 – 8 and 3 – 8. After this, 4 lists are still not joined: List 4, List 5, List 6 and List 7.</p>
+      <div class="scroll"><table class="dm" id="wx3"></table></div><div class="dmk"><span><i class="nw"></i>new road: swap</span></div></div></div>
+    <div class="wxs"><span class="wxn">4</span><div><h3>Bridges</h3><p>First, find the lists that no swap goes to: their row and column have no 1. Here these are <b>List 4</b>, <b>List 5</b>, <b>List 6</b> and <b>List 7</b>.</p>
+      <p>Then, for each of these lists, find the smallest number in its row, and that pair becomes a bridge: List 4 → <b>2</b> (List 1), List 5 → <b>2</b> (List 1), List 7 → <b>2</b> (List 1). When 2 cells have the same number, the pair with more top players wins, and here that is List 1 each time. In the row of List 6, all numbers are 4 or more, so no bridge can go to it. The 3 bridges show in the ⇄ tray at both ends, so all 3 stay: 7 roads.</p>
+      <div class="scroll"><table class="dm" id="wx4"></table></div><div class="dmk"><span><i class="hl"></i>a list with no 1</span><span><i class="nw"></i>its smallest number: new bridge</span><span><i class="od"></i>road so far</span></div></div></div>
+    <div class="wxs"><span class="wxn">5</span><div><h3>Shortcuts</h3><p>Now look only at the pairs <b>at a distance of 2 cards that are not roads yet</b>. In this table, these cells (dashed) do not show the distance; they show how many <b>taps</b> you need to go from one list to the other on the roads that exist now. All of them need 2 taps except <b>List 3 – List 7</b>, which needs 3 (List 3 → 8 → 1 → 7), so this pair gets a shortcut: 1 tap instead of 3. Now there are <b>8 roads</b>, the same 8 as on the map in step 10.</p>
+      <div class="scroll"><table class="dm" id="wx5"></table></div><div class="dmk"><span><i class="sk"></i>2 cards apart, not a road yet: number = taps</span><span><i class="nw"></i>3 taps: new shortcut</span><span><i class="od"></i>road so far</span></div></div></div>
+    <div class="wxs"><span class="wxn">6</span><div><h3>Islands</h3><p>List 6 changes 3 cards and also its second Pokémon, so it is at a distance of 4 cards or more from all other lists: it is an island of its own, with a weight of 1. All the other lists join through chains of 3 cards or less and make the main island, with a weight of 9. No other island has a weight of 2 or more, so <i>k</i> = 0.</p>
+      <div class="scroll"><table class="dm" id="wx6"></table></div><div class="dmk"><span><i class="in"></i>3 cards or less</span><span><i class="d4"></i>4+: too far for a road</span></div></div></div>
+    <div class="wxs"><span class="wxn">7</span><div><h3>Quick picks</h3>
+      <p><i>m</i> = min(3, max(2, 1 + ⌊log₂(10/6)⌋, 1 + 0)) = min(3, max(2, 1, 1)) = <b>2 picks</b>.</p>
+      <p>Lists 1, 2 and 3 all have 2 top players. The tie goes to more players (List 1 and List 2 have 5, List 3 has 3), and then to the best finish: List 1 finished 3rd of 92, so pick 1 is <b>List 1</b>. For pick 2, the lists with 2 or more top players are List 2 and List 3, and the tie goes to the list with more taps from List 1: List 2 is 1 tap away and List 3 is 2 taps away, so <b>List 3</b> wins. List 8 (Also tried) gets no pick, because there are already 2 picks from top players.</p>
+      <p>From List 1 and List 3, each list on the main island is only <b>1 tap</b> away. List 6 is on its own island, so it is in See more.</p></div></div>
+  </div>
+</div></div>
+
+
+<div class="band"><div class="wrap"><footer><a href="/">Pocket Meta QR</a> · data of Dec 3, 2026 (Nov 24 – Dec 3) · 5 example decks: Deck A (the story), Deck B, Deck C (worked example), Deck D and Deck E (Unproven).</footer></div></div>
+
+<script>
+{
+const SD = {"ves": {"name": "Vespiquen ex Shuckle ex", "players": 111, "top": 10, "lists": [{"k": 2, "np": 5, "z": 0, "pl": "3rd of 92", "isl": 0, "slots": ["b4-010", "b4-010", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "pa-007", "c1-127", "b1-225", "a2-150", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], "add": [], "drop": []}, {"k": 2, "np": 5, "z": 0, "pl": "15th of 232", "isl": 0, "slots": ["b4-010", "b4-010", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "pa-007", "b1-225", "b1-225", "a2-150", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], "add": ["b1-225"], "drop": ["c1-127"]}, {"k": 2, "np": 3, "z": 0, "pl": "1st of 65", "isl": 0, "slots": ["b4-010", "b4-010", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "b1-225", "c1-127", "b1-225", "a2-155", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], "add": ["b1-225", "a2-155"], "drop": ["pa-007", "a2-150"]}, {"k": 1, "np": 3, "z": 0, "pl": "18th of 197", "isl": 0, "slots": ["c1-007", "c1-007", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "pa-007", "c1-127", "b1-225", "a2-150", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], "add": ["c1-007"], "drop": ["b4-010"]}, {"k": 1, "np": 1, "z": 0, "pl": "3rd of 66", "isl": 0, "slots": ["b4-010", "b1-225", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "pa-007", "c1-127", "b1-225", "a2-150", "a1-225", "pa-002", "pa-002", "a2-017", "a3-147", "a3-147", "b3-153", "b3-153"], "add": ["b1-225", "a2-017"], "drop": ["b4-010", "b3-147"]}, {"k": 1, "np": 1, "z": 0, "pl": "4th of 70", "isl": 1, "slots": ["b4-010", "b4-010", "b4-011", "b4-011", "b3-013", "b3-013", "a4-021", "b1-225", "b1-225", "pa-007", "c1-127", "pa-002", "pa-002", "b3-147", "pa-006", "a3-147", "a3-147", "b3-153", "b3-153", "b2-153"], "add": ["b3-013", "b1-225", "pa-006", "b2-153"], "drop": ["a4-021", "b2-017", "pa-007", "a2-150", "a1-225"]}, {"k": 1, "np": 1, "z": 0, "pl": "5th of 75", "isl": 0, "slots": ["b4-010", "b4-010", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "pa-007", "a2-155", "b1-225", "a3a-064", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], "add": ["a2-155", "a3a-064"], "drop": ["c1-127", "a2-150"]}, {"k": 0, "np": 3, "z": 1, "pl": "44th of 232", "isl": 0, "slots": ["b4-010", "b4-010", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "b1-225", "c1-127", "b1-225", "a2-150", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], "add": ["b1-225"], "drop": ["pa-007"]}], "D": [[0, 1, 2, 2, 2, 5, 2, 1], [1, 0, 2, 3, 2, 5, 2, 1], [2, 2, 0, 4, 3, 4, 2, 1], [2, 3, 4, 0, 3, 7, 4, 3], [2, 2, 3, 3, 0, 6, 4, 2], [5, 5, 4, 7, 6, 0, 6, 4], [2, 2, 2, 4, 4, 6, 0, 3], [1, 1, 1, 3, 2, 4, 3, 0]], "names": {"b4-010": "Combee", "b4-011": "Vespiquen ex", "a4-021": "Shuckle ex", "b2-017": "Teal Mask Ogerpon ex", "pa-007": "Professor's Research", "c1-127": "Serena's Choice", "b1-225": "Copycat", "a2-150": "Cyrus", "a1-225": "Sabrina", "pa-002": "X Speed", "b3-147": "Field Blower", "a3-147": "Leaf Cape", "b3-153": "Fragrant Forest", "a2-155": "Mars", "c1-007": "Combee", "a2-017": "Combee", "b3-013": "Budew", "pa-006": "Red Card", "b2-153": "Training Area", "a3a-064": "Repel"}, "tr": {"b4-010": 0, "b4-011": 0, "a4-021": 0, "b2-017": 0, "pa-007": 1, "c1-127": 1, "b1-225": 1, "a2-150": 1, "a1-225": 1, "pa-002": 1, "b3-147": 1, "a3-147": 1, "b3-153": 1, "a2-155": 1, "c1-007": 0, "a2-017": 0, "b3-013": 0, "pa-006": 1, "b2-153": 1, "a3a-064": 1}, "e": [[0, 1, 1], [0, 3, 2], [0, 4, 2], [0, 6, 2], [0, 7, 1], [1, 7, 1], [2, 6, 2], [2, 7, 1]], "ch": [0, 2], "tabs": 2, "withList": 32, "topRows": 10, "exact": 18, "exact1": 13}, "events": [{"n": "Icetea hometown pocket 20$", "p": 70, "dt": "2026-12-01", "m": 1}, {"n": "The TCGP Arena X The Underground #11| Prizing $100", "p": 233, "dt": "2026-11-30", "m": 5}, {"n": "Underground Pocket Pop Up | $5", "p": 65, "dt": "2026-11-30", "m": 1}, {"n": "Women’s League Pocket #21 | FA Rika", "p": 14, "dt": "2026-11-29", "m": 1}, {"n": "The Breakfast Club Late Night-FA +TBA", "p": 71, "dt": "2026-11-29", "m": 0}, {"n": "Dark League Pop Up FA CARD PRIZES", "p": 66, "dt": "2026-11-28", "m": 0}, {"n": "Underground Pocket Pop Up | $20", "p": 92, "dt": "2026-11-28", "m": 3}, {"n": "Umbreon99's Aura Sphere #14: $100 USD + Top 8 ⭐⭐", "p": 232, "dt": "2026-11-27", "m": 4}, {"n": "The Dark League Tournament | $50 PRIZE POOL!!!!!", "p": 197, "dt": "2026-11-27", "m": 1}, {"n": "Underground Pocket Pop Up | $5", "p": 75, "dt": "2026-11-27", "m": 0}, {"n": "Underground Pocket Tournament | $5", "p": 74, "dt": "2026-11-26", "m": 0}, {"n": "TBC Pre Thanksgiving Night Spec-FA+", "p": 70, "dt": "2026-11-26", "m": 2}, {"n": "The Breakfast Club Daily #12-FAs", "p": 104, "dt": "2026-11-25", "m": 3}, {"n": "is anyone even awake pop up #3 | $10", "p": 51, "dt": "2026-11-25", "m": 2}, {"n": "Underground Pocket Pop Up | $20 USD", "p": 138, "dt": "2026-11-24", "m": 1}, {"n": "The Breakfast Club Daily-FA", "p": 81, "dt": "2026-11-24", "m": 0}], "summary": {"tournaments": 23, "players": 2414, "matches": 6408, "noMulti": {"tournaments": 16, "players": 1633, "matches": 4411}}, "span": ["2026-11-24", "2026-12-03"], "wd": 10, "top_all": 228, "decks": [["Mega Charizard Y ex Entei ex", 303, true], ["Hoopa ex Mega Absol ex", 242, false], ["Mega Altaria ex Espeon", 198, false], ["Suicune ex Baxcalibur", 179, false], ["Entei ex Charizard", 175, false], ["Magnezone Miraidon ex", 142, false], ["Mega Altaria ex Greninja", 135, false], ["Hydreigon Mega Absol ex", 114, false]], "ndecks": 56, "mag": {"name": "Mega Charizard Y ex Entei ex", "players": 303, "top": 24, "lists": [{"k": 5, "np": 7, "z": 0, "pl": "1st of 138", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-127", "a2b-070", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], "add": [], "drop": []}, {"k": 4, "np": 17, "z": 0, "pl": "3rd of 51", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "b4-153", "b1-223", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], "add": ["b4-153", "b1-223"], "drop": ["c1-127", "a2b-070"]}, {"k": 3, "np": 7, "z": 0, "pl": "1st of 70", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "b4-153", "a2b-070", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "c1-123", "b4-155"], "add": ["b4-153", "c1-123"], "drop": ["c1-127", "a3a-064"]}, {"k": 2, "np": 10, "z": 0, "pl": "18th of 233", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-018", "c1-126", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b1-225", "c1-123"], "add": ["c1-018", "c1-126", "b1-225", "c1-123"], "drop": ["c1-127", "a2b-070", "a3a-064", "b4-155"]}, {"k": 2, "np": 3, "z": 0, "pl": "5th of 65", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-127", "b1-225", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], "add": ["b1-225"], "drop": ["a2b-070"]}, {"k": 2, "np": 2, "z": 0, "pl": "4th of 232", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-127", "c1-126", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b1-223", "b4-155"], "add": ["c1-126", "b1-223"], "drop": ["a2b-070", "a3a-064"]}, {"k": 1, "np": 2, "z": 0, "pl": "19th of 233", "isl": 0, "slots": ["c1-016", "c1-016", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "b4-153", "a2b-070", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], "add": ["c1-016", "b4-153"], "drop": ["b2b-007", "c1-127"]}, {"k": 1, "np": 1, "z": 0, "pl": "8th of 92", "isl": 1, "slots": ["a1-033", "a1-033", "b1a-012", "b1a-012", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "b4-153", "c1-127", "c1-126", "b1-223", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], "add": ["a1-033", "b1a-012", "b4-153", "b1-223"], "drop": ["b2b-007", "b2b-008", "c1-127", "a2b-070"]}, {"k": 1, "np": 1, "z": 0, "pl": "9th of 51", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-018", "c1-126", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b1-223", "c1-123"], "add": ["c1-018", "c1-126", "b1-223", "c1-123"], "drop": ["c1-127", "a2b-070", "a3a-064", "b4-155"]}, {"k": 1, "np": 1, "z": 0, "pl": "13th of 92", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-126", "b1-225", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3-144", "b4-155"], "add": ["c1-126", "b1-225", "a3-144"], "drop": ["c1-127", "a2b-070", "a3a-064"]}, {"k": 1, "np": 1, "z": 0, "pl": "17th of 233", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-127", "a2b-070", "b1-223", "pa-005", "pa-005", "b1-217", "b1-217", "a2-147", "b4-155"], "add": ["b1-223", "a2-147"], "drop": ["c1-126", "a3a-064"]}, {"k": 1, "np": 1, "z": 0, "pl": "37th of 232", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-018", "c1-126", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b1-223", "b4-155"], "add": ["c1-018", "c1-126", "b1-223"], "drop": ["c1-127", "a2b-070", "a3a-064"]}, {"k": 0, "np": 7, "z": 1, "pl": "56th of 197", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-018", "c1-126", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b1-225", "b1-223"], "add": ["c1-018", "c1-126", "b1-225", "b1-223"], "drop": ["c1-127", "a2b-070", "a3a-064", "b4-155"]}, {"k": 0, "np": 3, "z": 1, "pl": "45th of 138", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-127", "a2b-070", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b4-153", "b4-155"], "add": ["b4-153"], "drop": ["a3a-064"]}, {"k": 0, "np": 2, "z": 1, "pl": "23rd of 104", "isl": 0, "slots": ["a1-033", "a1-033", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "b4-153", "a2b-070", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3-144", "b4-155"], "add": ["a1-033", "b4-153", "a3-144"], "drop": ["b2b-007", "c1-127", "a3a-064"]}, {"k": 0, "np": 2, "z": 1, "pl": "29th of 138", "isl": 0, "slots": ["a1-033", "a1-033", "b2b-008", "c1-126", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "b2b-008", "c1-127", "c1-126", "b1-223", "pa-005", "pa-005", "b1-217", "b1-217", "b1-225", "b4-155"], "add": ["a1-033", "c1-126", "b1-223", "b1-225"], "drop": ["b2b-007", "c1-127", "a2b-070", "a3a-064"]}, {"k": 0, "np": 2, "z": 1, "pl": "55th of 197", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "b1-223", "b4-153", "b1-225", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], "add": ["b1-223", "b4-153", "b1-225"], "drop": ["c1-127", "a2b-070"]}, {"k": 0, "np": 2, "z": 1, "pl": "87th of 232", "isl": 0, "slots": ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-018", "b1-225", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], "add": ["c1-018", "b1-225"], "drop": ["c1-127", "a2b-070"]}], "D": [[0, 2, 2, 4, 1, 2, 3, 6, 4, 3, 2, 3, 4, 1, 4, 5, 3, 2], [2, 0, 2, 4, 2, 2, 3, 4, 3, 3, 3, 2, 3, 2, 4, 4, 1, 2], [2, 2, 0, 3, 3, 3, 3, 6, 3, 3, 3, 3, 4, 1, 3, 5, 3, 3], [4, 4, 3, 0, 3, 3, 6, 8, 1, 2, 5, 2, 1, 4, 6, 4, 4, 2], [1, 2, 3, 3, 0, 2, 4, 6, 4, 2, 3, 3, 3, 2, 5, 4, 2, 1], [2, 2, 3, 3, 2, 0, 5, 6, 2, 2, 2, 1, 2, 2, 5, 3, 3, 3], [3, 3, 3, 6, 4, 5, 0, 5, 6, 5, 5, 5, 6, 3, 3, 5, 4, 4], [6, 4, 6, 8, 6, 6, 5, 0, 7, 7, 7, 6, 7, 6, 4, 4, 5, 6], [4, 3, 3, 1, 4, 2, 6, 7, 0, 3, 4, 1, 1, 4, 6, 4, 4, 3], [3, 3, 3, 2, 2, 2, 5, 7, 3, 0, 4, 2, 2, 3, 4, 3, 3, 2], [2, 3, 3, 5, 3, 2, 5, 7, 4, 4, 0, 3, 4, 2, 5, 5, 4, 4], [3, 2, 3, 2, 3, 1, 5, 6, 1, 2, 3, 0, 1, 3, 5, 3, 3, 2], [4, 3, 4, 1, 3, 2, 6, 7, 1, 2, 4, 1, 0, 4, 6, 3, 3, 2], [1, 2, 1, 4, 2, 2, 3, 6, 4, 3, 2, 3, 4, 0, 3, 5, 3, 3], [4, 4, 3, 6, 5, 5, 3, 4, 6, 4, 5, 5, 6, 3, 0, 3, 5, 5], [5, 4, 5, 4, 4, 3, 5, 4, 4, 3, 5, 3, 3, 5, 3, 0, 4, 4], [3, 1, 3, 4, 2, 3, 4, 5, 4, 3, 4, 3, 3, 3, 5, 4, 0, 2], [2, 2, 3, 2, 1, 3, 4, 6, 3, 2, 4, 2, 2, 3, 5, 4, 2, 0]], "names": {"b2b-007": "Charmander", "b2b-008": "Charmeleon", "c1-018": "Charizard", "b1a-014": "Mega Charizard Y ex", "a4a-010": "Entei ex", "pa-007": "Professor's Research", "c1-127": "Serena's Choice", "a2b-070": "Pokémon Center Lady", "c1-126": "Blue's Provocation", "pa-005": "Poké Ball", "b1-217": "Flame Patch", "a3a-064": "Repel", "b4-155": "Rainbow Cave", "b4-153": "Wally", "b1-223": "May", "c1-123": "Eviolite", "b1-225": "Copycat", "c1-016": "Charmander", "a1-033": "Charmander", "b1a-012": "Charmeleon", "a3-144": "Rare Candy", "a2-147": "Giant Cape"}, "tr": {"b2b-007": 0, "b2b-008": 0, "c1-018": 0, "b1a-014": 0, "a4a-010": 0, "pa-007": 1, "c1-127": 1, "a2b-070": 1, "c1-126": 1, "pa-005": 1, "b1-217": 1, "a3a-064": 1, "b4-155": 1, "b4-153": 1, "b1-223": 1, "c1-123": 1, "b1-225": 1, "c1-016": 0, "a1-033": 0, "b1a-012": 0, "a3-144": 1, "a2-147": 1}, "e": [[0, 1, 2], [0, 4, 1], [0, 5, 2], [0, 6, 3], [0, 10, 2], [0, 13, 1], [1, 2, 2], [1, 11, 2], [1, 16, 1], [1, 17, 2], [2, 13, 1], [2, 14, 3], [3, 8, 1], [3, 9, 2], [3, 12, 1], [3, 17, 2], [4, 9, 2], [4, 16, 2], [4, 17, 1], [5, 9, 2], [5, 11, 1], [5, 15, 3], [8, 11, 1], [8, 12, 1], [11, 12, 1]], "ch": [0, 1, 2], "tabs": 2, "withList": 101, "topRows": 24, "exact": 48, "exact1": 35}};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => n.toLocaleString("en-US");
+const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const day = (s) => { const [y, m, d] = s.split("-"); return `${MO[+m - 1]} ${+d}`; };
+/* one card thumbnail; if the image is missing, its name shows on a plain tile */
+const card = (D, id, cls = "") => { const n = esc(D.names[id] || id); return `<span class="cd ${cls}" title="${n}"><img src="c/${id}.webp" alt="${n}" onerror="this.parentNode.classList.add('noimg');this.remove()"><i>${n}<small>${esc(id).toUpperCase()}</small></i></span>`; };
+const M = SD.mag, V = SD.ves;
+const nmS = (D, t) => `<span class="mc" title="${esc(D.names[t] || t)}" style="background-image:url(c/${t}.webp)"></span>`; /* Dec 4: a small card image, no card name */
+
+
+/* math: worked example (Vespiquen): 4 swaps, 3 bridges, 1 shortcut */
+const WXR = [[1, 2], [1, 8], [2, 8], [3, 8], [1, 4], [1, 5], [1, 7], [3, 7]];
+const wxr = new Set(WXR.map(([a, b]) => `${a - 1},${b - 1}`).concat(WXR.map(([a, b]) => `${b - 1},${a - 1}`)));
+$("#wxl").innerHTML = `<thead><tr><th>List</th><th class="n"><i>w</i></th><th class="n"><i>n</i></th><th>compared with List 1</th></tr></thead><tbody>${V.lists.map((L, q) => `<tr${L.z ? ' class="zr"' : ""}><td class="dt">List ${q + 1}</td><td class="n"><b>${L.k}</b></td><td class="n">${L.np}</td><td>${q ? `<span class="pin">+ ${L.add.map((t) => nmS(V, t)).join("")}</span> <span class="pout">− ${L.drop.map((t) => nmS(V, t)).join("")}</span>${L.z ? " <small>Also tried</small>" : ""}` : "the most played list"}</td></tr>`).join("")}</tbody>`;
+const WK = (a, b) => `${Math.min(a, b) - 1},${Math.max(a, b) - 1}`;
+const SW = new Set(WXR.slice(0, 4).map(([a, b]) => WK(a, b))), BR = new Set(WXR.slice(4, 7).map(([a, b]) => WK(a, b))), SC = new Set([WK(3, 7)]);
+/* one distance table; cls(i, j, d) gives the extra classes of a cell */
+const dmx = (sel, cls, hl = () => false, sup = () => "") => { $(sel).innerHTML = `<thead><tr><th></th>${V.lists.map((_, j) => `<th${hl(j) ? ' class="hl"' : ""}>${j + 1}</th>`).join("")}</tr></thead><tbody>${V.D.map((r, i) => `<tr${hl(i) ? ' class="hlr"' : ""}><th${hl(i) ? ' class="hl"' : ""}>${i + 1}</th>${r.map((d, j) => `<td class="${i === j ? "d0" : "d" + Math.min(d, 4) + " " + cls(i, j, d)}">${i === j ? "" : sup(i, j, d) || d}</td>`).join("")}</tr>`).join("")}</tbody>`; };
+const key = (i, j) => `${Math.min(i, j)},${Math.max(i, j)}`;
+dmx("#wxd", () => "");
+dmx("#wx3", (i, j) => (SW.has(key(i, j)) ? "nw" : "fd"));
+const CUT = new Set([3, 4, 5, 6]); /* List 4, 5, 6, 7: no 1 in their row */
+dmx("#wx4", (i, j) => { const k = key(i, j); return BR.has(k) ? "nw" : CUT.has(i) || CUT.has(j) ? "" : SW.has(k) ? "od fd" : "fd"; }, (i) => CUT.has(i));
+/* taps on the 14 roads so far (breadth-first search) */
+const T14 = V.lists.map((_, a) => { const t = V.lists.map(() => 99), adj = V.lists.map(() => []); WXR.slice(0, 7).forEach(([x, y]) => { adj[x - 1].push(y - 1); adj[y - 1].push(x - 1); }); t[a] = 0; const q = [a]; while (q.length) { const v = q.shift(); adj[v].forEach((w) => { if (t[w] > t[v] + 1) { t[w] = t[v] + 1; q.push(w); } }); } return t; });
+const two = (i, j, d) => { const k = key(i, j); return d === 2 && !SW.has(k) && !BR.has(k); };
+dmx("#wx5", (i, j, d) => { const k = key(i, j); return SC.has(k) ? "nw" : two(i, j, d) ? "sk" : SW.has(k) || BR.has(k) ? "od fd" : "fd"; }, () => false, (i, j, d) => (two(i, j, d) ? `<em>${T14[i][j]}</em>` : ""));
+dmx("#wx6", (i, j, d) => (d <= 3 ? "in" : "fd"));
+
+/* 1 · the events, as a list */
+const EV = SD.events.slice().sort((a, b) => b.dt.localeCompare(a.dt));
+$("#evt").innerHTML = `<thead><tr><th>Date</th><th>Event</th><th class="n">Players</th></tr></thead><tbody>${EV.map((e) => `<tr><td class="dt">${day(e.dt)}</td><td class="en">${esc(e.n)}</td><td class="n">${fmt(e.p)}</td></tr>`).join("")}</tbody>`;
+$("#evcap").textContent = `${day(SD.span[0])}–${day(SD.span[1])}: ${SD.summary.tournaments} events, ${fmt(SD.summary.players)} players and ${fmt(SD.summary.matches)} matches in total. Here are ${EV.length} of them, the newest first.`;
+
+/* 2 · who plays what: the 8 most played decks */
+const DM = Math.max(...SD.decks.map((x) => x[1]));
+$("#dtt").innerHTML = `<thead><tr><th>#</th><th>Deck</th><th class="n">Players</th></tr></thead><tbody>${SD.decks.map(([n, c, m], q) => `<tr class="${m ? "hi" : ""}"><td class="dt">${q + 1}</td><td class="dn">${m ? "<b>Deck A</b>" : ""}<span class="bar" style="width:${(c / DM * 100).toFixed(1)}%"></span></td><td class="n">${c}</td></tr>`).join("")}</tbody>`;
+$("#dcap").textContent = `The 8 most played of ${SD.ndecks} decks from ${day(SD.span[0])} to ${day(SD.span[1])}, out of ${fmt(SD.summary.players)} players.`;
+
+/* 3 · the same events, short: how many top players brought Magnezone */
+$("#mtt").innerHTML = `<thead><tr><th>Date</th><th class="n">Players</th><th class="n">Deck A<br>top players</th></tr></thead><tbody>${EV.map((e) => `<tr class="${e.m ? "" : "z"}"><td class="dt">${day(e.dt)}</td><td class="n">${fmt(e.p)}</td><td class="n mz">${e.m || "–"}</td></tr>`).join("")}</tbody><tfoot><tr><td>All ${SD.summary.tournaments} events</td><td class="n">${fmt(SD.summary.players)}</td><td class="n mz">${M.top}</td></tr></tfoot>`;
+$("#mcap").textContent = `A top player has at least 3 more wins than losses in an event: 6-3 and 5-2 count, 5-3 does not count. Of the ${M.players} players who brought Deck A in these ${SD.wd || 10} days, ${M.top} were top players.`;
+
+/* 3 · the 11 lists, each with a clear title */
+const s20 = (D, slots, f) => `<span class="s20">${slots.map((id, q) => card(D, id, f ? f(q) : "")).join("")}</span>`;
+const tp = (k) => `${k} top player${k === 1 ? "" : "s"}`;
+$("#rows").innerHTML = M.lists.filter((L) => !L.z).map((L, q) => `<div class="r3"><div class="lhd"><b>List ${q + 1}${q === 0 ? " · the most played" : ""}</b><span>used by <span class="kb${L.k === 1 ? " one" : ""}">${L.k}</span> ${tp(L.k).slice(String(L.k).length + 1)}</span><small>best finish: ${esc(L.pl)}</small></div>${s20(M, L.slots)}</div>`).join("");
+
+/* 9 · everyone else: the Also tried lists, and where the 101 lists go */
+const pl = (n) => `${n} player${n === 1 ? "" : "s"}`;
+$("#rowsz").innerHTML = M.lists.map((L, q) => [L, q]).filter(([L]) => L.z).map(([L, q]) => `<div class="r3"><div class="lhd"><b>List ${q + 1}</b><span><span class="kb zb">0</span> of ${pl(L.np)}</span><small>best finish: ${esc(L.pl)}</small></div>${s20(M, L.slots)}</div>`).join("");
+{ const nz = M.lists.filter((L) => L.z).length, nt = M.lists.length - nz;
+  $("#st9").innerHTML = [[M.withList, "players with a list", `${M.exact} different lists`], [nt, "lists with a top player", `${M.top} top players: on the map`], [nz, "Also tried", "no top player, 2+ players: on the map, marked"], [M.exact - nt - nz, "one-player lists", "stay out"]].map(([a, b, c]) => `<div><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join(""); }
+
+/* 4 · three pairs as 4×5 decks, side by side; the right deck keeps the left deck's order */
+const mark = (slots, ids) => { const left = {}; ids.forEach((t) => (left[t] = (left[t] || 0) + 1)); return slots.map((t) => (left[t] > 0 ? (left[t]--, 1) : 0)); };
+const outs = (a, b) => { const c = {}; b.slots.forEach((t) => (c[t] = (c[t] || 0) + 1)); const o = []; a.slots.forEach((t) => { if (c[t] > 0) c[t]--; else o.push(t); }); return o; };
+const g45 = (D, slots, fl, cls) => `<div class="g45">${slots.map((id, q) => card(D, id, fl[q] ? cls : "dim")).join("")}</div>`;
+const names = (D, ids) => ids.map((t) => nmS(D, t)).join("");
+$("#pairs").innerHTML = [1, 4, 3].map((j) => { const a = M.lists[0], b = M.lists[j], o = outs(a, b), n = outs(b, a), d = M.D[0][j], fo = mark(a.slots, o); let k = 0; const bs = a.slots.map((t, q) => (fo[q] ? n[k++] : t));
+  return `<div class="pair2"><div class="ph2"><span class="dist">${d} card${d > 1 ? "s" : ""}</span><span class="pout">− ${names(M, o)}</span><span class="pin">+ ${names(M, n)}</span></div>
+  <div class="pg"><div class="pd"><small><b>List 1</b> · ${tp(a.k)}</small>${g45(M, a.slots, fo, "out")}</div><span class="chev" aria-hidden="true">›</span><div class="pd"><small><b>List ${j + 1}</b> · ${tp(b.k)}</small>${g45(M, bs, fo, "in")}</div></div></div>`; }).join("");
+
+/* 5 · two island charts: 4 lists each, the gap between rows on the left */
+const near = (D, i, prev) => prev.reduce((m, p) => (D.D[p][i] < D.D[m][i] ? p : m), prev[0]);
+const i5 = (D, rows, cut, title2) => { let out = "", box = [];
+  const flush = (cls, t) => { out += `<div class="isle ${cls}"><b class="ilab">${t}</b>${box.join("")}</div>`; box = []; }; /* Dec 4: the main island label: "Main island" */
+  rows.forEach(([i, t], q) => { const L = D.lists[i], prev = rows.slice(0, q).map((r) => r[0]);
+    let fl = null;
+    if (q) { const p = near(D, i, prev), dd = D.D[p][i]; fl = mark(L.slots, outs(L, D.lists[p]));
+      if (q === cut) { flush("", "Main island"); out += `<div class="sep"><span>${dd} cards from the closest list above</span></div>`; }
+      else box.push(`<div class="hop"><span class="dist">${dd}</span><small>card${dd > 1 ? "s" : ""} from <b>${esc(rows.find((r) => r[0] === p)[1])}</b></small></div>`); }
+    box.push(`<div class="r3"><div class="lhd"><b>${esc(t)}</b><span><span class="kb${L.k === 1 ? " one" : ""}">${L.k}</span> ${tp(L.k).slice(String(L.k).length + 1)}</span><small>best finish: ${esc(L.pl)}</small></div>${s20(D, L.slots, fl ? (q2) => (fl[q2] ? "in" : "") : null)}</div>`); });
+  flush(cut ? "i2" : "", cut ? title2 : title2); return out; };
+$("#i5m").innerHTML = i5(M, [[0, "The most played list"], [1, "List 2 (a bridge)"], [11, "List 12 (a shortcut)"], [8, "List 9 (a swap)"]], 0, `Deck A · 4 of its ${M.lists.length} lists`);
+$("#i5v").innerHTML = i5(M, [[0, "The most played list"], [1, "List 2"], [7, "List 8"]], 2, `Island 2 · ${M.lists[7].k} top player`);
+
+/* 6 · roads: two decks joined by a road (1 line per card) */
+const road = (D, i, j, kind, midHtml = "") => { const a = D.lists[i], b = D.lists[j], o = outs(a, b), n = outs(b, a), d = D.D[i][j], fo = mark(a.slots, o); let k = 0; const bs = a.slots.map((t, q) => (fo[q] ? n[k++] : t));
+  return `<div class="pair2"><div class="ph2"><span class="pout">− ${names(D, o)}</span><span class="pin">+ ${names(D, n)}</span></div>
+  <div class="pg rg"><div class="pd"><small><b>List ${i + 1}</b> · ${tp(a.k)}</small>${g45(D, a.slots, fo, "out")}</div><div class="road d${d}"><b>${kind}</b><i></i><small>${d} card${d > 1 ? "s" : ""}</small>${midHtml}</div><div class="pd"><small><b>List ${j + 1}</b> · ${tp(b.k)}</small>${g45(D, bs, fo, "in")}</div></div></div>`; };
+$("#r6a").innerHTML = road(M, 0, 4, "swap");
+$("#r6a2").innerHTML = M.lists.map((L, j) => [L, j]).filter(([L, j]) => M.D[0][j] === 1).map(([L, j]) => { const a = M.lists[0]; return `<span><span class="pout">${names(M, outs(a, L))}</span> → <span class="pin">${names(M, outs(L, a))}</span> <small>List ${j + 1} · ${L.z ? `Also tried, ${L.np} players` : tp(L.k)}</small></span>`; }).join("");
+$("#r6b").innerHTML = road(M, 0, 1, "bridge", `<em>half-way lists:<br>none</em>`);
+$("#r6c").innerHTML = road(M, 0, 6, "bridge");
+const stop = (D, i, lab) => { const L = D.lists[i], key = L.add[L.add.length - 1] || L.slots.find((t) => !D.tr[t] && /Charizard/.test(D.names[t])) || L.slots[4];
+  return `<div class="stop${i === 0 ? " main" : ""}">${card(D, key, "big")}<span class="kb${L.k === 1 ? " one" : ""}">${L.k}</span><small>List ${i + 1}<br>${esc(lab)}</small></div>`; };
+const link = (d, t) => `<div class="lk d${d}"><span>${d}<em> card${d > 1 ? "s" : ""}</em></span><small>${t}</small></div>`;
+$("#r6d").innerHTML = `<div class="crow">${stop(M, 1, "List 2")}${link(M.D[1][0], "bridge")}${stop(M, 0, "most played")}${link(M.D[0][13], "swap")}${stop(M, 13, "List 14 (Also tried)")}${link(M.D[13][2], "swap")}${stop(M, 2, "List 3")}</div><div class="arc"><span>shortcut · ${M.D[1][2]} cards, 1 tap</span></div>`;
+
+}
+
+</script>
+<script>
+{
+const G = [{"id": "mega-charizard-y-ex-b1a-entei-ex-a4a", "short": "Charizard", "name": "Mega Charizard Y ex Entei ex", "k": 24, "tabs": 2, "n": [{"k": 5, "np": 7, "z": 0, "pl": "1st of 138", "isl": 0, "w": 23, "d0": 0, "ins": []}, {"k": 4, "np": 17, "z": 0, "pl": "3rd of 51", "isl": 0, "w": 23, "d0": 2, "ins": ["Wally", "May"]}, {"k": 3, "np": 7, "z": 0, "pl": "1st of 70", "isl": 0, "w": 23, "d0": 2, "ins": ["Wally", "Eviolite"]}, {"k": 2, "np": 10, "z": 0, "pl": "18th of 233", "isl": 0, "w": 23, "d0": 4, "ins": ["Charizard", "Blue's Provocation", "Copycat", "Eviolite"]}, {"k": 2, "np": 3, "z": 0, "pl": "5th of 65", "isl": 0, "w": 23, "d0": 1, "ins": ["Copycat"]}, {"k": 2, "np": 2, "z": 0, "pl": "4th of 232", "isl": 0, "w": 23, "d0": 2, "ins": ["Blue's Provocation", "May"]}, {"k": 1, "np": 2, "z": 0, "pl": "19th of 233", "isl": 0, "w": 23, "d0": 3, "ins": ["Charmander", "Wally"]}, {"k": 1, "np": 1, "z": 0, "pl": "8th of 92", "isl": 1, "w": 1, "d0": 6, "ins": ["Charmander", "Charmeleon", "Wally", "May"]}, {"k": 1, "np": 1, "z": 0, "pl": "9th of 51", "isl": 0, "w": 23, "d0": 4, "ins": ["Charizard", "Blue's Provocation", "May", "Eviolite"]}, {"k": 1, "np": 1, "z": 0, "pl": "13th of 92", "isl": 0, "w": 23, "d0": 3, "ins": ["Blue's Provocation", "Copycat", "Rare Candy"]}, {"k": 1, "np": 1, "z": 0, "pl": "17th of 233", "isl": 0, "w": 23, "d0": 2, "ins": ["May", "Giant Cape"]}, {"k": 1, "np": 1, "z": 0, "pl": "37th of 232", "isl": 0, "w": 23, "d0": 3, "ins": ["Charizard", "Blue's Provocation", "May"]}, {"k": 0, "np": 7, "z": 1, "pl": "56th of 197", "isl": 0, "w": 23, "d0": 4, "ins": ["Charizard", "Blue's Provocation", "Copycat", "May"]}, {"k": 0, "np": 3, "z": 1, "pl": "45th of 138", "isl": 0, "w": 23, "d0": 1, "ins": ["Wally"]}, {"k": 0, "np": 2, "z": 1, "pl": "23rd of 104", "isl": 0, "w": 23, "d0": 4, "ins": ["Charmander", "Wally", "Rare Candy"]}, {"k": 0, "np": 2, "z": 1, "pl": "29th of 138", "isl": 0, "w": 23, "d0": 5, "ins": ["Charmander", "Blue's Provocation", "May", "Copycat"]}, {"k": 0, "np": 2, "z": 1, "pl": "55th of 197", "isl": 0, "w": 23, "d0": 3, "ins": ["Wally", "May", "Copycat"]}, {"k": 0, "np": 2, "z": 1, "pl": "87th of 232", "isl": 0, "w": 23, "d0": 2, "ins": ["Charizard", "Copycat"]}], "e": [[0, 1, 2], [0, 4, 1], [0, 5, 2], [0, 6, 3], [0, 10, 2], [0, 13, 1], [1, 2, 2], [1, 11, 2], [1, 16, 1], [1, 17, 2], [2, 13, 1], [2, 14, 3], [3, 8, 1], [3, 9, 2], [3, 12, 1], [3, 17, 2], [4, 9, 2], [4, 16, 2], [4, 17, 1], [5, 9, 2], [5, 11, 1], [5, 15, 3], [8, 11, 1], [8, 12, 1], [11, 12, 1]], "ch": [0, 1, 2], "bc": 0}, {"id": "hoopa-ex-b4-mega-absol-ex-b1", "short": "Hoopa", "name": "Hoopa ex Mega Absol ex", "k": 15, "tabs": 1, "n": [{"k": 9, "np": 65, "z": 0, "pl": "1st of 233", "isl": 0, "w": 15, "d0": 0, "ins": []}, {"k": 4, "np": 11, "z": 0, "pl": "5th of 71", "isl": 0, "w": 15, "d0": 1, "ins": ["Serena's Choice"]}, {"k": 1, "np": 1, "z": 0, "pl": "5th of 81", "isl": 0, "w": 15, "d0": 2, "ins": ["Serena's Choice", "Guzma"]}, {"k": 1, "np": 1, "z": 0, "pl": "9th of 70", "isl": 0, "w": 15, "d0": 1, "ins": ["X Speed"]}], "e": [[0, 1, 1], [0, 3, 1], [1, 2, 1]], "ch": [0, 1], "bc": 0}, {"id": "vespiquen-ex-b4-shuckle-ex-a4", "short": "Vespiquen", "name": "Vespiquen ex Shuckle ex", "k": 10, "tabs": 2, "n": [{"k": 2, "np": 5, "z": 0, "pl": "3rd of 92", "isl": 0, "w": 9, "d0": 0, "ins": []}, {"k": 2, "np": 5, "z": 0, "pl": "15th of 232", "isl": 0, "w": 9, "d0": 1, "ins": ["Copycat"]}, {"k": 2, "np": 3, "z": 0, "pl": "1st of 65", "isl": 0, "w": 9, "d0": 2, "ins": ["Copycat", "Mars"]}, {"k": 1, "np": 3, "z": 0, "pl": "18th of 197", "isl": 0, "w": 9, "d0": 2, "ins": ["Combee"]}, {"k": 1, "np": 1, "z": 0, "pl": "3rd of 66", "isl": 0, "w": 9, "d0": 2, "ins": ["Copycat", "Combee"]}, {"k": 1, "np": 1, "z": 0, "pl": "4th of 70", "isl": 1, "w": 1, "d0": 5, "ins": ["Budew", "Copycat", "Red Card", "Training Area"]}, {"k": 1, "np": 1, "z": 0, "pl": "5th of 75", "isl": 0, "w": 9, "d0": 2, "ins": ["Mars", "Repel"]}, {"k": 0, "np": 3, "z": 1, "pl": "44th of 232", "isl": 0, "w": 9, "d0": 1, "ins": ["Copycat"]}], "e": [[0, 1, 1], [0, 3, 2], [0, 4, 2], [0, 6, 2], [0, 7, 1], [1, 7, 1], [2, 6, 2], [2, 7, 1]], "ch": [0, 2], "bc": 0}, {"id": "suicune-ex-a4a-baxcalibur-b2a", "short": "Suicune", "name": "Suicune ex Baxcalibur", "k": 19, "tabs": 2, "n": [{"k": 7, "np": 22, "z": 0, "pl": "1st of 232", "isl": 0, "w": 18, "d0": 0, "ins": []}, {"k": 3, "np": 5, "z": 0, "pl": "3rd of 65", "isl": 0, "w": 18, "d0": 1, "ins": ["Mars"]}, {"k": 2, "np": 5, "z": 0, "pl": "25th of 232", "isl": 0, "w": 18, "d0": 1, "ins": ["Mars"]}, {"k": 1, "np": 3, "z": 0, "pl": "5th of 232", "isl": 0, "w": 18, "d0": 2, "ins": ["Copycat", "Mars"]}, {"k": 1, "np": 3, "z": 0, "pl": "13th of 233", "isl": 0, "w": 18, "d0": 1, "ins": ["Cyrus"]}, {"k": 1, "np": 2, "z": 0, "pl": "8th of 75", "isl": 0, "w": 18, "d0": 3, "ins": ["Copycat", "Cyrus", "Repel"]}, {"k": 1, "np": 2, "z": 0, "pl": "27th of 232", "isl": 0, "w": 18, "d0": 1, "ins": ["Mars"]}, {"k": 1, "np": 1, "z": 0, "pl": "2nd of 14", "isl": 0, "w": 18, "d0": 2, "ins": ["Copycat", "Field Blower"]}, {"k": 1, "np": 1, "z": 0, "pl": "6th of 70", "isl": 1, "w": 1, "d0": 6, "ins": ["Irida", "Copycat", "Mars", "Giant Cape", "Starting Plains"]}, {"k": 1, "np": 1, "z": 0, "pl": "32nd of 197", "isl": 0, "w": 18, "d0": 2, "ins": ["Copycat", "Mars"]}, {"k": 0, "np": 2, "z": 1, "pl": "29th of 66", "isl": 0, "w": 18, "d0": 2, "ins": ["Mars", "Red Card"]}, {"k": 0, "np": 2, "z": 1, "pl": "62nd of 71", "isl": 0, "w": 18, "d0": 1, "ins": ["Copycat"]}], "e": [[0, 1, 1], [0, 2, 1], [0, 4, 1], [0, 6, 1], [0, 7, 2], [0, 11, 1], [1, 2, 1], [1, 3, 1], [1, 6, 1], [1, 10, 1], [2, 6, 1], [2, 9, 1], [2, 10, 1], [3, 5, 2], [3, 6, 1], [3, 7, 2], [3, 9, 1], [3, 11, 1], [4, 5, 2], [4, 6, 1], [4, 11, 1], [6, 9, 1], [6, 11, 1], [7, 10, 2], [9, 11, 1]], "ch": [0, 1], "bc": 0}, {"id": "umbreon-c1-hydreigon-b1", "short": "Umbreon", "name": "Umbreon Hydreigon", "k": 14, "tabs": 3, "n": [{"k": 4, "np": 4, "z": 0, "pl": "54th of 233", "isl": 0, "w": 12, "d0": 0, "ins": []}, {"k": 2, "np": 2, "z": 0, "pl": "22nd of 65", "isl": 0, "w": 12, "d0": 2, "ins": ["Mega Absol ex", "Poké Ball"]}, {"k": 1, "np": 1, "z": 0, "pl": "27th of 138", "isl": 0, "w": 12, "d0": 1, "ins": ["Poké Ball"]}, {"k": 1, "np": 1, "z": 0, "pl": "34th of 70", "isl": 1, "w": 1, "d0": 6, "ins": ["Serena's Choice", "Poké Ball", "Field Blower", "Small Balloon", "Hiking Trail"]}, {"k": 1, "np": 1, "z": 0, "pl": "54th of 104", "isl": 2, "w": 1, "d0": 5, "ins": ["Serena's Choice", "Poké Ball", "Field Blower", "Mega Absol ex"]}, {"k": 1, "np": 1, "z": 0, "pl": "60th of 233", "isl": 0, "w": 12, "d0": 4, "ins": ["Lisia", "Sabrina", "Poké Ball"]}, {"k": 1, "np": 1, "z": 0, "pl": "81st of 197", "isl": 0, "w": 12, "d0": 4, "ins": ["Sabrina", "Pokémon Center Lady", "Poké Ball"]}, {"k": 1, "np": 1, "z": 0, "pl": "89th of 92", "isl": 0, "w": 12, "d0": 1, "ins": ["Poké Ball"]}, {"k": 1, "np": 1, "z": 0, "pl": "112th of 138", "isl": 0, "w": 12, "d0": 3, "ins": ["Sabrina", "Poké Ball"]}, {"k": 1, "np": 1, "z": 0, "pl": "128th of 138", "isl": 0, "w": 12, "d0": 4, "ins": ["Mega Absol ex", "Poké Ball", "Repel"]}], "e": [[0, 2, 1], [0, 7, 1], [1, 2, 1], [1, 8, 2], [1, 9, 2], [2, 7, 1], [5, 8, 1], [6, 8, 1]], "ch": [0, 1], "bc": 1}];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const PS = {"mega-charizard-y-ex-b1a-entei-ex-a4a": [["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-127", "a2b-070", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "b4-153", "b1-223", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "b4-153", "a2b-070", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "c1-123", "b4-155"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-018", "c1-126", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b1-225", "c1-123"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-127", "b1-225", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-127", "c1-126", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b1-223", "b4-155"], ["c1-016", "c1-016", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "b4-153", "a2b-070", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], ["a1-033", "a1-033", "b1a-012", "b1a-012", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "b4-153", "c1-127", "c1-126", "b1-223", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-018", "c1-126", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b1-223", "c1-123"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-126", "b1-225", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3-144", "b4-155"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-127", "a2b-070", "b1-223", "pa-005", "pa-005", "b1-217", "b1-217", "a2-147", "b4-155"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-018", "c1-126", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b1-223", "b4-155"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-018", "c1-126", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b1-225", "b1-223"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-127", "a2b-070", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "b4-153", "b4-155"], ["a1-033", "a1-033", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "b4-153", "a2b-070", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3-144", "b4-155"], ["a1-033", "a1-033", "b2b-008", "c1-126", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "b2b-008", "c1-127", "c1-126", "b1-223", "pa-005", "pa-005", "b1-217", "b1-217", "b1-225", "b4-155"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "b1-223", "b4-153", "b1-225", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"], ["b2b-007", "b2b-007", "b2b-008", "b2b-008", "c1-018", "b1a-014", "a4a-010", "a4a-010", "pa-007", "pa-007", "c1-127", "c1-018", "b1-225", "c1-126", "pa-005", "pa-005", "b1-217", "b1-217", "a3a-064", "b4-155"]], "hoopa-ex-b4-mega-absol-ex-b1": [["b4-103", "b4-103", "b1-151", "a2-110", "a2-150", "a2-150", "pa-007", "pa-007", "a2-155", "a2b-070", "b1-225", "pa-005", "pa-005", "b2-145", "b2-145", "pa-002", "a3a-064", "b3-147", "b4-148", "b4-148"], ["b4-103", "b4-103", "b1-151", "a2-110", "a2-150", "a2-150", "pa-007", "pa-007", "a2-155", "a2b-070", "c1-127", "pa-005", "pa-005", "b2-145", "b2-145", "pa-002", "a3a-064", "b3-147", "b4-148", "b4-148"], ["b4-103", "b4-103", "b1-151", "a2-110", "a2-150", "a2-150", "pa-007", "pa-007", "a2-155", "a2b-070", "c1-127", "pa-005", "pa-005", "b2-145", "a3-151", "pa-002", "a3a-064", "b3-147", "b4-148", "b4-148"], ["b4-103", "b4-103", "b1-151", "a2-110", "a2-150", "a2-150", "pa-007", "pa-007", "a2-155", "a2b-070", "b1-225", "pa-005", "pa-005", "b2-145", "b2-145", "pa-002", "pa-002", "b3-147", "b4-148", "b4-148"]], "vespiquen-ex-b4-shuckle-ex-a4": [["b4-010", "b4-010", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "pa-007", "c1-127", "b1-225", "a2-150", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], ["b4-010", "b4-010", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "pa-007", "b1-225", "b1-225", "a2-150", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], ["b4-010", "b4-010", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "b1-225", "c1-127", "b1-225", "a2-155", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], ["c1-007", "c1-007", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "pa-007", "c1-127", "b1-225", "a2-150", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], ["b4-010", "b1-225", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "pa-007", "c1-127", "b1-225", "a2-150", "a1-225", "pa-002", "pa-002", "a2-017", "a3-147", "a3-147", "b3-153", "b3-153"], ["b4-010", "b4-010", "b4-011", "b4-011", "b3-013", "b3-013", "a4-021", "b1-225", "b1-225", "pa-007", "c1-127", "pa-002", "pa-002", "b3-147", "pa-006", "a3-147", "a3-147", "b3-153", "b3-153", "b2-153"], ["b4-010", "b4-010", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "pa-007", "a2-155", "b1-225", "a3a-064", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"], ["b4-010", "b4-010", "b4-011", "b4-011", "a4-021", "a4-021", "b2-017", "pa-007", "b1-225", "c1-127", "b1-225", "a2-150", "a1-225", "pa-002", "pa-002", "b3-147", "a3-147", "a3-147", "b3-153", "b3-153"]], "suicune-ex-a4a-baxcalibur-b2a": [["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "c1-127", "a2b-070", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "b4-154"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "c1-127", "a2-155", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "b4-154"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "c1-127", "a2b-070", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "a2-155"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "b1-225", "a2-155", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "b4-154"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "a2-150", "a2b-070", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "b4-154"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "b1-225", "a2-150", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "a3a-064"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "a2-155", "a2b-070", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "b4-154"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "c1-127", "b1-225", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "b3-147"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "a2a-072", "a2a-072", "b1-225", "a2-155", "a3-144", "a3-144", "pa-005", "pa-005", "a2-147", "a4a-067", "b2-154"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "b1-225", "a2b-070", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "a2-155"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "c1-127", "a2-155", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "pa-006"], ["b2a-034", "b2a-034", "b2a-036", "b2a-036", "a4a-020", "a4a-020", "b2a-037", "pa-007", "pa-007", "c1-127", "b1-225", "a2b-070", "pa-005", "pa-005", "a3-144", "a3-144", "c1-123", "c1-123", "a4a-067", "b4-154"]], "umbreon-c1-hydreigon-b1": [["b1-184", "b1-184", "c1-084", "c1-084", "b1-155", "b1-155", "b1-157", "b1-157", "b3b-041", "pa-007", "pa-007", "b1-225", "b1-225", "a2-150", "c1-127", "a3-144", "a3-144", "pa-002", "b4-148", "b4-148"], ["b1-184", "b1-184", "c1-084", "c1-084", "b1-155", "b1-155", "b1-157", "b1-157", "b1-151", "pa-007", "pa-007", "b1-225", "b1-225", "a2-150", "c1-127", "a3-144", "a3-144", "pa-002", "b4-148", "pa-005"], ["b1-184", "b1-184", "c1-084", "c1-084", "b1-155", "b1-155", "b1-157", "b1-157", "b3b-041", "pa-007", "pa-007", "b1-225", "b1-225", "a2-150", "c1-127", "a3-144", "a3-144", "pa-002", "b4-148", "pa-005"], ["b1-184", "b1-184", "c1-084", "c1-084", "b1-155", "b1-155", "b1-157", "b1-157", "b1-225", "b1-225", "c1-127", "c1-127", "pa-005", "pa-005", "a3-144", "a3-144", "b3-147", "b3b-064", "b4-148", "b2b-069"], ["b1-184", "b1-184", "c1-084", "c1-084", "b1-155", "b1-155", "b1-157", "b1-157", "b1-151", "b4-148", "c1-127", "c1-127", "pa-005", "pa-005", "a3-144", "a3-144", "b3-147", "pa-007", "b4-148", "pa-007"], ["b1-184", "b1-184", "c1-084", "c1-084", "b1-155", "b1-155", "b1-157", "b1-157", "b1-226", "pa-007", "pa-007", "b1-225", "b1-225", "a2-150", "c1-127", "a3-144", "a3-144", "a1-225", "pa-005", "pa-005"], ["b1-184", "b1-184", "c1-084", "c1-084", "b1-155", "b1-155", "b1-157", "b1-157", "a1-225", "pa-007", "pa-007", "b1-225", "b1-225", "a2-150", "a2b-070", "a3-144", "a3-144", "pa-002", "pa-005", "pa-005"], ["b1-184", "b1-184", "c1-084", "c1-084", "b1-155", "b1-155", "b1-157", "b1-157", "b3b-041", "pa-007", "pa-007", "b1-225", "pa-005", "a2-150", "c1-127", "a3-144", "a3-144", "pa-002", "b4-148", "b4-148"], ["b1-184", "b1-184", "c1-084", "c1-084", "b1-155", "b1-155", "b1-157", "b1-157", "a1-225", "pa-007", "pa-007", "b1-225", "b1-225", "a2-150", "c1-127", "a3-144", "a3-144", "pa-002", "pa-005", "pa-005"], ["b1-184", "b1-184", "c1-084", "c1-084", "b1-155", "b1-155", "b1-157", "b1-157", "b1-151", "pa-007", "pa-007", "b1-225", "b1-225", "a2-150", "pa-005", "a3-144", "a3-144", "pa-005", "b4-148", "a3a-064"]]};
+const PN = {"b2b-007": "Charmander", "b2b-008": "Charmeleon", "c1-018": "Charizard", "b1a-014": "Mega Charizard Y ex", "a4a-010": "Entei ex", "pa-007": "Professor's Research", "c1-127": "Serena's Choice", "a2b-070": "Pokémon Center Lady", "c1-126": "Blue's Provocation", "pa-005": "Poké Ball", "b1-217": "Flame Patch", "a3a-064": "Repel", "b4-155": "Rainbow Cave", "b1-225": "Copycat", "b4-153": "Wally", "b1-223": "May", "c1-123": "Eviolite", "a2-147": "Giant Cape", "c1-016": "Charmander", "a3-144": "Rare Candy", "a1-033": "Charmander", "b1a-012": "Charmeleon", "b4-103": "Hoopa ex", "b1-151": "Mega Absol ex", "a2-110": "Darkrai ex", "a2-150": "Cyrus", "a2-155": "Mars", "b2-145": "Lucky Ice Pop", "pa-002": "X Speed", "b3-147": "Field Blower", "b4-148": "Deceptive Needle", "a3-151": "Guzma", "b4-010": "Combee", "b4-011": "Vespiquen ex", "a4-021": "Shuckle ex", "b2-017": "Teal Mask Ogerpon ex", "a1-225": "Sabrina", "a3-147": "Leaf Cape", "b3-153": "Fragrant Forest", "c1-007": "Combee", "a2-017": "Combee", "b3-013": "Budew", "pa-006": "Red Card", "b2-153": "Training Area", "b2a-034": "Frigibax", "b2a-036": "Baxcalibur", "a4a-020": "Suicune ex", "b2a-037": "Chien-Pao ex", "a4a-067": "Inflatable Boat", "b4-154": "Soothing Shore", "a2a-072": "Irida", "b2-154": "Starting Plains", "b1-184": "Eevee", "c1-084": "Umbreon", "b1-155": "Deino", "b1-157": "Hydreigon", "b3b-041": "Mega Sableye ex", "b1-226": "Lisia", "b3b-064": "Small Balloon", "b2b-069": "Hiking Trail"};
+const mc = (t) => `<span class="mc" title="${esc(PN[t] || t)}" style="background-image:url(c/${t}.webp)"></span>`; const PID = {}; Object.keys(PN).forEach((k) => { if (!(PN[k] in PID)) PID[PN[k]] = k; });
+document.querySelector("#chips tbody").innerHTML = [["1 to 23", 2], ["24 or more", 3]].map(([a, b]) => `<tr><td>${a}</td><td>${b} quick picks</td></tr>`).join("");
+/* Dec 3 (owner): one playground per figure. map = tap dots only (step 9); cards = tap cards only (step 10) */
+function Play(root, mode) {
+const $ = (s) => root.querySelector(s);
+let cur = 0, sel = 0, pos = null; /* start on Charizard, the deck of the story */
+const MAP = mode !== "cards", CARDS = mode !== "map", FULL = mode === "full"; /* MAP: dots can be tapped; CARDS: cards can be tapped */
+/* suggestion table: cap = min(4, max(2, 1 + floor(log2(N / 6)))) */
+$(".tabs").innerHTML = G.map((g, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}">Deck ${"ABCDE"[i]}</button>`).join("");
+$(".tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; cur = +b.dataset.i; sel = 0; pos = null; $(".tabs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); show(); });
+/* a small seeded force layout for each island (roads pull, stops push), then the islands side by side; far lists after them */
+/* Dec 3 (owner): stress majorization (SMACOF / Kamada–Kawai style). Target distance between two lists = their shortest
+   road distance in cards; each pair pulls toward it with weight 1/d², so near lists sit right and far lists spread out.
+   Start from classical MDS (deterministic), then push apart any stops that still overlap. */
+function lay1(n, e) {
+  if (n === 1) return [{ x: 0, y: 0 }];
+  const INF = 1e9, D = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 0 : INF)));
+  e.forEach(([a, b, d]) => { const t = 1 + .35 * (d - 1); D[a][b] = D[b][a] = Math.min(D[a][b], t); }); /* a road = 1 step, a bit longer for 2–3 cards */
+  for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (D[i][k] + D[k][j] < D[i][j]) D[i][j] = D[i][k] + D[k][j];
+  const mx = Math.max(...D.flat().filter((x) => x < INF)); D.forEach((r) => r.forEach((x, j) => { if (x >= INF) r[j] = mx + 2; }));
+  /* classical MDS: B = -½ J D² J, top 2 eigenvectors by power iteration */
+  const D2 = D.map((r) => r.map((x) => x * x)), rm = D2.map((r) => r.reduce((a, b) => a + b, 0) / n), gm = rm.reduce((a, b) => a + b, 0) / n;
+  const B = D2.map((r, i) => r.map((x, j) => -.5 * (x - rm[i] - rm[j] + gm)));
+  const eig = (M, prev) => { let v = M.map((_, i) => Math.sin(i * 1.7 + (prev ? 2 : 0)) + .3), lam = 0;
+    for (let it = 0; it < 200; it++) { let w = M.map((r) => r.reduce((t, x, j) => t + x * v[j], 0)); if (prev) { const p = w.reduce((t, x, i) => t + x * prev[i], 0); w = w.map((x, i) => x - p * prev[i]); }
+      const nm = Math.hypot(...w) || 1; lam = nm; v = w.map((x) => x / nm); } return [v, lam]; };
+  const [v1, l1] = eig(B), [v2, l2] = eig(B, v1);
+  const P = v1.map((x, i) => ({ x: x * Math.sqrt(Math.abs(l1)), y: v2[i] * Math.sqrt(Math.abs(l2)) }));
+  /* stress majorization */
+  for (let it = 0; it < 300; it++) for (let i = 0; i < n; i++) { let sx = 0, sy = 0, sw = 0;
+    for (let j = 0; j < n; j++) { if (i === j) continue; const d = D[i][j], w = 1 / (d * d), dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, L = Math.hypot(dx, dy) || 1e-6;
+      sx += w * (P[j].x + d * dx / L); sy += w * (P[j].y + d * dy / L); sw += w; }
+    P[i].x = sx / sw; P[i].y = sy / sw; }
+  /* overlap removal: keep every pair at least 0.85 card-units apart */
+  for (let it = 0; it < 80; it++) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const dx = P[j].x - P[i].x, dy = P[j].y - P[i].y, L = Math.hypot(dx, dy) || 1e-6, m = n > 12 ? 1.5 : .85; /* busy decks: more room (Dec 4: 1.2 → 1.5) */
+    if (L < m) { const f = (m - L) / 2 / L; P[i].x -= dx * f; P[i].y -= dy * f; P[j].x += dx * f; P[j].y += dy * f; } }
+  /* main axis horizontal */
+  let sxx = 0, syy = 0, sxy = 0; const cx = P.reduce((t, p) => t + p.x, 0) / n, cy = P.reduce((t, p) => t + p.y, 0) / n;
+  P.forEach((p) => { const x = p.x - cx, y = p.y - cy; sxx += x * x; syy += y * y; sxy += x * y; }); const th = .5 * Math.atan2(2 * sxy, sxx - syy), c = Math.cos(-th), sn = Math.sin(-th);
+  return P.map((p) => ({ x: (p.x - cx) * c - (p.y - cy) * sn, y: (p.x - cx) * sn + (p.y - cy) * c })); }
+function layout(g) { const nar = $(".fig").clientWidth < 520; g.nar = nar; const P = g.n.map(() => null), groups = [], tabs = [...new Set(g.n.map((x) => x.isl).filter((x) => x >= 0))].sort((a, b) => a - b);
+  tabs.forEach((t) => groups.push(g.n.map((x, i) => (x.isl === t ? i : -1)).filter((i) => i >= 0)));
+  
+  let off = 0; g.lab = [];
+  groups.forEach((ids) => { const map = new Map(ids.map((v, q) => [v, q])), e = g.e.filter(([a, b]) => map.has(a) && map.has(b)).map(([a, b, d]) => [map.get(a), map.get(b), d]);
+    const L = lay1(ids.length, e); if (nar && ids.length > 1) L.forEach((p) => { const t = p.x; p.x = p.y; p.y = t; }); /* Dec 4: phone: each island long axis top to bottom */
+    const xs = L.map((p) => p.x), ys = L.map((p) => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), cy = (y0 + y1) / 2;
+    /* phone: islands stacked top to bottom; laptop: side by side */
+    const cx = (x0 + x1) / 2; ids.forEach((v, q) => (P[v] = nar ? { x: L[q].x - cx, y: off + L[q].y - y0 } : { x: off + L[q].x - x0, y: L[q].y - cy }));
+    const isl = g.n[ids[0]].isl; g.lab.push({ x: nar ? 0 : off + (x1 - x0) / 2, top: nar ? off : -(y1 - y0) / 2, t: isl === 0 ? "Main island" : g.n[ids[0]].w >= 2 ? `Island ${isl + 1}` : "1-player island" });
+    off += nar ? (y1 - y0) + 1.6 : (x1 - x0) + (ids.length > 1 ? 1.8 : 2.4); }); /* Dec 4: room for the label of a 1-list island */
+  return P; }
+function show() { const g = G[cur]; pos = pos || layout(g);
+  const ones = g.n.filter((x) => x.k === 1).length;
+  const nz = g.n.filter((x) => x.z).length;
+  { const kk = [...root.querySelectorAll(".key span")].pop(); if (kk) kk.textContent = g.bc ? "number = players" : "number = top players"; } /* Dec 4: an Unproven deck counts players */
+  $(".ffacts").innerHTML = [[g.n.length, "real lists"], g.bc ? [g.n.reduce((t, x) => t + x.np, 0), "players"] : [g.k, "top players"], ...(nz ? [[nz, "Also tried"]] : []), [g.e.length, g.e.length === 1 ? "road" : "roads"], [g.tabs, g.tabs === 1 ? "island" : "islands"]].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("");
+  draw(); info(); }
+function draw() { const g = G[cur], s = $(".psvg"), W = s.clientWidth, H = s.clientHeight, m = g.lab && g.lab.length > 1 ? 64 : 40;
+  const xs = pos.map((p) => p.x), ys = pos.map((p) => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  /* one island: stretch each axis to fill the box (up to 1.6x the other); several islands keep one scale */
+  const mt = $(".fig .key").offsetHeight + 34 + (g.lab.length > 1 ? 20 : 0), mb = 30; /* Dec 3 (owner): room for the counts (top) and the key (bottom) inside the box */
+  const k0x = (W - 2 * m) / ((x1 - x0) || 1), k0y = (H - mt - mb) / ((y1 - y0) || 1), one = true; /* Dec 4: stretch each axis to fill the box, also with more islands */
+  const st = W < 520 ? 2.6 : 1.6, kx = one ? Math.min(k0x, st * k0y) : Math.min(k0x, k0y), ky = one ? Math.min(k0y, st * k0x) : Math.min(k0x, k0y), k = Math.min(kx, ky), ox = (W - (x1 - x0) * kx) / 2, oy = mt + (H - mt - mb - (y1 - y0) * ky) / 2;
+  const wt = (i) => (g.bc ? g.n[i].np : g.n[i].k), X = (i) => ox + (pos[i].x - x0) * kx, Y = (i) => oy + (pos[i].y - y0) * ky, R = (i) => (MAP ? 11 + 3.6 * Math.sqrt(wt(i)) : 7 + 3.2 * Math.sqrt(wt(i)));
+  const near = new Set(g.e.filter((e) => e[0] === sel || e[1] === sel).flatMap((e) => [e[0], e[1]]));
+  /* Dec 3 (owner): 1 line per card (2 cards = 2 lines, 3 = 3) */
+  const ed = g.e.map(([i, j, d]) => { const on = i === sel || j === sel, x1 = X(i), y1 = Y(i), x2 = X(j), y2 = Y(j), L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L, ny = (x2 - x1) / L, gp = on ? 3.6 : 3;
+    return [...Array(d)].map((_, q) => { const o = (q - (d - 1) / 2) * gp; return `<line x1="${(x1 + nx * o).toFixed(1)}" y1="${(y1 + ny * o).toFixed(1)}" x2="${(x2 + nx * o).toFixed(1)}" y2="${(y2 + ny * o).toFixed(1)}" stroke="${on ? "var(--accent)" : "var(--muted)"}" stroke-opacity="${on ? 1 : .5}" stroke-width="${on ? 2 : 1.4}"/>`; }).join(""); }).join("");
+  const nd = g.n.map((n, i) => { const c = FULL && g.ch.includes(i), me = i === sel, dim = sel != null && !me && !near.has(i);
+    const x = X(i).toFixed(1), y = Y(i).toFixed(1), r = R(i), lone = n.isl > 0 && n.w < 2, zz = !!n.z, lab = g.bc ? n.np : n.k; /* Dec 4: zz = Also tried (no top player): a dashed grey dot */
+    /* Dec 3 (owner): filled = selected; the most played list has an outer ring and a star */
+    return `<g data-i="${i}" style="cursor:${MAP ? "pointer" : "default"}" opacity="${dim ? .55 : 1}">${MAP ? `<circle cx="${x}" cy="${y}" r="${(r + 10).toFixed(1)}" fill="transparent"/>` : ""}`
+      + (i === 0 ? `<circle cx="${x}" cy="${y}" r="${(r + 4.5).toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="${x}" y="${(Y(i) - r - 8).toFixed(1)}" text-anchor="middle" style="fill:var(--ink);stroke:none;font-size:12px">★</text>` : "")
+      + (me ? `<circle cx="${x}" cy="${y}" r="${(r + (i === 0 ? 9 : 5)).toFixed(1)}" fill="var(--accent)" fill-opacity=".18" stroke="none"/>` : "")
+      + (c ? `<circle cx="${x}" cy="${y}" r="${(r + (i === 0 ? 9 : 5)).toFixed(1)}" fill="none" stroke="var(--amber)" stroke-width="2.6"/>` : "")
+      + `<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${me ? "var(--accent)" : "var(--surface)"}" stroke="${me ? "var(--accent)" : i === 0 ? "var(--ink)" : lone ? "var(--red)" : "var(--muted)"}" stroke-width="${me ? 2 : i === 0 ? 2.4 : 1.5}"${(lone || zz) && !me ? ` stroke-dasharray="${zz ? "2.5 2.5" : "3 3"}"` : ""}/>`
+      + `<text x="${x}" y="${(Y(i) + 4).toFixed(1)}" text-anchor="middle" style="${me ? "fill:#fff;stroke:var(--accent)" : zz ? "fill:var(--muted)" : false ? "" : i === 0 ? "fill:var(--ink)" : ""}">${lab}</text></g>`; }).join("");
+  s.innerHTML = ed + nd + groupsLab(g, kx, ky, ox, oy, x0, y0); }
+function groupsLab(g, kx, ky, ox, oy, x0, y0) { if (g.lab.length < 2) return ""; return g.lab.map((l) => `<text x="${(ox + (l.x - x0) * kx).toFixed(1)}" y="${Math.max(14, oy + (l.top - y0) * ky - 22).toFixed(1)}" text-anchor="middle" style="fill:var(--muted);font-weight:600">${esc(l.t)}</text>`).join(""); }
+function info() { shown = null; tap = -1; fresh = new Map(); panel(); }
+function infoOld() { const g = G[cur], n = g.n[sel], roads = g.e.filter((e) => e[0] === sel || e[1] === sel);
+  const far = n.isl > 0 ? (n.w >= 2 ? ` It is on <b>island ${n.isl + 1}</b>, ${n.d0} cards from the most played list. No road goes there. It is another way to play the deck (step 8).` : ` It is ${n.d0} cards from the most played list, on an island that only 1 player used. No road goes there.`) : "";
+  const adds = n.ins.length ? `adds <span class="pin">${n.ins.map((x) => mc(PID[x])).join("")}</span> to the most played list` : "the <b>most played list</b>";
+  void `<b>${esc(g.name)}</b> · this stop: <b>${n.k} top player${n.k === 1 ? "" : "s"}</b>, best ${esc(n.pl.replace(" of ", "/"))}; ${adds}. <b>${roads.length}</b> road${roads.length === 1 ? "" : "s"} go from here.${far}${sel === 0 ? " Tap another dot." : ""}`; }
+
+/* Dec 3 (owner): step 9 playground: the map and a deck panel, linked */
+let shown = null, tap = -1, fresh = new Map(), from = null;
+const cnt = (s) => s.reduce((m, t) => ((m[t] = (m[t] || 0) + 1), m), {});
+const minus = (a, b) => { const c = cnt(b), o = []; a.forEach((t) => { if (c[t] > 0) c[t]--; else o.push(t); }); return o; };
+const pc = (id, cls = "") => { const n = esc(PN[id] || id); return `<span class="cd ${cls}" title="${n}"><img src="c/${id}.webp" alt="${n}" onerror="this.parentNode.classList.add('noimg');this.remove()"><i>${n}<small>${esc(id).toUpperCase()}</small></i></span>`; };
+const roadsOut = (i) => G[cur].e.filter((e) => e[0] === i || e[1] === i).map((e) => [e[0] === i ? e[1] : e[0], e[2]]);
+/* the options for the card in place q: one per road that takes that card out */
+const opts = (q) => { const g = G[cur], S0 = PS[g.id], A = shown, c = A[q], ca = cnt(A)[c];
+  return roadsOut(sel).filter(([j]) => (cnt(S0[j])[c] || 0) < ca).map(([j, d]) => { const ins = minus(S0[j], A); return { j, d, ins }; }).sort((x, y) => g.n[y.j].k - g.n[x.j].k || x.d - y.d); };
+const hasOut = (q) => CARDS && opts(q).length > 0;
+/* go along a road: the picked card goes into the tapped place, cards that stay keep theirs, other new cards fill the freed places */
+function walk(j, pick) { const g = G[cur], B = PS[g.id][j], A = shown, outs = minus(A, B), ins = minus(B, A), S = A.slice(), freed = [];
+  const oc = cnt(outs); oc[A[tap]]--; /* the tapped card counts first */
+  A.forEach((t, q) => { if (oc[t] > 0 && q !== tap) { oc[t]--; freed.push(q); } });
+  const rest = ins.slice(); rest.splice(rest.indexOf(pick), 1); S[tap] = pick; fresh = new Map([[tap, 0]]);
+  const need = outs.length - 1; freed.sort((a, b) => a - b).slice(0, need).forEach((q, k) => { S[q] = rest[k]; fresh.set(q, k + 1); });
+  from = sel; sel = j; shown = S; tap = -1; draw(); panel(); }
+const SHC = (k) => `<svg class="shc${k ? "" : " z"}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l8.4 3.1v6.1c0 5.2-3.5 9.2-8.4 11.2-4.9-2-8.4-6-8.4-11.2V5.3z" fill="currentColor"/><path d="m8 12.3 2.8 2.8 5.2-5.4" fill="none" stroke="var(--surface)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`; /* Dec 4: the top player shield, as in the site's tray */
+function panel() { const g = G[cur], n = g.n[sel], S0 = PS[g.id]; if (!shown) shown = S0[sel].slice();
+  const base = S0[0], add = minus(shown, base), drop = minus(base, shown), nr = roadsOut(sel).length;
+  const diff = sel === 0 ? (g.bc ? "No top player used this deck: this is the list most players used." : "This is the list most top players used.") : n.z ? `<b class="ztag">Not a top player list</b> · ${n.np} players<br><span class="pin">+ ${minus(shown, base).map(mc).join("")}</span> <span class="pout">− ${minus(base, shown).map(mc).join("")}</span>` : `<span class="pin">+ ${add.map(mc).join("")}</span> <span class="pout">− ${drop.map(mc).join("")}</span> <small>compared with the most played list</small>`;
+  const isl = n.isl > 0 ? `<p class="dpi">${n.w >= 2 ? `Another island: ${n.d0} cards from the most played list. No road goes here. This is a different way to play the deck.` : `An island that only 1 top player used: ${n.d0} cards from the most played list. No road goes here.`}</p>` : "";
+  const ox = tap >= 0 ? opts(tap) : [];
+  const tray = tap < 0 ? `<p class="dph2">${nr ? (FULL ? `Tap a card with <b>⇄</b>, a dot, or a quick pick below.` : MAP ? `Tap another dot on the map.` : `Tap a card with <b>⇄</b> to see where its roads go.`) : "No road goes out of this list."}</p>`
+    : `<div class="dtr"><div class="mo cur"><span class="mcut">${pc(shown[tap])}</span><b class="${n.z ? "z" : ""}">${g.bc ? n.np : SHC(n.k) + n.k}</b><small>on screen</small></div>${ox.map((o) => { const m = g.n[o.j], main = shown[tap], pick = o.ins[0], extra = o.ins.slice(1);
+      return `<button type="button" class="mo" data-j="${o.j}" data-p="${esc(pick)}"><span class="mfan">${extra.slice(0, 2).map((t, k) => `<span class="mbk b${k}">${pc(t)}</span>`).join("")}<span class="mcut">${pc(pick)}</span></span><b class="${m.z ? "z" : ""}">${g.bc ? m.np : SHC(m.k) + m.k}</b><small>${o.d} card${o.d > 1 ? "s" : ""}</small></button>`; }).join("")}</div>`;
+  $(".dp").innerHTML = `<div class="dgr">${shown.map((t, q) => { const o = hasOut(q); return `<span class="ds${o ? " has" : ""}${q === tap ? " on" : ""}${fresh.has(q) ? " new" : ""}${tap >= 0 && q !== tap ? " dim" : ""}"${fresh.has(q) ? ` style="--dl:${fresh.get(q) * 60}ms"` : ""} data-q="${q}"${o ? ' role="button" tabindex="0"' : ""}>${pc(t)}${o ? "<em>⇄</em>" : ""}</span>`; }).join("")}</div><div class="dpb">${tap >= 0 ? tray : `<div class="dpinfo"><div class="dph"><b>${sel === 0 ? "The most played list" : n.z ? "An Also tried list" : g.bc ? `A list with ${n.np} player${n.np === 1 ? "" : "s"}` : `A list with ${n.k} top player${n.k === 1 ? "" : "s"}`}</b><span>best ${esc(n.pl)} · ${nr} road${nr === 1 ? "" : "s"}</span></div><p class="dpd">${diff}</p>${isl}${tray}</div>`}</div>${FULL ? chipsRow() : ""}`; }
+/* Dec 3 (owner): step 11: the buttons, as the site shows them: 2 cards that set each one apart (Pokémon first), and how far the rest of the map is */
+function chipsRow() { const g = G[cur], S0 = PS[g.id], C = g.ch, cn = C.map((i) => cnt(S0[i]));
+  const lab = C.map((i, a) => { const u = [...new Set(S0[i])], b0 = cn[0];
+    if (C.length === 1) { const oth = S0.filter((_, j) => j !== i).map(cnt), w = (t) => oth.reduce((s, m) => s + ((m[t] || 0) < cn[a][t] ? 1 : 0), 0); /* Dec 4: one pick: the card the other lists take out most */
+      const best = u.map((t) => [t, w(t), S0[i].indexOf(t)]).filter((x) => x[1] > 0).sort((x, y) => y[1] - x[1] || x[2] - y[2])[0]; return [best ? best[0] : u[0]]; }
+    if (a === 0) { const oth = C.slice(1).map((_, b) => cn[b + 1]), sc = (t) => oth.filter((m) => (m[t] || 0) < cn[0][t]).length; /* pick 1: the cards the other picks take out most */
+      return u.map((t) => [t, sc(t), S0[i].indexOf(t)]).filter((x) => x[1] > 0).sort((x, y) => y[1] - x[1] || x[2] - y[2]).slice(0, 2).map((x) => x[0]).sort((x, y) => S0[i].indexOf(x) - S0[i].indexOf(y)); }
+    const add = (t) => cn[a][t] - (b0[t] || 0), shared = (t) => C.filter((_, b) => b && b !== a && (cn[b][t] || 0) - (b0[t] || 0) >= add(t)).length; /* picks 2+: what they add to pick 1, the least shared first */
+    return u.filter((t) => add(t) > 0).map((t) => [t, shared(t), S0[i].indexOf(t)]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).slice(0, 2).map((x) => x[0]).sort((x, y) => S0[i].indexOf(x) - S0[i].indexOf(y)); });
+  const T = C.map((c) => taps(c)), far = g.n.map((_, i) => Math.min(...T.map((t) => t[i]))), reach = far.filter((x) => x < 99), mx = Math.max(...reach), out = far.length - reach.length;
+  return `<div class="pch">${C.map((i, a) => `<button type="button" class="mc${i === sel ? " on" : ""}${g.n[i].z && !g.bc ? " z" : ""}" data-c="${i}"><span class="mcd l">${pc(lab[a][0])}</span>${lab[a][1] ? `<span class="mcd r">${pc(lab[a][1])}</span>` : ""}</button>`).join("")}</div>
+    <p class="preach">From these ${C.length} quick picks, ${out ? `every list with a road to it` : "every list"} is at most <b>${mx} tap${mx === 1 ? "" : "s"}</b> away.${out ? ` ${out} list${out === 1 ? "" : "s"} on other islands ${out === 1 ? "is" : "are"} in See more.` : ""}</p>`; }
+function taps(a) { const g = G[cur], t = g.n.map(() => 99); t[a] = 0; const q = [a]; while (q.length) { const v = q.shift(); for (const [k] of roadsOut(v)) if (t[k] > t[v] + 1) { t[k] = t[v] + 1; q.push(k); } } return t; }
+$(".dp").addEventListener("click", (e) => { const b = e.target.closest(".mo[data-j]"); if (b) { walk(+b.dataset.j, b.dataset.p); return; }
+  const cb = e.target.closest(".mc[data-c]"); if (cb) { tap = -1; jump(+cb.dataset.c); return; }
+  const s = e.target.closest(".ds.has"); if (s) { const q = +s.dataset.q; tap = tap === q ? -1 : q; fresh = new Map(); panel(); return; }
+  if (tap >= 0 && !e.target.closest(".dtr")) { tap = -1; panel(); } });
+$(".dp").addEventListener("keydown", (e) => { const s = e.target.closest(".ds.has"); if (s && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); s.click(); } });
+$(".psvg").addEventListener("click", (e) => { if (!MAP) return; const t = e.target.closest("g[data-i]"); if (!t) return; jump(+t.dataset.i); });
+/* a jump keeps every card that stays in its place; the new cards fill the places that emptied, one after another */
+function jump(j) { if (j === sel) return; const prev = shown, B = PS[G[cur].id][j]; sel = j; tap = -1; fresh = new Map();
+  if (!prev) { shown = B.slice(); draw(); panel(); return; }
+  const oc = cnt(minus(prev, B)), ins = minus(B, prev), S = prev.slice(); let k = 0;
+  prev.forEach((t, q) => { if (oc[t] > 0) { oc[t]--; S[q] = ins[k]; fresh.set(q, k++); } });
+  shown = S; draw(); panel(); }
+const ro = new ResizeObserver(() => { if (!pos) return; if (G[cur].lab.length > 1 && G[cur].nar !== ($(".fig").clientWidth < 520)) pos = layout(G[cur]); draw(); }); ro.observe($(".fig"));
+show();
+}
+Play(document.querySelector("#play9"), "map");
+Play(document.querySelector("#play10"), "cards");
+Play(document.querySelector("#play11"), "full");
+}
+</script>
+</body>
+</html>
