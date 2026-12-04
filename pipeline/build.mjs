@@ -175,11 +175,11 @@ function changes(g, anyTop = true) {
     // Dec 3, 2026 (owner): t = top players, n = players (any record); members come top players first, so pl / row is a
     // top player's best finish when there is one. fin = the top players' finishes (a tweak with none: its players').
     const top = !anyTop || x.tp;
-    if (e) { e.n++; e.rz = addRec(e.rz, x.rec); if (top) { e.t++; e.rec = addRec(e.rec, x.rec); e.fin.push(finRow(x)); } else if (!e.t) e.fz.push(finRow(x)); }
+    if (e) { e.n++; e.rz = addRec(e.rz, x.rec); if (top) { e.t++; e.rec = addRec(e.rec, x.rec); e.fin.push(finRow(x)); } else e.fz.push(finRow(x)); }
     else by.set(key, { in: ins, out: outs, k: ins.reduce((t, c) => t + c.c, 0), t: top ? 1 : 0, n: 1, pl: x.row.pl, order, row: x.row,
       rec: top ? [...x.rec] : [0, 0, 0], rz: [...x.rec], fin: top ? [finRow(x)] : [], fz: top ? [] : [finRow(x)] });
   });
-  for (const e of by.values()) { e.u = anyTop ? e.t : e.n; if (!e.t) e.rec = e.rz; if (!e.t && anyTop) { e.z = 1; e.fin = e.fz; } delete e.fz; delete e.rz; delete e.t; } // Dec 4: rec = the top players' record (a tweak with none: its players')
+  for (const e of by.values()) { e.u = anyTop ? e.t : e.n; if (!e.t) e.rec = e.rz; if (!e.t && anyTop) { e.z = 1; e.fin = e.fz; } else if (e.fz.length) e.fo = e.fz; delete e.fz; delete e.rz; delete e.t; } // Dec 4: rec = the top players' record (a tweak with none: its players')
   for (const [key, e] of by) if (anyTop && e.z && e.n < 2) by.delete(key);   // a version no top player used: 2+ players
   // R17: rec = [w, l, t] of the u finishes. R18: k = cards changed (1 to 3); sort by k, then u, then win rate, then
   // best place.
@@ -415,7 +415,9 @@ for (const [rank, d] of input.decks.entries()) {
     if (v.na < v.nx) allLog.under.push(`${id}: na ${v.na} < nx ${v.nx}`);
     // R18c, R19 (Nov 14, 2026): ALL finishes with exactly this list, best place first: [place, players, w, l, t, day].
     { const fm = anyTop && v.nx ? c.rep.members.filter((x) => x.tp) : c.rep.members;   // Dec 3: top players' finishes (a version with none: its players')
-      if (fm.length >= 2) v.fin = [...fm].sort((a, b) => a.idx - b.idx).map(finRow); }
+      if (fm.length >= 2) v.fin = [...fm].sort((a, b) => a.idx - b.idx).map(finRow);
+      // Dec 4, 2026 (owner): fo = the other players' finishes (not top players), so the page can list every player with this list
+      const fo = anyTop && v.nx ? c.rep.members.filter((x) => !x.tp) : []; if (fo.length) v.fo = [...fo].sort((a, b) => a.idx - b.idx).map(finRow); }
     // R20 (Nov 14, 2026): + tid, pid of each finish (the page links the player's Limitless decklist).
     const alt = changes(c, anyTop);
     if (alt.length) v.alt = await Promise.all(alt.map((a) => altVersion(a, v, name, problems, id, d.all || [])));
