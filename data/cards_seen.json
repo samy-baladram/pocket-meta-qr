@@ -3004,19 +3004,24 @@
   ]
  },
  "Giratina ex": {
-  "id": "c1-101",
+  "id": "a2b-035",
   "seen": "2026-12-04",
   "dates": "Nov 25 – Dec 4",
-  "pct": 0,
-  "u": 1,
+  "pct": 1,
+  "u": 2,
   "pack": [
-   "Dual Fusion Mega Mewtwo X pack",
-   "Dual Fusion pack"
+   "Shining Revelry pack",
+   "Shining Revelry pack"
   ],
-  "nd": 1,
+  "nd": 2,
   "L": [
    [
     "Giratina ex Dragonair",
+    2,
+    1
+   ],
+   [
+    "Giratina ex Indeedee ex",
     2,
     1
    ]
