@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796362002-1fe4 -->
+<!-- ui: artifact version 1796362098-5746 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3822,8 +3822,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const row = (f) => { const [pl, of, w, l, t, dt, tid, pid] = f, url = tid && pid ? `https://play.limitlesstcg.com/tournament/${tid}/player/${encodeURIComponent(pid)}/decklist` : "", en = tid ? evn(tid) : "";
       const inner = `<span class="tplp${pl <= 3 ? ` p${pl}` : ""}">${ordF(pl)}<small>/${of}</small></span><span class="tplm"><b>${esc(pid || "–")}</b><small>${dt ? fmtDate(dt) : ""}${dt && en ? " · " : ""}${esc(en)}</small></span><span class="tplr">${w}-${l}-${t}</span>`;
       return url ? `<a class="tplx" href="${url}" target="_blank" rel="noopener">${inner}</a>` : `<span class="tplx">${inner}</span>`; };
-    const G = [["top", "Top players", R.filter((f) => f[2] - f[3] >= 3), ""], ["unp", "Winning record", R.filter((f) => f[2] > f[3] && f[2] - f[3] < 3), "with a winning record"], ["ntr", "No winning record", R.filter((f) => f[2] <= f[3]), "without a winning record"]].filter((g) => g[2].length);
-    const more = (g) => `Show ${g[2].length} more ${g[3]}`;
+    const G = [["top", "Top players", R.filter((f) => f[2] - f[3] >= 3), 0], ["unp", "Winning record", R.filter((f) => f[2] > f[3] && f[2] - f[3] < 3), 1], ["ntr", "No winning record", R.filter((f) => f[2] <= f[3]), 2]].filter((g) => g[2].length);
+    const more = (g) => g[3] === 1 ? `Show ${g[2].length} more with a winning record` : `Show ${g[2].length} more without a winning record`; /* whole sentences, for the translations */
     const grp = (g, q) => `<div class="tplg"${q ? ` hidden data-more="${esc(more(g))}"` : ""}><p class="tplh">${shI(g[0])}<span>${g[1]}</span><b>${g[2].length}</b></p>${g[2].map(row).join("")}</div>`;
     return `<h3>${R.length} player${R.length === 1 ? "" : "s"} with this list</h3><div class="tpll">${G.map(grp).join("")}</div>${G.length > 1 ? `<button class="tplmore" type="button">${esc(more(G[1]))}</button>` : ""}<p class="tpln">Best first. Tap a player to see their list on Limitless.</p>`; };
   // Dec 4 (owner): the button is the same for every list: Players = everyone with this list, and the best place among them.
@@ -3832,7 +3832,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return `<button type="button" class="tile t-bf tlink tpl" aria-haspopup="dialog" aria-expanded="false" aria-label="${n} player${n === 1 ? "" : "s"} with this list: see who they are" data-tip="${esc(tpTip(v))}"><span class="tl">Players</span><span class="tpb2"><b class="tpn">${n}</b>${b ? `<span class="tpd">${b}</span>` : ""}</span>${TPL_CH}</button>`; };
   // Dec 4 (owner): the state of the list on screen, as a banner under the QR: shield + one line + (i)
   const stB = (v) => { const k = v.bc ? (v.bc === 2 ? "unp" : "ntr") : v.z || !tpN(v) ? "ntl" : "top", n = tpN(v), w = winWk();
-    const T = { top: [`${n} top player${n === 1 ? " uses" : "s use"} this list`, `<h3>Top players</h3><p>A top player won at least 3 more matches than they lost in an event. <b>${n}</b> of the players with exactly this list ${w} ${n === 1 ? "was" : "were"} top players.</p>`],
+    const T = { top: [n === 1 ? "1 top player uses this list" : `${n} top players use this list`, `<h3>Top players</h3><p>A top player won at least 3 more matches than they lost in an event. ${n === 1 ? `<b>1</b> of the players with exactly this list ${w} was a top player.` : `<b>${n}</b> of the players with exactly this list ${w} were top players.`}</p>`],
       ntl: ["Not a top player list", `<h3>Not a top player list</h3><p>No player with exactly this list ${w} won 3 or more matches more than they lost. Top players use other versions of this deck.</p>`],
       unp: ["Unproven deck", `<h3>Unproven deck</h3><p>No player with this deck ${w} won 3 or more matches more than they lost. Some players won more than they lost.</p>`],
       ntr: ["No top result", `<h3>No top result</h3><p>No player with this deck ${w} won more matches than they lost.</p>`] }[k];
