@@ -3004,29 +3004,19 @@
   ]
  },
  "Giratina ex": {
-  "id": "a2b-035",
+  "id": "c1-101",
   "seen": "2026-12-04",
-  "dates": "Nov 25 – Dec 1",
-  "pct": 2,
-  "u": 5,
+  "dates": "Nov 25 – Dec 4",
+  "pct": 0,
+  "u": 1,
   "pack": [
-   "Shining Revelry pack",
-   "Shining Revelry pack"
+   "Dual Fusion Mega Mewtwo X pack",
+   "Dual Fusion pack"
   ],
-  "nd": 3,
+  "nd": 1,
   "L": [
    [
     "Giratina ex Dragonair",
-    2,
-    1
-   ],
-   [
-    "Greninja Giratina ex",
-    1,
-    3
-   ],
-   [
-    "Giratina ex Indeedee ex",
     2,
     1
    ]
@@ -3656,10 +3646,10 @@
  },
  "Comfey": {
   "id": "a3-080",
-  "seen": "2026-11-27",
-  "dates": "Nov 18 – 26",
-  "pct": 1,
-  "u": 2,
+  "seen": "2026-12-04",
+  "dates": "Nov 25 – Dec 4",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Celestial Guardians Solgaleo pack",
    "Celestial Guardians pack"
@@ -3667,9 +3657,9 @@
   "nd": 1,
   "L": [
    [
-    "Mega Altaria ex Greninja",
+    "Mega Diancie ex Mimikyu ex",
     1,
-    2
+    1
    ]
   ]
  },
@@ -4718,10 +4708,10 @@
  },
  "Mimikyu ex": {
   "id": "b2-073",
-  "seen": "2026-12-03",
-  "dates": "Nov 24 – Dec 1",
-  "pct": 1,
-  "u": 2,
+  "seen": "2026-12-04",
+  "dates": "Nov 25 – Dec 4",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Fantastical Parade pack",
    "Fantastical Parade pack"
@@ -4729,9 +4719,9 @@
   "nd": 1,
   "L": [
    [
-    "Mimikyu ex Greninja",
-    2,
-    2
+    "Mega Diancie ex Mimikyu ex",
+    1,
+    1
    ]
   ]
  },
@@ -5334,6 +5324,25 @@
   "L": [
    [
     "Team Rocket's Raticate ex Alolan Ninetales ex",
+    1,
+    1
+   ]
+  ]
+ },
+ "Meloetta": {
+  "id": "b2-070",
+  "seen": "2026-12-04",
+  "dates": "Nov 25 – Dec 4",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Fantastical Parade pack",
+   "Fantastical Parade pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Mega Diancie ex Mimikyu ex",
     1,
     1
    ]
