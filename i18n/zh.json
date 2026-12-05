@@ -635,6 +635,18 @@
 "Cards of the {0} top player{1} (too few for core and flex).",
 "頂尖玩家{0}人{1!}的卡牌（人數太少，不區分固定與彈性）。"
 ],
+"dc19f6bb20": [
+"Cards of the 1 top result",
+"1筆頂尖成績的卡牌"
+],
+"55025c5bf2": [
+"Cards of the {0} top results",
+"{0}筆頂尖成績的卡牌"
+],
+"525a7af2e3": [
+"(too few for core and flex).",
+"{^}（筆數太少，不區分固定與彈性）。"
+],
 "532297d7bc": [
 "Top 16",
 "十六強"
@@ -1118,6 +1130,10 @@
 "30986c08b1": [
 "Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top players. A tie counts as half a win, and mirror matches aren’t counted.",
 "使用率、勝率、排名和對戰相性以所有玩家計算；固定與彈性卡牌只計算頂尖玩家。平手算0.5勝，鏡像對戰不計。"
+],
+"9f492d101a": [
+"Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top results. A tie counts as half a win, and mirror matches aren’t counted.",
+"使用率、勝率、排名和對戰相性以所有玩家計算；固定與彈性卡牌只計算頂尖成績。平手算0.5勝，鏡像對戰不計。"
 ],
 "84e3ee8374": [
 "· {t0}{0}{t1} win",
@@ -1707,6 +1723,10 @@
 "Core: in 90% or more of the {0} top players’ lists. Flex: the share of top players who play the card{1}.{2}",
 "固定：{0}位頂尖玩家的卡表中有90%以上放入的卡牌。彈性：使用這張卡牌的頂尖玩家比例{1}。{2}"
 ],
+"57ffca7066": [
+"Core: in 90% or more of the {0} top results. Flex: the share of top results that play the card{1}.{2}",
+"固定：{0}筆頂尖成績的卡表中有90%以上放入的卡牌。彈性：放入這張卡牌的頂尖成績比例{1}。{2}"
+],
 "d27dc1b686": [
 "Faded win rate: fewer than 30 players, so it moves a lot.",
 "顏色較淺的勝率：少於30人，因此波動很大。"
@@ -1930,6 +1950,10 @@
 "25f4af115d": [
 "See all versions: {0} top players",
 "查看所有版本：{0}名頂尖玩家"
+],
+"43c5d2f3b5": [
+"See all versions: {0} top results",
+"查看所有版本：{0}筆頂尖成績"
 ],
 "47ff32f49b": [
 "Close the list of versions",
@@ -2423,9 +2447,17 @@
 "4{t0} of 17: 4 of the 17 players with this version were top players. Many players but few top players means a popular version that wins less.",
 "4{t0}／17：使用這個版本的17名玩家中，有4名是頂尖玩家。使用的人多、頂尖玩家卻少，表示這是熱門但比較難贏的版本。"
 ],
+"8662c51426": [
+"4{t0} of 17: 4 of the 17 results with this version were top results. Many results but few top results means a popular version that wins less.",
+"4{t0}／17：這個版本的17筆成績中，有4筆是頂尖成績。成績多、頂尖成績卻少，表示這是熱門但比較難贏的版本。"
+],
 "1a6291dd05": [
 "How many top players used it.",
 "使用過的頂尖玩家人數。"
+],
+"5b13a98ec3": [
+"How many top results it has.",
+"頂尖成績的筆數。"
 ],
 "9ab392f20e": [
 "Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
@@ -2507,6 +2539,10 @@
 "top player{0} of {1} player{2}",
 "{^}名頂尖玩家（共{1}人）{0!}{2!}"
 ],
+"2475921471": [
+"top result{0} of {1} result{2}",
+"{^}筆頂尖成績（共{1}筆）{0!}{2!}"
+],
 "a239107ef2": [
 "Versions",
 "版本"
@@ -2539,17 +2575,33 @@
 "Used by 1 top player · 1 in a top 8",
 "1名頂尖玩家使用 · 1名進前8"
 ],
+"8ecf3c8b07": [
+"1 top result · 1 in a top 8",
+"1筆頂尖成績 · 1筆進前8"
+],
 "c66919ecff": [
 "Used by {0} top players · {1} in a top 8",
 "{0}名頂尖玩家使用 · {1}名進前8"
+],
+"9fe6a8db04": [
+"top results · {0} in a top 8",
+"{^}筆頂尖成績 · {0}筆進前8"
 ],
 "24c543c767": [
 "Used by 1 top player",
 "1名頂尖玩家使用"
 ],
+"68a03f8526": [
+"1 top result",
+"1筆頂尖成績"
+],
 "7a1dfa0bd3": [
 "Used by {0} top players",
 "{0}名頂尖玩家使用"
+],
+"107c554b62": [
+"top results",
+"{^}筆頂尖成績"
 ],
 "9868ba8f5f": [
 "best {0}/{1}",
@@ -2567,9 +2619,17 @@
 "0{t0} of 4: none of the 4 players with this version was a top player (3+ more wins than losses).",
 "0{t0}／4：使用這個版本的4名玩家中，沒有人是頂尖玩家（淨勝3場以上）。"
 ],
+"7080d63061": [
+"0{t0} of 4: none of the 4 results with this version was a top result (3+ more wins than losses).",
+"0{t0}／4：這個版本的4筆成績中，沒有頂尖成績（淨勝3場以上）。"
+],
 "0a0784c25d": [
 "0 top players of {0} player{1}",
 "{0}人中頂尖玩家0名{1!}"
+],
+"aa050a74e4": [
+"0 top results of {0} result{1}",
+"{0}筆中頂尖成績0筆{1!}"
 ],
 "4351487fb5": [
 "Show {0} more top player{1}",
@@ -2647,9 +2707,17 @@
 "1{t0} of the players with this list was a top player.",
 "1{t0}名是使用這份卡表的玩家中的頂尖玩家。"
 ],
+"b5d4ee0145": [
+"1{t0} result with this list was a top result.",
+"1{t0}筆是這份卡表的頂尖成績。"
+],
 "9220f53342": [
 "of the players with this list were top players.",
 "{^}名是使用這份卡表的玩家中的頂尖玩家。"
+],
+"284632c330": [
+"results with this list were top results.",
+"{^}筆是這份卡表的頂尖成績。"
 ],
 "056749f2e5": [
 "Master{t0} 3 or more wins more than losses, and a top 8 place",
@@ -2670,5 +2738,21 @@
 "c9b9377a2f": [
 "How the Lists Work | Pocket Meta QR",
 "卡表的運作方式 | Pocket Meta QR"
+],
+"4e633811d5": [
+"1 result",
+"1筆成績"
+],
+"cdf7e925f5": [
+"results",
+"{^}筆成績"
+],
+"bf1bc9b2d8": [
+"1 player",
+"1人"
+],
+"83e4cf8842": [
+"top result{0}",
+"{^}筆頂尖成績{0!}"
 ]
 }

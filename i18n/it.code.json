@@ -1289,6 +1289,27 @@
    "find": "aria-label=\"Open ${esc(dk.name || evName(v.deck))} in Meta Decks\"",
    "replace": "aria-label=\"Apri ${esc(dk.name || evName(v.deck))} in Mazzi meta\"",
    "group": "events"
+  },
+  {
+   "note": "R69 plural: result${r.u …} (Ergebnis/Ergebnisse, risultato/risultati), all places",
+   "find": "result${r.u === 1 ? \"\" : \"s\"}",
+   "replace": "result${r.u === 1 ? \"o\" : \"i\"}",
+   "all": true,
+   "group": "grammar"
+  },
+  {
+   "note": "R69 plural: result${naOf(r) …} (Ergebnis/Ergebnisse, risultato/risultati), all places",
+   "find": "result${naOf(r) === 1 ? \"\" : \"s\"}",
+   "replace": "result${naOf(r) === 1 ? \"o\" : \"i\"}",
+   "all": true,
+   "group": "grammar"
+  },
+  {
+   "note": "R69 plural: result${r.k …} (Ergebnis/Ergebnisse, risultato/risultati), all places",
+   "find": "result${r.k === 1 ? \"\" : \"s\"}",
+   "replace": "result${r.k === 1 ? \"o\" : \"i\"}",
+   "all": true,
+   "group": "grammar"
   }
  ]
 }

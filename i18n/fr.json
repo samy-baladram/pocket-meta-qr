@@ -635,6 +635,18 @@
 "Cards of the {0} top player{1} (too few for core and flex).",
 "Cartes de {0} top joueur{1} (trop peu pour les fixes et les flex)."
 ],
+"dc19f6bb20": [
+"Cards of the 1 top result",
+"Cartes de l’unique top résultat"
+],
+"55025c5bf2": [
+"Cards of the {0} top results",
+"Cartes des {0} top résultats"
+],
+"525a7af2e3": [
+"(too few for core and flex).",
+"(trop peu pour les fixes et les flex)."
+],
 "532297d7bc": [
 "Top 16",
 "Top 16"
@@ -1114,6 +1126,10 @@
 "30986c08b1": [
 "Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top players. A tie counts as half a win, and mirror matches aren’t counted.",
 "La présence, le % de victoires, le rang et les matchups prennent en compte tous les joueurs ; les cartes fixes et flex, seulement les top joueurs. Une égalité vaut une demi-victoire, et les matchs miroirs ne sont pas comptés."
+],
+"9f492d101a": [
+"Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top results. A tie counts as half a win, and mirror matches aren’t counted.",
+"La présence, le % de victoires, le rang et les matchups prennent en compte tous les joueurs ; les cartes fixes et flex, seulement les top résultats. Une égalité vaut une demi-victoire, et les matchs miroirs ne sont pas comptés."
 ],
 "84e3ee8374": [
 "· {t0}{0}{t1} win",
@@ -1703,6 +1719,10 @@
 "Core: in 90% or more of the {0} top players’ lists. Flex: the share of top players who play the card{1}.{2}",
 "Fixes : présentes dans 90 % ou plus des listes des {0} top joueurs. Flex : la part des top joueurs qui la jouent{1}.{2}"
 ],
+"57ffca7066": [
+"Core: in 90% or more of the {0} top results. Flex: the share of top results that play the card{1}.{2}",
+"Fixes : présentes dans 90 % ou plus des {0} top résultats. Flex : la part des top résultats où la carte est jouée{1}.{2}"
+],
 "d27dc1b686": [
 "Faded win rate: fewer than 30 players, so it moves a lot.",
 "% de victoires estompé : moins de 30 joueurs, il peut donc encore beaucoup varier."
@@ -1926,6 +1946,10 @@
 "25f4af115d": [
 "See all versions: {0} top players",
 "Voir toutes les versions : {0} top joueurs"
+],
+"43c5d2f3b5": [
+"See all versions: {0} top results",
+"Voir toutes les versions : {0} top résultats"
 ],
 "47ff32f49b": [
 "Close the list of versions",
@@ -2423,9 +2447,17 @@
 "4{t0} of 17: 4 of the 17 players with this version were top players. Many players but few top players means a popular version that wins less.",
 "4{t0} sur 17 : 4 des 17 joueurs avec cette version étaient des top joueurs. Beaucoup de joueurs mais peu de top joueurs, c’est une version populaire qui gagne moins."
 ],
+"8662c51426": [
+"4{t0} of 17: 4 of the 17 results with this version were top results. Many results but few top results means a popular version that wins less.",
+"4{t0} sur 17 : 4 des 17 résultats avec cette version étaient des top résultats. Beaucoup de résultats mais peu de top résultats, c’est une version populaire qui gagne moins."
+],
 "1a6291dd05": [
 "How many top players used it.",
 "Combien de top joueurs l’ont jouée."
+],
+"5b13a98ec3": [
+"How many top results it has.",
+"Combien de top résultats elle a."
 ],
 "9ab392f20e": [
 "Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
@@ -2507,6 +2539,10 @@
 "top player{0} of {1} player{2}",
 "top joueur{0} sur {1} joueur{2}"
 ],
+"2475921471": [
+"top result{0} of {1} result{2}",
+"top résultat{0} sur {1} résultat{2}"
+],
 "a239107ef2": [
 "Versions",
 "Versions"
@@ -2539,17 +2575,33 @@
 "Used by 1 top player · 1 in a top 8",
 "Jouée par 1 top joueur · 1 en top 8"
 ],
+"8ecf3c8b07": [
+"1 top result · 1 in a top 8",
+"1 top résultat · 1 en top 8"
+],
 "c66919ecff": [
 "Used by {0} top players · {1} in a top 8",
 "Jouée par {0} top joueurs · {1} en top 8"
+],
+"9fe6a8db04": [
+"top results · {0} in a top 8",
+"top résultats · {0} en top 8"
 ],
 "24c543c767": [
 "Used by 1 top player",
 "Jouée par 1 top joueur"
 ],
+"68a03f8526": [
+"1 top result",
+"1 top résultat"
+],
 "7a1dfa0bd3": [
 "Used by {0} top players",
 "Jouée par {0} top joueurs"
+],
+"107c554b62": [
+"top results",
+"top résultats"
 ],
 "9868ba8f5f": [
 "best {0}/{1}",
@@ -2567,9 +2619,17 @@
 "0{t0} of 4: none of the 4 players with this version was a top player (3+ more wins than losses).",
 "0{t0} sur 4 : aucun des 4 joueurs avec cette version n’était un top joueur (3+ victoires de plus que de défaites)."
 ],
+"7080d63061": [
+"0{t0} of 4: none of the 4 results with this version was a top result (3+ more wins than losses).",
+"0{t0} sur 4 : aucun des 4 résultats avec cette version n’était un top résultat (3+ victoires de plus que de défaites)."
+],
 "0a0784c25d": [
 "0 top players of {0} player{1}",
 "0 top joueur sur {0} joueur{1}"
+],
+"aa050a74e4": [
+"0 top results of {0} result{1}",
+"0 top résultat sur {0} résultat{1}"
 ],
 "4351487fb5": [
 "Show {0} more top player{1}",
@@ -2647,9 +2707,17 @@
 "1{t0} of the players with this list was a top player.",
 "1{t0} des joueurs avec cette liste était un top joueur."
 ],
+"b5d4ee0145": [
+"1{t0} result with this list was a top result.",
+"1{t0} résultat avec cette liste était un top résultat."
+],
 "9220f53342": [
 "of the players with this list were top players.",
 "des joueurs avec cette liste étaient des top joueurs."
+],
+"284632c330": [
+"results with this list were top results.",
+"résultats avec cette liste étaient des top résultats."
 ],
 "056749f2e5": [
 "Master{t0} 3 or more wins more than losses, and a top 8 place",
@@ -2670,5 +2738,21 @@
 "c9b9377a2f": [
 "How the Lists Work | Pocket Meta QR",
 "Comment marchent les listes | Pocket Meta QR"
+],
+"4e633811d5": [
+"1 result",
+"1 résultat"
+],
+"cdf7e925f5": [
+"results",
+"résultats"
+],
+"bf1bc9b2d8": [
+"1 player",
+"1 joueur"
+],
+"83e4cf8842": [
+"top result{0}",
+"top résultat{0}"
 ]
 }

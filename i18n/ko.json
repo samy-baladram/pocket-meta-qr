@@ -635,6 +635,18 @@
 "Cards of the {0} top player{1} (too few for core and flex).",
 "상위 플레이어 {0}명{1!}의 카드예요(인원이 적어서 고정·자유로 나누지 않았어요)."
 ],
+"dc19f6bb20": [
+"Cards of the 1 top result",
+"상위 성적 1건의 카드"
+],
+"55025c5bf2": [
+"Cards of the {0} top results",
+"상위 성적 {0}건의 카드"
+],
+"525a7af2e3": [
+"(too few for core and flex).",
+"(수가 적어서 고정·자유로 나누지 않았어요)."
+],
 "532297d7bc": [
 "Top 16",
 "TOP 16"
@@ -1118,6 +1130,10 @@
 "30986c08b1": [
 "Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top players. A tie counts as half a win, and mirror matches aren’t counted.",
 "사용률·승률·순위·상성은 전체 플레이어를, 고정·자유 카드는 상위 플레이어를 기준으로 세요. 무승부는 0.5승으로 계산하고, 미러전은 세지 않아요."
+],
+"9f492d101a": [
+"Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top results. A tie counts as half a win, and mirror matches aren’t counted.",
+"사용률·승률·순위·상성은 전체 플레이어를, 고정·자유 카드는 상위 성적을 기준으로 세요. 무승부는 0.5승으로 계산하고, 미러전은 세지 않아요."
 ],
 "84e3ee8374": [
 "· {t0}{0}{t1} win",
@@ -1707,6 +1723,10 @@
 "Core: in 90% or more of the {0} top players’ lists. Flex: the share of top players who play the card{1}.{2}",
 "고정: 상위 플레이어 {0}명의 레시피 중 90% 이상에 들어간 카드예요. 자유: 그 카드를 넣은 상위 플레이어의 비율이에요{1}.{2}"
 ],
+"57ffca7066": [
+"Core: in 90% or more of the {0} top results. Flex: the share of top results that play the card{1}.{2}",
+"고정: 상위 성적 {0}건의 레시피 중 90% 이상에 들어간 카드예요. 자유: 그 카드가 들어간 상위 성적의 비율이에요{1}.{2}"
+],
 "d27dc1b686": [
 "Faded win rate: fewer than 30 players, so it moves a lot.",
 "옅은 승률: 사용자가 30명 미만이라 흔들리기 쉬운 수치예요."
@@ -1930,6 +1950,10 @@
 "25f4af115d": [
 "See all versions: {0} top players",
 "모든 버전 보기: 상위 플레이어 {0}명"
+],
+"43c5d2f3b5": [
+"See all versions: {0} top results",
+"모든 버전 보기: 상위 성적 {0}건"
 ],
 "47ff32f49b": [
 "Close the list of versions",
@@ -2423,9 +2447,17 @@
 "4{t0} of 17: 4 of the 17 players with this version were top players. Many players but few top players means a popular version that wins less.",
 "4{t0}/17: 이 버전을 쓴 17명 중 4명이 상위 플레이어였어요. 쓴 사람은 많은데 상위 플레이어가 적다면, 인기는 있어도 덜 이기는 버전이에요."
 ],
+"8662c51426": [
+"4{t0} of 17: 4 of the 17 results with this version were top results. Many results but few top results means a popular version that wins less.",
+"4{t0}/17: 이 버전의 성적 17건 중 4건이 상위 성적이었어요. 성적은 많은데 상위 성적이 적다면, 인기는 있어도 덜 이기는 버전이에요."
+],
 "1a6291dd05": [
 "How many top players used it.",
 "쓴 상위 플레이어 수."
+],
+"5b13a98ec3": [
+"How many top results it has.",
+"상위 성적 건수."
 ],
 "9ab392f20e": [
 "Win{t0} The match win rate of the players with this version, and how many games it comes from (few games = less sure).",
@@ -2507,6 +2539,10 @@
 "top player{0} of {1} player{2}",
 "{^}명이 상위 플레이어({1}명 중){0!}{2!}"
 ],
+"2475921471": [
+"top result{0} of {1} result{2}",
+"{^}건이 상위 성적({1}건 중){0!}{2!}"
+],
 "a239107ef2": [
 "Versions",
 "버전"
@@ -2539,17 +2575,33 @@
 "Used by 1 top player · 1 in a top 8",
 "상위 플레이어 1명 사용 · 1명 톱 8"
 ],
+"8ecf3c8b07": [
+"1 top result · 1 in a top 8",
+"1건의 상위 성적 · 1건 톱 8"
+],
 "c66919ecff": [
 "Used by {0} top players · {1} in a top 8",
 "상위 플레이어 {0}명 사용 · {1}명 톱 8"
+],
+"9fe6a8db04": [
+"top results · {0} in a top 8",
+"{^}건의 상위 성적 · {0}건 톱 8"
 ],
 "24c543c767": [
 "Used by 1 top player",
 "상위 플레이어 1명 사용"
 ],
+"68a03f8526": [
+"1 top result",
+"1건의 상위 성적"
+],
 "7a1dfa0bd3": [
 "Used by {0} top players",
 "상위 플레이어 {0}명 사용"
+],
+"107c554b62": [
+"top results",
+"{^}건의 상위 성적"
 ],
 "9868ba8f5f": [
 "best {0}/{1}",
@@ -2567,9 +2619,17 @@
 "0{t0} of 4: none of the 4 players with this version was a top player (3+ more wins than losses).",
 "0{t0}/4: 이 버전을 쓴 4명 중 상위 플레이어(승이 패보다 3번 이상 많음)는 없었어요."
 ],
+"7080d63061": [
+"0{t0} of 4: none of the 4 results with this version was a top result (3+ more wins than losses).",
+"0{t0}/4: 이 버전의 성적 4건 중 상위 성적(승이 패보다 3번 이상 많음)은 없었어요."
+],
 "0a0784c25d": [
 "0 top players of {0} player{1}",
 "{0}명 중 상위 플레이어 0명{1!}"
+],
+"aa050a74e4": [
+"0 top results of {0} result{1}",
+"{0}건 중 상위 성적 0건{1!}"
 ],
 "4351487fb5": [
 "Show {0} more top player{1}",
@@ -2647,9 +2707,17 @@
 "1{t0} of the players with this list was a top player.",
 "1{t0}명이 이 레시피를 쓴 플레이어 중 상위 플레이어였어요."
 ],
+"b5d4ee0145": [
+"1{t0} result with this list was a top result.",
+"1{t0}건이 이 레시피의 상위 성적이었어요."
+],
 "9220f53342": [
 "of the players with this list were top players.",
 "{^}명이 이 레시피를 쓴 플레이어 중 상위 플레이어였어요."
+],
+"284632c330": [
+"results with this list were top results.",
+"{^}건이 이 레시피의 상위 성적이었어요."
 ],
 "056749f2e5": [
 "Master{t0} 3 or more wins more than losses, and a top 8 place",
@@ -2670,5 +2738,21 @@
 "c9b9377a2f": [
 "How the Lists Work | Pocket Meta QR",
 "레시피가 만들어지는 방식 | Pocket Meta QR"
+],
+"4e633811d5": [
+"1 result",
+"1건의 성적"
+],
+"cdf7e925f5": [
+"results",
+"{^}건의 성적"
+],
+"bf1bc9b2d8": [
+"1 player",
+"1명"
+],
+"83e4cf8842": [
+"top result{0}",
+"{^}건의 상위 성적{0!}"
 ]
 }
