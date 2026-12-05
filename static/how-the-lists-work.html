@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { const t = localStorage.getItem("pmq-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
 /* Dec 5 (owner): ?embed=1 = inside the site's page view (a frame): no back link, links open in the site window, the theme follows the site,
    and the frame takes the height of this page */
@@ -22,7 +22,7 @@ if (/[?&]embed=1(&|$)/.test(location.search) && window.parent !== window) { cons
     new ResizeObserver(fit).observe(document.body); addEventListener("load", fit); fit(); }); }
 </script>
 <style>
-@font-face { font-family: "Figtree"; src: url("/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 html { -webkit-text-size-adjust: 100%; } body { margin: 0; }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 [hidden] { display: none !important; } img { max-width: 100%; }
@@ -31,6 +31,29 @@ html { -webkit-text-size-adjust: 100%; } body { margin: 0; }
 .lwtop .lwen { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 footer a { color: inherit; }
 .lwemb .lwback { display: none; } .lwemb .lwtop { padding-top: 0; } .lwemb .lwtop:not(:has(.lwen:not([hidden]))) { display: none; }
+/* Dec 6 (owner): inside the site (embed), the page looks exactly like About & FAQ: the same colors, title, text size,
+   section labels (small capitals over a line) and question headings; no own background (the site card shows through) */
+:root.lwemb { --ink: #495260; --muted: #5a6d7f; --line: #e2ebf0; }
+@media (prefers-color-scheme: dark) { :root.lwemb:not([data-theme="light"]) { --ink: #e8eef2; --muted: #95a6b2; --line: #262f39; } }
+:root.lwemb[data-theme="dark"] { --ink: #e8eef2; --muted: #95a6b2; --line: #262f39; }
+:root.lwemb body { background: transparent; color: var(--ink); font-size: 13px; line-height: 1.5; }
+:root.lwemb .band { padding: 0; } :root.lwemb .wrap, :root.lwemb .hero2 { max-width: none; }
+:root.lwemb h1 { margin: 0 0 6px; font-size: 20px; font-weight: 700; line-height: 1.5; letter-spacing: normal; }
+:root.lwemb p, :root.lwemb .lead { margin: 0 0 4px; max-width: none; font-size: 13px; line-height: 1.5; color: var(--ink); }
+:root.lwemb p + p { margin-top: 8px; }
+:root.lwemb h2 { margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+:root.lwemb h2::after { display: none; } :root.lwemb h3, :root.lwemb .chh h3 { margin: 8px 0 3px; font-size: 16px; font-weight: 700; line-height: 1.5; }
+:root.lwemb .chap { padding: 12px 0 10px; } :root.lwemb .chh { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; }
+:root.lwemb .num, :root.lwemb .chap.sub .num { margin-left: 0; width: auto; min-width: 26px; height: 26px; padding: 0 5px; box-sizing: border-box; border-radius: 13px; justify-self: start; margin-top: 8px; font-size: 13px; box-shadow: 0 0 0 1.5px var(--accent) inset; }
+:root.lwemb .tt, :root.lwemb .lhd, :root.lwemb .ph2, :root.lwemb .rule, :root.lwemb .lwen { font-size: 12.5px; }
+:root.lwemb footer { font-size: 12px; }
+/* the math table (site words vs graph terms): fits the card, no side scroll; the first column wraps, the step column stays on one line */
+:root.lwemb p + .scroll { margin-top: 10px; }
+:root.lwemb .scroll > table:not([class]):not([id]) { min-width: 0; font-size: 12.5px; line-height: 1.45; }
+:root.lwemb .scroll > table:not([class]):not([id]) th { padding: 0 8px 6px; font-size: 12px; vertical-align: bottom; }
+:root.lwemb .scroll > table:not([class]):not([id]) td { padding: 7px 8px; }
+:root.lwemb .scroll > table:not([class]):not([id]) td:first-child { width: 36%; white-space: normal; }
+:root.lwemb .scroll > table:not([class]):not([id]) :is(td, th):last-child { width: 1%; white-space: nowrap; text-align: right; }
 </style>
 </head>
 <body>
