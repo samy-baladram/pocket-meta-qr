@@ -26,7 +26,9 @@ const src = (row) => {
 };
 // Dec 5, 2026 (owner): count people, not finishes. One player who brings the same list to 3 events is 1 player
 // (the page lists that player once, best finish first, with the other events under it). Key = Limitless player id.
-const who = (x) => src(x.row).pid || x.row?.key || `#${x.idx}`;
+// Dec 5, 2026 (owner, later the same day): count RESULTS again ("top results"): a player who reaches the top in 3 events
+// has 3 achievements, and the site now says "top results", not "top players". who() = one key for each finish.
+const who = (x) => `#${x.idx}:${src(x.row).pid || x.row?.key || ""}:${x.row?.tid || ""}`;
 const people = (a) => new Set(a.map(who)).size;
 const pdId = (set, num) => `${set.toLowerCase().replace(/^p-/, "p")}-${String(num).padStart(3, "0")}`;
 // R24 (Nov 15, 2026): 1 card = same name and same text (ability, trainer text, attacks with cost and damage), so 2 prints
@@ -198,7 +200,7 @@ function changes(g, anyTop = true) {
 const sigOf = (m) => [...m].filter(([, n]) => n > 0).map(([k, n]) => `${k}:${n}`).sort().join(",");
 function addAll(x, m, all) {
   const hit = all.filter((e) => e[0] === sigOf(m));
-  x.na = new Set(hit.map((e, i) => e[5] ?? `#${i}`)).size;   // Dec 5, 2026 (owner): people (Limitless player id), not entries; ra = all their games
+  x.na = hit.length;   // Dec 5 (owner, later): results again (every entry with this list)   // Dec 5, 2026 (owner): people (Limitless player id), not entries; ra = all their games
   x.ra = hit.reduce((r, e) => addRec(r, [e[1], e[2], e[3]]), [0, 0, 0]);
 }
 const allLog = { lists: 0, under: [] };
