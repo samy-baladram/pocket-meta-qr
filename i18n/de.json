@@ -2574,10 +2574,6 @@
 "Also tried",
 "Weitere Versionen"
 ],
-"5deb432070": [
-"Not a top player list",
-"Keine Top-Spieler-Liste"
-],
 "b08c294f3a": [
 "player{0} with this list",
 "Spieler{0!} mit dieser Liste"
@@ -2590,45 +2586,25 @@
 "top players use this list",
 "Top-Spieler nutzen diese Liste"
 ],
-"2901b49fca": [
-"Unproven deck",
-"Unbewiesenes Deck"
+"03293cb64b": [
+"Used by 1 top player · 1 in a top 8",
+"1 Top-Spieler nutzt sie · 1 in Top 8"
 ],
-"2d0e45ccfa": [
-"A top player won at least 3 more matches than they lost in an event.",
-"Ein Top-Spieler hat bei einem Turnier mindestens 3 Matches mehr gewonnen als verloren."
+"c66919ecff": [
+"Used by {0} top players · {1} in a top 8",
+"{0} Top-Spieler nutzen sie · {1} in Top 8"
 ],
-"04e80089b9": [
-"1{t0} of the players with exactly this list {0} was a top player.",
-"1{t0} der Spieler mit genau dieser Liste {0} war ein Top-Spieler."
+"24c543c767": [
+"Used by 1 top player",
+"1 Top-Spieler nutzt sie"
 ],
-"0a8940db93": [
-"of the players with exactly this list {0} were top players.",
-"der Spieler mit genau dieser Liste {0} waren Top-Spieler."
-],
-"9bf2e051df": [
-"No player with exactly this list {0} won 3 or more matches more than they lost. Top players use other versions of this deck.",
-"Kein Spieler mit genau dieser Liste hat {0} 3 oder mehr Matches mehr gewonnen als verloren. Top-Spieler nutzen andere Versionen dieses Decks."
-],
-"f63f5f1b1e": [
-"No player with this deck {0} won 3 or more matches more than they lost. Some players won more than they lost.",
-"Kein Spieler mit diesem Deck hat {0} 3 oder mehr Matches mehr gewonnen als verloren. Einige Spieler haben mehr gewonnen als verloren."
-],
-"0c3111eb65": [
-"No player with this deck {0} won more matches than they lost.",
-"Kein Spieler mit diesem Deck hat {0} mehr Matches gewonnen als verloren."
+"7a1dfa0bd3": [
+"Used by {0} top players",
+"{0} Top-Spieler nutzen sie"
 ],
 "9868ba8f5f": [
 "best {0}/{1}",
 "bestes {0}/{1}"
-],
-"eddfa1d489": [
-"Winning record",
-"Positive Bilanz"
-],
-"839f58c6ba": [
-"No winning record",
-"Keine positive Bilanz"
 ],
 "fd6689c686": [
 "Show {0} more with a winning record",

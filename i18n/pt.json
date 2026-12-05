@@ -2523,10 +2523,6 @@
 "Also tried",
 "Outras versões"
 ],
-"5deb432070": [
-"Not a top player list",
-"Lista sem jogadores top"
-],
 "b08c294f3a": [
 "player{0} with this list",
 "jogador{0} com esta lista"
@@ -2539,45 +2535,25 @@
 "top players use this list",
 "jogadores top usam esta lista"
 ],
-"2901b49fca": [
-"Unproven deck",
-"Baralho não comprovado"
+"03293cb64b": [
+"Used by 1 top player · 1 in a top 8",
+"1 jogador top usa · 1 no top 8"
 ],
-"2d0e45ccfa": [
-"A top player won at least 3 more matches than they lost in an event.",
-"Um jogador top venceu pelo menos 3 partidas a mais do que perdeu em um torneio."
+"c66919ecff": [
+"Used by {0} top players · {1} in a top 8",
+"{0} jogadores top usam · {1} no top 8"
 ],
-"04e80089b9": [
-"1{t0} of the players with exactly this list {0} was a top player.",
-"1{t0} dos jogadores com esta mesma lista {0} foi jogador top."
+"24c543c767": [
+"Used by 1 top player",
+"1 jogador top usa"
 ],
-"0a8940db93": [
-"of the players with exactly this list {0} were top players.",
-"dos jogadores com esta mesma lista {0} foram jogadores top."
-],
-"9bf2e051df": [
-"No player with exactly this list {0} won 3 or more matches more than they lost. Top players use other versions of this deck.",
-"Nenhum jogador com esta mesma lista {0} venceu 3 ou mais partidas a mais do que perdeu. Os jogadores top usam outras versões deste baralho."
-],
-"f63f5f1b1e": [
-"No player with this deck {0} won 3 or more matches more than they lost. Some players won more than they lost.",
-"Nenhum jogador com este baralho {0} venceu 3 ou mais partidas a mais do que perdeu. Alguns jogadores venceram mais do que perderam."
-],
-"0c3111eb65": [
-"No player with this deck {0} won more matches than they lost.",
-"Nenhum jogador com este baralho {0} venceu mais partidas do que perdeu."
+"7a1dfa0bd3": [
+"Used by {0} top players",
+"{0} jogadores top usam"
 ],
 "9868ba8f5f": [
 "best {0}/{1}",
 "melhor {0}/{1}"
-],
-"eddfa1d489": [
-"Winning record",
-"Saldo positivo"
-],
-"839f58c6ba": [
-"No winning record",
-"Sem saldo positivo"
 ],
 "fd6689c686": [
 "Show {0} more with a winning record",

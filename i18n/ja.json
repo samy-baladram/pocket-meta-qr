@@ -2533,10 +2533,6 @@
 "Also tried",
 "ほかのバージョン"
 ],
-"5deb432070": [
-"Not a top player list",
-"上位プレイヤー以外のレシピ"
-],
 "b08c294f3a": [
 "player{0} with this list",
 "{^}名がこのレシピを使用{0!}"
@@ -2549,45 +2545,25 @@
 "top players use this list",
 "{^}名の上位プレイヤーが使用"
 ],
-"2901b49fca": [
-"Unproven deck",
-"実績なしのデッキ"
+"03293cb64b": [
+"Used by 1 top player · 1 in a top 8",
+"上位プレイヤー1名使用 · 1名がトップ8"
 ],
-"2d0e45ccfa": [
-"A top player won at least 3 more matches than they lost in an event.",
-"上位プレイヤーとは、大会で3勝以上勝ち越したプレイヤーです。"
+"c66919ecff": [
+"Used by {0} top players · {1} in a top 8",
+"上位プレイヤー{0}名使用 · {1}名がトップ8"
 ],
-"04e80089b9": [
-"1{t0} of the players with exactly this list {0} was a top player.",
-"1{t0}名が、{0}このレシピをそのまま使ったプレイヤーの中で上位プレイヤーでした。"
+"24c543c767": [
+"Used by 1 top player",
+"上位プレイヤー1名が使用"
 ],
-"0a8940db93": [
-"of the players with exactly this list {0} were top players.",
-"{^}名が、{0}このレシピをそのまま使ったプレイヤーの中で上位プレイヤーでした。"
-],
-"9bf2e051df": [
-"No player with exactly this list {0} won 3 or more matches more than they lost. Top players use other versions of this deck.",
-"{0}、このレシピをそのまま使って3勝以上勝ち越したプレイヤーはいません。上位プレイヤーはこのデッキの別のバージョンを使っています。"
-],
-"f63f5f1b1e": [
-"No player with this deck {0} won 3 or more matches more than they lost. Some players won more than they lost.",
-"{0}、このデッキで3勝以上勝ち越したプレイヤーはいません。勝ち越したプレイヤーはいます。"
-],
-"0c3111eb65": [
-"No player with this deck {0} won more matches than they lost.",
-"{0}、このデッキで勝ち越したプレイヤーはいません。"
+"7a1dfa0bd3": [
+"Used by {0} top players",
+"上位プレイヤー{0}名が使用"
 ],
 "9868ba8f5f": [
 "best {0}/{1}",
 "最高{0}/{1}"
-],
-"eddfa1d489": [
-"Winning record",
-"勝ち越し"
-],
-"839f58c6ba": [
-"No winning record",
-"勝ち越しなし"
 ],
 "fd6689c686": [
 "Show {0} more with a winning record",

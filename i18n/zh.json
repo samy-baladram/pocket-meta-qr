@@ -2523,10 +2523,6 @@
 "Also tried",
 "其他版本"
 ],
-"5deb432070": [
-"Not a top player list",
-"非頂尖玩家卡表"
-],
 "b08c294f3a": [
 "player{0} with this list",
 "{^}名玩家使用這份卡表{0!}"
@@ -2539,45 +2535,25 @@
 "top players use this list",
 "{^}名頂尖玩家使用"
 ],
-"2901b49fca": [
-"Unproven deck",
-"待驗證牌組"
+"03293cb64b": [
+"Used by 1 top player · 1 in a top 8",
+"1名頂尖玩家使用 · 1名進前8"
 ],
-"2d0e45ccfa": [
-"A top player won at least 3 more matches than they lost in an event.",
-"頂尖玩家是指在一場比賽中勝場比敗場多3場以上的玩家。"
+"c66919ecff": [
+"Used by {0} top players · {1} in a top 8",
+"{0}名頂尖玩家使用 · {1}名進前8"
 ],
-"04e80089b9": [
-"1{t0} of the players with exactly this list {0} was a top player.",
-"1{t0}名是{0}原封不動使用這份卡表的玩家中的頂尖玩家。"
+"24c543c767": [
+"Used by 1 top player",
+"1名頂尖玩家使用"
 ],
-"0a8940db93": [
-"of the players with exactly this list {0} were top players.",
-"{^}名是{0}原封不動使用這份卡表的玩家中的頂尖玩家。"
-],
-"9bf2e051df": [
-"No player with exactly this list {0} won 3 or more matches more than they lost. Top players use other versions of this deck.",
-"{0}沒有玩家原封不動使用這份卡表做到淨勝3場以上。頂尖玩家用的是這副牌組的其他版本。"
-],
-"f63f5f1b1e": [
-"No player with this deck {0} won 3 or more matches more than they lost. Some players won more than they lost.",
-"{0}沒有玩家用這副牌組做到淨勝3場以上，但有些玩家勝多於敗。"
-],
-"0c3111eb65": [
-"No player with this deck {0} won more matches than they lost.",
-"{0}沒有玩家用這副牌組勝多於敗。"
+"7a1dfa0bd3": [
+"Used by {0} top players",
+"{0}名頂尖玩家使用"
 ],
 "9868ba8f5f": [
 "best {0}/{1}",
 "最佳{0}/{1}"
-],
-"eddfa1d489": [
-"Winning record",
-"勝多於敗"
-],
-"839f58c6ba": [
-"No winning record",
-"未勝多於敗"
 ],
 "fd6689c686": [
 "Show {0} more with a winning record",

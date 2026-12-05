@@ -2523,10 +2523,6 @@
 "Also tried",
 "그 밖의 버전"
 ],
-"5deb432070": [
-"Not a top player list",
-"상위 플레이어가 안 쓴 레시피"
-],
 "b08c294f3a": [
 "player{0} with this list",
 "{^}명이 이 레시피를 사용{0!}"
@@ -2539,45 +2535,25 @@
 "top players use this list",
 "{^}명의 상위 플레이어가 사용"
 ],
-"2901b49fca": [
-"Unproven deck",
-"검증 전 덱"
+"03293cb64b": [
+"Used by 1 top player · 1 in a top 8",
+"상위 플레이어 1명 사용 · 1명 톱 8"
 ],
-"2d0e45ccfa": [
-"A top player won at least 3 more matches than they lost in an event.",
-"상위 플레이어는 한 대회에서 승이 패보다 3번 이상 많은 플레이어예요."
+"c66919ecff": [
+"Used by {0} top players · {1} in a top 8",
+"상위 플레이어 {0}명 사용 · {1}명 톱 8"
 ],
-"04e80089b9": [
-"1{t0} of the players with exactly this list {0} was a top player.",
-"1{t0}명이 {0} 이 레시피를 그대로 쓴 플레이어 중 상위 플레이어였어요."
+"24c543c767": [
+"Used by 1 top player",
+"상위 플레이어 1명 사용"
 ],
-"0a8940db93": [
-"of the players with exactly this list {0} were top players.",
-"{^}명이 {0} 이 레시피를 그대로 쓴 플레이어 중 상위 플레이어였어요."
-],
-"9bf2e051df": [
-"No player with exactly this list {0} won 3 or more matches more than they lost. Top players use other versions of this deck.",
-"{0} 이 레시피를 그대로 써서 승이 패보다 3번 이상 많은 플레이어는 없어요. 상위 플레이어는 이 덱의 다른 버전을 써요."
-],
-"f63f5f1b1e": [
-"No player with this deck {0} won 3 or more matches more than they lost. Some players won more than they lost.",
-"{0} 이 덱으로 승이 패보다 3번 이상 많은 플레이어는 없어요. 승이 패보다 많은 플레이어는 있어요."
-],
-"0c3111eb65": [
-"No player with this deck {0} won more matches than they lost.",
-"{0} 이 덱으로 승이 패보다 많은 플레이어는 없어요."
+"7a1dfa0bd3": [
+"Used by {0} top players",
+"상위 플레이어 {0}명 사용"
 ],
 "9868ba8f5f": [
 "best {0}/{1}",
 "최고 {0}/{1}"
-],
-"eddfa1d489": [
-"Winning record",
-"승이 패보다 많음"
-],
-"839f58c6ba": [
-"No winning record",
-"승이 패보다 많지 않음"
 ],
 "fd6689c686": [
 "Show {0} more with a winning record",
