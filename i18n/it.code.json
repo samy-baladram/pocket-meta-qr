@@ -1257,13 +1257,6 @@
    "group": "grammar"
   },
   {
-   "note": "R53/R57/R59 plural: ${R.length} player${…} with this list (Players popup title)",
-   "find": "player${R.length === 1 ? \"\" : \"s\"}",
-   "replace": "player${R.length === 1 ? \"e\" : \"i\"}",
-   "group": "grammar",
-   "all": true
-  },
-  {
    "note": "R62 plural: ${P.length} player${…} with this list (Players popup title; people, not finishes)",
    "find": "player${P.length === 1 ? \"\" : \"s\"}",
    "replace": "player${P.length === 1 ? \"e\" : \"i\"}",

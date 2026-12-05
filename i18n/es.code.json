@@ -1069,13 +1069,6 @@
    "replace": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"ahora\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };"
   },
   {
-   "note": "R53/R57/R59 plural: ${R.length} player${…} with this list (Players popup title)",
-   "find": "player${R.length === 1 ? \"\" : \"s\"}",
-   "replace": "player${R.length === 1 ? \"\" : \"es\"}",
-   "group": "grammar",
-   "all": true
-  },
-  {
    "note": "R62 plural: ${P.length} player${…} with this list (Players popup title; people, not finishes)",
    "find": "player${P.length === 1 ? \"\" : \"s\"}",
    "replace": "player${P.length === 1 ? \"\" : \"es\"}",
