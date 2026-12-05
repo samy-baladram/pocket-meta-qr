@@ -1264,6 +1264,13 @@
    "all": true
   },
   {
+   "note": "R62 plural: ${P.length} player${…} with this list (Players popup title; people, not finishes)",
+   "find": "player${P.length === 1 ? \"\" : \"s\"}",
+   "replace": "player${P.length === 1 ? \"e\" : \"i\"}",
+   "group": "grammar",
+   "all": true
+  },
+  {
    "note": "R53 best place 1st/110: local ordinal (ordN) + /size",
    "find": "esc(String(v.pl).replace(\" of \", \"/\"))",
    "replace": "esc(String(v.pl).replace(/^(\\d+)\\D+(\\d+)$/, (m, a, b) => ordN(+a) + \"/\" + b))",
