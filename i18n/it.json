@@ -2171,13 +2171,13 @@
 "How does a deck do against the others?",
 "Come se la cava un mazzo contro gli altri?"
 ],
-"6e93c1402b": [
-"Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
-"Apri il mazzo e tocca le sue {t0}statistiche{t1}. I {t2}Matchup{t3} mostrano i risultati migliori e peggiori contro i 10 mazzi top, e la {t4}Mappa del meta{t5} mostra dove si colloca, da {t6}Popolare e vincente{t7} a {t8}Chicca{t9}."
-],
 "bb6dc597af": [
 "Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
 "Apri il mazzo e tocca {t0}Matchup{t1}. Mostra la % di vittorie del mazzo contro ogni mazzo affrontato in 5 o più partite, prima i più giocati. Tocca {t2}Migliore{t3} o {t4}Peggiore{t5} per ordinare, oppure cerca un mazzo per nome. La {t6}Mappa del meta{t7} nelle {t8}Statistiche{t9} mostra dove si colloca, da {t10}Popolare e vincente{t11} a {t12}Chicca{t13}."
+],
+"1513bf7994": [
+"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, in rank order. Tap {t2}Most played{t3}, {t4}Best{t5} or {t6}Worst{t7} to sort, or find a deck by its name. The {t8}meta map{t9} in {t10}Stats{t11} shows where it stands, from {t12}Popular + winning{t13} to {t14}Hidden gem{t15}.",
+"Apri il mazzo e tocca {t0}Matchup{t1}. Mostra la % di vittorie del mazzo contro ogni mazzo affrontato in 5 o più partite, in ordine di posizione. Tocca {t2}Più giocati{t3}, {t4}Migliore{t5} o {t6}Peggiore{t7} per ordinare, oppure cerca un mazzo per nome. La {t8}Mappa del meta{t9} nelle {t10}Statistiche{t11} mostra dove si colloca, da {t12}Popolare e vincente{t13} a {t14}Chicca{t15}."
 ],
 "0d58e8b357": [
 "Which decks use a card I just pulled?",
@@ -2359,10 +2359,6 @@
 "Stats",
 "Statistiche"
 ],
-"eccb48adf3": [
-"Win rate · Share · Matchups · Meta map",
-"% di vittorie · Utilizzo · Matchup · Mappa del meta"
-],
 "8ab6a03581": [
 "Win rate · Share · Meta map",
 "% di vittorie · Utilizzo · Mappa del meta"
@@ -2374,6 +2370,30 @@
 "b1ea35af57": [
 "Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
 "% di vittorie contro ogni mazzo {0}. La barra: verde le vittorie, rosso le sconfitte; una barra più lunga vuol dire più partite. Chiaro: troppe poche partite per esserne sicuri. Tocca un mazzo per aprirlo."
+],
+"bb8b2d5eca": [
+"Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
+"% di vittorie contro ogni mazzo {0}. #1, #2: la posizione del mazzo. La barra: verde le vittorie, rosso le sconfitte; una barra più lunga vuol dire più partite. Tocca un mazzo per aprirlo."
+],
+"cd4e921211": [
+"By rank",
+"Per posizione"
+],
+"74adc5789c": [
+"Mirror",
+"Mirror"
+],
+"3e78a7cc70": [
+"1 match",
+"1 partita"
+],
+"9f3e9242c6": [
+"matches",
+"partite"
+],
+"283e74d733": [
+"mirror, {0} matches",
+"mirror, {0} partite"
 ],
 "14202e85ea": [
 "Most played",

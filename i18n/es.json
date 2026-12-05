@@ -2171,13 +2171,13 @@
 "How does a deck do against the others?",
 "¿Qué tal le va a una baraja contra las demás?"
 ],
-"6e93c1402b": [
-"Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
-"Abre la baraja y toca sus {t0}estadísticas{t1}. Los {t2}Enfrentamientos{t3} muestran sus mejores y peores resultados contra las 10 barajas top, y el {t4}Mapa del meta{t5} muestra dónde está, de {t6}Popular y ganadora{t7} a {t8}Joya oculta{t9}."
-],
 "bb6dc597af": [
 "Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
 "Abre la baraja y toca {t0}Enfrentamientos{t1}. Muestra el % de victorias de la baraja contra cada baraja con la que jugó 5 partidas o más, las más jugadas primero. Toca {t2}Mejor{t3} o {t4}Peor{t5} para ordenar, o busca una baraja por su nombre. El {t6}Mapa del meta{t7} en {t8}Estadísticas{t9} muestra dónde está, de {t10}Popular y ganadora{t11} a {t12}Joya oculta{t13}."
+],
+"1513bf7994": [
+"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, in rank order. Tap {t2}Most played{t3}, {t4}Best{t5} or {t6}Worst{t7} to sort, or find a deck by its name. The {t8}meta map{t9} in {t10}Stats{t11} shows where it stands, from {t12}Popular + winning{t13} to {t14}Hidden gem{t15}.",
+"Abre la baraja y toca {t0}Enfrentamientos{t1}. Muestra el % de victorias de la baraja contra cada baraja con la que jugó 5 partidas o más, por orden de puesto. Toca {t2}Más jugados{t3}, {t4}Mejor{t5} o {t6}Peor{t7} para ordenar, o busca una baraja por su nombre. El {t8}Mapa del meta{t9} en {t10}Estadísticas{t11} muestra dónde está, de {t12}Popular y ganadora{t13} a {t14}Joya oculta{t15}."
 ],
 "0d58e8b357": [
 "Which decks use a card I just pulled?",
@@ -2359,10 +2359,6 @@
 "Stats",
 "Estadísticas"
 ],
-"eccb48adf3": [
-"Win rate · Share · Matchups · Meta map",
-"% de victorias · Uso · Enfrentamientos · Mapa del meta"
-],
 "8ab6a03581": [
 "Win rate · Share · Meta map",
 "% de victorias · Uso · Mapa del meta"
@@ -2374,6 +2370,30 @@
 "b1ea35af57": [
 "Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
 "% de victorias contra cada baraja {0}. La barra: verde victorias, rojo derrotas; una barra más larga significa más partidas. Claro: muy pocas partidas para estar seguros. Toca una baraja para abrirla."
+],
+"bb8b2d5eca": [
+"Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
+"% de victorias contra cada baraja {0}. #1, #2: el puesto de la baraja. La barra: verde victorias, rojo derrotas; una barra más larga significa más partidas. Toca una baraja para abrirla."
+],
+"cd4e921211": [
+"By rank",
+"Por puesto"
+],
+"74adc5789c": [
+"Mirror",
+"Espejo"
+],
+"3e78a7cc70": [
+"1 match",
+"1 partida"
+],
+"9f3e9242c6": [
+"matches",
+"partidas"
+],
+"283e74d733": [
+"mirror, {0} matches",
+"espejo, {0} partidas"
 ],
 "14202e85ea": [
 "Most played",

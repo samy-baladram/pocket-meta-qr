@@ -2171,13 +2171,13 @@
 "How does a deck do against the others?",
 "다른 덱과의 상성은 어때요?"
 ],
-"6e93c1402b": [
-"Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
-"덱을 열고 {t0}통계{t1}를 탭하세요. {t2}상성{t3}에서는 TOP 10 덱을 상대로 가장 좋은 결과와 나쁜 결과를, {t4}메타 맵{t5}에서는 {t6}인기 · 호성적{t7}부터 {t8}숨은 강자{t9}까지 그 덱의 위치를 볼 수 있어요."
-],
 "bb6dc597af": [
 "Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
 "덱을 열고 {t0}상성{t1}을 탭하세요. 5전 이상 만난 모든 덱을 상대로 한 승률이 많이 만난 순서대로 나와요. {t2}최고{t3}나 {t4}최저{t5}로 정렬하거나, 이름으로 덱을 찾을 수 있어요. {t8}통계{t9}의 {t6}메타 맵{t7}에서는 {t10}인기 · 호성적{t11}부터 {t12}숨은 강자{t13}까지 그 덱의 위치를 볼 수 있어요."
+],
+"1513bf7994": [
+"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, in rank order. Tap {t2}Most played{t3}, {t4}Best{t5} or {t6}Worst{t7} to sort, or find a deck by its name. The {t8}meta map{t9} in {t10}Stats{t11} shows where it stands, from {t12}Popular + winning{t13} to {t14}Hidden gem{t15}.",
+"덱을 열고 {t0}상성{t1}을 탭하세요. 5전 이상 만난 모든 덱을 상대로 한 승률이 순위순으로 나와요. {t2}많이 만난 순{t3}, {t4}최고{t5}, {t6}최저{t7}로 정렬하거나, 이름으로 덱을 찾을 수 있어요. {t10}통계{t11}의 {t8}메타 맵{t9}에서는 {t12}인기 · 호성적{t13}부터 {t14}숨은 강자{t15}까지 그 덱의 위치를 볼 수 있어요."
 ],
 "0d58e8b357": [
 "Which decks use a card I just pulled?",
@@ -2359,10 +2359,6 @@
 "Stats",
 "통계"
 ],
-"eccb48adf3": [
-"Win rate · Share · Matchups · Meta map",
-"승률 · 사용률 · 상성 · 메타 맵"
-],
 "8ab6a03581": [
 "Win rate · Share · Meta map",
 "승률 · 사용률 · 메타 맵"
@@ -2374,6 +2370,30 @@
 "b1ea35af57": [
 "Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
 "{0} 각 덱을 상대로 한 승률이에요. 막대는 초록이 승, 빨강이 패이고, 길수록 대전 수가 많아요. 연한 색은 대전 수가 적어 아직 확실하지 않아요. 덱을 탭하면 열려요."
+],
+"bb8b2d5eca": [
+"Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
+"{0} 각 덱을 상대로 한 승률이에요. #1, #2는 덱 순위예요. 막대는 초록이 승, 빨강이 패이고, 길수록 대전 수가 많아요. 덱을 탭하면 열려요."
+],
+"cd4e921211": [
+"By rank",
+"순위순"
+],
+"74adc5789c": [
+"Mirror",
+"미러전"
+],
+"3e78a7cc70": [
+"1 match",
+"1전"
+],
+"9f3e9242c6": [
+"matches",
+"{^}전"
+],
+"283e74d733": [
+"mirror, {0} matches",
+"미러전, {0}전"
 ],
 "14202e85ea": [
 "Most played",

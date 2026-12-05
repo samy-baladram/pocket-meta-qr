@@ -2171,13 +2171,13 @@
 "How does a deck do against the others?",
 "一副牌組對上其他牌組表現如何？"
 ],
-"6e93c1402b": [
-"Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
-"開啟牌組並點選{t0}統計{t1}。{t2}對戰相性{t3}會顯示它對前10名牌組最好和最差的成績，{t4}環境地圖{t5}則會顯示它的定位，從{t6}熱門＋好成績{t7}到{t8}隱藏強牌組{t9}。"
-],
 "bb6dc597af": [
 "Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
 "開啟牌組並點選{t0}對戰相性{t1}。會顯示它對每副交手5場以上的牌組的勝率，最常對戰的排在前面。點選{t2}最佳{t3}或{t4}最差{t5}可以排序，也可以用名稱找牌組。{t8}統計{t9}中的{t6}環境地圖{t7}會顯示它的定位，從{t10}熱門＋好成績{t11}到{t12}隱藏強牌組{t13}。"
+],
+"1513bf7994": [
+"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, in rank order. Tap {t2}Most played{t3}, {t4}Best{t5} or {t6}Worst{t7} to sort, or find a deck by its name. The {t8}meta map{t9} in {t10}Stats{t11} shows where it stands, from {t12}Popular + winning{t13} to {t14}Hidden gem{t15}.",
+"開啟牌組並點選{t0}對戰相性{t1}。會依排名顯示它對每副交手5場以上的牌組的勝率。點選{t2}最常對戰{t3}、{t4}最佳{t5}或{t6}最差{t7}可以排序，也可以用名稱找牌組。{t10}統計{t11}中的{t8}環境地圖{t9}會顯示它的定位，從{t12}熱門＋好成績{t13}到{t14}隱藏強牌組{t15}。"
 ],
 "0d58e8b357": [
 "Which decks use a card I just pulled?",
@@ -2359,10 +2359,6 @@
 "Stats",
 "統計"
 ],
-"eccb48adf3": [
-"Win rate · Share · Matchups · Meta map",
-"勝率 · 使用率 · 對戰相性 · 環境地圖"
-],
 "8ab6a03581": [
 "Win rate · Share · Meta map",
 "勝率 · 使用率 · 環境地圖"
@@ -2374,6 +2370,30 @@
 "b1ea35af57": [
 "Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
 "{0}對上各牌組的勝率。長條的綠色是勝場、紅色是敗場，越長表示場數越多。淺色表示場數太少，還不確定。點選牌組即可開啟。"
+],
+"bb8b2d5eca": [
+"Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
+"{0}對上各牌組的勝率。#1、#2是牌組的排名。長條的綠色是勝場、紅色是敗場，越長表示場數越多。點選牌組即可開啟。"
+],
+"cd4e921211": [
+"By rank",
+"依排名"
+],
+"74adc5789c": [
+"Mirror",
+"鏡像"
+],
+"3e78a7cc70": [
+"1 match",
+"1場"
+],
+"9f3e9242c6": [
+"matches",
+"{^}場"
+],
+"283e74d733": [
+"mirror, {0} matches",
+"鏡像，{0}場"
 ],
 "14202e85ea": [
 "Most played",

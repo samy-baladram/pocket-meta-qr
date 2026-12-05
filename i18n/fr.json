@@ -2171,13 +2171,13 @@
 "How does a deck do against the others?",
 "Comment un deck s’en sort-il face aux autres ?"
 ],
-"6e93c1402b": [
-"Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
-"Ouvrez le deck et touchez ses {t0}stats{t1}. Les {t2}Matchups{t3} montrent ses meilleurs et ses pires résultats face aux 10 meilleurs decks, et la {t4}Carte de la méta{t5} montre où il se place, de {t6}Populaire et gagnant{t7} à {t8}Pépite{t9}."
-],
 "bb6dc597af": [
 "Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
 "Ouvrez le deck et touchez {t0}Matchups{t1}. Vous voyez le % de victoires du deck contre chaque deck affronté en 5 matchs ou plus, les plus joués d’abord. Touchez {t2}Meilleur{t3} ou {t4}Pire{t5} pour trier, ou cherchez un deck par son nom. La {t6}Carte de la méta{t7} dans les {t8}Stats{t9} montre où il se place, de {t10}Populaire et gagnant{t11} à {t12}Pépite{t13}."
+],
+"1513bf7994": [
+"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, in rank order. Tap {t2}Most played{t3}, {t4}Best{t5} or {t6}Worst{t7} to sort, or find a deck by its name. The {t8}meta map{t9} in {t10}Stats{t11} shows where it stands, from {t12}Popular + winning{t13} to {t14}Hidden gem{t15}.",
+"Ouvrez le deck et touchez {t0}Matchups{t1}. Vous voyez le % de victoires du deck contre chaque deck affronté en 5 matchs ou plus, dans l’ordre du rang. Touchez {t2}Plus joués{t3}, {t4}Meilleur{t5} ou {t6}Pire{t7} pour trier, ou cherchez un deck par son nom. La {t8}Carte de la méta{t9} dans les {t10}Stats{t11} montre où il se place, de {t12}Populaire et gagnant{t13} à {t14}Pépite{t15}."
 ],
 "0d58e8b357": [
 "Which decks use a card I just pulled?",
@@ -2359,10 +2359,6 @@
 "Stats",
 "Stats"
 ],
-"eccb48adf3": [
-"Win rate · Share · Matchups · Meta map",
-"% de victoires · Présence · Matchups · Carte de la méta"
-],
 "8ab6a03581": [
 "Win rate · Share · Meta map",
 "% de victoires · Présence · Carte de la méta"
@@ -2374,6 +2370,30 @@
 "b1ea35af57": [
 "Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
 "% de victoires contre chaque deck {0}. La barre : vert pour les victoires, rouge pour les défaites ; une barre plus longue veut dire plus de matchs. Clair : trop peu de matchs pour être sûr. Touchez un deck pour l’ouvrir."
+],
+"bb8b2d5eca": [
+"Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
+"% de victoires contre chaque deck {0}. #1, #2 : le rang du deck. La barre : vert pour les victoires, rouge pour les défaites ; une barre plus longue veut dire plus de matchs. Touchez un deck pour l’ouvrir."
+],
+"cd4e921211": [
+"By rank",
+"Par rang"
+],
+"74adc5789c": [
+"Mirror",
+"Miroir"
+],
+"3e78a7cc70": [
+"1 match",
+"1 match"
+],
+"9f3e9242c6": [
+"matches",
+"matchs"
+],
+"283e74d733": [
+"mirror, {0} matches",
+"miroir, {0} matchs"
 ],
 "14202e85ea": [
 "Most played",
