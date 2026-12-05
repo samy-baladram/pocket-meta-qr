@@ -628,10 +628,11 @@ for (const [set, num] of input.allCards || []) { const id = pdId(set, num); if (
     const set = /^p[a-z]$/.test(s) ? `P-${s[1].toUpperCase()}` : s[0].toUpperCase() + s.slice(1);
     return getCardDeckBuilderNr(findCard(set, +n));
   };
-  const out = { v: 1, days: input.trendDays, top: input.top, d: {} };
+  const out = { v: 1, days: input.trendDays, wdays: input.wdays || [], top: input.top, d: {} };   // Dec 6: wdays = the days of the window (dy)
   let merged = 0;
   for (const d of input.decks) {
     const e = { tr: d.tr };
+    if (d.dy) e.dy = d.dy;   // Dec 6 (owner): per day of the window: s share, w win rate, g games, n entries, m / u Master / Ultra results
     if (d.mu?.length) e.mu = d.mu;
     const us = usage.get(d.id);
     if (us && us.of) {

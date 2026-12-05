@@ -24,7 +24,7 @@ Events: the lists of each event's top 25 % (8..32 places), or the count the even
 """
 import argparse, json, os, sqlite3, sys
 from window import window_for
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date as Date, datetime, timedelta, timezone
 
 MIN_SHARE = 0.5   # % of all decks in the window (data.json)
@@ -39,6 +39,7 @@ BRK_PLAYERS, BRK_PLACE, BRK_FIELD = 64, 4, 32   # R33: a deck under MORE_SHARE w
                                   # Nov 29, 2026 (owner): "top 3 % of the field": 1st or 2nd at 64+ players, 3rd-4th at 128+
                                   # (was top 4 at 128+ only: a never-seen deck that won a 66-player event did not show)
 TREND_DAYS = 7    # R24: days in the stats.json trend (same as build_db.py)
+MU_ALL = 5   # Dec 6 (owner): matchups against any deck on the site with 5+ games
 TOP_MU, MU_MIN = 10, 1    # R24: matchups against the TOP_MU decks with the highest share, with MU_MIN+ games (owner, Nov 30: 1, was 10; the page shows the games and marks small samples)
 MAX_ROWS = 0      # finishes read per deck; 0 = all (build.mjs keeps up to 10 distinct lists from them)
 EVENT_SHARE, EVENT_MIN, EVENT_MAX = 0.25, 8, 32   # (unused since Dec 4, 2026: t/<tid>.json has every list)
@@ -320,15 +321,92 @@ def main():
         if a.window == "adaptive":
             tr["wd"] = trend_wd   # R25: the window length of each trend day
         d["tr"] = tr
+    # Dec 6, 2026 (owner): per DAY of the window, for the deck sheet's 2 cards (Top results; Share and win rate). Each day on
+    # its own (not a moving window): single-deck events of that day; share = the deck's entries / all entries that day;
+    # w / l / t = its real matches against other decks that day (mirrors out, as the win rate); m / u = its top results
+    # that day (W - L >= TOP_MIN_NET) with a top 8 place (Master) or not (Ultra). null = no event that day.
+    tday = dict(db.execute(f"SELECT id, day FROM tournaments WHERE multi_deck = 0 AND id IN ({q})", tids).fetchall())
+    wdays = []
+    if tday:
+        d0 = Date.fromisoformat(awin["start"]) if awin else Date.fromisoformat(min(tday.values()))
+        d1 = Date.fromisoformat(awin["end"]) if awin else max(Date.fromisoformat(max(tday.values())), ref)
+        wdays = [(d0 + timedelta(days=k)).isoformat() for k in range((d1 - d0).days + 1)]
+    di = {day: i for i, day in enumerate(wdays)}
+    tot = [0] * len(wdays)
+    dyd = {}
+    arch_of = {}
+    for tid, pid, place, w, l, t_, npl, arch in db.execute(
+            f"""SELECT e.tid, e.pid, e.place, e.w, e.l, e.t, (SELECT players FROM tournaments z WHERE z.id = e.tid),
+                       (SELECT archetype FROM entry_decks d WHERE d.tid = e.tid AND d.pid = e.pid AND d.idx = 0)
+                FROM entries e WHERE e.tid IN ({','.join('?' * len(tday)) or "''"})""", list(tday)):
+        i = di[tday[tid]]
+        tot[i] += 1
+        if not arch:
+            continue
+        arch_of[(tid, pid)] = arch
+        x = dyd.setdefault(arch, {"n": [0] * len(wdays), "m": [0] * len(wdays), "u": [0] * len(wdays),
+                                  "r": [[0, 0, 0] for _ in wdays], "rs": []})
+        x["n"][i] += 1
+        if (w or 0) - (l or 0) >= TOP_MIN_NET:
+            x["m" if place is not None and place <= 8 else "u"][i] += 1
+            # Dec 6 (owner): each top result of the day, for the tap on a day in Stats: [day index, place, players, W, L, T, tid, pid]
+            x["rs"].append([i, place or 0, npl or 0, w or 0, l or 0, t_ or 0, tid, pid])
+    for tid, a_, b_, winner in db.execute(
+            f"""SELECT tid, a, b, winner FROM matches WHERE special IS NULL AND b IS NOT NULL AND winner IS NOT NULL
+                AND tid IN ({','.join('?' * len(tday)) or "''"})""", list(tday)):
+        da, db_ = arch_of.get((tid, a_)), arch_of.get((tid, b_))
+        if da == db_:
+            continue
+        i = di[tday[tid]]
+        for me, op, dk in ((a_, b_, da), (b_, a_, db_)):
+            if dk and dk in dyd:
+                r = dyd[dk]["r"][i]
+                if winner == "tie": r[2] += 1
+                elif winner == me: r[0] += 1
+                elif winner == op: r[1] += 1
+    for d in decks:
+        x = dyd.get(d["id"])
+        if not x:
+            continue
+        g = [sum(r) for r in x["r"]]
+        d["dy"] = {"s": [round(100 * x["n"][i] / tot[i], 1) if tot[i] else None for i in range(len(wdays))],
+                   "w": [round(100 * (r[0] + r[2] / 2) / sum(r), 1) if sum(r) else None for r in x["r"]],
+                   "g": [g[i] if tot[i] else None for i in range(len(wdays))],
+                   "n": [x["n"][i] if tot[i] else None for i in range(len(wdays))],
+                   "m": x["m"], "u": x["u"],
+                   "rs": sorted(x["rs"], key=lambda r: (r[0], r[1] / (r[2] or 1)))}
+    # Dec 6, 2026 (owner): the share change over the window: this window vs the same number of days just before it
+    # (share as in build_db 4.2: every deck of an entry counts 1, all tournaments of those days). None when those days
+    # start before the current set's release (a different meta) or the deck had no entry then.
+    if wdays:
+        def share_of(lo, hi):
+            ids = [r[0] for r in db.execute("SELECT id FROM tournaments WHERE day BETWEEN ? AND ?", (lo, hi))]
+            if not ids:
+                return None
+            cnt = Counter(a_ for (a_,) in db.execute(
+                f"SELECT archetype FROM entry_decks WHERE tid IN ({','.join('?' * len(ids))})", ids))
+            tot_ = sum(cnt.values())
+            return {k: 100 * v / tot_ for k, v in cnt.items()} if tot_ else None
+        n_ = len(wdays)
+        p1 = (Date.fromisoformat(wdays[0]) - timedelta(days=1)).isoformat()
+        p0 = (Date.fromisoformat(wdays[0]) - timedelta(days=n_)).isoformat()
+        rel = (db.execute("SELECT release FROM sets WHERE code = ?", (cur,)).fetchone() or [None])[0]
+        prev = share_of(p0, p1) if not rel or p0 >= rel else None
+        now_ = share_of(wdays[0], wdays[-1])
+        for d in decks:
+            if prev and now_ and d["id"] in prev and d["id"] in now_ and "dy" in d:
+                d["dy"]["sd"] = round(now_[d["id"]] - prev[d["id"]], 1)
     # R24: matchups against the TOP_MU decks with the highest share now (the deck table order), from the matchups table
     # (single-deck events, real matches); mirrors out; only MU_MIN+ games.
-    top_mu = [d["id"] for d in decks[:TOP_MU]]
+    # Dec 6 (owner): ALL opponent decks on the site with MU_ALL+ games (and the top decks with MU_MIN+), most games first
+    # (= the decks you meet most); the page shows them as icons in Favored / Even / Unfavored bands.
+    top_mu, ids = [d["id"] for d in decks[:TOP_MU]], [d["id"] for d in decks]
     for d in decks:
         d["mu"] = [[o, w, l, t] for o, w, l, t in db.execute(
             f"SELECT opp, w, l, t FROM matchups WHERE window = ? AND deck = ? AND opp != deck "
-            f"AND opp IN ({','.join('?' * len(top_mu))}) AND w + l + t >= ?",
-            (a.window, d["id"], *top_mu, MU_MIN))]
-        d["mu"].sort(key=lambda m: top_mu.index(m[0]))
+            f"AND opp IN ({','.join('?' * len(ids))})", (a.window, d["id"], *ids))
+            if w + l + t >= (MU_MIN if o in top_mu else MU_ALL)]
+        d["mu"].sort(key=lambda m: (-(m[1] + m[2] + m[3]), ids.index(m[0])))
 
     events, used = [], set()
     dl = {t: i.get("dl", 0) for t, i in json.load(open(os.path.join(a.data, "index.json"))).get("done", {}).items()}
@@ -382,7 +460,7 @@ def main():
         # R13c: the last time a tournament of the window (multi-deck too) was added = the largest fetched_at.
         "changedAt": db.execute(f"SELECT MAX(fetched_at) FROM tournaments WHERE id IN ({q})", tids).fetchone()[0],
         "events": events,
-        "trendDays": days, "top": top_mu,   # R24 (stats.json)
+        "trendDays": days, "wdays": wdays, "top": top_mu,   # R24 (stats.json)
         # R25: the adaptive window (data.json wd, wr, wch, bige; the check values start, end, players, floor).
         "win": awin,
         "samples": samples,
