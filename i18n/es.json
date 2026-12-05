@@ -2171,10 +2171,6 @@
 "How does a deck do against the others?",
 "¿Qué tal le va a una baraja contra las demás?"
 ],
-"bb6dc597af": [
-"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
-"Abre la baraja y toca {t0}Enfrentamientos{t1}. Muestra el % de victorias de la baraja contra cada baraja con la que jugó 5 partidas o más, las más jugadas primero. Toca {t2}Mejor{t3} o {t4}Peor{t5} para ordenar, o busca una baraja por su nombre. El {t6}Mapa del meta{t7} en {t8}Estadísticas{t9} muestra dónde está, de {t10}Popular y ganadora{t11} a {t12}Joya oculta{t13}."
-],
 "1513bf7994": [
 "Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, in rank order. Tap {t2}Most played{t3}, {t4}Best{t5} or {t6}Worst{t7} to sort, or find a deck by its name. The {t8}meta map{t9} in {t10}Stats{t11} shows where it stands, from {t12}Popular + winning{t13} to {t14}Hidden gem{t15}.",
 "Abre la baraja y toca {t0}Enfrentamientos{t1}. Muestra el % de victorias de la baraja contra cada baraja con la que jugó 5 partidas o más, por orden de puesto. Toca {t2}Más jugados{t3}, {t4}Mejor{t5} o {t6}Peor{t7} para ordenar, o busca una baraja por su nombre. El {t8}Mapa del meta{t9} en {t10}Estadísticas{t11} muestra dónde está, de {t12}Popular y ganadora{t13} a {t14}Joya oculta{t15}."
@@ -2366,10 +2362,6 @@
 "c92e174b03": [
 "No matchups yet.",
 "Aún no hay enfrentamientos."
-],
-"b1ea35af57": [
-"Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
-"% de victorias contra cada baraja {0}. La barra: verde victorias, rojo derrotas; una barra más larga significa más partidas. Claro: muy pocas partidas para estar seguros. Toca una baraja para abrirla."
 ],
 "bb8b2d5eca": [
 "Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
@@ -2699,17 +2691,33 @@
 "Master{t0} 3 or more wins more than losses, and a top 8 place",
 "Master{t0} 3+ victorias más que derrotas y un puesto en el top 8"
 ],
+"7d68b332bb": [
+"Master{t0} at least 3 wins more than losses, and a top 8 place",
+"Master{t0} al menos 3 victorias más que derrotas y un puesto en el top 8"
+],
 "bafb0c8af8": [
 "Ultra{t0} 3 or more wins more than losses",
 "Ultra{t0} 3+ victorias más que derrotas"
+],
+"de02c4fc87": [
+"Ultra{t0} at least 3 wins more than losses",
+"Ultra{t0} al menos 3 victorias más que derrotas"
 ],
 "a26bc48dc0": [
 "Great{t0} more wins than losses",
 "Super{t0} más victorias que derrotas"
 ],
+"f21ceaa484": [
+"Great{t0} 1 or 2 wins more than losses",
+"Super{t0} 1 o 2 victorias más que derrotas"
+],
 "ec69eeb675": [
 "Poké{t0} no winning record",
 "Poké{t0} sin balance positivo"
+],
+"70711b01e7": [
+"Poké{t0} an even or losing record",
+"Poké{t0} balance igualado o negativo"
 ],
 "c9b9377a2f": [
 "How the Lists Work | Pocket Meta QR",

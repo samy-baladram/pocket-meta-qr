@@ -2181,10 +2181,6 @@
 "How does a deck do against the others?",
 "ほかのデッキとの相性は？"
 ],
-"bb6dc597af": [
-"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
-"デッキを開いて{t0}相性{t1}をタップしてください。5戦以上戦ったすべてのデッキに対する勝率が、対戦数の多い順に出ます。{t2}最高{t3}や{t4}最低{t5}で並べ替えたり、名前でデッキを探したりできます。{t8}統計{t9}の{t6}環境マップ{t7}では、{t10}人気・好成績{t11}から{t12}隠れた強デッキ{t13}まで、そのデッキの立ち位置がわかります。"
-],
 "1513bf7994": [
 "Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, in rank order. Tap {t2}Most played{t3}, {t4}Best{t5} or {t6}Worst{t7} to sort, or find a deck by its name. The {t8}meta map{t9} in {t10}Stats{t11} shows where it stands, from {t12}Popular + winning{t13} to {t14}Hidden gem{t15}.",
 "デッキを開いて{t0}相性{t1}をタップしてください。5戦以上戦ったすべてのデッキに対する勝率が、順位順に出ます。{t2}対戦数順{t3}、{t4}最高{t5}、{t6}最低{t7}で並べ替えたり、名前でデッキを探したりできます。{t10}統計{t11}の{t8}環境マップ{t9}では、{t12}人気・好成績{t13}から{t14}隠れた強デッキ{t15}まで、そのデッキの立ち位置がわかります。"
@@ -2376,10 +2372,6 @@
 "c92e174b03": [
 "No matchups yet.",
 "まだ相性のデータはありません。"
-],
-"b1ea35af57": [
-"Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
-"{0}の各デッキに対する勝率です。バーは緑が勝ち、赤が負けで、長いほど対戦数が多いことを表します。薄い色は対戦数が少なく、まだ確かではありません。デッキをタップすると開きます。"
 ],
 "bb8b2d5eca": [
 "Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
@@ -2709,17 +2701,33 @@
 "Master{t0} 3 or more wins more than losses, and a top 8 place",
 "マスター{t0} 3勝以上の勝ち越しとトップ8入り"
 ],
+"7d68b332bb": [
+"Master{t0} at least 3 wins more than losses, and a top 8 place",
+"マスター{t0} 3勝以上の勝ち越しとトップ8入り"
+],
 "bafb0c8af8": [
 "Ultra{t0} 3 or more wins more than losses",
+"ハイパー{t0} 3勝以上の勝ち越し"
+],
+"de02c4fc87": [
+"Ultra{t0} at least 3 wins more than losses",
 "ハイパー{t0} 3勝以上の勝ち越し"
 ],
 "a26bc48dc0": [
 "Great{t0} more wins than losses",
 "スーパー{t0} 勝ち越し"
 ],
+"f21ceaa484": [
+"Great{t0} 1 or 2 wins more than losses",
+"スーパー{t0} 1〜2勝の勝ち越し"
+],
 "ec69eeb675": [
 "Poké{t0} no winning record",
 "モンスター{t0} 勝ち越しなし"
+],
+"70711b01e7": [
+"Poké{t0} an even or losing record",
+"モンスター{t0} 五分または負け越し"
 ],
 "c9b9377a2f": [
 "How the Lists Work | Pocket Meta QR",

@@ -2171,10 +2171,6 @@
 "How does a deck do against the others?",
 "一副牌組對上其他牌組表現如何？"
 ],
-"bb6dc597af": [
-"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
-"開啟牌組並點選{t0}對戰相性{t1}。會顯示它對每副交手5場以上的牌組的勝率，最常對戰的排在前面。點選{t2}最佳{t3}或{t4}最差{t5}可以排序，也可以用名稱找牌組。{t8}統計{t9}中的{t6}環境地圖{t7}會顯示它的定位，從{t10}熱門＋好成績{t11}到{t12}隱藏強牌組{t13}。"
-],
 "1513bf7994": [
 "Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, in rank order. Tap {t2}Most played{t3}, {t4}Best{t5} or {t6}Worst{t7} to sort, or find a deck by its name. The {t8}meta map{t9} in {t10}Stats{t11} shows where it stands, from {t12}Popular + winning{t13} to {t14}Hidden gem{t15}.",
 "開啟牌組並點選{t0}對戰相性{t1}。會依排名顯示它對每副交手5場以上的牌組的勝率。點選{t2}最常對戰{t3}、{t4}最佳{t5}或{t6}最差{t7}可以排序，也可以用名稱找牌組。{t10}統計{t11}中的{t8}環境地圖{t9}會顯示它的定位，從{t12}熱門＋好成績{t13}到{t14}隱藏強牌組{t15}。"
@@ -2366,10 +2362,6 @@
 "c92e174b03": [
 "No matchups yet.",
 "還沒有對戰相性資料。"
-],
-"b1ea35af57": [
-"Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
-"{0}對上各牌組的勝率。長條的綠色是勝場、紅色是敗場，越長表示場數越多。淺色表示場數太少，還不確定。點選牌組即可開啟。"
 ],
 "bb8b2d5eca": [
 "Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
@@ -2699,17 +2691,33 @@
 "Master{t0} 3 or more wins more than losses, and a top 8 place",
 "大師{t0} 淨勝3場以上且打進前8名"
 ],
+"7d68b332bb": [
+"Master{t0} at least 3 wins more than losses, and a top 8 place",
+"大師{t0} 淨勝至少3場且打進前8名"
+],
 "bafb0c8af8": [
 "Ultra{t0} 3 or more wins more than losses",
 "高級{t0} 淨勝3場以上"
+],
+"de02c4fc87": [
+"Ultra{t0} at least 3 wins more than losses",
+"高級{t0} 淨勝至少3場"
 ],
 "a26bc48dc0": [
 "Great{t0} more wins than losses",
 "超級{t0} 勝多於敗"
 ],
+"f21ceaa484": [
+"Great{t0} 1 or 2 wins more than losses",
+"超級{t0} 淨勝1或2場"
+],
 "ec69eeb675": [
 "Poké{t0} no winning record",
 "精靈{t0} 未勝多於敗"
+],
+"70711b01e7": [
+"Poké{t0} an even or losing record",
+"精靈{t0} 勝敗相同或敗多於勝"
 ],
 "c9b9377a2f": [
 "How the Lists Work | Pocket Meta QR",
