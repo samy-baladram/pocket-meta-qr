@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796492185-bab9 -->
+<!-- ui: artifact version 1796493550-5c40 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3996,7 +3996,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       u: [n === 1 ? "1 top result" : `${n} top results`, `<h3>Ultra rank</h3><p>The best player with exactly this list ${w} won at least 3 more matches than they lost. ${n === 1 ? `<b>1</b> result with this list was a top result.` : `<b>${n}</b> results with this list were top results.`}</p>`],
       g: ["Best result: a winning record", `<h3>Great rank</h3><p>The best player with exactly this list ${w} won more matches than they lost, but not 3 or more matches more.</p>`],
       p: ["No winning record yet", `<h3>Pok\u00e9 rank</h3><p>No player with exactly this list ${w} won more matches than they lost.</p>`] }[r];
-    T[1] += `<div class="rkleg"><p>${shI("m")}<span><b>Master</b> 3 or more wins more than losses, and a top 8 place</span></p><p>${shI("u")}<span><b>Ultra</b> 3 or more wins more than losses</span></p><p>${shI("g")}<span><b>Great</b> more wins than losses</span></p><p>${shI("p")}<span><b>Pok\u00e9</b> no winning record</span></p></div>`;
+    T[1] += `<div class="rkleg"><p>${shI("m")}<span><b>Master</b> at least 3 wins more than losses, and a top 8 place</span></p><p>${shI("u")}<span><b>Ultra</b> at least 3 wins more than losses</span></p><p>${shI("g")}<span><b>Great</b> 1 or 2 wins more than losses</span></p><p>${shI("p")}<span><b>Pok\u00e9</b> an even or losing record</span></p></div>`;
     T[1] += `<p class="stlw"><a href="how-the-lists-work.html">How the lists work ›</a></p>`; // Dec 4 (owner): the page that explains the lists
     // Dec 5 (owner): no rank name in the bar: the emblem and the color say it, the (i) explains it
     return `<div class="fxst rkb rkb-${r}">${shI(r)}<span>${T[0]}</span>${ii(T[0], T[1]).replace('class="ii"', 'class="ii tpop"')}</div>`; };
