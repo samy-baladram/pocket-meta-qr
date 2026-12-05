@@ -1019,13 +1019,6 @@
    "group": "grammar"
   },
   {
-   "note": "plural: jugador / jugadores (player${of > 1 ? \"s\" : \"\"})",
-   "find": "player${of > 1 ? \"s\" : \"\"}",
-   "replace": "player${of > 1 ? \"es\" : \"\"}",
-   "all": true,
-   "group": "grammar"
-  },
-  {
    "note": "plural: jugador / jugadores (player${use[1] > 1 ? \"s\" : \"\"})",
    "find": "player${use[1] > 1 ? \"s\" : \"\"}",
    "replace": "player${use[1] > 1 ? \"es\" : \"\"}",
@@ -1069,32 +1062,11 @@
    "replace": "const durTxt = (t) => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? \"ahora\" : m < 60 ? `${m} min` : `${Math.round(m / 60)} h`; };"
   },
   {
-   "note": "R62 plural: ${P.length} player${…} with this list (Players popup title; people, not finishes)",
-   "find": "player${P.length === 1 ? \"\" : \"s\"}",
-   "replace": "player${P.length === 1 ? \"\" : \"es\"}",
-   "group": "grammar",
-   "all": true
-  },
-  {
    "note": "R53 best place 1st/110: local ordinal (ordN) + /size",
    "find": "esc(String(v.pl).replace(\" of \", \"/\"))",
    "replace": "esc(String(v.pl).replace(/^(\\d+)\\D+(\\d+)$/, (m, a, b) => ordN(+a) + \"/\" + b))",
    "all": true,
    "group": "decks"
-  },
-  {
-   "note": "R55/R57 plural: player${r.u …} (table rows, all places)",
-   "find": "player${r.u === 1 ? \"\" : \"s\"}",
-   "replace": "player${r.u === 1 ? \"\" : \"es\"}",
-   "all": true,
-   "group": "grammar"
-  },
-  {
-   "note": "R55/R57 plural: player${naOf(r) …} (table rows, all places)",
-   "find": "player${naOf(r) === 1 ? \"\" : \"s\"}",
-   "replace": "player${naOf(r) === 1 ? \"\" : \"es\"}",
-   "all": true,
-   "group": "grammar"
   },
   {
    "note": "R60 Deck tile label: Open {deck} in Meta Decks",

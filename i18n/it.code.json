@@ -1075,13 +1075,6 @@
    "group": "grammar"
   },
   {
-   "note": "plural: player -> giocatori / giocatore (the Italian text writes giocator{n})",
-   "find": "player${of > 1 ? \"s\" : \"\"}",
-   "replace": "player${of > 1 ? \"i\" : \"e\"}",
-   "all": true,
-   "group": "grammar"
-  },
-  {
    "note": "plural: card -> carte / carta (the Italian text writes cart{n})",
    "find": "card${rare > 1 ? \"s\" : \"\"}",
    "replace": "card${rare > 1 ? \"e\" : \"a\"}",
@@ -1257,32 +1250,11 @@
    "group": "grammar"
   },
   {
-   "note": "R62 plural: ${P.length} player${…} with this list (Players popup title; people, not finishes)",
-   "find": "player${P.length === 1 ? \"\" : \"s\"}",
-   "replace": "player${P.length === 1 ? \"e\" : \"i\"}",
-   "group": "grammar",
-   "all": true
-  },
-  {
    "note": "R53 best place 1st/110: local ordinal (ordN) + /size",
    "find": "esc(String(v.pl).replace(\" of \", \"/\"))",
    "replace": "esc(String(v.pl).replace(/^(\\d+)\\D+(\\d+)$/, (m, a, b) => ordN(+a) + \"/\" + b))",
    "all": true,
    "group": "decks"
-  },
-  {
-   "note": "R55/R57 plural: player${r.u …} (table rows, all places)",
-   "find": "player${r.u === 1 ? \"\" : \"s\"}",
-   "replace": "player${r.u === 1 ? \"e\" : \"i\"}",
-   "all": true,
-   "group": "grammar"
-  },
-  {
-   "note": "R55/R57 plural: player${naOf(r) …} (table rows, all places)",
-   "find": "player${naOf(r) === 1 ? \"\" : \"s\"}",
-   "replace": "player${naOf(r) === 1 ? \"e\" : \"i\"}",
-   "all": true,
-   "group": "grammar"
   },
   {
    "note": "R60 Deck tile label: Open {deck} in Meta Decks",

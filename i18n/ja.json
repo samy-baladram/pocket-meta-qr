@@ -638,10 +638,6 @@
 "No deck or card found",
 "デッキもカードも見つかりません"
 ],
-"521456ffbf": [
-"Cards of the {0} top player{1} (too few for core and flex).",
-"上位プレイヤー{0}人{1!}のカード（少ないため確定枠・自由枠は出しません）。"
-],
 "dc19f6bb20": [
 "Cards of the 1 top result",
 "上位成績1件のカード"
@@ -1129,10 +1125,6 @@
 "84022162f8": [
 "Faded: fewer than 30 players, so this rate is less certain.",
 "薄い表示：使用者が30人未満のため、この数値はまだ参考程度です。"
-],
-"30986c08b1": [
-"Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top players. A tie counts as half a win, and mirror matches aren’t counted.",
-"使用率・勝率・順位・相性は全プレイヤー、確定枠と自由枠は上位プレイヤーをもとに数えています。引き分けは0.5勝として計算し、ミラー対戦は数えません。"
 ],
 "9f492d101a": [
 "Share, win rate, rank and matchups count all players; the core &amp; flex cards count only top results. A tie counts as half a win, and mirror matches aren’t counted.",
@@ -1725,10 +1717,6 @@
 "Early results{t0} &middot; day",
 "速報{t0} &middot; 経過日数"
 ],
-"587024b143": [
-"Core: in 90% or more of the {0} top players’ lists. Flex: the share of top players who play the card{1}.{2}",
-"確定枠：上位プレイヤー{0}人のレシピの90%以上に入っているカード。自由枠：そのカードを入れている上位プレイヤーの割合{1}。{2}"
-],
 "57ffca7066": [
 "Core: in 90% or more of the {0} top results. Flex: the share of top results that play the card{1}.{2}",
 "確定枠：上位成績{0}件のレシピの90%以上に入っているカード。自由枠：そのカードが入っている上位成績の割合{1}。{2}"
@@ -1952,10 +1940,6 @@
 "67d3fed949": [
 "Best available list",
 "いま使える最良のレシピ"
-],
-"25f4af115d": [
-"See all versions: {0} top players",
-"すべてのバージョンを見る：上位プレイヤー{0}名"
 ],
 "43c5d2f3b5": [
 "See all versions: {0} top results",
@@ -2453,17 +2437,9 @@
 "Each row is one version of this deck that top players used. Tap a row to show that version, or tap {t0}Close{t1}.",
 "1行が、上位プレイヤーが使ったこのデッキの1つのバージョンです。行をタップするとそのバージョンを表示します。{t0}閉じる{t1}で表を閉じます。"
 ],
-"b5bb3c64d4": [
-"4{t0} of 17: 4 of the 17 players with this version were top players. Many players but few top players means a popular version that wins less.",
-"4{t0}／17：このバージョンを使った17名のうち、4名が上位プレイヤーでした。使った人が多いのに上位プレイヤーが少なければ、人気はあっても勝ちにくいバージョンです。"
-],
 "8662c51426": [
 "4{t0} of 17: 4 of the 17 results with this version were top results. Many results but few top results means a popular version that wins less.",
 "4{t0}／17：このバージョンの17件の成績のうち、4件が上位成績でした。成績が多いのに上位成績が少なければ、人気はあっても勝ちにくいバージョンです。"
-],
-"1a6291dd05": [
-"How many top players used it.",
-"使った上位プレイヤーの数。"
 ],
 "5b13a98ec3": [
 "How many top results it has.",
@@ -2545,10 +2521,6 @@
 "Since",
 "以降"
 ],
-"4f5bbcd322": [
-"top player{0} of {1} player{2}",
-"{^}名が上位プレイヤー（{1}名中）{0!}{2!}"
-],
 "2475921471": [
 "top result{0} of {1} result{2}",
 "{^}件が上位成績（{1}件中）{0!}{2!}"
@@ -2569,45 +2541,17 @@
 "Also tried",
 "ほかのバージョン"
 ],
-"b08c294f3a": [
-"player{0} with this list",
-"{^}名がこのレシピを使用{0!}"
-],
-"50217db1a5": [
-"1 top player uses this list",
-"上位プレイヤー1名が使用"
-],
-"5ddb5e0aa6": [
-"top players use this list",
-"{^}名の上位プレイヤーが使用"
-],
-"03293cb64b": [
-"Used by 1 top player · 1 in a top 8",
-"上位プレイヤー1名使用 · 1名がトップ8"
-],
 "8ecf3c8b07": [
 "1 top result · 1 in a top 8",
 "1件の上位成績 · 1件がトップ8"
-],
-"c66919ecff": [
-"Used by {0} top players · {1} in a top 8",
-"上位プレイヤー{0}名使用 · {1}名がトップ8"
 ],
 "9fe6a8db04": [
 "top results · {0} in a top 8",
 "{^}件の上位成績 · {0}件がトップ8"
 ],
-"24c543c767": [
-"Used by 1 top player",
-"上位プレイヤー1名が使用"
-],
 "68a03f8526": [
 "1 top result",
 "1件の上位成績"
-],
-"7a1dfa0bd3": [
-"Used by {0} top players",
-"上位プレイヤー{0}名が使用"
 ],
 "107c554b62": [
 "top results",
@@ -2625,17 +2569,9 @@
 "Show {0} more without a winning record",
 "勝ち越しなしのプレイヤーをあと{0}名表示"
 ],
-"f7ac733a13": [
-"0{t0} of 4: none of the 4 players with this version was a top player (3+ more wins than losses).",
-"0{t0}／4：このバージョンを使った4名のうち、上位プレイヤー（3勝以上の勝ち越し）はいませんでした。"
-],
 "7080d63061": [
 "0{t0} of 4: none of the 4 results with this version was a top result (3+ more wins than losses).",
 "0{t0}／4：このバージョンの4件の成績に、上位成績（3勝以上の勝ち越し）はありませんでした。"
-],
-"0a0784c25d": [
-"0 top players of {0} player{1}",
-"{0}名中、上位プレイヤー0名{1!}"
 ],
 "aa050a74e4": [
 "0 top results of {0} result{1}",
@@ -2713,17 +2649,9 @@
 "No player with exactly this list {0} won more matches than they lost.",
 "{0}、このレシピをそのまま使って勝ち越したプレイヤーはいません。"
 ],
-"d9b2838795": [
-"1{t0} of the players with this list was a top player.",
-"1{t0}名が、このレシピを使ったプレイヤーの中で上位プレイヤーでした。"
-],
 "b5d4ee0145": [
 "1{t0} result with this list was a top result.",
 "1{t0}件が、このレシピの上位成績でした。"
-],
-"9220f53342": [
-"of the players with this list were top players.",
-"{^}名が、このレシピを使ったプレイヤーの中で上位プレイヤーでした。"
 ],
 "284632c330": [
 "results with this list were top results.",
@@ -2764,5 +2692,49 @@
 "83e4cf8842": [
 "top result{0}",
 "{^}件の上位成績{0!}"
+],
+"0dda2c9dbd": [
+"Top results",
+"上位成績"
+],
+"b332ebebad": [
+"· {0} in a top 8",
+"· {0}件がトップ8"
+],
+"79e8176c61": [
+"{0}Master",
+"{0}マスター"
+],
+"a99a455872": [
+"{0}Ultra",
+"{0}ハイパー"
+],
+"123960a26e": [
+"– = no event that day",
+"– = その日は大会なし"
+],
+"feafe4af73": [
+"50% win",
+"勝率50%"
+],
+"01c3fdbf7a": [
+"Share that day",
+"その日の使用率"
+],
+"080bca204b": [
+"Win rate that day",
+"その日の勝率"
+],
+"474fd083cd": [
+"Light = fewer than 30 games",
+"薄い色 = 30戦未満"
+],
+"748983dc6c": [
+"steady vs the previous {0} days",
+"前の{0}日間比で横ばい"
+],
+"b2106b4f1d": [
+"vs the previous {0} days",
+"前の{0}日間比"
 ]
 }

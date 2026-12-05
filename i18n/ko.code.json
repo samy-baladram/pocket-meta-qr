@@ -1204,6 +1204,12 @@
    "find": "aria-label=\"Open ${esc(dk.name || evName(v.deck))} in Meta Decks\"",
    "replace": "aria-label=\"메타 덱에서 ${esc(dk.name || evName(v.deck))} 열기\"",
    "group": "events"
+  },
+  {
+   "note": "R70 Stats top results line: the time window first",
+   "find": "${tt ? `${tt === 1 ? \"1 top result\" : `${tt} top results`} ${winWk()} \\u00b7 ${tm} in a top 8` : `No top result ${winWk()}`}",
+   "replace": "${tt ? `${winWk()} ${tt === 1 ? \"1 top result\" : `${tt} top results`} \\u00b7 ${tm} in a top 8` : `${winWk()} No top result`}",
+   "group": "decks"
   }
  ]
 }
