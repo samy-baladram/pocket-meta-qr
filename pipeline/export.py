@@ -403,7 +403,7 @@ def main():
     top_mu, ids = [d["id"] for d in decks[:TOP_MU]], [d["id"] for d in decks]
     for d in decks:
         d["mu"] = [[o, w, l, t] for o, w, l, t in db.execute(
-            f"SELECT opp, w, l, t FROM matchups WHERE window = ? AND deck = ? AND opp != deck "
+            f"SELECT opp, w, l, t FROM matchups WHERE window = ? AND deck = ? "   # Dec 6 (owner): the mirror too (opp = deck: each match counts a win AND a loss; the page shows the number of matches)
             f"AND opp IN ({','.join('?' * len(ids))})", (a.window, d["id"], *ids))
             if w + l + t >= (MU_MIN if o in top_mu else MU_ALL)]
         d["mu"].sort(key=lambda m: (-(m[1] + m[2] + m[3]), ids.index(m[0])))
