@@ -2175,6 +2175,10 @@
 "Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
 "開啟牌組並點選{t0}統計{t1}。{t2}對戰相性{t3}會顯示它對前10名牌組最好和最差的成績，{t4}環境地圖{t5}則會顯示它的定位，從{t6}熱門＋好成績{t7}到{t8}隱藏強牌組{t9}。"
 ],
+"bb6dc597af": [
+"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
+"開啟牌組並點選{t0}對戰相性{t1}。會顯示它對每副交手5場以上的牌組的勝率，最常對戰的排在前面。點選{t2}最佳{t3}或{t4}最差{t5}可以排序，也可以用名稱找牌組。{t8}統計{t9}中的{t6}環境地圖{t7}會顯示它的定位，從{t10}熱門＋好成績{t11}到{t12}隱藏強牌組{t13}。"
+],
 "0d58e8b357": [
 "Which decks use a card I just pulled?",
 "哪些牌組會用到我剛抽到的卡？"
@@ -2366,6 +2370,22 @@
 "c92e174b03": [
 "No matchups yet.",
 "還沒有對戰相性資料。"
+],
+"b1ea35af57": [
+"Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
+"{0}對上各牌組的勝率。長條的綠色是勝場、紅色是敗場，越長表示場數越多。淺色表示場數太少，還不確定。點選牌組即可開啟。"
+],
+"14202e85ea": [
+"Most played",
+"最常對戰"
+],
+"850ecd4904": [
+"Worst",
+"最差"
+],
+"2109e913e7": [
+"No deck found.",
+"找不到牌組。"
 ],
 "6b90b6a112": [
 "Favorite",

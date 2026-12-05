@@ -2226,6 +2226,10 @@
 "Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
 "Öffne das Deck und tippe auf seine {t0}Statistik{t1}. Die {t2}Matchups{t3} zeigen die besten und schlechtesten Ergebnisse gegen die Top-10-Decks, und die {t4}Meta-Übersicht{t5} zeigt, wo das Deck steht, von {t6}Beliebt + stark{t7} bis {t8}Geheimtipp{t9}."
 ],
+"bb6dc597af": [
+"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
+"Öffne das Deck und tippe auf {t0}Matchups{t1}. Es zeigt die Siegquote des Decks gegen jedes Deck, gegen das es 5 oder mehr Spiele hatte, die häufigsten zuerst. Tippe auf {t2}Bestes{t3} oder {t4}Schlechtestes{t5}, um zu sortieren, oder suche ein Deck nach seinem Namen. Die {t6}Meta-Übersicht{t7} in der {t8}Statistik{t9} zeigt, wo das Deck steht, von {t10}Beliebt + stark{t11} bis {t12}Geheimtipp{t13}."
+],
 "0d58e8b357": [
 "Which decks use a card I just pulled?",
 "Welche Decks spielen eine Karte, die ich gerade gezogen habe?"
@@ -2417,6 +2421,22 @@
 "c92e174b03": [
 "No matchups yet.",
 "Noch keine Matchups."
+],
+"b1ea35af57": [
+"Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
+"Siegquote gegen jedes Deck {0}. Der Balken: grün Siege, rot Niederlagen; ein längerer Balken heißt mehr Spiele. Hell: zu wenige Spiele, um sicher zu sein. Tippe auf ein Deck, um es zu öffnen."
+],
+"14202e85ea": [
+"Most played",
+"Meistgespielt"
+],
+"850ecd4904": [
+"Worst",
+"Schlechtestes"
+],
+"2109e913e7": [
+"No deck found.",
+"Kein Deck gefunden."
 ],
 "6b90b6a112": [
 "Favorite",

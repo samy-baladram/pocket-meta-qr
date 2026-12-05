@@ -2185,6 +2185,10 @@
 "Open the deck and tap its {t0}stats{t1}. {t2}Matchups{t3} show its best and worst results against the top 10 decks, and the {t4}meta map{t5} shows where it stands, from {t6}Popular + winning{t7} to {t8}Hidden gem{t9}.",
 "デッキを開いて{t0}統計{t1}をタップしてください。{t2}相性{t3}ではトップ10デッキとの得意・苦手がわかり、{t4}環境マップ{t5}では{t6}人気・好成績{t7}から{t8}隠れた強デッキ{t9}まで、そのデッキの立ち位置がわかります。"
 ],
+"bb6dc597af": [
+"Open the deck and tap {t0}Matchups{t1}. It shows the deck’s win rate against every deck it met in 5 or more games, the most played first. Tap {t2}Best{t3} or {t4}Worst{t5} to sort, or find a deck by its name. The {t6}meta map{t7} in {t8}Stats{t9} shows where it stands, from {t10}Popular + winning{t11} to {t12}Hidden gem{t13}.",
+"デッキを開いて{t0}相性{t1}をタップしてください。5戦以上戦ったすべてのデッキに対する勝率が、対戦数の多い順に出ます。{t2}最高{t3}や{t4}最低{t5}で並べ替えたり、名前でデッキを探したりできます。{t8}統計{t9}の{t6}環境マップ{t7}では、{t10}人気・好成績{t11}から{t12}隠れた強デッキ{t13}まで、そのデッキの立ち位置がわかります。"
+],
 "0d58e8b357": [
 "Which decks use a card I just pulled?",
 "引いたばかりのカードを使うデッキは？"
@@ -2376,6 +2380,22 @@
 "c92e174b03": [
 "No matchups yet.",
 "まだ相性のデータはありません。"
+],
+"b1ea35af57": [
+"Win rate against each deck {0}. The bar: green wins, red losses; a longer bar means more games. Light: too few games to be sure. Tap a deck to open it.",
+"{0}の各デッキに対する勝率です。バーは緑が勝ち、赤が負けで、長いほど対戦数が多いことを表します。薄い色は対戦数が少なく、まだ確かではありません。デッキをタップすると開きます。"
+],
+"14202e85ea": [
+"Most played",
+"対戦数順"
+],
+"850ecd4904": [
+"Worst",
+"最低"
+],
+"2109e913e7": [
+"No deck found.",
+"デッキが見つかりません。"
 ],
 "6b90b6a112": [
 "Favorite",
