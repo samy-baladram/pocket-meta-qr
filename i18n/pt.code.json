@@ -724,6 +724,18 @@
    "group": "decks"
   },
   {
+   "note": "R73: label: deck stats (win rate, share, meta map)",
+   "find": "aria-label=\"Deck stats: win rate, share and meta map\"",
+   "replace": "aria-label=\"Estatísticas do baralho: % de vitórias, uso e mapa do meta\"",
+   "group": "decks"
+  },
+  {
+   "note": "R73: label: deck matchups button",
+   "find": "aria-label=\"Deck matchups\"",
+   "replace": "aria-label=\"Confrontos do baralho\"",
+   "group": "decks"
+  },
+  {
    "note": "label: close",
    "find": "aria-label=\"Close\"",
    "replace": "aria-label=\"Fechar\"",

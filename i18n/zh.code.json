@@ -621,6 +621,18 @@
    "group": "decks"
   },
   {
+   "note": "R73: label: deck stats (win rate, share, meta map)",
+   "find": "aria-label=\"Deck stats: win rate, share and meta map\"",
+   "replace": "aria-label=\"牌組統計：勝率、使用率和環境地圖\"",
+   "group": "decks"
+  },
+  {
+   "note": "R73: label: deck matchups button",
+   "find": "aria-label=\"Deck matchups\"",
+   "replace": "aria-label=\"牌組對戰相性\"",
+   "group": "decks"
+  },
+  {
    "note": "label: close",
    "find": "aria-label=\"Close\"",
    "replace": "aria-label=\"關閉\"",

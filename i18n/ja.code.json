@@ -596,6 +596,18 @@
    "group": "decks"
   },
   {
+   "note": "R73: label: deck stats (win rate, share, meta map)",
+   "find": "aria-label=\"Deck stats: win rate, share and meta map\"",
+   "replace": "aria-label=\"デッキの統計：勝率、使用率、環境マップ\"",
+   "group": "decks"
+  },
+  {
+   "note": "R73: label: deck matchups button",
+   "find": "aria-label=\"Deck matchups\"",
+   "replace": "aria-label=\"デッキの相性\"",
+   "group": "decks"
+  },
+  {
    "note": "label: close",
    "find": "aria-label=\"Close\"",
    "replace": "aria-label=\"閉じる\"",
