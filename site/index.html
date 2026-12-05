@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796426018-b00f -->
+<!-- ui: artifact version 1796437876-46b1 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3295,6 +3295,7 @@ button.tile.tpl .tic { top: 50%; right: 8px; transform: translateY(-50%); width:
 :root:not(#_):not(#_) .sfoot.fxf > .fxst > .psad { width: 16px; height: 16px; } :root:not(#_):not(#_) .sfoot.fxf > .fxst .ii { position: relative; z-index: 6; margin-left: 0; color: var(--stc); opacity: .8; }
 :root:not(#_):not(#_) .sfoot.fxf:has(> .fxst) > .fxc { grid-row: 3; } :root:not(#_):not(#_) .sfoot.fxf:has(> .fxst) > .fxcap { grid-row: 4; } :root:not(#_):not(#_) .sfoot.fxf:has(> .fxst) > .fxcap.solo { grid-row: 3; }
 .fxst.st-top { --stc: var(--st-top); --stb: rgba(7, 180, 212, .13); } .fxst.st-ntl { --stc: var(--st-ntl); --stb: rgba(229, 72, 77, .11); } .fxst.st-unp { --stc: var(--st-unp); --stb: rgba(139, 92, 246, .12); } .fxst.st-ntr { --stc: var(--st-ntr); --stb: rgba(125, 138, 153, .14); }
+.hbub .tplev { display: block; margin: -3px 0 2px 64px; padding: 2px 6px; border: 0; background: none; color: var(--acc-ink); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; text-align: left; } .hbub .tplev::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 6px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; } .hbub .tplev[aria-expanded="true"]::after { transform: translateY(0) rotate(-135deg); } .hbub .tplsub { display: grid; gap: 2px; margin: 0 0 4px 14px; padding-left: 8px; border-left: 2px solid var(--line); } .hbub .tplsub[hidden] { display: none; }
 .hbub .tpll { position: relative; } .hbub .tplmore[hidden] { display: none; } .hbub .tplg { display: grid; gap: 2px; } .hbub .tplg[hidden] { display: none; }
 .hbub .tplh { display: flex; align-items: center; gap: 5px; margin: 6px 6px 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); } .hbub .tplg:first-child .tplh { margin-top: 0; } .hbub .tplh .psad { width: 13px; height: 13px; } .hbub .tplh b { font-weight: 700; color: var(--ink); }
 .hbub .tplmore { display: block; width: calc(100% - 8px); margin: 6px 4px 2px; padding: 7px 10px; border: 0; border-radius: 9px; background: var(--acc-bg, rgba(7,192,226,.12)); color: var(--acc-ink); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: center; }
@@ -3596,6 +3597,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       el.style.left = x + "px"; el.style.top = (below ? r.bottom + 8 : r.top - 8 - ht) + "px"; };
     place(); hBub.place = place;
     if (card) { const on = () => requestAnimationFrame(place); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); const off = hBubOff; hBub.un = () => { removeEventListener("scroll", on); removeEventListener("resize", on); }; } };
+  addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".tplev"); if (!b) return; e.preventDefault(); e.stopPropagation(); // Dec 5 (owner): a player's other events
+    const s = b.nextElementSibling, on = s.hidden; s.hidden = !on; b.setAttribute("aria-expanded", on); if (hBub && hBub.place) hBub.place(); }, true);
   addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".tplmore"); if (!b) return; e.preventDefault(); e.stopPropagation(); // Dec 4 (owner): open the next group of players
     const box = b.parentNode, g = box.querySelector(".tplg[hidden]"); if (g) { g.hidden = false; const L = g.parentNode; L.scrollTo({ top: g.offsetTop - 2, behavior: reduced ? "auto" : "smooth" }); } const nx = box.querySelector(".tplg[hidden]"); if (nx) b.textContent = nx.dataset.more; else b.hidden = true; if (hBub && hBub.place) hBub.place(); }, true); // Dec 4 (owner): stays on the Players tile as it grows // hidden, not removed: the popup's outside-tap check still finds it
   addEventListener("click", (e) => { const tp = e.target.closest && e.target.closest(".tpl[data-tip]"); if (tp) { e.preventDefault(); e.stopPropagation(); hBubOn(tp, null, tp.dataset.tip); track("top-players-list"); return; }
@@ -3855,22 +3858,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Dec 3 (owner): the Best finish tile is now the Top players button: "N top players", the best result under it; a tap lists every top player of the list
   // on screen in a small popup (place, record, player, event, date), best first, each a link to the player's list on Limitless.
   const TPL_CH = '<svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
-  const tpN = (v) => nxOf(v) || finOf(v).length || 0;
+  const tpN = (v) => nxOf(v) || plPeople(finOf(v)).length || 0;   // Dec 5: people (the pipeline's nx counts people too)
   // Dec 4 (owner): the popup lists EVERY player with this list, in 3 groups: top players (W - L >= 3), a winning record (W > L),
   // no winning record. The first group with players shows; the next ones open one at a time ("Show N more ..."), so a long list stays short.
   const allF = (v) => [...finOf(v), ...(v.fo || [])];
+  // Dec 5 (owner): people, not finishes: the finishes of one player (Limitless id, fin[7]) together, best group then best
+  // place first; the people sorted by their first finish. A finish without a player id is its own person.
+  const plPeople = (R) => { const t = (f) => (f[2] - f[3] >= 3 ? 0 : f[2] > f[3] ? 1 : 2), by = (a, b) => t(a) - t(b) || a[0] / a[1] - b[0] / b[1], m = new Map();
+    R.forEach((f, i) => { const k = f[7] ? "p:" + f[7] : "i:" + i; if (!m.has(k)) m.set(k, []); m.get(k).push(f); });
+    return [...m.values()].map((q) => q.sort(by)).sort((a, b) => by(a[0], b[0])); };
   const tpTip = (v) => { const R = allF(v).slice().sort((a, b) => a[0] / a[1] - b[0] / b[1]), evn = (tid) => { const e = EV && EV.events && EV.events.find((x) => x.tid === tid); return e ? shortEv(e.name) : ""; };
     const row = (f) => { const [pl, of, w, l, t, dt, tid, pid] = f, url = tid && pid ? `https://play.limitlesstcg.com/tournament/${tid}/player/${encodeURIComponent(pid)}/decklist` : "", en = tid ? evn(tid) : "";
       const inner = `<span class="tplp${pl <= 3 ? ` p${pl}` : ""}">${ordF(pl)}<small>/${of}</small></span><span class="tplm"><b>${esc(pid || "–")}</b><small>${dt ? fmtDate(dt) : ""}${dt && en ? " · " : ""}${esc(en)}</small></span><span class="tplr">${w}-${l}-${t}</span>`;
       const inEv = tid && EV && EV.events && EV.events.some((x) => x.tid === tid); // Dec 4 (owner): in Latest Events: no link at all (the viewer frame opened Limitless too)
       return inEv ? `<a class="tplx" role="button" tabindex="0" data-tid="${esc(tid)}" data-pid="${esc(pid)}">${inner}</a>` : url ? `<a class="tplx" href="${url}" target="_blank" rel="noopener">${inner}</a>` : `<span class="tplx">${inner}</span>`; }; // Dec 4 (owner): a tap opens the list in Latest Events (Limitless when the event is not there)
-    const G = [["top", "Top players", R.filter((f) => f[2] - f[3] >= 3), 0], ["unp", "Winning record", R.filter((f) => f[2] > f[3] && f[2] - f[3] < 3), 1], ["ntr", "No winning record", R.filter((f) => f[2] <= f[3]), 2]].filter((g) => g[2].length);
+    // Dec 5 (owner): one row per PERSON (the same player in 3 events was 3 rows): the best finish of their best group, and
+    // "N more events" under it (a tap shows the other finishes). Groups count people.
+    const P = plPeople(R), tierOf = (f) => (f[2] - f[3] >= 3 ? 0 : f[2] > f[3] ? 1 : 2);
+    const prow = (q) => row(q[0]) + (q.length > 1 ? `<button type="button" class="tplev" aria-expanded="false">${`Other events: ${q.length - 1}`}</button><div class="tplsub" hidden>${q.slice(1).map(row).join("")}</div>` : "");
+    const G = [["top", "Top players", P.filter((q) => tierOf(q[0]) === 0), 0], ["unp", "Winning record", P.filter((q) => tierOf(q[0]) === 1), 1], ["ntr", "No winning record", P.filter((q) => tierOf(q[0]) === 2), 2]].filter((g) => g[2].length);
     const more = (g) => g[3] === 1 ? `Show ${g[2].length} more with a winning record` : `Show ${g[2].length} more without a winning record`; /* whole sentences, for the translations */
-    const grp = (g, q) => `<div class="tplg"${q ? ` hidden data-more="${esc(more(g))}"` : ""}><p class="tplh">${shI(g[0])}<span>${g[1]}</span><b>${g[2].length}</b></p>${g[2].map(row).join("")}</div>`;
-    return `<h3>${R.length} player${R.length === 1 ? "" : "s"} with this list</h3><div class="tpll">${G.map(grp).join("")}</div>${G.length > 1 ? `<button class="tplmore" type="button">${esc(more(G[1]))}</button>` : ""}<p class="tpln">Best first. Tap a player to see their list.</p>`; };
+    const grp = (g, q) => `<div class="tplg"${q ? ` hidden data-more="${esc(more(g))}"` : ""}><p class="tplh">${shI(g[0])}<span>${g[1]}</span><b>${g[2].length}</b></p>${g[2].map(prow).join("")}</div>`;
+    return `<h3>${P.length} player${P.length === 1 ? "" : "s"} with this list</h3><div class="tpll">${G.map(grp).join("")}</div>${G.length > 1 ? `<button class="tplmore" type="button">${esc(more(G[1]))}</button>` : ""}<p class="tpln">Best first. Tap a player to see their list.</p>`; };
   // Dec 4 (owner): the button is the same for every list: Players = everyone with this list, and the best place among them.
   // The state of the list (top players or not) is the banner under the QR (stB).
-  const plB = (v) => { const R = allF(v), n = R.length || v.np || 0, f = R.slice().sort((a, b) => a[0] / a[1] - b[0] / b[1])[0], b = f ? `best ${ordF(f[0])}/${f[1]}` : v.pl ? `best ${esc(String(v.pl).replace(" of ", "/"))}` : "";
+  const plB = (v) => { const R = allF(v), n = plPeople(R).length || v.np || 0, f = R.slice().sort((a, b) => a[0] / a[1] - b[0] / b[1])[0], b = f ? `best ${ordF(f[0])}/${f[1]}` : v.pl ? `best ${esc(String(v.pl).replace(" of ", "/"))}` : "";
     return `<button type="button" class="tile t-bf tlink tpl" aria-haspopup="dialog" aria-expanded="false" aria-label="${n} player${n === 1 ? "" : "s"} with this list: see who they are" data-tip="${esc(tpTip(v))}"><span class="tl">Players</span><span class="tpb2"><b class="tpn">${n}</b>${b ? `<span class="tpd">${b}</span>` : ""}</span>${TPL_CH}</button>`; };
   // Dec 4 (owner): the state of the list on screen, as a banner under the QR: shield + one line + (i)
   const stB = (v) => { const k = v.bc ? (v.bc === 2 ? "unp" : "ntr") : v.z || !tpN(v) ? "ntl" : "top", n = tpN(v), w = winWk();
