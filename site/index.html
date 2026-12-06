@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796568996-0b3d -->
+<!-- ui: artifact version 1796569677-3644 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3602,6 +3602,10 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
 :root:not(#_):not(#_) .tile.tprk, :root:not(#_):not(#_) .tile.tprk.prs, :root:not(#_):not(#_) .tile.tprk:active { scale: none; transition: none; }
 /* Dec 6 (owner, later): the Stats button does not shrink (or grow on hover), as Matchups */
 :root:not(#_):not(#_) .dpill.dpse, :root:not(#_):not(#_) .dpill.dpse.prs, :root:not(#_):not(#_) .dpill.dpse:hover { scale: none; }
+/* Dec 7 (owner): long Matchups / Stats labels (es, fr …): first tighter, then smaller (dpLabFit) */
+:root:not(#_):not(#_) .arow > .dpill.dpse.dpfit { padding-right: 6px; align-items: baseline; padding-top: 14px; }
+:root:not(#_):not(#_) .arow > .dpill.dpse.dpfit > .dpmu { margin-right: 7px; }
+:root:not(#_):not(#_) .arow > .dpill.dpse.dpfit > b, :root:not(#_):not(#_) .arow > .dpill.dpse.dpfit > .dpmu > b { letter-spacing: 0; font-size: calc(10.5px * var(--dpk, 1)); }
 </style>
 
 <div class="wrap"><div class="pbd" id="pbd" aria-hidden="true"><i><b></b></i></div>
@@ -3855,7 +3859,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   addEventListener("click", (e) => { const tp = e.target.closest && e.target.closest(".tpl[data-tip]"); if (tp) { e.preventDefault(); e.stopPropagation(); hBubOn(tp, null, tp.dataset.tip); track("top-players-list"); return; }
     const t = e.target.closest && e.target.closest(".ii.tpop[data-tip]"); if (t) { e.preventDefault(); e.stopPropagation(); hBubOn(t, null, t.dataset.tip); track("info"); return; } // Nov 29: .tpop = an info point whose tip opens in the small popup (the Score tile)
     const b = e.target.closest && e.target.closest(".hib"); if (!b) { if (hBub && !(e.target.closest && e.target.closest(".hbub"))) hBubOff(); return; } e.preventDefault(); e.stopPropagation();
-    const c = b.closest(".btile, .ibody, .dkv2"); if (!c) return; if (b.classList.contains("hpop")) { hBubOn(b, c); return; }
+    const c = b.closest(".btile, .ibody, .dkv2, .dkmuw, .dkstb"); if (!c) return; /* Dec 7: also in the deck panel (Matchups / Stats) */ if (b.classList.contains("hpop")) { hBubOn(b, c); return; }
     const on = c.classList.toggle("hon"); b.setAttribute("aria-expanded", String(on)); }, true);
   addEventListener("keydown", (e) => { if (e.key === "Escape" && hBub) { const b = hBub.b; hBubOff(); b.focus(); } }); addEventListener("scroll", (e) => { if (hBub && !(e.target instanceof Element && hBub.el.contains(e.target)) && !(hBub.un && !(e.target instanceof Element))) hBubOff(); }, { capture: true, passive: true }); addEventListener("resize", () => { if (hBub && !hBub.un) hBubOff(); }); // Dec 4 (owner): the Players popup stays open on a page scroll (it follows its tile) // Nov 29 (owner): any scroll closes it (capture: the stats sheet and the list strip scroll in their own boxes)
   // Nov 30 (owner): bf = the Best finish tile: its own heading, and the date and the full event name (the tile can cut the name)
@@ -5855,6 +5859,15 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       let k = 1; for (let n = 0; n < 6 && wOf(line) > W && k > 0.5; n++) { k = Math.max(0.5, k * W / wOf(line) - 0.005); parts.forEach((e, q) => { e.style.fontSize = (f0[q] * k).toFixed(2) + "px"; }); } };
     const hd = tt.querySelector(":scope > .tprh"); if (hd) fit(hd, [...hd.children]);
     const d = tt.querySelector(":scope > .tprd"); if (d) fit(d, [d]); });
+  // Dec 7 (owner): an open deck's Matchups / Stats labels shrink until they start right of the deck name (long words, e.g. es)
+  const dpLabFit = () => document.querySelectorAll('.acc > .arow[aria-expanded="true"] > .dpill.dpse').forEach((s) => { if (!s.offsetWidth) return;
+    const a = s.parentElement.querySelector(".atext"), mu = s.querySelector(":scope > .dpmu"), B = [...s.querySelectorAll(":scope > b, :scope > .dpmu > b")];
+    s.classList.remove("dpfit"); s.style.removeProperty("--dpk"); if (!a) return; const lim = a.getBoundingClientRect().left - 0.5, over = () => s.getBoundingClientRect().left < lim;
+    if (!over()) return; s.classList.add("dpfit"); /* step 1: no letter spacing, a smaller gap, less right padding */
+    for (let k = 1, n = 0; over() && n < 8 && k > 0.78; n++) { k -= 0.03; s.style.setProperty("--dpk", k.toFixed(3)); } }); /* step 2: smaller, down to 76% */
+  let dpLabQ = 0; const dpFitLater = () => { if (dpLabQ) return; dpLabQ = requestAnimationFrame(() => { dpLabQ = 0; dpLabFit(); }); };
+  addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".arow")) { dpFitLater(); setTimeout(dpLabFit, 450); } }); addEventListener("resize", dpFitLater);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(dpFitLater);
   let tpFitQ = 0; const tpFitLater = () => { if (tpFitQ) return; tpFitQ = requestAnimationFrame(() => { tpFitQ = 0; tpFit(); }); };
   const tpRO = typeof ResizeObserver === "function" ? new ResizeObserver(tpFitLater) : null; /* a tile that changes size (fonts, layout) fits again */
   new MutationObserver((m) => { if (m.some((x) => [...x.addedNodes].some((n) => n.nodeType === 1 && (n.matches?.(".tprk") || n.querySelector?.(".tprk"))))) { tpFitLater(); if (tpRO) document.querySelectorAll(".tprk").forEach((t) => tpRO.observe(t)); } }).observe(document.body, { subtree: true, childList: true });
