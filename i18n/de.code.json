@@ -1173,6 +1173,18 @@
    "replace": "result${r.k === 1 ? \"\" : \"se\"}",
    "all": true,
    "group": "grammar"
+  },
+  {
+   "note": "R80 label: Results tile ({headline}: see the results)",
+   "find": "aria-label=\"${esc(hd)}: see the results\"",
+   "replace": "aria-label=\"${esc(hd)}: Ergebnisse ansehen\"",
+   "group": "decks"
+  },
+  {
+   "note": "R80 label: (i) of the Results popup (the rank legend)",
+   "find": "aria-label=\"What the balls mean\"",
+   "replace": "aria-label=\"Was die Ränge bedeuten\"",
+   "group": "decks"
   }
  ]
 }

@@ -1175,6 +1175,18 @@
    "find": "${tt ? `${tt === 1 ? \"1 top result\" : `${tt} top results`} ${winWk()} \\u00b7 ${tm} in a top 8` : `No top result ${winWk()}`}",
    "replace": "${tt ? `${winWk() + \"、\"}${tt === 1 ? \"1 top result\" : `${tt} top results`} \\u00b7 ${tm} in a top 8` : `${winWk() + \"、\"}上位入賞なし`}",
    "group": "decks"
+  },
+  {
+   "note": "R80 label: Results tile ({headline}: see the results)",
+   "find": "aria-label=\"${esc(hd)}: see the results\"",
+   "replace": "aria-label=\"${esc(hd)}：成績を見る\"",
+   "group": "decks"
+  },
+  {
+   "note": "R80 label: (i) of the Results popup (the rank legend)",
+   "find": "aria-label=\"What the balls mean\"",
+   "replace": "aria-label=\"ランクの見方\"",
+   "group": "decks"
   }
  ],
  "_lb": "Limited Battle: deck notes, note labels, the event name and the card pool stay English. Do not add patches for them."

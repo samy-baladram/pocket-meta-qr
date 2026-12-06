@@ -1073,6 +1073,18 @@
    "find": "aria-label=\"Open ${esc(dk.name || evName(v.deck))} in Meta Decks\"",
    "replace": "aria-label=\"Abrir ${esc(dk.name || evName(v.deck))} em Baralhos meta\"",
    "group": "events"
+  },
+  {
+   "note": "R80 label: Results tile ({headline}: see the results)",
+   "find": "aria-label=\"${esc(hd)}: see the results\"",
+   "replace": "aria-label=\"${esc(hd)}: ver os resultados\"",
+   "group": "decks"
+  },
+  {
+   "note": "R80 label: (i) of the Results popup (the rank legend)",
+   "find": "aria-label=\"What the balls mean\"",
+   "replace": "aria-label=\"O que significa cada rank\"",
+   "group": "decks"
   }
  ]
 }
