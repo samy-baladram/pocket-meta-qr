@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796553338-329f -->
+<!-- ui: artifact version 1796553706-287b -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3405,7 +3405,7 @@ button.tile.tpl .tpt { font-size: 13px; font-weight: 700; color: var(--ink); }
 :root:not(#_) .tile.tprk .tprc { display: flex; align-items: center; gap: 6px; min-width: 0; width: 100%; }
 :root:not(#_) .tile.tprk .tprc > svg { width: 24px; height: 24px; flex: none; }
 :root:not(#_) .tile.tprk .tprc { position: relative; }
-:root:not(#_) .tile.tprk .tprc > svg.rkshim { animation: fxGlint .7s ease-out; } /* Dec 6 (owner, later): the ball does not move: a light passes over it (as the cards) */
+/* Dec 6 (owner, later): the ball does not move or brighten: only a light passes over it (.rksh) */
 :root:not(#_) .tile.tprk .tprc > .rksh { position: absolute; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; pointer-events: none; z-index: 1; }
 :root:not(#_) .tile.tprk .tprc > .rksh > i { position: absolute; top: -20%; bottom: -20%; left: -60%; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); transform: skewX(-18deg); animation: fxShine .75s ease-in-out 80ms both; }
 :root:not(#_) .tile.tprk .tprt { display: grid; gap: 0; min-width: 0; flex: 1; }
@@ -3542,6 +3542,14 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
   :root:not(#_) .acc.evr > .arow[aria-expanded="true"] { --gbw: 156px; }
   :root:not(#_) .acc.evr > .arow[aria-expanded="true"] > .atext { margin-left: 26px; }
 }
+/* Dec 6 (owner): Matchups in the deck panel (phones and wide): every row in a list that scrolls; the title, sort chips and Find a deck stay on top */
+:root:not(#_) .dkmuw .dkmub { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; -webkit-mask-image: none; mask-image: none; }
+:root:not(#_) .dkmub > .dksec.muscr { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+:root:not(#_) .dkmub .muscr > .mulst { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: 10px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 36px), transparent); mask-image: linear-gradient(#000 calc(100% - 36px), transparent); }
+:root:not(#_) .dkmub .muscr > .mulst.end { -webkit-mask-image: none; mask-image: none; }
+:root:not(#_) .dkmub .muscr > .mulst > [hidden] { display: none; }
+:root:not(#_) .apanel > .dkmuw { flex: none; height: var(--muh, 560px); box-sizing: border-box; }
 </style>
 
 <div class="wrap"><div class="pbd" id="pbd" aria-hidden="true"><i><b></b></i></div>
@@ -3777,11 +3785,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".tprki"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation();
     const l = b.closest(".tphd")?.nextElementSibling; if (!l) return; const o = l.hidden; l.hidden = !o; b.setAttribute("aria-expanded", String(o)); if (o) track("results-rank-legend"); }, true);
   // Dec 6 (owner): the Matchups list: sort chips, Find a deck, Show all
-  const muApply = (w) => { const q = (w.querySelector(".mufd")?.value || "").trim().toLowerCase(), all = w.classList.contains("muall") || !!q, L = w.querySelector(".mulst"); if (!L) return;
+  const muApply = (w) => { const q = (w.querySelector(".mufd")?.value || "").trim().toLowerCase(), sc = w.classList.contains("muscr"), all = w.classList.contains("muall") || sc || !!q, L = w.querySelector(".mulst"); if (!L) return; if (sc) L.scrollTop = 0; /* Dec 6 (owner): in the deck panel: every row, in a list that scrolls */
     const k = w.querySelector(".mus.on")?.dataset.ms || "r", R = [...L.children], v = (r, a) => +r.dataset[a];
     R.sort((x, y) => k === "b" ? v(y, "p") - v(x, "p") || v(y, "g") - v(x, "g") : k === "w" ? v(x, "p") - v(y, "p") || v(y, "g") - v(x, "g") : k === "r" ? v(x, "r") - v(y, "r") || v(x, "i") - v(y, "i") : v(x, "i") - v(y, "i")).forEach((r) => L.append(r));
     let n = 0; [...L.children].forEach((r) => { const hit = !q || r.dataset.n.includes(q); r.hidden = !hit || (!all && n >= 10); if (hit) n++; });
-    const m = w.querySelector(".mumr"); if (m) { m.hidden = !!q; m.textContent = all ? "Show less" : `Show all ${L.children.length}`; m.setAttribute("aria-expanded", String(all)); } /* Dec 6 (owner): the button stays (Show all / Show less), as on the events */ const z = w.querySelector(".mu0"); if (z) z.hidden = n > 0; };
+    const m = w.querySelector(".mumr"); if (m) { m.hidden = !!q || sc; m.textContent = all ? "Show less" : `Show all ${L.children.length}`; m.setAttribute("aria-expanded", String(all)); } /* Dec 6 (owner): the button stays (Show all / Show less), as on the events */ const z = w.querySelector(".mu0"); if (z) z.hidden = n > 0; };
   addEventListener("click", (e) => { const c = e.target.closest && e.target.closest(".mus[data-ms], .mumr"); if (!c) return; const w = c.closest(".dksec"); if (!w) return; e.preventDefault(); e.stopPropagation();
     if (c.classList.contains("mumr")) w.classList.toggle("muall"); else { w.classList.remove("muall"); w.querySelectorAll(".mus").forEach((x) => { const on = x === c; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); } /* a new sort starts again at 10 rows */
     muApply(w); track(c.classList.contains("mumr") ? (w.classList.contains("muall") ? "matchups-all" : "matchups-less") : "matchups-sort-" + c.dataset.ms); }, true);
@@ -4033,9 +4041,11 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   const dkMuIn = (sp, b, d, st, M, V) => { if (sp.classList.contains("muon")) { dkMuOff(sp); return; }
     const v = dkV2(d, st, M, V), w = document.createElement("div"); w.className = "dkmuw";
     const ph = sp.classList.contains("apanel"), bx = `<button type="button" class="dkmux" aria-label="${ph ? "Back to the deck list" : "Back to the deck stats"}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>${ph ? "List" : "Stats"}</button>`;
-    const bd = document.createElement("div"); bd.className = "dksb dkmub end"; if (v.mu) { v.mu.classList.remove("btile"); bd.append(v.mu); } else bd.innerHTML = `<p class="dysub">No matchups yet.</p>`;
+    const bd = document.createElement("div"); bd.className = "dksb dkmub end"; if (v.mu) { v.mu.classList.remove("btile"); v.mu.classList.add("muscr"); bd.append(v.mu); } else bd.innerHTML = `<p class="dysub">No matchups yet.</p>`;
+    if (ph) { const k = ZK().k, dk = sp.querySelector(":scope > .dk2"); w.style.setProperty("--muh", Math.max(440, (dk ? dk.getBoundingClientRect().height / k : 560) - 9) + "px"); } // phones: as tall as the deck list it covers
     const hs = bd.querySelector(".dksech"); if (hs) hs.insertAdjacentHTML("beforeend", bx); else w.innerHTML = `<p class="dksh dkmuh">${bx}</p>`; // the back button on the Matchups title line
-    w.append(bd); sp.append(w); sp.classList.add("muon"); bd.scrollTop = 0;
+    w.append(bd); sp.append(w); sp.classList.add("muon"); bd.scrollTop = 0; if (v.mu) muApply(v.mu);
+    const ml = bd.querySelector(".mulst"); if (ml) { const mf = () => ml.classList.toggle("end", ml.scrollTop + ml.clientHeight >= ml.scrollHeight - 2); ml.addEventListener("scroll", mf, { passive: true }); requestAnimationFrame(mf); }
     if (ph) { const ar = sp.closest(".acc")?.querySelector(":scope > .arow"); if (ar && ar.getBoundingClientRect().top < 0) ar.scrollIntoView({ block: "start" }); }
     const endF = () => bd.classList.toggle("end", bd.scrollTop + bd.clientHeight >= bd.scrollHeight - 2); bd.addEventListener("scroll", endF, { passive: true }); requestAnimationFrame(endF);
     w.querySelector(".dkmux").addEventListener("click", (e) => { e.stopPropagation(); dkMuOff(sp); });
