@@ -740,6 +740,13 @@
    "path": "raw/2026/12/6b0dc7aae0b5cca158bc0ec0.json",
    "players": 104,
    "rule": "all1"
+  },
+  "pmptinvitec1": {
+   "date": "2026-12-05T15:00:00Z",
+   "path": "raw/2026/12/pmptinvitec1.json",
+   "players": 47,
+   "rule": "all1",
+   "api": "6b0dbe3eada8eea1c94d633d"
   }
  },
  "skipped": {
@@ -758,7 +765,8 @@
   "6afb13d7b2fccaf0272d3ebd": "rules: suspended cards",
   "6afa5890b2fccaf0272d3a5f": "rules: suspended cards",
   "6b019de2e0b5cca158bba768": "rules: suspended cards",
-  "6aee48f7c931f53978d950e3": "no deck data"
+  "6aee48f7c931f53978d950e3": "no deck data",
+  "6b0cf627e0b5cca158bc0951": "rules: suspended cards"
  },
  "decklists": {}
 }
