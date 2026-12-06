@@ -1228,6 +1228,12 @@
    "find": "aria-label=\"What the balls mean\"",
    "replace": "aria-label=\"랭크의 의미\"",
    "group": "decks"
+  },
+  {
+   "note": "R81 Results tile: style the local word for 'best' (the code looks for English 'best ')",
+   "find": "b.replace(/^best /, '<span class=\"tprbw\">best </span>')",
+   "replace": "b.replace(/^(최고 )/, '<span class=\"tprbw\">$1</span>')",
+   "group": "decks"
   }
  ]
 }
