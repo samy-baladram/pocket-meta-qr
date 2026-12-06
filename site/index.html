@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796569677-3644 -->
+<!-- ui: artifact version 1796596079-406c -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3606,6 +3606,9 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
 :root:not(#_):not(#_) .arow > .dpill.dpse.dpfit { padding-right: 6px; align-items: baseline; padding-top: 14px; }
 :root:not(#_):not(#_) .arow > .dpill.dpse.dpfit > .dpmu { margin-right: 7px; }
 :root:not(#_):not(#_) .arow > .dpill.dpse.dpfit > b, :root:not(#_):not(#_) .arow > .dpill.dpse.dpfit > .dpmu > b { letter-spacing: 0; font-size: calc(10.5px * var(--dpk, 1)); }
+/* Dec 7 (owner): Results popup: the "Dropped out" group (results without a final place) */
+.tpldr .tplh > svg, .tpldr .tplh > .shi { opacity: .45; filter: grayscale(1); }
+.tpldn { margin: 2px 0 6px; font-size: var(--fs-s); color: var(--muted); line-height: 1.4; }
 </style>
 
 <div class="wrap"><div class="pbd" id="pbd" aria-hidden="true"><i><b></b></i></div>
@@ -4172,6 +4175,8 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // Dec 4 (owner): the popup lists EVERY player with this list, in 3 groups: top players (W - L >= 3), a winning record (W > L),
   // no winning record. The first group with players shows; the next ones open one at a time ("Show N more ..."), so a long list stays short.
   const allF = (v) => [...finOf(v), ...(v.fo || [])];
+  // Dec 7 (owner, contract v32): players with exactly this list who dropped out (no final place): na counts them, the results (fin) do not
+  const dropN = (v) => (v && !v.bc && v.na > 0 ? Math.max(0, v.na - allF(v).length) : 0);
   // Dec 5 (owner): people, not finishes: the finishes of one player (Limitless id, fin[7]) together, best group then best
   // place first; the people sorted by their first finish. A finish without a player id is its own person.
   const plPeople = (R) => { const t = (f) => (f[2] - f[3] >= 3 ? 0 : f[2] > f[3] ? 1 : 2), by = (a, b) => t(a) - t(b) || a[0] / a[1] - b[0] / b[1], m = new Map();
@@ -4194,10 +4199,12 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const G = [["m", "Master", byR(0), 0], ["u", "Ultra", byR(1), 0], ["g", "Great", byR(2), 1], ["p", "Pok\u00e9", byR(3), 2]].filter((g) => g[2].length); // Dec 5 (owner): ranks
     const more = (g) => g[3] === 1 ? `Show ${g[2].length} more with a winning record` : `Show ${g[2].length} more without a winning record`; /* whole sentences, for the translations */
     const grp = (g) => `<div class="tplg"><p class="tplh">${shI(g[0])}<span>${g[1]}</span><b>${g[2].length}</b></p>${g[2].map(prow).join("")}</div>`;
-    return `<div class="tphd"><h3>${R.length === 1 ? "1 result" : `${R.length} results`} \u00b7 ${P.length === 1 ? "1 player" : `${P.length} players`}</h3><button type="button" class="tprki" aria-expanded="false" aria-label="What the balls mean">${II_SVG}</button></div><div class="tprkl" hidden><div class="rkleg">${shI("m") && `<p>${shI("m")}<span><b>Master</b> at least 3 wins more than losses, and a top 8 place</span></p><p>${shI("u")}<span><b>Ultra</b> at least 3 wins more than losses</span></p><p>${shI("g")}<span><b>Great</b> 1 or 2 wins more than losses</span></p><p>${shI("p")}<span><b>Pok\u00e9</b> an even or losing record</span></p>`}</div><p class="stlw"><a href="how-the-lists-work.html">How the lists work ›</a></p></div><div class="tpll">${G.map(grp).join("")}</div>${"" /* Dec 6 (owner): every group shows (no "Show N more" button) */}<p class="tpln">Best first. Tap a player to see their list.</p>`; }; // Dec 6 (owner): the rank legend is behind the (i) at the top right (tprk)
+    const dn = dropN(v), N = R.length + dn; /* Dec 7 (owner): the results without a place count too (a group at the end) */
+    const drp = dn ? `<div class="tplg tpldr"><p class="tplh">${shI("p")}<span>Dropped out</span><b>${dn}</b></p><p class="tpldn">${dn === 1 ? "1 result has" : `${dn} results have`} no final place: the player left the event early. They count in the win rate.</p></div>` : "";
+    return `<div class="tphd"><h3>${N === 1 ? "1 result" : `${N} results`}${dn ? "" : ` \u00b7 ${P.length === 1 ? "1 player" : `${P.length} players`}`}</h3><button type="button" class="tprki" aria-expanded="false" aria-label="What the balls mean">${II_SVG}</button></div><div class="tprkl" hidden><div class="rkleg">${shI("m") && `<p>${shI("m")}<span><b>Master</b> at least 3 wins more than losses, and a top 8 place</span></p><p>${shI("u")}<span><b>Ultra</b> at least 3 wins more than losses</span></p><p>${shI("g")}<span><b>Great</b> 1 or 2 wins more than losses</span></p><p>${shI("p")}<span><b>Pok\u00e9</b> an even or losing record</span></p>`}</div><p class="stlw"><a href="how-the-lists-work.html">How the lists work ›</a></p></div><div class="tpll">${G.map(grp).join("")}${drp}</div>${"" /* Dec 6 (owner): every group shows (no "Show N more" button) */}<p class="tpln">Best first. Tap a player to see their list.</p>`; }; // Dec 6 (owner): the rank legend is behind the (i) at the top right (tprk)
   // Dec 4 (owner): the button is the same for every list: Players = everyone with this list, and the best place among them.
   // The state of the list (top players or not) is the banner under the QR (stB).
-  const plB = (v) => { const R = allF(v), n = R.length || v.na || v.np || 0, // Dec 5 (owner): the tile counts results (was players)
+  const plB = (v) => { const R = allF(v), n = (R.length + dropN(v)) || v.na || v.np || 0, /* Dec 7: + the results without a place (dropped) */ // Dec 5 (owner): the tile counts results (was players)
     f = R.slice().sort((a, b) => a[0] / a[1] - b[0] / b[1])[0], b = f ? `best ${ordF(f[0])}/${f[1]}` : v.pl ? `best ${esc(String(v.pl).replace(" of ", "/"))}` : "";
     // Dec 6 (owner): one Results tile in the rank color (was the tile + the rank banner under the QR): a big emblem, a headline,
     // the best place, and "N results" (Master: "N results · K in a top 8"); a tap = the Results popup (with the rank legend)
