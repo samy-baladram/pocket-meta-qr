@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 31 (Dec 1, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 32 (Dec 7, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,11 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 32 (owner, Dec 7): `na`, `ra` and `nl` also count the players who **dropped** (no final place on Limitless;
+  about half the players of a single-deck event, 91 % of them with an even or losing record). So they count the same
+  players as the deck's `count` / `win` (single-deck part). No field is new or removed; the numbers get bigger, and the
+  `ra` win rate lower (before: only the placed players, so it was too high). Backfill: 2,513 lists in 44 events (1 API
+  call per event, 1 scrape run). Nothing else changes (energy, events, groups, top players, search.json).
 - Version 31 (owner, Dec 1): a group holds lists up to **4 cards** apart (`NEAR` 3 -> 4 in `build.mjs`), so `alt[].k`
   can be 1 to 4. Lists 4 cards from a group's representative are now its versions, not separate lists (fewer lists;
   their players count in the group's `nu`, `alt`, `grec`). No field is new or removed.
@@ -198,7 +203,7 @@ Use the same word in new docs and UI notes.
 | `win` | number or null | win rate % = (w + 0.5·t) / (w + l + t); null when no matches |
 | `art` | [cardId] | the 1 or 2 named Pokémon (deck icon) |
 | `nv` | int | number of distinct lists (1..10); `v/<id>.json` exists when > 1 |
-| `nl` | int | **new in v30.** the deck's players in the window (single-deck events, any record) with a stored decklist. Also on `bc` decks. Not in `nolist` rows |
+| `nl` | int | **new in v30.** the deck's players in the window (single-deck events, any record; v32: dropped players too) with a stored decklist. Also on `bc` decks. Not in `nolist` rows |
 | + list fields | | the most used list of the deck (list 1, see "list") |
 
 ### list (list 1 in `data.json`, lists 2..`nv` in `v/<id>.json`)
@@ -237,7 +242,7 @@ The list's `ev`, `pl`, `sc`, `dt`, energy, QR, `tid`, `pid` come from the repres
 | `nx` | int | **new in v20.** finishes with exactly this list (the exact copies). Always `nu` = `nx` + the sum of `alt[].u`. Absent on `bc` lists |
 | `rec` | [w, l, t] | **new in v20.** the combined record of the `nx` finishes (match wins, losses, ties). Absent on `bc` lists |
 | `alt` | array or absent | **new in v7.** the distinct 1-card changes inside the group (see below). Absent when the group has only exact copies |
-| `na` | int | **new in v30.** players in the window (single-deck events, **any record**, placed) whose stored decklist is exactly this list's 20 cards (by card id). Always `na` >= `nx` (the build checks it). Absent on `bc` lists |
+| `na` | int | **new in v30.** players in the window (single-deck events, **any record**; v32: **dropped players too**, until v31 placed only) whose stored decklist is exactly this list's 20 cards (by card id). Always `na` >= `nx` (the build checks it). Absent on `bc` lists |
 | `ra` | [w, l, t] | **new in v30.** the combined record of those `na` players **from the pairings**, with the deck win-rate rules: real matches only (no bye, missed round, double loss), mirror matches not counted, an unknown opponent deck counts. So `ra` is not `rec` + more: `rec` is the standings record (byes and mirrors in). Absent on `bc` lists |
 
 `alt` entry:

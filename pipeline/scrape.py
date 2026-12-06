@@ -35,8 +35,9 @@ MIN_PLAYERS = 8
 #   "players with this exact list" count (na / ra). export.py still uses only the old rule's lists ("core") for the
 #   energy votes and the Latest Events entries. queue_more_places() queues the backfill (events of the current set).
 DECKLIST_SHARE, DECKLIST_MIN, DECKLIST_MAX = 0.25, 8, 32
-DECKLIST_RULE = "all1"     # index["done"][tid]["rule"]: the rule already queued for that event (wl1: W > L only;
-                           # wl2: W > L or top 25 %, Nov 14 to Nov 29, 2026; all1: every placed player, R46)
+DECKLIST_RULE = "all2"     # index["done"][tid]["rule"]: the rule already queued for that event (wl1: W > L only;
+                           # wl2: W > L or top 25 %, Nov 14 to Nov 29, 2026; all1: every placed player, R46, Nov 29;
+                           # all2: + the players who dropped (no place), Dec 7, owner)
 # "Below the cut" (R11b): for a deck with BELOW_CUT_SHARE % or more of the 7-day window and no top player there, the
 # list of its best-placed player (single-deck events). The page shows decks from 0.2 %; 0.1 % gives a margin.
 BELOW_CUT_SHARE, WINDOW_DAYS = 0.1, 7
@@ -52,7 +53,9 @@ def decklist_pids(raw):
     ranked = sorted((e for e in raw["entries"] if e["has_list"] and e["place"] is not None), key=lambda e: e["place"])
     if raw["multi_deck"]:
         return [e["pid"] for e in ranked[:decklist_count(raw["players"])]]
-    return [e["pid"] for e in ranked]   # R46 (all1): any record
+    # R46 (all1): every placed player, any record. Dec 7, 2026 (owner, all2): also the players who dropped (no place on
+    # Limitless; about half the players), so na / ra count the same players as the deck win rate.
+    return [e["pid"] for e in ranked] + [e["pid"] for e in raw["entries"] if e["has_list"] and e["place"] is None]
 SKIP_PHRASES = ("special rules", "special rule", "suspended cards", "suspended card")
 RAW_VERSION = 1
 
@@ -528,7 +531,7 @@ def run(args):
         # Decklists. Old-format lists (no energy) are fetched again.
         n_more = queue_more_places(data, index, cur["release"])
         if n_more:
-            print(f"{n_more} more decklists queued (decklist rule {DECKLIST_RULE}: every placed player with a list in single-deck events)")
+            print(f"{n_more} more decklists queued (decklist rule {DECKLIST_RULE}: every player with a list in single-deck events, dropped players too)")
         n_bc = queue_below_cut(data, index, now()[:10])
         if n_bc:
             print(f"{n_bc} below-the-cut decklists queued (decks with {BELOW_CUT_SHARE} % or more and no top player)")

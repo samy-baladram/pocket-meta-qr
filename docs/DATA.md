@@ -55,6 +55,11 @@ The round links come from the pairings page itself. The last link is the top cut
   place in the top 25 %", now `TOP_PCT = 0`). Decks without a top player: "close" (`bc: 2`, its best finish with
   W > L) or "below the cut" (`bc: 1`). Until Nov 29 the scraper fetched every decklist with W > L or a top-25 % place
   (rule `wl2`).
+- Decklists (Dec 7, 2026, owner, rule `all2`): in single-deck events also the players who **dropped** (Limitless gives
+  them no place; 403 of 745 players in the 7 single-deck events of Nov 30 - Dec 5: 32 % left in the first half of the
+  Swiss rounds, 61 % in the second half, 5 % after the last Swiss round; 91 % with W <= L). Only for `na` / `ra` / `nl`
+  (the same players as the deck win rate). Core lists need a place (export.py), so energy votes, Latest Events and
+  samples do not change. Backfill: 2,513 lists in 44 events, 1 API standings call per event.
 - Decklists (request R46, Nov 29, 2026, rule `all1`): in single-deck events, **every placed player with a public
   list (any record)**, for `na` / `ra` (players with exactly a list, and their record from the pairings: real matches,
   no mirrors) and `nl` (players of the deck with a stored list). The backfill of the current set's events was queued

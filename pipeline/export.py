@@ -111,7 +111,8 @@ def main():
     core = {(tid, pid) for tid, pid in db.execute("""
         SELECT DISTINCT x.tid, x.pid FROM decklists x JOIN entries e ON e.tid = x.tid AND e.pid = x.pid
         JOIN tournaments t ON t.id = x.tid
-        WHERE t.multi_deck = 1 OR e.w > e.l OR (e.place IS NOT NULL AND e.place <= t.players * ?)""", (LIST_PCT,))}
+        WHERE t.multi_deck = 1 OR (e.place IS NOT NULL AND (e.w > e.l OR e.place <= t.players * ?))""", (LIST_PCT,))}
+    # (Dec 7, 2026: "e.place IS NOT NULL" also for W > L: the lists of dropped players, stored since then, are not core.)
     # + the lists stored before R46 that this rule does not cover (fixed top 16 before Nov 9, below-the-cut picks)
     pre = json.load(open(os.path.join(a.data, "lists_pre_r46.json"))).get("lists", {}) \
         if os.path.exists(os.path.join(a.data, "lists_pre_r46.json")) else {}
@@ -155,7 +156,7 @@ def main():
     all_lists = defaultdict(list)
     for tid, pid in db.execute(f"""SELECT x.tid, x.pid FROM decklists x JOIN entries e ON e.tid = x.tid AND e.pid = x.pid
                                    JOIN tournaments t ON t.id = x.tid
-                                   WHERE x.idx = 0 AND t.multi_deck = 0 AND e.place IS NOT NULL AND x.tid IN ({q})
+                                   WHERE x.idx = 0 AND t.multi_deck = 0 AND x.tid IN ({q})   -- Dec 7: dropped too
                                    ORDER BY x.tid, x.pid""", tids):
         arch = edeck.get((tid, pid))
         if not arch:
