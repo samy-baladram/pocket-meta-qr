@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796643641-00e3 -->
+<!-- ui: artifact version 1796644045-64d5 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3123,17 +3123,26 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
 .cards.fxg > :is(.fxs, .fxm) svg { display: block; width: 100%; height: 100%; }
 .cards.fxg > .fxs.rare { opacity: .35; }
 .cards.fxg > .fxm.gone { opacity: 0; }
-/* Dec 6 (owner, later): the picked card, as in the game: a see-through slate layer over it (.seldim, placed by the page: an <img> has no
-   ::after), light at the top and strong at the bottom (measured from game screenshots); no motion. A picked ⇄ card also shows a big thin
-   white ⇄ in the middle (as the game's "2/2"), and its small ⇄ badge hides. (The cyan glow + ring version is saved in the project:
-   SELECT_GLOW_ANIMATION.md.) */
-:root { --sel-dim: 112, 122, 146; }
-:root:not(#_) .cards.fxg > img:is(.fxon, .fxpk) { outline: 0; position: relative; z-index: 2; }
-/* Packs to Open keeps its own pick: the 1.12 scale and the slate plate (Dec 6, owner) */
-.seldim { position: absolute; z-index: 3; display: grid; place-items: center; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(var(--sel-dim), .35) 0%, rgba(var(--sel-dim), .58) 30%, rgba(var(--sel-dim), .66) 65%, rgba(var(--sel-dim), .78) 85%, rgba(var(--sel-dim), .88) 100%); }
-.seldim svg { width: 55%; height: auto; color: #fff; filter: drop-shadow(0 1px 2px rgba(30, 40, 60, .35)); }
-:root:not(#_) .cards.fxg > .fxs.selhid { visibility: hidden; }
+/* Dec 7 (owner): the picked card (its popup or its ⇄ options are open), on Meta decks and Latest Events: the saved cyan glow (SELECT_GLOW_ANIMATION.md), not the slate layer:
+   1) a pale, almost white cyan band on the card edge that breathes (0.5px to 2.5px: out fast, back slowly), with a soft vivid cyan edge (box-shadow);
+   2) an almost white ring in the shape of the card (.selrg, placed by the page: an <img> has no ::after) that scales out ~6px, strong until near the end, then gone at 65% of each pulse.
+   Packs to Open keeps its own pick (the 1.12 scale and the slate plate). */
+:root { --sel-core: 214, 250, 255; --sel-viv: 18, 206, 242; --sel-rip: 206, 248, 255; --sel-ci: 1; --sel-gi: 1; --sel-ri: 1; } /* dark: softer (band 50%, glow 90%, ring 40%) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sel-core: 200, 248, 255; --sel-viv: 30, 214, 248; --sel-rip: 200, 246, 255; --sel-ci: .5; --sel-gi: .9; --sel-ri: .4; } }
+:root[data-theme="dark"] { --sel-core: 200, 248, 255; --sel-viv: 30, 214, 248; --sel-rip: 200, 246, 255; --sel-ci: .5; --sel-gi: .9; --sel-ri: .4; }
+@keyframes selCore { 0%, 100% { animation-timing-function: ease-out; box-shadow: 0 0 0 0.5px rgba(var(--sel-core), var(--sel-ci)), 0 0 2.5px 1.5px rgba(var(--sel-viv), calc(.95 * var(--sel-gi))), 0 0 5px 1px rgba(var(--sel-viv), calc(.45 * var(--sel-gi))); }
+  30% { animation-timing-function: ease-in-out; box-shadow: 0 0 0 2.5px rgba(var(--sel-core), var(--sel-ci)), 0 0 2.5px 3.5px rgba(var(--sel-viv), calc(.95 * var(--sel-gi))), 0 0 8px 3px rgba(var(--sel-viv), calc(.45 * var(--sel-gi))); } }
+@keyframes selRingS { 0% { transform: scale(1, 1); opacity: .001; }
+  10% { transform: scale(calc(1 + (var(--sx) - 1) * .18), calc(1 + (var(--sy) - 1) * .18)); opacity: .95; }
+  35% { transform: scale(calc(1 + (var(--sx) - 1) * .62), calc(1 + (var(--sy) - 1) * .62)); opacity: .9; }
+  55% { transform: scale(calc(1 + (var(--sx) - 1) * .9), calc(1 + (var(--sy) - 1) * .9)); opacity: .8; }
+  65%, 100% { transform: scale(var(--sx), var(--sy)); opacity: .001; } }
+:root:not(#_) .cards > img:is(.fxon, .fxpk) { outline: 0; position: relative; z-index: 2; animation: selCore 1s linear infinite; }
+.selrg { position: absolute; z-index: 1; box-sizing: border-box; pointer-events: none; border: 2.5px solid rgb(var(--sel-rip)); border-radius: 8px; filter: blur(1.2px) opacity(var(--sel-ri)); will-change: transform, opacity; animation: selRingS 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) { :root:not(#_) .cards > img:is(.fxon, .fxpk) { animation: none; box-shadow: 0 0 0 2px rgb(var(--sel-core)), 0 0 2.5px 3px rgba(var(--sel-viv), .95), 0 0 6px 2.5px rgba(var(--sel-viv), .45); } .selrg { display: none; } }
+:root[data-motion="off"] .selrg { display: none; } :root[data-motion="off"]:not(#_) .cards > img:is(.fxon, .fxpk) { box-shadow: 0 0 0 2px rgb(var(--sel-core)), 0 0 2.5px 3px rgba(var(--sel-viv), .95), 0 0 6px 2.5px rgba(var(--sel-viv), .45); }
+/* the card popup in a grid that is not a flex grid (Latest Events): the same box as on Meta decks */
+.cards:has(> .fxcp) { position: relative; }
 /* Dec 4 (owner): an open event = its standings (3 groups, rows, the list under a row / on the right) */
 .estand { display: grid; gap: 4px; padding: 2px 0 4px; }
 .esg + .esg, .esmore + .esg { margin-top: 6px; }
@@ -3318,7 +3327,7 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
 .fxsel > .fxx { position: absolute; right: 8px; bottom: 8px; margin: 0; width: 40px; height: 40px; z-index: 20; } .fxsel > .fxx svg { width: 22px; height: 22px; }
 .fxsl ol { padding-bottom: 6px; }
 .cards.fxg { position: relative; }
-.cards.fxg.fxdim > img:not(.fxpk) { filter: brightness(.55) saturate(.7); transition: filter .2s; } /* .fxpk: the selection ring is with .fxon (Dec 6) */
+.cards.fxdim > img:not(.fxpk) { filter: brightness(.55) saturate(.7); transition: filter .2s; } /* .fxpk: the selection ring is with .fxon (Dec 6) */
 .fxo.fxpk img { outline-color: var(--accent); }
 .fxcp { position: absolute; left: -4px; right: -4px; z-index: 9; display: flex; gap: 10px; padding: 8px; border-radius: 12px; background: var(--surface); box-shadow: var(--raised-sm), 0 10px 28px rgba(var(--sh), calc(0.2 * var(--shk))), var(--bevel); animation: fxSelIn .16s ease-out; }
 .fxcpi { flex: none; max-width: none; aspect-ratio: 367 / 512; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
@@ -5941,24 +5950,23 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   const tpRO = typeof ResizeObserver === "function" ? new ResizeObserver(tpFitLater) : null; /* a tile that changes size (fonts, layout) fits again */
   new MutationObserver((m) => { if (m.some((x) => [...x.addedNodes].some((n) => n.nodeType === 1 && (n.matches?.(".tprk") || n.querySelector?.(".tprk"))))) { tpFitLater(); if (tpRO) document.querySelectorAll(".tprk").forEach((t) => tpRO.observe(t)); } }).observe(document.body, { subtree: true, childList: true });
   addEventListener("resize", tpFitLater); document.fonts?.ready?.then(tpFitLater);
-  // Dec 6 (owner, later): the slate layer over the picked card (.seldim): one per picked card, in the card's own box (the grid), placed from the card's box (it follows moves and the 1.12 scale); a picked ⇄ card gets the big ⇄ and its small badge hides
-  const SELQ = ".cards.fxg > img.fxon, .cards.fxg > img.fxpk", selDims = new Map();
-  const SEL_SW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5h11.5l-3-3M16 12.5H4.5l3 3" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const selBadge = (t) => { if (!t.matches(".cards.fxg > img[data-fx]")) return null; const a = t.getBoundingClientRect();
-    return [...t.parentElement.querySelectorAll(":scope > .fxs")].find((b) => { const r = b.getBoundingClientRect(); return r.left >= a.left - 2 && r.right <= a.right + 2 && r.top >= a.top - 2 && r.bottom <= a.bottom + 2; }) || null; };
+  // Dec 7 (owner): the soft ring around the picked card (.selrg, the saved cyan glow): one per picked card, in the card's own grid,
+  // placed from the card's box (it follows moves), and in step with the band's pulse
+  const SELQ = ".cards > img.fxon, .cards > img.fxpk", SEL_OUT = 6, selRings = new Map();
   const selPlace = (t, r) => { const p = r.parentElement, a = t.getBoundingClientRect(), b = p.getBoundingClientRect();
-    if (!a.width) { r.hidden = true; return; } r.hidden = false;
-    Object.assign(r.style, { left: `${a.left - b.left - p.clientLeft + p.scrollLeft}px`, top: `${a.top - b.top - p.clientTop + p.scrollTop}px`, width: `${a.width}px`, height: `${a.height}px`, borderRadius: getComputedStyle(t).borderRadius });
-    const g = selBadge(t); if (r._b && r._b !== g) r._b.classList.remove("selhid"); if (g) g.classList.add("selhid"); r._b = g; };
+    if (!a.width) { r.hidden = true; return; } r.hidden = false; const w = a.width + 8, h = a.height + 8;
+    Object.assign(r.style, { left: `${a.left - b.left - p.clientLeft + p.scrollLeft - 4}px`, top: `${a.top - b.top - p.clientTop + p.scrollTop - 4}px`, width: `${w}px`, height: `${h}px` });
+    r.style.setProperty("--sx", ((w + 2 * SEL_OUT) / w).toFixed(4)); r.style.setProperty("--sy", ((h + 2 * SEL_OUT) / h).toFixed(4)); };
   const selSync = () => { const want = new Set(document.querySelectorAll(SELQ));
-    selDims.forEach((r, t) => { if (!want.has(t) || !t.isConnected) { r._b?.classList.remove("selhid"); r.remove(); selDims.delete(t); } });
-    want.forEach((t) => { let r = selDims.get(t); if (!r) { const p = t.parentElement; if (getComputedStyle(p).position === "static") p.style.position = "relative";
-        r = document.createElement("span"); r.className = "seldim"; r.setAttribute("aria-hidden", "true"); if (t.matches("[data-fx]")) r.innerHTML = SEL_SW; p.append(r); selDims.set(t, r); }
+    selRings.forEach((r, t) => { if (!want.has(t) || !t.isConnected) { r.remove(); selRings.delete(t); } });
+    want.forEach((t) => { let r = selRings.get(t); if (!r) { const p = t.parentElement; if (getComputedStyle(p).position === "static") p.style.position = "relative";
+        r = document.createElement("span"); r.className = "selrg"; r.setAttribute("aria-hidden", "true"); p.append(r); selRings.set(t, r);
+        requestAnimationFrame(() => { const c = t.getAnimations().find((x) => x.animationName === "selCore"), g = r.getAnimations()[0]; if (c && g && c.currentTime != null) g.currentTime = c.currentTime; }); }
       selPlace(t, r); }); };
-  let selQ = 0; const selLater = () => { if (selQ) return; selQ = requestAnimationFrame(() => { selQ = 0; selSync(); setTimeout(() => selDims.forEach((r, t) => selPlace(t, r)), 180); }); };
-  new MutationObserver((m) => { if (m.some((x) => x.type === "childList" || x.target.matches?.(".cards.fxg > img") || x.target.classList?.contains("cards"))) selLater(); })
+  let selQ = 0; const selLater = () => { if (selQ) return; selQ = requestAnimationFrame(() => { selQ = 0; selSync(); setTimeout(() => selRings.forEach((r, t) => selPlace(t, r)), 180); }); };
+  new MutationObserver((m) => { if (m.some((x) => x.type === "childList" || x.target.matches?.(".cards > img") || x.target.classList?.contains("cards"))) selLater(); })
     .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
-  addEventListener("resize", () => selDims.forEach((r, t) => selPlace(t, r)));
+  addEventListener("resize", () => selRings.forEach((r, t) => selPlace(t, r)));
   function fxPopShow(img, r0, up) { fxPopHide(); const g = img.closest(".cards"), id = cardId(img), n = img.dataset.n || img.alt, [code, num] = id.split("-");
     const ims = [...g.querySelectorAll(":scope > img")], P = ims[5] ? ims[5].offsetTop - ims[0].offsetTop : img.offsetHeight + 4, gap = P - ims[0].offsetHeight;
     const el = document.createElement("div"); el.className = "fxcp"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", n);
@@ -5970,7 +5978,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   function fxPopHide() { if (!fxCp) return; fxCp.el.remove(); fxCp.img.classList.remove("fxpk"); fxCp.img.closest(".cards")?.classList.remove("fxdim"); document.querySelectorAll(".fxo.fxpk").forEach((o) => o.classList.remove("fxpk")); fxCp = null; }
   document.addEventListener("click", (e) => { if (!fxCp) return; // a tap anywhere closes it (only that); its own buttons still work
     const v = e.target.closest && e.target.closest(".fxcpv"), pk = e.target.closest && e.target.closest(".fxcp .pkgo"); if (pk) { fxPopHide(); return; }
-    e.preventDefault(); e.stopImmediatePropagation(); /* Dec 2 (owner): immediate: the flex click handler (also a capture on document) must not reopen it */ const im = fxCp.img, nx = e.target.closest && e.target.closest(".cards.fxg > img"); fxPopHide(); if (v) openCard(im); else if (nx && nx !== im) nx.click(); }, true); // one tap: another card opens at once
+    e.preventDefault(); e.stopImmediatePropagation(); /* Dec 2 (owner): immediate: the flex click handler (also a capture on document) must not reopen it */ const im = fxCp.img, nx = e.target.closest && e.target.closest(".cards > img"); fxPopHide(); if (v) openCard(im); else if (nx && nx !== im) nx.click(); }, true); // one tap: another card opens at once
   // Dec 4 (owner): a switch badge that goes away fades out softly (a copy at its cell), when its cell's new card lands / shines
   const fxBadgeOut = (sl, ob) => { if (reduced || !ob.length) return; requestAnimationFrame(() => { const g = sl.querySelector(".cards.fxg"); if (!g) return;
     const nb = new Map([...g.querySelectorAll(":scope > .fxs")].map((b) => [b.style.gridArea, b])), im = (j) => g.querySelector(`:scope > img[data-j="${j}"]`);
@@ -7657,8 +7665,9 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const b = e.target.closest("[data-pl]"); if (b && a._sel) { a._sel(+b.dataset.pl, b.dataset.card); return; }
     const g = e.target.closest("[data-go]"); if (g) { setTab("decks"); location.hash = g.dataset.go; track("event-to-deck"); } });
   $("evl").addEventListener("click", (e) => {
-    const ci = e.target.closest(".cards img");
-    if (ci) { cardClick(ci); return; }
+    const ci = e.target.closest(".cards > img");
+    if (ci) { const ims = [...ci.parentElement.querySelectorAll(":scope > img")], row = Math.floor(ims.indexOf(ci) / 5); /* Dec 7 (owner): the same card popup as on Meta decks (in the grid, under or over the card) */
+      if (ims.length >= 10) { fxPopShow(ci, [1, 2, 3, 0][row] ?? 0, row === 3); return; } cardClick(ci); return; }
     const qb = e.target.closest(".qr[data-i]");
     if (qb) { const sl = qb.closest(".slide"), v = evOpen && evOpen.T && evOpen.T.lists[+sl.dataset.k]; if (v) openQRSheet(qb, evDeck(evOpen.e, v, +sl.dataset.k), 0); return; }
     const row = e.target.closest(".arow[data-tid]");
@@ -7807,7 +7816,8 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (sec.getBoundingClientRect().top < tbh || sec.getBoundingClientRect().top > innerHeight * 0.4) scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
   }
   $("lbl").addEventListener("click", (e) => {
-    const ci = e.target.closest(".cards img"); if (ci) { cardClick(ci); return; }
+    const ci = e.target.closest(".cards > img"); if (ci) { const ims = [...ci.parentElement.querySelectorAll(":scope > img")], row = Math.floor(ims.indexOf(ci) / 5); /* Dec 7 (owner): the same card popup as on Meta decks and Latest Events */
+      if (ims.length >= 10) { fxPopShow(ci, [1, 2, 3, 0][row] ?? 0, row === 3); return; } cardClick(ci); return; }
     const qb = e.target.closest(".qr[data-i]"); if (qb) { const sec = qb.closest(".lbr"), d = sec && lbDecks[+sec.id.slice(4)]; if (d) openQRSheet(qb, d, 0); return; }
     const row = e.target.closest(".arow[data-lk]"); if (!row) return;
     if (lbOpen === +row.dataset.lk) lbClose(); else lbOpenK(+row.dataset.lk);
