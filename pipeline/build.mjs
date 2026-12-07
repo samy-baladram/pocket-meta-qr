@@ -484,10 +484,13 @@ const data = { updatedAt: new Date().toISOString(), set: input.set, setName: inp
   // R25 (Nov 15, 2026): adaptive window: wd = length in days, wr = "late" (widened) / "early" (cut at the set release),
   // wch = 1 when the window start moved by more than 1 day since yesterday, bige = [tid, %] of a big event.
   ...(input.win ? { wd: input.win.wd, ...(input.win.wr ? { wr: input.win.wr } : {}), ...(input.win.wch ? { wch: 1 } : {}),
-    ...(input.win.bige ? { bige: input.win.bige } : {}) } : {}) };
+    ...(input.win.bige ? { bige: input.win.bige } : {}) } : {}),
+  // R87 (Dec 8, 2026): launch hold of a new set: {set, name, release, at}; the page shows the old set until `at`.
+  ...(input.nx ? { nx: input.nx } : {}) };
 if (input.win) console.log(`window: ${input.win.start} .. ${input.win.end}, wd ${input.win.wd}` +
   `${input.win.wr ? ` (${input.win.wr})` : ""}${input.win.wch ? ", changed (wch)" : ""}, ${input.win.players} players` +
-  (input.win.bige ? `; big event ${input.win.bige[0]}: ${input.win.bige[1]} % of the players` : ""));
+  (input.win.bige ? `; big event ${input.win.bige[0]}: ${input.win.bige[1]} % of the players` : "") +
+  (input.nx ? `; R87 hold: ${input.nx.set} shows from ${input.nx.at}` : ""));
 // R13b (Nov 12, 2026): the single-deck event of the window that reached the site last (largest at, then latest ts).
 {
   const ev = [...(input.events || [])].filter((e) => e.at)

@@ -93,7 +93,14 @@ def record_check(raw):
     return sum(1 for e in raw["entries"] if e["w"] is not None and [e["w"], e["l"], e["t"]] != res[e["pid"]])
 
 
-def load_raw(db, data):
+def set_of_day(sets, day):
+    """R87: the set of an event = the newest non-promo set released on or before its day (not raw["set"], which is
+    written once at fetch time: an event fetched before Limitless lists a new set would keep the old set)."""
+    rel = [x for x in sets if x.get("release") and x["release"] <= day and not x["code"].startswith("P-")]
+    return max(rel, key=lambda x: x["release"])["code"] if rel else None
+
+
+def load_raw(db, data, sets=()):
     files = sorted(glob.glob(os.path.join(data, "raw", "*", "*", "*.json")))
     for f in files:
         raw = json.load(open(f, encoding="utf8"))
@@ -101,7 +108,8 @@ def load_raw(db, data):
         top_players = {p for r in raw["rounds"] if r["kind"] == "top" for m in r["matches"] for p in (m["a"], m["b"]) if p}
         diffs = record_check(raw)
         db.execute("INSERT INTO tournaments VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
-            tid, raw["name"], raw["organizer"], raw["date"], raw["date"][:10], raw.get("set"),
+            tid, raw["name"], raw["organizer"], raw["date"], raw["date"][:10],
+            set_of_day(sets, raw["date"][:10]) or raw.get("set"),
             int(raw["multi_deck"]), raw["players"],
             sum(r["kind"] == "swiss" for r in raw["rounds"]), int(any(r["kind"] == "top" for r in raw["rounds"])), diffs,
             raw.get("fetched_at")))
@@ -194,7 +202,22 @@ def build(data, ref, top):
     cur = sets.get("current")
     db.executemany("INSERT INTO sets VALUES (?,?,?,?,?)",
                    [(s["code"], s["name"], s["release"], s["cards"], int(s["code"] == cur)) for s in sets["sets"]])
-    n = load_raw(db, data)
+    n = load_raw(db, data, sets["sets"])
+    # R87: the shown set = the set whose release is the adaptive window's floor (on a new set's release day the old
+    # set is still shown: "hold"); sets.json "current" (the newest released set) stays the scraper's set.
+    tourns = db.execute("SELECT id, day, players, multi_deck FROM tournaments").fetchall()
+    releases = [r[0] for r in db.execute("SELECT release FROM sets")]
+    w0 = window_for(ref, tourns, releases)
+    shown = db.execute("SELECT code FROM sets WHERE release = ? AND code NOT LIKE 'P-%'", (w0["floor"],)).fetchone()
+    nxt = {}
+    if w0.get("hold"):
+        code, name = db.execute("SELECT code, name FROM sets WHERE release = ? AND code NOT LIKE 'P-%'",
+                                (w0["hold"]["release"],)).fetchone()
+        nxt = {"set": code, "name": name, "release": w0["hold"]["release"], "at": w0["hold"]["at"]}
+        print(f"R87 hold: {code} {name} released {nxt['release']}; the page shows the old set until {nxt['at']}")
+    if shown and shown[0] != cur:
+        print(f"R87: shown set {shown[0]} (sets.json current {cur})")
+        cur = shown[0]
     cur_tids = {r[0]: r[1] for r in db.execute("SELECT id, day FROM tournaments WHERE set_code = ?", (cur,))}
     all_tids = {r[0]: r[1] for r in db.execute("SELECT id, day FROM tournaments")}
     windows = {"set": set(cur_tids)}
@@ -202,8 +225,6 @@ def build(data, ref, top):
         start = (date.fromisoformat(ref) - timedelta(days=days - 1)).isoformat()
         windows[f"{days}d"] = {t for t, d in all_tids.items() if start <= d <= ref}
     # R25: the adaptive window of ref and of the TREND_DAYS - 1 days before it (all tournaments known now).
-    tourns = db.execute("SELECT id, day, players, multi_deck FROM tournaments").fetchall()
-    releases = [r[0] for r in db.execute("SELECT release FROM sets")]
     wins = {"adaptive": window_info(ref, tourns, releases)}
     for k in range(1, TREND_DAYS):
         day = (date.fromisoformat(ref) - timedelta(days=k)).isoformat()
@@ -213,7 +234,8 @@ def build(data, ref, top):
     for w, tids in windows.items():
         compute(db, w, tids)
     built = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    db.executemany("INSERT INTO meta VALUES (?,?)", [("built_at", built), ("ref", ref), ("current_set", cur or "")] +
+    db.executemany("INSERT INTO meta VALUES (?,?)", [("built_at", built), ("ref", ref), ("current_set", cur or ""),
+                                              ("next_set", json.dumps(nxt) if nxt else "")] +
                    [(f"tournaments_{w}", str(len(t))) for w, t in windows.items()] +
                    [(f"win:{n}", json.dumps(w)) for n, w in wins.items()])
     db.commit()

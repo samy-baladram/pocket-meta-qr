@@ -187,9 +187,12 @@ The pairings do not say which deck a player used in a match. Thus:
 - Last 7 days (`7d`) and last 3 days (`3d`): the days up to the build day, all sets (decision Nov 13, 2026: on a
   new set day the old set's events leave the window day by day).
 - **The page uses the adaptive window** (request R25, user decisions Nov 15, 2026; `pipeline/window.py`; window name
-  `adaptive` in meta.db): 7, 10 or 14 days up to the build day, the first length with 1,500+ single-deck players
-  (counted on complete days, so the length changes only at midnight UTC), 1,800 to get shorter, never before the
-  current set's release (once the new set has 1 finished single-deck event). Deck table, share, win rate, the shown
+  `adaptive` in meta.db): 7, 10 or 14 days up to the build day, counted on complete days (the length changes only
+  at midnight UTC); R87 (Dec 8, 2026): from day 8 of a set the length only grows (7 -> 10 -> 14) when the current
+  length has fewer than 1,750 single-deck players (was: the first length with 1,500, 1,800 to get shorter); days 1-7:
+  since the release. Never before the current set's release, and the release day itself still shows the old set
+  (window up to the day before; data.json `nx`); the new set shows from the next day 00:00 UTC once it has 1 finished
+  single-deck event. An event's set = the newest set released on or before its day (build_db.py, at build time). Deck table, share, win rate, the shown
   lists, events and stats all use it. Before: the last 7 days (Nov 9 decision; all sets since Nov 13).
   `ad@<day>` = the adaptive window of an earlier day (stats.json trend). The scraper's below-the-cut queue looks 14
   days back (the longest window).

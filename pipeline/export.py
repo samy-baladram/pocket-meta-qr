@@ -3,7 +3,7 @@
   python pipeline/export.py [--data DIR] [--out FILE] [--window 7d] [--rows 0]
 
 Window: "adaptive" by default (request R25, Nov 15, 2026; pipeline/window.py): 7, 10 or 14 days up to the build day,
-        the first with MIN_PLAYERS players (hysteresis to get shorter), never before the current set's release (the
+        the first with MIN_PLAYERS players (R87: one way, from day 8 of a set), never before the current set's release (the
         release counts once the new set has 1 finished single-deck event). Was: the last 7 days (Nov 9; all sets
         since Nov 13). The other windows ("7d", "3d", "set") still work for tests.
 Decks : archetypes with share >= MIN_SHARE in the window (max MAX_DECKS), most players first (data.json), then
@@ -472,6 +472,8 @@ def main():
         "trendDays": days, "wdays": wdays, "top": top_mu,   # R24 (stats.json)
         # R25: the adaptive window (data.json wd, wr, wch, bige; the check values start, end, players, floor).
         "win": awin,
+        # R87: the launch hold of a new set (data.json nx): {set, name, release, at}; absent when no hold.
+        **({"nx": json.loads(meta["next_set"])} if meta.get("next_set") else {}),
         "samples": samples,
     }
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
