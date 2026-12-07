@@ -41,7 +41,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45   # Dec 8: build.mjs takes 12-18 min since R86 (all lists); see HANDOFF R87
     outputs:
       indexnow: ${{ steps.indexnow.outputs.send }}
     steps:
