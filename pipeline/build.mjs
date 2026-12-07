@@ -83,7 +83,16 @@ const validEnergy = (e) => (e || []).filter((x) => Object.values(LETTER).include
 
 // Most common energy (as shown by Limitless) among the deck's decklist pages in the set. Multi-deck pages:
 // the list whose Pokémon match the deck name. Returns null when no page of this deck shows the energy.
+// Dec 8, 2026: cached per (name, votes array): the same deck's votes were counted again for every list and event list.
+const voteCache = new Map();
 function energyVote(name, votes) {
+  let byName = voteCache.get(votes || null);
+  if (!byName) voteCache.set(votes || null, (byName = new Map()));
+  if (!byName.has(name)) byName.set(name, energyVoteRaw(name, votes));
+  const r = byName.get(name);
+  return r ? [...r] : null;
+}
+function energyVoteRaw(name, votes) {
   const n = new Map();
   for (const page of votes || []) {
     const pick = page.map((x) => ({ e: validEnergy(x.energy), s: attackers(name, toList(x.cards)).length }))

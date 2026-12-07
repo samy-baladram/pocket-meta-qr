@@ -8,8 +8,12 @@ export const CARDS = require("pokemon-tcg-pocket-database/dist/cards.json");
 // Limitless set code -> community DB set code
 export const dbSet = (s) => s.replace(/^P-([A-Z])$/, "PROMO-$1");
 
+// Dec 8, 2026: an index (set|number -> the first card, as CARDS.find gave): the scan with a regex per card took most of
+// the build time once every list voted for energy (R86).
+const BY_KEY = new Map();
+for (const c of CARDS) { const k = `${c.set}|${c.number}`; if (!BY_KEY.has(k)) BY_KEY.set(k, c); }
 export function findCard(set, num) {
-  return CARDS.find((c) => c.set === dbSet(set) && c.number === Number(num)) || null;
+  return BY_KEY.get(`${dbSet(set)}|${Number(num)}`) || null;
 }
 export const isPokemon = (c) => !!c && c.image.startsWith("cPK");
 
