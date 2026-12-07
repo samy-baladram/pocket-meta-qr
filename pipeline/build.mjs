@@ -202,7 +202,8 @@ function changes(g, anyTop = true) {
 // single-deck players (any record) whose stored list is exactly these cards, and their pairing record (no mirrors).
 const sigOf = (m) => [...m].filter(([, n]) => n > 0).map(([k, n]) => `${k}:${n}`).sort().join(",");
 function addAll(x, m, all) {
-  const hit = all.filter((e) => e[0] === sigOf(m));
+  const sig = sigOf(m);   // Dec 8: once, not once per entry (build time)
+  const hit = all.filter((e) => e[0] === sig);
   x.na = hit.length;   // Dec 5 (owner, later): results again (every entry with this list)   // Dec 5, 2026 (owner): people (Limitless player id), not entries; ra = all their games
   x.ra = hit.reduce((r, e) => addRec(r, [e[1], e[2], e[3]]), [0, 0, 0]);
 }
