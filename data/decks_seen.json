@@ -3547,19 +3547,15 @@
  },
  "suicune-ex-a4a-blastoise-c1": {
   "name": "Suicune ex Blastoise",
-  "seen": "2026-12-04",
-  "rank": 49,
-  "share": 0.27,
-  "win": 38.46,
-  "count": 8,
-  "games": 26,
+  "seen": "2026-12-07",
+  "rank": 52,
+  "share": 0.26,
+  "win": 25,
+  "count": 6,
+  "games": 12,
   "more": 1,
-  "dates": "Nov 25 – Dec 1",
-  "best": [
-   "26th of 104",
-   "The Breakfast Club Daily #12-FAs",
-   "2026-11-25"
-  ],
+  "dates": "Nov 28 – Dec 6",
+  "best": null,
   "cards": [
    [
     "Squirtle",
@@ -3574,19 +3570,19 @@
     2
    ],
    [
-    "Blue's Provocation",
-    2
-   ],
-   [
-    "Serena's Choice",
-    2
-   ],
-   [
     "Professor's Research",
     2
    ],
    [
-    "Copycat",
+    "Blue's Provocation",
+    2
+   ],
+   [
+    "Pokémon Center Lady",
+    1
+   ],
+   [
+    "Serena's Choice",
     1
    ],
    [
@@ -3594,16 +3590,20 @@
     2
    ],
    [
+    "Lucky Ice Pop",
+    2
+   ],
+   [
     "Poké Ball",
     2
    ],
    [
-    "Heavy Helmet",
+    "Eviolite",
     1
    ],
    [
     "Soothing Shore",
-    2
+    1
    ]
   ],
   "xs": []
@@ -6108,5 +6108,151 @@
   "xs": [
    "Core cards (in 90%+ of the 3 top players' lists): 2 Froakie, 2 Greninja, 2 Rare Candy, 2 Eevee, 2 Copycat, 2 Umbreon, 2 Poké Ball, 2 Professor's Research, 1 Cyrus, 1 Mega Absol ex, 1 Hiking Trail, 1 X Speed."
   ]
+ },
+ "gengar-ex-a1-mega-gardevoir-ex-b2": {
+  "name": "Gengar ex Mega Gardevoir ex",
+  "seen": "2026-12-07",
+  "rank": 45,
+  "share": 0.26,
+  "win": 21.43,
+  "count": 6,
+  "games": 14,
+  "more": 1,
+  "dates": "Nov 28 – Dec 6",
+  "best": null,
+  "cards": [
+   [
+    "Meloetta",
+    2
+   ],
+   [
+    "Gastly",
+    1
+   ],
+   [
+    "Gengar ex",
+    1
+   ],
+   [
+    "Ralts",
+    1
+   ],
+   [
+    "Mega Gardevoir ex",
+    1
+   ],
+   [
+    "Indeedee ex",
+    1
+   ],
+   [
+    "Comfey",
+    1
+   ],
+   [
+    "Copycat",
+    2
+   ],
+   [
+    "Professor's Research",
+    1
+   ],
+   [
+    "Diantha",
+    1
+   ],
+   [
+    "Cyrus",
+    1
+   ],
+   [
+    "Serena's Choice",
+    1
+   ],
+   [
+    "Poké Ball",
+    2
+   ],
+   [
+    "Rare Candy",
+    2
+   ],
+   [
+    "Peculiar Plaza",
+    2
+   ]
+  ],
+  "xs": []
+ },
+ "zoroark-ex-b3-mega-absol-ex-b1": {
+  "name": "Zoroark ex Mega Absol ex",
+  "seen": "2026-12-07",
+  "rank": 60,
+  "share": 0.21,
+  "win": 0,
+  "count": 5,
+  "games": 2,
+  "more": 1,
+  "dates": "Nov 28 – Dec 6",
+  "best": null,
+  "cards": [
+   [
+    "Zorua",
+    2
+   ],
+   [
+    "Zoroark ex",
+    2
+   ],
+   [
+    "Mega Absol ex",
+    1
+   ],
+   [
+    "Darkrai ex",
+    1
+   ],
+   [
+    "Bombirdier",
+    1
+   ],
+   [
+    "Professor's Research",
+    2
+   ],
+   [
+    "Copycat",
+    1
+   ],
+   [
+    "Serena's Choice",
+    1
+   ],
+   [
+    "Sabrina",
+    1
+   ],
+   [
+    "Cyrus",
+    1
+   ],
+   [
+    "Pokémon Center Lady",
+    1
+   ],
+   [
+    "Poké Ball",
+    2
+   ],
+   [
+    "Lucky Ice Pop",
+    2
+   ],
+   [
+    "Deceptive Needle",
+    2
+   ]
+  ],
+  "xs": []
  }
 }
