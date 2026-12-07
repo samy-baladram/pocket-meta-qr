@@ -55,6 +55,11 @@ The round links come from the pairings page itself. The last link is the top cut
   place in the top 25 %", now `TOP_PCT = 0`). Decks without a top player: "close" (`bc: 2`, its best finish with
   W > L) or "below the cut" (`bc: 1`). Until Nov 29 the scraper fetched every decklist with W > L or a top-25 % place
   (rule `wl2`).
+- Lists (R86, Dec 7, 2026, owner): **every stored list is list material** (export.py core = all stored lists). The deck
+  rows also hold the dropped players (place `null`, `pl` "– of N"); rows sort by the page's ranks (Master, Ultra,
+  Great, Poké; placed before dropped in a rank); lists and versions: top player first, then a winning record (W > L),
+  then the counts. A list's representative finish is a placed one when the version has one. Check in every build:
+  `fin` + `fo` = `na` for every single-deck list. See DATA_CONTRACT v33.
 - Decklists (Dec 7, 2026, owner, rule `all2`): in single-deck events also the players who **dropped** (Limitless gives
   them no place; 403 of 745 players in the 7 single-deck events of Nov 30 - Dec 5: 32 % left in the first half of the
   Swiss rounds, 61 % in the second half, 5 % after the last Swiss round; 91 % with W <= L). Only for `na` / `ra` / `nl`

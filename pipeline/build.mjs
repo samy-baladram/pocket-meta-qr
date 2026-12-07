@@ -160,10 +160,13 @@ const addRec = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const winRate = ([w, l, t]) => (w + l + t ? (w + 0.5 * t) / (w + l + t) : 0);
 // R18: "4th of 69" -> [4, 69].
 const placeOf = (pl) => { const m = String(pl).match(/^(\d+)\D+of (\d+)/); return m ? [+m[1], +m[2]] : [Infinity, 0]; };
+// R86 (Dec 7, 2026): rows carry place (null = dropped, no final place) and size; older input: from the pl text.
+const placeRow = (row) => (row.size != null ? [row.place ?? null, row.size] : placeOf(row.pl));
+const placed = (x) => x.row.place !== null;
 // R18c/R19/R20: a finish as a fin row [place, players, w, l, t, day, tid, pid] (tid/pid only with a decklist page).
 function finRow(x) {
   const t = src(x.row);
-  return [...placeOf(x.row.pl), ...x.rec, x.row.dt, ...(t.tid ? [t.tid, t.pid] : [])];
+  return [...placeRow(x.row), ...x.rec, x.row.dt, ...(t.tid ? [t.tid, t.pid] : [])];   // R86: place null = dropped
 }
 function changes(g, anyTop = true) {
   const by = new Map();
@@ -204,6 +207,7 @@ function addAll(x, m, all) {
   x.ra = hit.reduce((r, e) => addRec(r, [e[1], e[2], e[3]]), [0, 0, 0]);
 }
 const allLog = { lists: 0, under: [] };
+const finLog = { lists: 0, diff: [], dropped: 0 };   // R86: fin + fo = na check
 
 // R5 (Nov 9, 2026): a QR code for each alt version. Its list is exact: the shown list - out + in (1-card rule).
 // Energy = the shown list's energy; when an added Pokémon needs another type, only the build log says so.
@@ -359,9 +363,15 @@ for (const [rank, d] of input.decks.entries()) {
     if (v) { v.members.push(x); v.rec = addRec(v.rec, x.rec); }
     else versions.set(key, { m: x.m, best: x, members: [x], rec: [...x.rec] });
   }
-  for (const v of versions.values()) v.best = v.members.find((x) => x.tp) || v.members[0];   // a top player's finish first
+  // a top player's finish first; R86: a placed finish before a dropped one (the list's pl / sc / ev is its result)
+  for (const v of versions.values()) v.best = v.members.find((x) => x.tp && placed(x)) || v.members.find((x) => x.tp) ||
+    v.members.find(placed) || v.members[0];
+  // R86 (Dec 7, 2026, owner): best results first. Before the counts: a list with a top player, then a list with a
+  // winning record (W > L), then the others. So many losing players (dropped ones included) never put a list above a
+  // list with winning records. On a deck with a top player, the top-player lists come first as before.
+  const tier = (ms) => (anyTop && cnt(ms) > 0 ? 0 : ms.some((x) => x.rec[0] > x.rec[1]) ? 1 : 2);
   const order = [...versions.values()].filter((v) => !anyTop || cnt(v.members) > 0 || people(v.members) >= 2)
-    .sort((a, b) => cnt(b.members) - cnt(a.members) || people(b.members) - people(a.members) ||
+    .sort((a, b) => tier(a.members) - tier(b.members) || cnt(b.members) - cnt(a.members) || people(b.members) - people(a.members) ||
     winRate(b.rec) - winRate(a.rec) || a.best.idx - b.best.idx);
   const groups = [];
   for (const v of order) {
@@ -383,12 +393,12 @@ for (const [rank, d] of input.decks.entries()) {
   printGuard(id, groups.flatMap((g) => g.members.map((x) => x.list)), problems);
   // Step 3: most top players first; then the group's win rate; then its best place. R18b: show list 1 always, then the
   // groups that pass the show rule, at most MAX_VARIATIONS.
-  const sorted = groups.map((g, i) => ({ ...g, used: cnt(g.members), np: people(g.members), i }))
-    .sort((a, b) => b.used - a.used || b.np - a.np || winRate(b.rec) - winRate(a.rec) || a.bestIdx - b.bestIdx);
+  const sorted = groups.map((g, i) => ({ ...g, used: cnt(g.members), np: people(g.members), tr: tier(g.members), i }))
+    .sort((a, b) => a.tr - b.tr || b.used - a.used || b.np - a.np || winRate(b.rec) - winRate(a.rec) || a.bestIdx - b.bestIdx);
   const showable = (g) => {
     if (g.used >= SHOW_MIN_PLAYERS || (anyTop && !g.used && g.np >= SHOW_MIN_PLAYERS)) return true;
-    const [place, players] = placeOf(g.members[0].row.pl);
-    return place <= SHOW_TOP && players >= SHOW_MIN_EVENT;
+    const [place, players] = placeRow(g.members[0].row);
+    return place != null && place <= SHOW_TOP && players >= SHOW_MIN_EVENT;   // R86: a dropped row is never top 8
   };
   const chosen = [], notShown = [];
   for (const [k, g] of sorted.entries()) {
@@ -428,6 +438,11 @@ for (const [rank, d] of input.decks.entries()) {
       if (fm.length >= 2) v.fin = [...fm].sort((a, b) => a.idx - b.idx).map(finRow);
       // Dec 4, 2026 (owner): fo = the other players' finishes (not top players), so the page can list every player with this list
       const fo = anyTop && v.nx ? c.rep.members.filter((x) => !x.tp) : []; if (fo.length) v.fo = [...fo].sort((a, b) => a.idx - b.idx).map(finRow); }
+    // R86: every finish with exactly this list is in fin or fo (fin is left out when it has 1 row: the list's own), so
+    // for a single-deck list fin + fo = na (all stored lists of the window; checked below)
+    finLog.lists++;
+    if (c.rep.members.length !== v.na) finLog.diff.push(`${id}: rows ${c.rep.members.length} vs na ${v.na}`);
+    finLog.dropped += c.rep.members.filter((x) => !placed(x)).length;
     // R20 (Nov 14, 2026): + tid, pid of each finish (the page links the player's Limitless decklist).
     const alt = changes(c, anyTop);
     if (alt.length) v.alt = await Promise.all(alt.map((a) => altVersion(a, v, name, problems, id, d.all || [])));
@@ -717,6 +732,8 @@ console.log(`alt versions: ${altLog.qr} with QR, ${altLog.none} without QR` +
 console.log(`R46 na/ra: ${allLog.lists} lists, ${input.decks.reduce((t, d) => t + (d.all || []).length, 0)} stored single-deck lists in the window; ` +
   `na < nx: ${allLog.under.length ? allLog.under.join("; ") : "none"}`);
 if (allLog.under.length) problems.push(`R46: ${allLog.under.length} lists with na < nx`);
+console.log(`R86 rows: ${finLog.lists} lists, fin + fo = na: ${finLog.lists - finLog.diff.length}, dropped rows ${finLog.dropped}` +
+  (finLog.diff.length ? `; differ: ${finLog.diff.join("; ")}` : ""));
 if (dropped.length) console.log("decks with more groups than kept:\n  " + dropped.join("\n  "));
 console.log("problems:", problems.join("; ") || "none");
 for (const d of decks) console.log(d.rank, d.name, `(${d.nv} lists)`, "->", d.energy.join("+"));

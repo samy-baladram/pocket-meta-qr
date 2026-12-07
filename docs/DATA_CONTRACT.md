@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 32 (Dec 7, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 33 (Dec 7, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,27 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 33 (request R86 of the UI chat, owner, Dec 7): **every stored list is list material.** Core (export.py) =
+  every stored decklist (single-deck: any record, placed or **dropped**; multi-deck as before). The deck rows (lists,
+  groups, versions, `alt`, `fin`, `fo`, energy votes, samples, `search.json`, `bc` decks) now also hold the players who
+  dropped. Since Dec 3 they already held every **placed** finish of any record, so the new rows are the dropped ones.
+  - **`null` place:** a dropped player's row in `fin` / `fo` (lists and `alt` entries) is `[null, players, w, l, t,
+    "YYYY-MM-DD", "tid", "pid"]`. A list's or `alt` entry's `pl` can be `"– of 233"` (en dash; only when no finish of
+    that version has a place; a placed finish is always preferred as the representative). Never Master, never "top 8".
+  - **Complete rows:** for every single-deck list, `nx` finishes in `fin` (or the list's own finish when `fin` is
+    absent: 1 row) + `fo` = **`na`** (the build checks it: 73 of 73 on Dec 7).
+  - **Order:** rows (and so `fin`, `fo`) by the page's ranks: Master (W − L >= 3 and a top-8 place), Ultra (W − L >= 3),
+    Great (W − L 1 or 2), Poké (W <= L); in a rank, placed rows first (place / players), then dropped rows. Versions and
+    lists: a list with a top player first, then a list with a winning record (W > L), then the others; then the counts
+    as before. So list 1 is never a losing list when the deck has a winning one.
+  - **Top players** stay W − L >= 3 (place not needed): a dropped 5-1 counts.
+  - Counts on Dec 7 (same data, before -> after): decks with a list 57 -> 60 (the 3 `nolist` rows now have a `bc: 1`
+    list); lists 64 -> 73; `alt` 88 -> 145; `fin` rows 82 -> 96, `fo` rows 130 -> 236; rows with a `null` place 0 -> 277;
+    top players (sum of `of`, decks with a top player) 141 -> 142 (Hoopa ex Mega Absol ex 7 -> 8); `bc` decks 25 -> 28;
+    `search.json` cards 160 -> 166. Energy guesses (`eg`) use more votes: 22 Latest Events lists changed `eg`, 4 their
+    energy; `events.json` entries are the same (they need a place).
+  - Size: data.json 114.0 -> 157.3 KB (35.8 -> 46.7 KB gzip; mostly the `alt` QRs and `fo` rows), more.json 37.8 ->
+    52.9 KB, v/ 9.8 -> 20.0 KB, search.json 26.5 -> 26.8 KB.
 - Version 32 (owner, Dec 7): `na`, `ra` and `nl` also count the players who **dropped** (no final place on Limitless;
   about half the players of a single-deck event, 91 % of them with an even or losing record). So they count the same
   players as the deck's `count` / `win` (single-deck part). No field is new or removed; the numbers get bigger, and the
@@ -229,7 +250,7 @@ The list's `ev`, `pl`, `sc`, `dt`, energy, QR, `tid`, `pid` come from the repres
 | `q` | string or null | **new in v14.** in-game deck code as a packed QR (see "Packed QR"); null when no code was possible |
 | `qr` | SVG string | **old (v1-v13), not written since v14**; still read by the page. Same QR as `q`, as SVG (black modules, no background) |
 | `ev` | string | tournament name (of the representative) |
-| `pl` | string | place, e.g. `1st of 273` |
+| `pl` | string | place, e.g. `1st of 273`; v33: `– of 233` when the list's finish is a dropped player's (no place) |
 | `sc` | string | record W-L-T, e.g. `11-1-2` |
 | `dt` | date | tournament day `YYYY-MM-DD` |
 | `tid`, `pid` | string | **new in v19.** Limitless tournament id (24 hex characters) and player id of the finish that gives `ev`/`pl`/`sc`/`dt`. Link: `https://play.limitlesstcg.com/tournament/<tid>/player/<pid>/decklist`. Also on `bc` lists. Absent only for a list without a decklist page (none today) |
@@ -238,7 +259,8 @@ The list's `ev`, `pl`, `sc`, `dt`, energy, QR, `tid`, `pid` come from the repres
 | `bc` | 1, 2 or absent | **new in v13; 2 new in v25.** The deck has no top player in the window, so this is its only list (`nv` 1), `nu` = `of` = 0, no `alt`/`nx`/`rec`/`grec`/`fin`; `pl`, `sc`, `ev`, `dt`, `tid`, `pid`, energy and QR as for any list; the deck is not in `search.json`. **`bc: 2` "close"**: the deck has a finish with a winning record (W > L): its best-placed one. **`bc: 1` "below the cut"**: no winning record: its best-placed finish with any record |
 | `bn` | int | **new in v25, only on `bc` lists.** the deck's finishes in the window with a winning record (W > L) and a list; `0` on `bc: 1` |
 | `grec` | [w, l, t] | **new in v21.** the combined record of all finishes of the group (exact copies + tweaks) = `rec` + the sum of `alt[].rec`. Absent on `bc` lists |
-| `fin` | array or absent | **new in v21.** the finishes with exactly this list, best place (place / players) first: `[[place, players, w, l, t, "YYYY-MM-DD", "tid", "pid"], ...]`. v22: **all** of them (length = `nx`; v21: the top 5). v23: + `tid`, `pid` of the finish (link `https://play.limitlesstcg.com/tournament/<tid>/player/<pid>/decklist`; left out, 6 values, when there is no decklist page: none today; the event name is in `events.json` by `tid`). The first row is the list's own finish (same `tid`/`pid` as the list). The sum of the records = `rec`. Only when `nx` >= 2 |
+| `fin` | array or absent | **new in v21.** the finishes with exactly this list, best place (place / players) first (v33: best rank first, see the v33 note; dropped rows have place `null`): `[[place, players, w, l, t, "YYYY-MM-DD", "tid", "pid"], ...]`. v22: **all** of them (length = `nx`; v21: the top 5). v23: + `tid`, `pid` of the finish (link `https://play.limitlesstcg.com/tournament/<tid>/player/<pid>/decklist`; left out, 6 values, when there is no decklist page: none today; the event name is in `events.json` by `tid`). The first row is the list's own finish (same `tid`/`pid` as the list). The sum of the records = `rec`. Only when `nx` >= 2 |
+| `fo` | array or absent | **new Dec 4 (UI chat), documented in v33.** the finishes with exactly this list that are not top players (on a deck with a top player), same row format and order as `fin`. v33: dropped players' rows have place `null`. `nx` rows (`fin`, or the list's own finish) + `fo` = `na` |
 | `nx` | int | **new in v20.** finishes with exactly this list (the exact copies). Always `nu` = `nx` + the sum of `alt[].u`. Absent on `bc` lists |
 | `rec` | [w, l, t] | **new in v20.** the combined record of the `nx` finishes (match wins, losses, ties). Absent on `bc` lists |
 | `alt` | array or absent | **new in v7.** the distinct 1-card changes inside the group (see below). Absent when the group has only exact copies |

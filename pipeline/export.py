@@ -14,6 +14,7 @@ Rows  : per deck, all its top-player finishes in the window (--rows 0) or the be
         best place relative to the event size first (place / players: 3rd of 547 before 1st of 12),
         then the better place, then the newer event.
         Multi-deck tournaments are not used for the shown lists (same rule as the win rate, docs/DATA.md 4.4).
+        R86 (Dec 7, 2026): every stored list (core = all), dropped players too (place None); rows sort by result rank.
         A deck with no top-player finish gets 1 row: its best-placed finish with W > L ("close", bc 2), else its
         best-placed single-deck finish with a decklist (any record; "below the cut", bc 1). A deck with neither is a "nolist" row (R10).
 Stats : (R24, Nov 15, 2026) per deck the 7-day trend (share, win rate, rank, players for the 7-day windows that end
@@ -48,7 +49,8 @@ EVENT_SHARE, EVENT_MIN, EVENT_MAX = 0.25, 8, 32   # (unused since Dec 4, 2026: t
 # in the top LIST_PCT. Only core lists go to the energy votes, the Latest Events entries and the art samples, so those do
 # not change. Also core: the lists stored before R46 that the rule does not cover (data/lists_pre_r46.json, written
 # once) and a deck's bc 1 list (the scraper's below-the-cut pick). All lists: the deck rows and na / ra / nl.
-LIST_PCT = 0.25
+LIST_PCT = 0.25   # (unused since R86, Dec 7, 2026: every stored list is core)
+MASTER_TOP = 8    # R86: the page's Master rank = W - L >= TOP_MIN_NET and a top-8 place (rows sort by these ranks)
 
 
 def _pd_id(set_code, num):   # the card id of build.mjs pdId(): "a4b-012", "pa-007"
@@ -108,11 +110,9 @@ def main():
     SCOPE = "(t.set_code = ? OR t.day > date(?, '-7 days'))"
     scope = (cur, meta["ref"])
 
-    core = {(tid, pid) for tid, pid in db.execute("""
-        SELECT DISTINCT x.tid, x.pid FROM decklists x JOIN entries e ON e.tid = x.tid AND e.pid = x.pid
-        JOIN tournaments t ON t.id = x.tid
-        WHERE t.multi_deck = 1 OR (e.place IS NOT NULL AND (e.w > e.l OR e.place <= t.players * ?))""", (LIST_PCT,))}
-    # (Dec 7, 2026: "e.place IS NOT NULL" also for W > L: the lists of dropped players, stored since then, are not core.)
+    # R86 (Dec 7, 2026, owner): every stored list is core (any record, placed or dropped; multi-deck as before).
+    # Was (R46): multi-deck, or placed with W > L or a place in the top LIST_PCT.
+    core = {(tid, pid) for tid, pid in db.execute("SELECT DISTINCT tid, pid FROM decklists")}
     # + the lists stored before R46 that this rule does not cover (fixed top 16 before Nov 9, below-the-cut picks)
     pre = json.load(open(os.path.join(a.data, "lists_pre_r46.json"))).get("lists", {}) \
         if os.path.exists(os.path.join(a.data, "lists_pre_r46.json")) else {}
@@ -186,19 +186,27 @@ def main():
             "ORDER BY players DESC, archetype", (a.window, MORE_SHARE, *brk)).fetchall()):
         more = share < MIN_SHARE or k >= MAX_DECKS
         # R22: level 0 = any record, 1 = W > L, 2 = W - L >= TOP_MIN_NET or place <= players * TOP_PCT (top player).
+        # R86 (Dec 7, 2026, owner): dropped players (no place) too; their row has place None and pl "– of N".
+        # Order = the page's result ranks: Master (W - L >= TOP_MIN_NET and a top-MASTER_TOP place), Ultra (W - L >=
+        # TOP_MIN_NET), Great (W - L 1 or 2), Poké (W <= L); in a rank the placed rows first (place / players, place,
+        # newer event), then the dropped rows (newer event first). Was: place / players only, placed rows only.
         def finishes(level, limit):
-            return [{"key": f"{tid}/{pid}", "ev": ev, "pl": f"{ordinal(place)} of {size}",
+            return [{"key": f"{tid}/{pid}", "ev": ev, "pl": f"{ordinal(place)} of {size}" if place else f"– of {size}",
+                     "place": place, "size": size,
                      "sc": f"{ew}-{el}-{et}", "dt": day, "lists": lists_of(tid, pid),
-                     "tp": int(ew - el >= TOP_MIN_NET)}   # Dec 3, 2026: 1 = a top player
+                     "tp": int(ew - el >= TOP_MIN_NET)}   # Dec 3, 2026: 1 = a top player (R86: dropped too)
                     for tid, pid, place, ew, el, et, ev, size, day in db.execute(f"""
                 SELECT e.tid, e.pid, e.place, e.w, e.l, e.t, t.name, t.players, t.day
                 FROM entry_decks d JOIN entries e USING (tid, pid) JOIN tournaments t ON t.id = e.tid
-                WHERE d.archetype = ? AND t.multi_deck = 0 AND e.place IS NOT NULL AND d.tid IN ({q})
+                WHERE d.archetype = ? AND t.multi_deck = 0 AND d.tid IN ({q})
                   AND (? = 0 OR (? = 1 AND e.w > e.l)
-                       OR (? = 2 AND (e.w - e.l >= ? OR e.place <= t.players * ?)))
+                       OR (? = 2 AND (e.w - e.l >= ? OR (e.place IS NOT NULL AND e.place <= t.players * ?))))
                   AND EXISTS (SELECT 1 FROM decklists x WHERE x.tid = e.tid AND x.pid = e.pid)
-                ORDER BY CAST(e.place AS REAL) / t.players, e.place, t.date DESC LIMIT ?""",
-                        [arch, *tids, level, level, level, TOP_MIN_NET, TOP_PCT, limit])]
+                ORDER BY CASE WHEN e.w - e.l >= ? AND e.place IS NOT NULL AND e.place <= ? THEN 0
+                              WHEN e.w - e.l >= ? THEN 1 WHEN e.w - e.l >= 1 THEN 2 ELSE 3 END,
+                         e.place IS NULL, CAST(e.place AS REAL) / t.players, e.place, t.date DESC LIMIT ?""",
+                        [arch, *tids, level, level, level, TOP_MIN_NET, TOP_PCT,
+                         TOP_MIN_NET, MASTER_TOP, TOP_MIN_NET, limit])]
         top = 2 if a.top_rule == "net2" else 1
         rows = finishes(top, a.rows or -1)
         bc = 0

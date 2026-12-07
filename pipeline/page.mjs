@@ -217,7 +217,7 @@ function deckPages(full, dataDir, outDir, seenFile) {
     const f = deckFacts(d, ST?.d?.[d.id], N.deckName, N.cardName);
     facts.set(d.id, f);
     live.set(d.id, { name: d.name, seen: today, rank: d.rank, share: d.share, win: d.win, count: d.count,
-      games: (d.w || 0) + (d.l || 0) + (d.t || 0), more, dates, best: d.pl ? [d.pl, plain(d.ev || ""), d.dt] : null,
+      games: (d.w || 0) + (d.l || 0) + (d.t || 0), more, dates, best: d.pl && /^\d/.test(d.pl) ? [d.pl, plain(d.ev || ""), d.dt] : null,   // R86: not a dropped row ("– of N")
       cards: d.cards.map((c) => [c.n, c.c]), xs: f.sentences,
       ...(d.brk ? { brk: { ev: shortEvent(d.brk[0][3]), place: d.brk[0][1], players: d.brk[0][2], dt: EVD.get(d.brk[0][0]) || null } } : {}) });
     // the record (for the page after the deck leaves): rewritten on a new day or for a new deck, so the file changes
