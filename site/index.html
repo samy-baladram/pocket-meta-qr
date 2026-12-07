@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796655678-0bd0 -->
+<!-- ui: artifact version 1796682982-d42d -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -5284,7 +5284,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   function winChip() { if (!data || data.window !== "adaptive") return "";
     const big = data.bige && data.bige[1] ? `<p>A single event makes up <b>${Math.round(data.bige[1])}%</b> of these results, so it affects the numbers more than usual.</p>` : "";
     const day = EARLY() ? WD() : 0; // early: the window = the days since the release
-    const tip = `<h3>Which days count?</h3><p>Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the set came out never count.</p>${EARLY() ? `<p><b>${esc(data.set)}</b> just came out: these are the results from its first ${day > 1 ? `${day} days` : "day"}, so the numbers can still change a lot.</p>` : data.wr === "late" ? `<p>Now: <b>${WD()} days</b>. There were only a few events in the last 7 days, so the period was extended.</p>` : ""}${big}${data.wch ? "<p>The period changed today, so the 24 h rank arrows are hidden for today.</p>" : ""}`;
+    const tip = `<h3>Which days count?</h3><p>Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.</p>${data.nx ? `<p>A new set came out today. For one day, the page keeps the results of <b>${esc(data.set)}</b>, up to the day before.</p>` : ""}${EARLY() ? `<p><b>${esc(data.set)}</b> just came out: these are the results from its first ${day > 1 ? `${day} days` : "day"}, so the numbers can still change a lot.</p>` : data.wr === "late" ? `<p>Now: <b>${WD()} days</b>. There were only a few events in the last 7 days, so the period was extended.</p>` : ""}${big}${data.wch ? "<p>The period changed today, so the 24 h rank arrows are hidden for today.</p>" : ""}`;
     const lab = EARLY() ? `<b class="wearly">Early results</b> &middot; day ${day || 1}` : WD() !== 7 ? `<b>${WD()} days</b>` : "";
     return lab || big ? `<span class="mwin">${lab || "7 days"}${ii("which days count", tip, true)}</span>` : ""; }
   const hasTrend = () => !!(data && !data.wch && data.decks.some((d) => "rk0" in d || d.nw)); // R25: no 24 h arrows on a day the window length changed
@@ -8130,6 +8130,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       if (demo === "late" || demo === "early") { const e = Date.parse(data.span[1] + "T00:00:00Z"), n = demo === "late" ? 14 : 2;
         data.window = "adaptive"; data.wd = n; data.wr = demo; data.span = [new Date(e - (n - 1) * 864e5).toISOString().slice(0, 10), data.span[1]];
         if (demo === "late") { data.wch = 1; data.bige = [(data.decks[0] || {}).tid || "", 28]; } else data.setRelease = data.span[0]; }
+      if (demo === "nx" || demo === "nx0") data.nx = { set: "C2", name: "Sample Set", release: new Date(Date.parse(data.updatedAt)).toISOString().slice(0, 10), at: new Date(Math.floor(Date.now() / 864e5) * 864e5 + (demo === "nx" ? 864e5 : 0)).toISOString().replace(".000", "") }; // R87 demo: ?demo=nx (release day) / ?demo=nx0 (at in the past, no event yet)
       if (demo === "set") { data.setRelease = new Date(Date.parse(data.updatedAt) - 2 * 864e5).toISOString().slice(0, 10); data.setName = "Sample Set"; data.set = "C2"; }
       renderSetNote();
       setTimeout(() => { const go = () => pkLoad().catch(() => {}); "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 4000 }) : go(); }, 5000); // Nov 22: the Packs files, early (idle)
@@ -8347,7 +8348,11 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     let t = "";
     const rel = data.setRelease && Date.parse(data.setRelease + "T00:00:00Z"), now = Date.parse(data.updatedAt);
     const start = data.span ? Date.parse(data.span[0] + "T00:00:00Z") : now - 6 * 864e5;
-    if (data.window === "adaptive") t = ""; // R25: the window never reaches back before the release; the meta line says "Early results"
+    if (data.nx && data.nx.set) { // R87 (Dec 8): release day of a new set: the page still shows the old set until nx.at
+      const at = Date.parse(data.nx.at), soon = !(at > Date.now());
+      const when = new Date(at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      t = `<b>New set: ${esc(data.nx.name || data.nx.set)}</b> is out! ${soon ? "Its results show here soon, after its first finished event." : `Its results show here from <b>${when}</b>, after a full day of events.`} Until then, you see the last <b>${esc(data.setName || data.set)}</b> meta.`;
+    } else if (data.window === "adaptive") t = ""; // R25: the window never reaches back before the release; the meta line says "Early results"
     else if (rel && rel <= now && (start < rel || now - rel < 6 * 864e5)) { // the window still reaches back before the release
       const today = data.setRelease === new Date(now).toISOString().slice(0, 10);
       t = `<b>New set: ${esc(data.setName || data.set)}</b> came out ${today ? "today" : D(rel)}. Until ${D(rel + 6 * 864e5)}, the numbers also include events from before its release.`;
