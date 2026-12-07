@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796596079-406c -->
+<!-- ui: artifact version 1796626085-478b -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3869,7 +3869,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const scoreTip = (v, bf) => `<h3>${bf ? "Best finish" : "Score"}</h3><p>The match record (<b>wins-losses-ties</b>) of the player who used this list${v.sc ? `: <b>${esc(v.sc)}</b>` : ""}${v.pl ? `, and their place: <b>${esc(v.pl)}</b>` : ""}.</p>${bf && (v.ev || v.dt) ? `<p><span class="tl">Event</span> ${v.dt ? `<b>${fmtDate(v.dt)}</b>` : ""}${v.dt && v.ev ? " \u00b7 " : ""}${v.ev ? esc(v.ev) : ""}</p>` : ""}`;
   const altSum = (v) => (v.alt || []).reduce((a, x) => a + (x.u || 0), 0);
   const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const ordF = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th","st","nd","rd"][n % 10] || "th");
+  const ordF = (n) => n == null ? "\u2013" : n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th","st","nd","rd"][n % 10] || "th");
   const recTxt = (r) => r ? `${r[0]}-${r[1]}-${r[2]}` : "";
   const wrPct = (r) => { const n = r ? r[0] + r[1] + r[2] : 0; return n ? Math.round(100 * (r[0] + 0.5 * r[2]) / n) : null; };
   // Results: 5 rows; with all rows in the data (R19), "+ N more" opens the rest in place (<details>, no script); else a count
@@ -3927,8 +3927,10 @@ const RKG = { m: ["#a565f3", "#7a4ee0", '<path d="M1.75 9.6a10.6 10.6 0 0 1 4.6-
   const put = () => document.body.insertAdjacentHTML("afterbegin", s); if (document.body) put(); else addEventListener("DOMContentLoaded", put); })();
 const shI = (k) => { const r = RKMAP[k] || "p", G = RKG[r], id = "rkg-" + r; return `<svg class="psad shd rkem rk-${r}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="#fbfbfd"/><path d="M1.4 12a10.6 10.6 0 0 1 21.2 0z" fill="url(#${id})"/>${G[2]}<path d="M1.6 12h20.8" stroke="#272c38" stroke-width="1.7"/><circle cx="12" cy="12" r="3.3" fill="#fbfbfd" stroke="#272c38" stroke-width="1.6"/><circle cx="12" cy="12" r="10.6" fill="none" stroke="#272c38" stroke-width="1.5"/></svg>`; };
 const RKN = { m: "Master", u: "Ultra", g: "Great", p: "Pok\u00e9" };
-const rkF = (f) => (f[2] - f[3] >= 3 ? (f[0] <= 8 ? 0 : 1) : f[2] > f[3] ? 2 : 3); // a finish [place, players, W, L, T, …] → 0 Master … 3 Poké
-const rkR = (v) => [...(v.fin && v.fin.length ? v.fin : v.pl ? [[...((String(v.pl).match(/\d+/g) || [0, 0]).slice(0, 2).map(Number)), ...(v.rec || [0, 0, 0]), v.dt || "", ...(v.tid ? [v.tid, v.pid || ""] : [])]] : []), ...(v.fo || [])];
+const fq = (f) => (f[0] == null ? 2 : f[0] / f[1]); // Dec 7 (contract v33): a finish's place / players; a dropped finish (place null) after every placed one
+const plP = (s) => { const n = (String(s).match(/\d+/g) || [0, 0]).map(Number); return /^\s*[\u2013-]/.test(String(s)) ? [null, n[0] || 0] : n.slice(0, 2); }; // "5th of 70" / "– of 233"
+const rkF = (f) => (f[2] - f[3] >= 3 ? (f[0] != null && f[0] <= 8 ? 0 : 1) : f[2] > f[3] ? 2 : 3); // a finish [place, players, W, L, T, …] → 0 Master … 3 Poké
+const rkR = (v) => [...(v.fin && v.fin.length ? v.fin : v.pl ? [[...plP(v.pl), ...(v.rec || [0, 0, 0]), v.dt || "", ...(v.tid ? [v.tid, v.pid || ""] : [])]] : []), ...(v.fo || [])];
 // Dec 5 (owner): the ⇄ tray number counts Master + Ultra: when a version has both, 2 emblems overlap (Ultra behind Master)
 const rkTop = (v) => { const by = new Map(); rkR(v).forEach((f, i) => { const k = f[7] ? "p:" + f[7] : "i:" + i, t = rkF(f); by.set(k, Math.min(by.has(k) ? by.get(k) : 9, t)); }); const s = new Set(by.values());
   if (v.k) return s.has(0) && s.has(1) ? `<span class="rk2">${shI("u")}${shI("m")}</span>` : shI(rkV(v));
@@ -3975,7 +3977,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   const sHero = (n, of, txt, bar, barTxt) => `<div class="shero"><b>${n}</b>${of != null ? ` <small>of ${of}</small>` : ""}<span>${txt}</span></div>${bar != null ? `<div class="sbar"><i style="width:${Math.max(2, Math.min(100, bar)).toFixed(1)}%"></i></div><p class="sbl">${barTxt}</p>` : ""}`;
   const sT3 = (L) => `<div class="st3">${L.filter(Boolean).map(([b, s, e]) => `<div><b>${b}</b><span>${s}</span>${e ? `<em>${e}</em>` : ""}</div>`).join("")}</div>`;
   const sTile = (big, sub, small) => `<div class="stile"><b>${big}${small ? ` <small>${small}</small>` : ""}</b><span>${sub}</span></div>`;
-  const fTag = (p, of) => p <= 3 ? `<span class="md p${p}" aria-label="${ordF(p)} place"></span>` : of && p / of <= 0.25 ? '<span class="tg8">Top 25%</span>' : "";
+  const fTag = (p, of) => p == null ? "" : p <= 3 ? `<span class="md p${p}" aria-label="${ordF(p)} place"></span>` : of && p / of <= 0.25 ? '<span class="tg8">Top 25%</span>' : "";
   const fCls = (p, of) => p <= 3 ? ` class="p${p}"` : of && p / of <= 0.25 ? ' class="q"' : "";
   // Nov 17: one bar per list, split in exact / 1 / 2 / 3 swaps; each part holds its icon (same as the swap bar) and its count when it fits
   const popSheet = (d) => { const L = (d.lists || [d]).slice(0, 4), mx = Math.max(...L.map((x) => x.nu || 1));
@@ -4025,9 +4027,9 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     return d.length === 1 ? A.toLocaleDateString(undefined, o) : A.getUTCMonth() === B.getUTCMonth() ? `${A.toLocaleDateString(undefined, o)} \u2013 ${B.getUTCDate()}` : `${A.toLocaleDateString(undefined, o)} \u2013 ${B.toLocaleDateString(undefined, o)}`; };
   const winCap = () => EARLY() ? `Since the ${esc(data.set)} release` : WD() === 7 ? "This week" : `Last ${WD()} days`; // titles
   const TOP_PCT = 0.25; const topRule = () => `A top result: at least 3 more wins than losses at an event ${winWk()}.`; // Nov 14: the top 25 % part is dropped (user) // R22
-  const finOf = (v) => v.fin && v.fin.length ? v.fin : v.pl ? [[...((String(v.pl).match(/\d+/g) || [0, 0]).slice(0, 2).map(Number)), ...(v.rec || [0, 0, 0]), v.dt || "", ...(v.tid ? [v.tid, v.pid || ""] : [])]] : []; // Dec 2: shared
+  const finOf = (v) => v.fin && v.fin.length ? v.fin : v.pl ? [[...plP(v.pl), ...(v.rec || [0, 0, 0]), v.dt || "", ...(v.tid ? [v.tid, v.pid || ""] : [])]] : []; // Dec 2: shared
   const tpSheet = (v) => { const ex = nxOf(v), tw = (v.nu || ex) - ex;
-    const f = v.fin && v.fin.length ? v.fin : v.pl ? [[...((String(v.pl).match(/\d+/g) || [0, 0]).slice(0, 2).map(Number)), ...(v.rec || [0, 0, 0]), v.dt || "", ...(v.tid ? [v.tid, v.pid || ""] : [])]] : []; // Nov 23: the event also without a player id (the row is then not a link)
+    const f = v.fin && v.fin.length ? v.fin : v.pl ? [[...plP(v.pl), ...(v.rec || [0, 0, 0]), v.dt || "", ...(v.tid ? [v.tid, v.pid || ""] : [])]] : []; // Nov 23: the event also without a player id (the row is then not a link)
     v._f = f; // the rows as shown (1 player: built from the list's own best finish, with its event and player)
     const A = (v.alt || []).flatMap((a, i) => (a.fin || []).map((r, j) => ({ r, k: lvOf(a), key: `a${i}.${j}`, a })));
     const all = [...f.map((r, j) => ({ r, k: 0, key: `x${j}` })), ...A];
@@ -4179,23 +4181,23 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   const dropN = (v) => (v && !v.bc && v.na > 0 ? Math.max(0, v.na - allF(v).length) : 0);
   // Dec 5 (owner): people, not finishes: the finishes of one player (Limitless id, fin[7]) together, best group then best
   // place first; the people sorted by their first finish. A finish without a player id is its own person.
-  const plPeople = (R) => { const t = (f) => (f[2] - f[3] >= 3 ? 0 : f[2] > f[3] ? 1 : 2), by = (a, b) => t(a) - t(b) || a[0] / a[1] - b[0] / b[1], m = new Map();
+  const plPeople = (R) => { const t = (f) => (f[2] - f[3] >= 3 ? 0 : f[2] > f[3] ? 1 : 2), by = (a, b) => t(a) - t(b) || fq(a) - fq(b), m = new Map();
     R.forEach((f, i) => { const k = f[7] ? "p:" + f[7] : "i:" + i; if (!m.has(k)) m.set(k, []); m.get(k).push(f); });
     return [...m.values()].map((q) => q.sort(by)).sort((a, b) => by(a[0], b[0])); };
   // Dec 6 (owner): one result row (place, player, date · event, record); also used by the Top results days in Stats
   const tplRow = (f) => { const evn = (tid) => { const e = EV && EV.events && EV.events.find((x) => x.tid === tid); return e ? shortEv(e.name) : ""; };
     { const [pl, of, w, l, t, dt, tid, pid] = f, url = tid && pid ? `https://play.limitlesstcg.com/tournament/${tid}/player/${encodeURIComponent(pid)}/decklist` : "", en = tid ? evn(tid) : "";
-      const pw = (ordF(pl) + "/" + of).length, inner = `<span class="tplp${pl <= 3 ? ` p${pl}` : ""}${pw >= 11 ? " tplw2" : pw >= 9 ? " tplw" : ""}">${ordF(pl)}<small>/${of}</small></span><span class="tplm"><b>${esc(pid || "–")}</b><small>${dt ? fmtDate(dt) : ""}${dt && en ? " · " : ""}${esc(en)}</small></span><span class="tplr">${w}-${l}-${t}</span>`;
+      const pw = (ordF(pl) + "/" + of).length, inner = `<span class="tplp${pl != null && pl <= 3 ? ` p${pl}` : ""}${pw >= 11 ? " tplw2" : pw >= 9 ? " tplw" : ""}">${ordF(pl)}<small>/${of}</small></span><span class="tplm"><b>${esc(pid || "–")}</b><small>${dt ? fmtDate(dt) : ""}${dt && en ? " · " : ""}${esc(en)}</small></span><span class="tplr">${w}-${l}-${t}</span>`;
       const inEv = tid && EV && EV.events && EV.events.some((x) => x.tid === tid); // Dec 4 (owner): in Latest Events: no link at all (the viewer frame opened Limitless too)
       return inEv ? `<a class="tplx" role="button" tabindex="0" data-tid="${esc(tid)}" data-pid="${esc(pid)}">${inner}</a>` : url ? `<a class="tplx" href="${url}" target="_blank" rel="noopener">${inner}</a>` : `<span class="tplx">${inner}</span>`; } }; // Dec 4 (owner): a tap opens the list in Latest Events (Limitless when the event is not there)
-  const tpTip = (v) => { const R = allF(v).slice().sort((a, b) => a[0] / a[1] - b[0] / b[1]), row = tplRow;
+  const tpTip = (v) => { const R = allF(v).slice().sort((a, b) => fq(a) - fq(b)), row = tplRow;
     // Dec 5 (owner): one row per PERSON (the same player in 3 events was 3 rows): the best finish of their best group, and
     // "N more events" under it (a tap shows the other finishes). Groups count people.
     const P = plPeople(R), tierOf = (f) => [0, 0, 1, 2][rkF(f)];
     const prow = (q) => row(q[0]) + (q.length > 1 ? `<button type="button" class="tplev" aria-expanded="false">${`Other events: ${q.length - 1}`}</button><div class="tplsub" hidden>${q.slice(1).map(row).join("")}</div>` : "");
     // Dec 5 (owner): the groups list RESULTS (achievements): a player with a top 8 in one event and a 6-3 in another is in Master AND in Ultra.
     // The heading still counts people. Each group: best place first.
-    const F = R.slice().sort((a, b) => rkF(a) - rkF(b) || a[0] / a[1] - b[0] / b[1]), byR = (t) => F.filter((f) => rkF(f) === t).map((f) => [f]);
+    const F = R.slice().sort((a, b) => rkF(a) - rkF(b) || fq(a) - fq(b)), byR = (t) => F.filter((f) => rkF(f) === t).map((f) => [f]);
     const G = [["m", "Master", byR(0), 0], ["u", "Ultra", byR(1), 0], ["g", "Great", byR(2), 1], ["p", "Pok\u00e9", byR(3), 2]].filter((g) => g[2].length); // Dec 5 (owner): ranks
     const more = (g) => g[3] === 1 ? `Show ${g[2].length} more with a winning record` : `Show ${g[2].length} more without a winning record`; /* whole sentences, for the translations */
     const grp = (g) => `<div class="tplg"><p class="tplh">${shI(g[0])}<span>${g[1]}</span><b>${g[2].length}</b></p>${g[2].map(prow).join("")}</div>`;
@@ -4205,7 +4207,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // Dec 4 (owner): the button is the same for every list: Players = everyone with this list, and the best place among them.
   // The state of the list (top players or not) is the banner under the QR (stB).
   const plB = (v) => { const R = allF(v), n = (R.length + dropN(v)) || v.na || v.np || 0, /* Dec 7: + the results without a place (dropped) */ // Dec 5 (owner): the tile counts results (was players)
-    f = R.slice().sort((a, b) => a[0] / a[1] - b[0] / b[1])[0], b = f ? `best ${ordF(f[0])}/${f[1]}` : v.pl ? `best ${esc(String(v.pl).replace(" of ", "/"))}` : "";
+    f = R.slice().sort((a, b) => fq(a) - fq(b))[0], b = f ? `best ${ordF(f[0])}/${f[1]}` : v.pl ? `best ${esc(String(v.pl).replace(" of ", "/"))}` : "";
     // Dec 6 (owner): one Results tile in the rank color (was the tile + the rank banner under the QR): a big emblem, a headline,
     // the best place, and "N results" (Master: "N results · K in a top 8"); a tap = the Results popup (with the rank legend)
     const r = (v.z || !tpN(v)) && !v.bc ? rkV(v).replace(/[mu]/, "g") : rkV(v), tn = tpN(v), top = r === "m" || r === "u", t8 = R.filter((x) => rkF(x) === 0).length;
@@ -5607,7 +5609,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   const fxOk = (d) => !!d && !d.evt && (d.nu || 0) > 0 && !!d.cards; // Dec 3 (owner): + Unproven / No top result decks (all players' lists; older data has nu 0)
   const fxM = (cards) => cards.reduce((m, c) => m.set(c.id, (m.get(c.id) || 0) + (c.c || 1)), new Map());
   const fxD = (a, b) => { let s = 0; for (const [t, c] of a) s += Math.max(0, c - (b.get(t) || 0)); return s; };
-  const fxPl = (pl) => { const m = String(pl || "").match(/\d+/); return m ? +m[0] : 999; };
+  const fxPl = (pl) => { const m = /^\s*\u2013/.test(String(pl || "")) ? null : String(pl || "").match(/\d+/); return m ? +m[0] : 999; };
   const fxWr = (r) => (r && r.na >= 2 && Array.isArray(r.ra) ? wrPct(r.ra) : null);
   // Dec 2 (owner): win rate + games for every list, 1 player too (all players' pairings, else the player's own record): honest about the sample
   const fxWG = (r) => { const R = r && (Array.isArray(r.ra) ? r.ra : r.rec), g = R ? R[0] + R[1] + R[2] : 0; return g ? { p: wrPct(R), g } : null; };
@@ -5767,7 +5769,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // the chart are lit. A tap on a row or a dot switches the deck to that list (the popup stays open, drawn again).
   // A lone far list (no List tab) opens the player's list page, as before.
   const fxTpList = (v, dd) => { const d = dd || (tpCtx && tpCtx.d && tpCtx.d._fx ? tpCtx.d : data.decks.find((y) => y.id === openId)), F = d && d._fx;
-    const rk = (t) => (F && F.rank.get(t)) ?? 1e9, best = (fin, r) => { const f = (fin && fin.length ? fin : [r]).filter(Boolean).slice().sort((a, b) => a[0] / a[1] - b[0] / b[1])[0]; return f ? `${ordF(f[0])} of ${f[1]}` : ""; };
+    const rk = (t) => (F && F.rank.get(t)) ?? 1e9, best = (fin, r) => { const f = (fin && fin.length ? fin : [r]).filter(Boolean).slice().sort((a, b) => fq(a) - fq(b))[0]; return f ? `${ordF(f[0])} of ${f[1]}` : ""; };
     const self = { i: -1, u: nxOf(v), fin: finOf(v), me: 1 };
     const ci = v._fx && F ? F.st[v._fx.x].c : -1, ix = (r) => r.me ? ci : r.a._lone ? 1e6 + r.i : r.a._k; // Dec 2 (owner): a fixed order (the lists' own order), whatever is on screen
     const L = [self, ...(v.alt || []).map((a, i) => ({ i, u: a.u ?? 1, fin: a.fin, a }))].sort((a, b) => ix(a) - ix(b));
