@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796682982-d42d -->
+<!-- ui: artifact version 1796697535-5c4a -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -5934,6 +5934,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // Dec 4 (owner): flight sources from any images: center, unrotated width and the tilt of the element and its parents
   const fxFrom = (imgs) => imgs.map((m) => { const r = m.getBoundingClientRect(); let a = 0, e = m; for (let q = 0; q < 3 && e; q++, e = e.parentElement) { const v = /matrix\(([^)]+)\)/.exec(getComputedStyle(e).transform || ""); if (v) { const [A, B] = v[1].split(",").map(Number); a += Math.atan2(B, A) * 180 / Math.PI; } }
     return { src: m.getAttribute("src"), cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: m.offsetWidth, a }; });
+  const zoomK = () => ZK().k || 1; // Dec 8: rect px per CSS px (html zoom 1.15-1.5 from 1440px)
   const fxOld = (sl) => new Map([...sl.querySelectorAll(".cards.fxg > img[data-j]")].map((m) => [m.dataset.j, m.getAttribute("src")])); // the grid before a switch
   function fxFly(sl, from, old) { if (reduced || !from.length) return 0;
     const G = [...sl.querySelectorAll(".cards.fxg > img.fxf")], S = [...sl.querySelectorAll(".cards.fxg > .fxsh")], vh = innerHeight, D = 520;
@@ -5943,10 +5944,13 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const go = [...hit, ...back];
     const step = Math.min(70, 300 / Math.max(1, go.length - 1)), gr = sl.querySelector(".cards.fxg"); if (gr && go.length) gr.style.setProperty("--fxl", Math.max(parseFloat(gr.style.getPropertyValue("--fxl")) || 0, (go.length - 1) * step + D - 120) + "ms");
     let firstHit = null;
-    go.forEach((o, q) => { const { im, f, t } = o, dl = q * step, c = document.createElement("img"); c.src = im.src; c.alt = ""; c.className = "fxfly";
+    // Dec 8 (owner: wrong on very wide screens): html has zoom 1.15-1.5 from 1440px; rects are zoomed px, but the copy's
+    // left/top/size and translate are zoomed again, so divide by the zoom
+    const kz = zoomK();
+    go.forEach((o, q) => { const { im, f } = o, t0 = o.t, t = { left: t0.left / kz, top: t0.top / kz, width: t0.width / kz, height: t0.height / kz }, dl = q * step, c = document.createElement("img"); c.src = im.src; c.alt = ""; c.className = "fxfly";
       Object.assign(c.style, { left: t.left + "px", top: t.top + "px", width: t.width + "px", height: t.height + "px" });
       if (o.bk && firstHit) document.body.insertBefore(c, firstHit); else document.body.appendChild(c); if (!o.bk && !firstHit) firstHit = c; /* a hidden card: under the shown cards' copies */
-      const ag = f.a ?? 10, dx = (f.cx ?? f.r.left + f.r.width / 2) - (t.left + t.width / 2), dy = (f.cy ?? f.r.top + f.r.height / 2) - (t.top + t.height / 2), sc = (f.w ? f.w / t.width : f.r.width / Math.cos(ag * Math.PI / 180) / t.width) * (o.bk ? 0.94 : 1);
+      const ag = f.a ?? 10, dx = (f.cx ?? f.r.left + f.r.width / 2) / kz - (t.left + t.width / 2), dy = (f.cy ?? f.r.top + f.r.height / 2) / kz - (t.top + t.height / 2), sc = (f.w ? f.w / t.width : f.r.width / kz / Math.cos(ag * Math.PI / 180) / t.width) * (o.bk ? 0.94 : 1);
       const nw = im.getAttribute("src"), ol = old && old.get(im.dataset.j); if (ol && ol !== nw) im.setAttribute("src", ol); else im.style.visibility = "hidden"; /* Dec 4 (owner): the old card stays until the new one lands on it */
       im.style.setProperty("--fxd", dl + D - 120 + "ms"); if (o.sh) o.sh.style.setProperty("--fxd", dl + D - 120 + "ms");
       // Dec 6 (owner): the flying copy keeps its large dark shadow (the jump at the landing was the light pass layer, fixed in CSS)
@@ -6037,7 +6041,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   const SEL_SW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5h11.5l-3-3M16 12.5H4.5l3 3" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const selBadge = (t) => { if (!t.matches(".cards.fxg > img[data-fx]")) return null; const a = t.getBoundingClientRect();
     return [...t.parentElement.querySelectorAll(":scope > .fxs")].find((b) => { const r = b.getBoundingClientRect(); return r.left >= a.left - 2 && r.right <= a.right + 2 && r.top >= a.top - 2 && r.bottom <= a.bottom + 2; }) || null; };
-  const dimPlace = (t, r) => { const p = r.parentElement, a = t.getBoundingClientRect(), b = p.getBoundingClientRect();
+  const dimPlace = (t, r) => { const p = r.parentElement, kz = ZK().k || 1, a = cssR(t.getBoundingClientRect(), kz), b = cssR(p.getBoundingClientRect(), kz); /* Dec 8: CSS px on zoomed wide screens */
     if (!a.width) { r.hidden = true; return; } r.hidden = false;
     Object.assign(r.style, { left: `${a.left - b.left - p.clientLeft + p.scrollLeft}px`, top: `${a.top - b.top - p.clientTop + p.scrollTop}px`, width: `${a.width}px`, height: `${a.height}px`, borderRadius: getComputedStyle(t).borderRadius });
     const g = selBadge(t); if (r._b && r._b !== g) r._b.classList.remove("selhid"); if (g) g.classList.add("selhid"); r._b = g; };
@@ -6053,7 +6057,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // Dec 7 (owner): the soft ring around the picked card (.selrg, the saved cyan glow): one per picked card, in the card's own grid,
   // placed from the card's box (it follows moves), and in step with the band's pulse
   const SELQ = ".cards > img.fxpk", SEL_OUT = 6, selRings = new Map();
-  const selPlace = (t, r) => { const p = r.parentElement, a = t.getBoundingClientRect(), b = p.getBoundingClientRect();
+  const selPlace = (t, r) => { const p = r.parentElement, kz = ZK().k || 1, a = cssR(t.getBoundingClientRect(), kz), b = cssR(p.getBoundingClientRect(), kz); /* Dec 8: CSS px on zoomed wide screens */
     if (!a.width) { r.hidden = true; return; } r.hidden = false; const w = a.width + 8, h = a.height + 8;
     Object.assign(r.style, { left: `${a.left - b.left - p.clientLeft + p.scrollLeft - 4}px`, top: `${a.top - b.top - p.clientTop + p.scrollTop - 4}px`, width: `${w}px`, height: `${h}px` });
     r.style.setProperty("--sx", ((w + 2 * SEL_OUT) / w).toFixed(4)); r.style.setProperty("--sy", ((h + 2 * SEL_OUT) / h).toFixed(4)); };
@@ -6128,7 +6132,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (so) { stop(); track("flex-sort"); const key = (im) => im.getAttribute("src") + "#" + [...im.parentElement.querySelectorAll(`img[src="${im.getAttribute("src")}"]`)].indexOf(im);
       const before = new Map([...sl.querySelectorAll(".cards.fxg > img")].map((im) => [key(im), im.getBoundingClientRect()]));
       s.order = fxSort(d._fx, s.order); s.open = null; s.marks = null; fxRedraw(sl, d, i, x);
-      if (!reduced) sl.querySelectorAll(".cards.fxg > img").forEach((im) => { const a = before.get(key(im)), b = im.getBoundingClientRect(); if (!a) return; const dx = a.left - b.left, dy = a.top - b.top;
+      const kz = zoomK(); if (!reduced) sl.querySelectorAll(".cards.fxg > img").forEach((im) => { const a = before.get(key(im)), b = im.getBoundingClientRect(); if (!a) return; const dx = (a.left - b.left) / kz, dy = (a.top - b.top) / kz;
         if (dx || dy) im.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.3,1.2,.5,1)" }); });
       return; }
     const op = e.target.closest(".fxo");
