@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796728944-30a7 -->
+<!-- ui: artifact version 1796732698-723c -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -1298,6 +1298,10 @@ html { -webkit-tap-highlight-color: transparent; }
 /* Nov 19: deck stats v2 content (the sidebar and the stats sheet) */
 .dksh { margin: 2px 0 8px; display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .dksh span { font-weight: 500; letter-spacing: 0; text-transform: none; }
+/* Dec 8 (owner): the label on its own line, the numbers under it in full width (the label no longer gets squeezed into 2 lines) */
+:root:not(#_) .dksh { flex-direction: column; justify-content: flex-start; gap: 3px; } :root:not(#_) .dksh > span { font-size: 13px; color: var(--ink); text-wrap: pretty; } .dksh > span .tup, .dksh > span .tdn { font-weight: 600; } .dkchs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.dkch { all: unset; display: inline-flex; align-items: center; gap: 3px; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 12%, transparent); font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dkch:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } @media (hover: hover) { .dkch:hover { background: color-mix(in srgb, var(--muted) 20%, transparent); } } .dkch .tup, .dkch .tdn { font-size: 11px; } .dkch .tup { color: #1f9d55; } .dkch .tdn { color: #d6345a; } :root[data-theme="dark"] .dkch .tup { color: #5fd38f; } :root[data-theme="dark"] .dkch .tdn { color: #ff8fa8; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dkch .tup { color: #5fd38f; } :root:not([data-theme="light"]) .dkch .tdn { color: #ff8fa8; } }
 .dkv2 .dk3.dk2c { grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 4px; }
 .dkv2 .dk2c > div { gap: 1px; }
 .dkv2 .dk2c small.dkd, .dkv2 .dk2c .wv { margin-top: 0; order: 0; }
@@ -1315,6 +1319,21 @@ html { -webkit-tap-highlight-color: transparent; }
 .dkb0.dyf { opacity: .4; } .dyv.dyf { opacity: .45; } .dyw.dyf { opacity: .6; } .dyl { stroke-width: 2; }
 .dyleg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 0; font-size: 11.5px; color: var(--muted); } .dyleg span { display: inline-flex; align-items: center; gap: 4px; } .dyleg .rkem { width: 13px; height: 13px; }
 .dyleg i.dysw { width: 10px; height: 10px; border-radius: 2px; background: rgba(7, 192, 226, 0.5); } .dyleg i.dywn { width: 10px; height: 10px; border-radius: 50%; background: #1f9d55; }
+/* Dec 8 (owner): the "Players each day, by result" chart */
+.dyr .dywrap { max-width: 560px; } /* the chart keeps its proportions: on a wide panel it would get very tall */
+.dyr .dyrt { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 8px; } .dyr > .dyrb:first-child .dyrt { margin-top: 0; } .dyr .dyrt > b { font-size: 14px; }
+.dyrf { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 12%, transparent); max-width: 100%; }
+.dyrfb { all: unset; display: grid; place-items: center; width: 30px; height: 26px; border-radius: 999px; cursor: pointer; opacity: .6; filter: saturate(.45); -webkit-tap-highlight-color: transparent; } /* Dec 8 (owner): a hidden step: less color, not grey (Poké and Dropped stay apart) */
+.dyrfb.on { opacity: 1; filter: none; background: var(--surface); } .dyrfb.cur { box-shadow: inset 0 0 0 1.5px var(--accent); } .dyrfb:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.dyrfb .dyri { width: 18px; height: 18px; } .dyrfl { margin: 0 8px 0 6px; font-size: 12.5px; white-space: nowrap; } .dyrfh { margin: 4px 0 2px 4px; font-size: 11.5px; color: var(--muted); }
+.dyleg .dyri { width: 13px; height: 13px; flex: none; } .rkleg .dyri { width: 16px; height: 16px; flex: none; } .dyleg .off { opacity: .4; } .tplh .dyri { width: 16px; height: 16px; flex: none; }
+.dyrs.m { fill: #b39cf3; } .dyrs.u { fill: #f3c948; } .dyrs.g { fill: #7cb6fa; } .dyrs.p { fill: #f26a4f; } .dyrs.d { fill: #c3cad4; }
+:root[data-theme="dark"] .dyrs.d { fill: #5d6775; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dyrs.d { fill: #5d6775; } }
+.dyrsep { stroke: var(--surface); stroke-width: 1.8; } .dyrc { font-size: 9px; font-weight: 700; fill: var(--ink); } .dyrc.dim { font-weight: 600; fill: var(--muted); opacity: .7; } /* Dec 8 (owner): with balls the count matters less */
+.dyrw { fill: color-mix(in srgb, var(--muted) 8%, transparent); } .dyr50 { stroke: var(--muted); stroke-dasharray: 2 3; opacity: .7; } .dyrl { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.dyrv { font-size: 8px; font-weight: 700; } .dyrv.g { fill: var(--mu-gt, #33975f); } .dyrv.r { fill: var(--mu-rt, #d25670); } .dyrv.n { fill: var(--muted); }
+.dyrp.g { fill: var(--mu-gt, #33975f); } .dyrp.r { fill: var(--mu-rt, #d25670); } .dyrp.n { fill: var(--muted); } .dyr .lt { opacity: .5; }
+:root[data-theme="dark"] .dyr { --mu-gt: #1f9d55; --mu-rt: #d6345a; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dyr { --mu-gt: #1f9d55; --mu-rt: #d6345a; } }
 .dyhd { display: flex; gap: 10px 22px; flex-wrap: wrap; align-items: flex-start; } .dyhd { flex-wrap: nowrap; } .dyhd > div:first-child { flex: 0 1 auto; } .dyhd > div:not(:first-child) { flex: none; } .dyhd .dkd { text-wrap: balance; } /* Dec 7 (owner): Share, Win rate and Rank stay on 1 row; the share change line under Share wraps instead */ .dyhd > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; } .dyhd > div > span { font-size: 12.5px; color: var(--muted); } .dyhd > div > b { font-size: 20px; font-weight: 800; } .dyhd .wpm { margin-left: 4px; }
 .dkln { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; } .dkln.g { stroke: #1f9d55; } .dkln.r { stroke: #d6345a; }
 .dkdt.g { fill: #1f9d55; } .dkdt.r { fill: #d6345a; }
@@ -4048,11 +4067,63 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       hBubOn(b, null, `<h3>${esc(fmtDate(dt))} \u00b7 ${F_.length === 1 ? "1 top result" : `${F_.length} top results`}</h3><div class="tpll">${G.map((g) => `<div class="tplg"><p class="tplh">${shI(g[0])}<span>${g[1]}</span><b>${g[2].length}</b></p>${g[2].map(tplRow).join("")}</div>`).join("")}</div><p class="tpln">Best first. Tap a player to see their list.</p>`); track("stats-day-results"); };
     if (hBub && hBub.b === b) { hBubOff(); return; } EV ? show() : loadEvents().then(show, show); });
   addEventListener("click", (e) => { const tp = e.target.closest && e.target.closest(".tpl[data-tip]"); if (tp) { e.preventDefault(); e.stopPropagation(); hBubOn(tp, null, tp.dataset.tip); track("top-players-list"); return; }
+    const kc = e.target.closest && e.target.closest(".dkch[data-tip]"); if (kc) { e.preventDefault(); e.stopPropagation(); hBubOn(kc, null, kc.dataset.tip); track("stats-chip"); return; } // Dec 8 (owner): the head chips of Stats
     const t = e.target.closest && e.target.closest(".ii.tpop[data-tip]"); if (t) { e.preventDefault(); e.stopPropagation(); hBubOn(t, null, t.dataset.tip); track("info"); return; } // Nov 29: .tpop = an info point whose tip opens in the small popup (the Score tile)
     const b = e.target.closest && e.target.closest(".hib"); if (!b) { if (hBub && !(e.target.closest && e.target.closest(".hbub"))) hBubOff(); return; } e.preventDefault(); e.stopPropagation();
     const c = b.closest(".btile, .ibody, .dkv2, .dkmuw, .dkstb"); if (!c) return; /* Dec 7: also in the deck panel (Matchups / Stats) */ if (b.classList.contains("hpop")) { hBubOn(b, c); return; }
     const on = c.classList.toggle("hon"); b.setAttribute("aria-expanded", String(on)); }, true);
   addEventListener("keydown", (e) => { if (e.key === "Escape" && hBub) { const b = hBub.b; hBubOff(); b.focus(); } }); addEventListener("scroll", (e) => { if (hBub && !(e.target instanceof Element && hBub.el.contains(e.target)) && !(hBub.un && !(e.target instanceof Element))) hBubOff(); }, { capture: true, passive: true }); addEventListener("resize", () => { if (hBub && !hBub.un) hBubOff(); }); // Dec 4 (owner): the Players popup stays open on a page scroll (it follows its tile) // Nov 29 (owner): any scroll closes it (capture: the stats sheet and the list strip scroll in their own boxes)
+  // Dec 8 (owner): "Players each day, by result": a stacked bar per day (rank parts, a ball inside each part that fits), or 1 ball
+  // per player when the highest shown day has 12 players or fewer; a win rate line above; a cascading rank filter (a step shows
+  // its rank and every rank above it); a tap on a day lists all that day's results. Rows: dy.ra = [day, place (0 = dropped), players, W, L, T, tid, pid]
+  const DYC = new Map(), DYK = ["m", "u", "g", "p", "d"], DYB = 12;
+  let dyUp = 4, dyWl = true; try { const v = JSON.parse(localStorage.getItem("pmq-dyr") || "null"); if (v) { dyUp = v.u ?? 4; dyWl = v.w ?? true; } } catch {}
+  const dyRk = (r) => { const k = rkF([r[1] || null, r[2], r[3], r[4], r[5]]); return k === 3 && !r[1] && r[3] <= r[4] ? 4 : k; }; // 4 = left early with no winning record
+  const DYSTEP = [["Top 8 only", "Made a top 8 with 3+ more wins than losses"], ["Top results", "3+ more wins than losses"], ["Winning records", "More wins than losses"], ["No losing drops", "Everyone except players who left with a losing record"], ["All players", "Plus players who left with a losing record"]];
+  const dyBall = (k, x, y, s) => k === "d" ? `<g transform="translate(${(x - s / 2).toFixed(1)} ${(y - s / 2).toFixed(1)}) scale(${(s / 24).toFixed(3)})"><circle cx="12" cy="12" r="10.6" style="fill:#fbfbfd"/><path d="M1.4 12a10.6 10.6 0 0 1 21.2 0z" style="fill:#aeb6c1"/><path d="M1.6 12h20.8" style="fill:none;stroke:#7b8593;stroke-width:1.7"/><circle cx="12" cy="12" r="3.3" style="fill:#fbfbfd;stroke:#7b8593;stroke-width:1.6"/><circle cx="12" cy="12" r="10.6" style="fill:none;stroke:#7b8593;stroke-width:1.5"/></g>`
+    : `<g transform="translate(${(x - s / 2).toFixed(1)} ${(y - s / 2).toFixed(1)}) scale(${(s / 24).toFixed(3)})"><circle cx="12" cy="12" r="10.6" style="fill:#fbfbfd"/><path d="M1.4 12a10.6 10.6 0 0 1 21.2 0z" style="fill:url(#rkg-${k})"/>${RKG[k][2]}<path d="M1.6 12h20.8" style="fill:none;stroke:#272c38;stroke-width:1.7"/><circle cx="12" cy="12" r="3.3" style="fill:#fbfbfd;stroke:#272c38;stroke-width:1.6"/><circle cx="12" cy="12" r="10.6" style="fill:none;stroke:#272c38;stroke-width:1.5"/></g>`;
+  const dyIco = (k) => `<svg class="dyri" viewBox="0 0 24 24" aria-hidden="true">${dyBall(k, 12, 12, 24)}</svg>`;
+  const dyrDraw = (c) => { const X_ = DYC.get(c.dataset.dk), b = c.querySelector(".dyrb"); if (!X_ || !b) return; const { dy, WD } = X_, n = WD.length, W = 340, cw = W / n, X = (i) => cw * i + cw / 2;
+    const K = WD.map(() => [0, 0, 0, 0, 0]); dy.ra.forEach((r) => { if (K[r[0]]) K[r[0]][dyRk(r)]++; });
+    const tot = K.map((k) => k.reduce((a, v, j) => a + (j <= dyUp ? v : 0), 0)), mx = Math.max(1, ...tot), unit = mx <= DYB, P = 17, WB = dyWl ? 70 : 0;
+    const H = (unit ? mx * P + 18 : 240) + WB, BASE = H, top = 18 + WB, bw = cw * 0.74, bs = Math.min(bw - 5, 15); let s = "";
+    if (dyWl) { const lo = 30, hi = 75, WY = (v) => 8 + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * 52, few = (i) => dy.g[i] != null && dy.g[i] < 15;
+      s += `<rect x="0" y="2" width="${W}" height="62" rx="6" class="dyrw"/><line x1="4" x2="${W - 4}" y1="${WY(50).toFixed(1)}" y2="${WY(50).toFixed(1)}" class="dyr50"/>`;
+      let seg = []; const flush = () => { if (seg.length > 1) s += `<polyline points="${seg.join(" ")}" class="dyrl"/>`; seg = []; };
+      dy.w.forEach((v, i) => { if (v == null) { flush(); return; } seg.push(`${X(i).toFixed(1)},${WY(v).toFixed(1)}`); }); flush();
+      dy.w.forEach((v, i) => { if (v == null) return; const t = Math.round(v), cl = t > 50 ? "g" : t < 50 ? "r" : "n";
+        s += `<circle cx="${X(i).toFixed(1)}" cy="${WY(v).toFixed(1)}" r="${few(i) ? 2.4 : 3}" class="dyrp ${cl}${few(i) ? " lt" : ""}"/><text x="${X(i).toFixed(1)}" y="${(WY(v) - 5).toFixed(1)}" class="dyrv ${cl}${few(i) ? " lt" : ""}" text-anchor="middle">${t}</text>`; }); }
+    K.forEach((k, i) => { const T = tot[i];
+      if (dy.n[i] == null) { s += `<text x="${X(i).toFixed(1)}" y="${BASE - 4}" class="dyt" text-anchor="middle">\u2013</text>`; return; }
+      if (!T) return;
+      if (unit) { let q = 0; for (let j = 4; j >= 0; j--) if (j <= dyUp) for (let z = 0; z < k[j]; z++) s += dyBall(DYK[j], X(i), BASE - P / 2 - q++ * P, 15);
+        s += `<text x="${X(i).toFixed(1)}" y="${(BASE - q * P - 4).toFixed(1)}" class="dyrc dim" text-anchor="middle">${T}</text>`; return; }
+      const hT = T / mx * (H - top), x0 = X(i) - bw / 2; let y = BASE, parts = [];
+      s += `<clipPath id="dyc${c.dataset.dk.length}-${i}"><rect x="${x0.toFixed(1)}" y="${(BASE - hT).toFixed(1)}" width="${bw.toFixed(1)}" height="${hT.toFixed(1)}" rx="4"/></clipPath><g clip-path="url(#dyc${c.dataset.dk.length}-${i})">`;
+      for (let j = 4; j >= 0; j--) { if (j > dyUp || !k[j]) continue; const h = hT * k[j] / T; y -= h; s += `<rect x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${(h + 0.4).toFixed(1)}" class="dyrs ${DYK[j]}"/>`; parts.push([j, y, h]); }
+      parts.forEach(([, yy]) => { if (yy > BASE - hT + 0.5) s += `<line x1="${x0.toFixed(1)}" x2="${(x0 + bw).toFixed(1)}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" class="dyrsep"/>`; });
+      s += "</g>"; parts.forEach(([j, yy, h]) => { if (h >= bs + 3) s += dyBall(DYK[j], X(i), yy + h / 2, bs); });
+      s += `<text x="${X(i).toFixed(1)}" y="${(BASE - hT - 4).toFixed(1)}" class="dyrc" text-anchor="middle">${T}</text>`; });
+    s += `<line x1="0" x2="${W}" y1="${BASE}" y2="${BASE}" class="dyax"/>` + WD.map((x, i) => `<text x="${X(i).toFixed(1)}" y="${BASE + 14}" class="dyt" text-anchor="middle">${+x.slice(8)}</text>${i === 0 || x.slice(5, 7) !== WD[i - 1].slice(5, 7) ? `<text x="${X(i).toFixed(1)}" y="${BASE + 25}" class="dyt dym" text-anchor="middle">${esc(monShort(x))}</text>` : ""}`).join("");
+    const all = K.reduce((a, k) => a.map((v, j) => v + k[j]), [0, 0, 0, 0, 0]), A = all.reduce((a, v) => a + v, 0) || 1, NMS = ["Top 8", "Top result", "Winning record", "Losing record", "Left early, losing"];
+    const hit = `<div class="dyhit" style="grid-template-columns:repeat(${n},1fr);top:${WB}px">${WD.map((x, i) => K[i].some((v) => v) ? `<button type="button" class="dyday dyrd" data-i="${i}" aria-haspopup="dialog" aria-label="${esc(fmtDate(x))}: ${K[i].reduce((a, v) => a + v, 0)} players"></button>` : "<span></span>").join("")}</div>`;
+    b.innerHTML = `<div class="dyrt"><b>Players each day, by result</b><button type="button" class="mutg dyrwl${dyWl ? " on" : ""}" role="switch" aria-checked="${dyWl}"><span class="mtsw" aria-hidden="true"><i></i></span>Win rate</button></div>`
+      + `<div class="dyrf" role="radiogroup" aria-label="Show">${DYK.map((k, j) => `<button type="button" class="dyrfb${j <= dyUp ? " on" : ""}${j === dyUp ? " cur" : ""}" role="radio" aria-checked="${j === dyUp}" data-u="${j}" title="${esc(DYSTEP[j][0])}">${dyIco(k)}</button>`).join("")}<b class="dyrfl">${DYSTEP[dyUp][0]}</b></div><p class="dyrfh">${DYSTEP[dyUp][1]}</p>`
+      + `<div class="dywrap"><svg class="dysv" viewBox="0 0 ${W} ${BASE + 28}" aria-hidden="true">${s}</svg>${hit}</div>`
+      + `<p class="dyleg">${DYK.map((k, j) => `<span${j > dyUp ? ' class="off"' : ""}>${dyIco(k)}${["Master", "Ultra", "Great", "Pok\u00e9", "Dropped"][j]} <b>${all[j]}</b></span>`).join("")}${ii("Ranks", `<h3>Ranks</h3><div class="rkleg"><p>${shI("m")}<span><b>Master</b> at least 3 wins more than losses, and a top 8 place</span></p><p>${shI("u")}<span><b>Ultra</b> at least 3 wins more than losses</span></p><p>${shI("g")}<span><b>Great</b> 1 or 2 wins more than losses</span></p><p>${shI("p")}<span><b>Pok\u00e9</b> an even or losing record</span></p><p>${dyIco("d")}<span><b>Dropped</b> left before the end, with an even or losing record</span></p></div><p class="stlw"><a href="how-the-lists-work.html">How the lists work \u203a</a></p>`).replace('class="ii"', 'class="ii tpop"')}</p>`
+      + `<p class="dyhint">The number on a bar: players that day.${dyWl ? " Dotted line: 50% win; a light dot: fewer than 15 games." : ""} Tap a day to see its results.</p>`;
+    c._dyK = K; c._dyN = NMS; };
+  const dySave = () => { try { localStorage.setItem("pmq-dyr", JSON.stringify({ u: dyUp, w: dyWl })); } catch {} };
+  addEventListener("click", (e) => { const f = e.target.closest && e.target.closest(".dyrfb, .dyrwl"); if (!f) return; const c = f.closest(".dyr"); if (!c) return; e.preventDefault(); e.stopPropagation();
+    if (f.classList.contains("dyrwl")) { dyWl = !dyWl; track(dyWl ? "stats-winline-on" : "stats-winline-off"); } else { dyUp = +f.dataset.u; track("stats-step-" + dyUp); }
+    dySave(); document.querySelectorAll(".dyr").forEach(dyrDraw); }, true);
+  // a day: all its results, by rank (Top 8 first, then Top results … Left early); a row opens the event (tplRow)
+  addEventListener("click", (e) => { const bt = e.target.closest && e.target.closest(".dyrd"); if (!bt) return; e.preventDefault(); e.stopImmediatePropagation();
+    const c = bt.closest(".dyr"), X_ = c && DYC.get(c.dataset.dk); if (!X_) return; const i = +bt.dataset.i, dt = X_.WD[i];
+    const F_ = X_.dy.ra.filter((r) => r[0] === i).map((r) => [r[1] || null, r[2], r[3], r[4], r[5], dt, r[6], r[7], dyRk(r)]);
+    const show = () => { if (hBub && hBub.b === bt) return; const G = DYK.map((k, j) => [k, ["Top 8", "Top results", "Winning records", "Finished, losing", "Left early, losing"][j], F_.filter((f) => f[8] === j).sort((a, b) => (a[0] ?? 999) / a[1] - (b[0] ?? 999) / b[1] || (b[2] - b[3]) - (a[2] - a[3]))]).filter((g) => g[2].length);
+      hBubOn(bt, null, `<h3>${esc(fmtDate(dt))} \u00b7 ${F_.length === 1 ? "1 player" : `${F_.length} players`}</h3><div class="tpll">${G.map((g) => `<div class="tplg"><p class="tplh">${dyIco(g[0])}<span>${g[1]}</span><b>${g[2].length}</b></p>${g[2].map((f) => tplRow(f.slice(0, 8))).join("")}</div>`).join("")}</div><p class="tpln">Best first. Tap a player to see their list.</p>`); track("stats-day-all"); };
+    if (hBub && hBub.b === bt) { hBubOff(); return; } EV ? show() : loadEvents().then(show, show); });
   // Nov 30 (owner): bf = the Best finish tile: its own heading, and the date and the full event name (the tile can cut the name)
   const scoreTip = (v, bf) => `<h3>${bf ? "Best finish" : "Score"}</h3><p>The match record (<b>wins-losses-ties</b>) of the player who used this list${v.sc ? `: <b>${esc(v.sc)}</b>` : ""}${v.pl ? `, and their place: <b>${esc(v.pl)}</b>` : ""}.</p>${bf && (v.ev || v.dt) ? `<p><span class="tl">Event</span> ${v.dt ? `<b>${fmtDate(v.dt)}</b>` : ""}${v.dt && v.ev ? " \u00b7 " : ""}${v.ev ? esc(v.ev) : ""}</p>` : ""}`;
   const altSum = (v) => (v.alt || []).reduce((a, x) => a + (x.u || 0), 0);
@@ -6261,7 +6332,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // Nov 19: deck stats, v2 format (used by the wide-screen sidebar and by the stats sheet on every screen): header line,
   // 2 cards Share / Win rate with their 7-day charts, then open sections Matchups, Meta map, Cards, Events (no folds)
   function dkV2(d, st, M, V) {
-    const box = document.createElement("div"); box.innerHTML = dkSheet(d, st, M, V); const name = box.querySelector(".sh3"); name?.remove();
+    const box = document.createElement("div"); box.innerHTML = dkSheet(d, st, M, V); const name = box.querySelector(".sh3"); name?.remove(); let dySum = "";
     const S = st && st.d && st.d[d.id] || {}, tr = S.tr, days = st && st.days ? st.days.map((x) => String(+x.slice(8))) : [];
     // Nov 19 v2: 2 top cards (Share, Win rate) with their real 7-day charts in place of the small line / range bar
     const k3 = box.querySelector(":scope > .dk3"); if (k3) { k3.classList.add("dk2c"); k3.children[2]?.remove(); }
@@ -6290,7 +6361,21 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     // Dec 6 (owner): 2 cards on the days of the window, each day on its own: "Top results" (rank emblems) and
     // "Share and win rate" (bars + line). Needs stats.json dy / wdays (pipeline Dec 6); without them: the old 2 cards.
     const dy = S.dy, WD_ = st && st.wdays;
-    if (k3 && dy && WD_ && WD_.length === dy.s.length) {
+    if (k3 && dy && WD_ && WD_.length === dy.s.length && Array.isArray(dy.ra)) { // Dec 8 (owner): one chart: players each day by result (R88 dy.ra)
+      const [cs, cw2] = k3.children; cs?.querySelector(".dkcw")?.remove(); cw2?.querySelector(".dkcw")?.remove();
+      { const dd = cs?.querySelector(".dkd"); if (dd) { const sd = dy.sd, n = WD_.length;
+        dd.innerHTML = sd == null ? "" : Math.abs(sd) < 0.3 ? `steady vs the previous ${n} days` : `<span class="${sd > 0 ? "tup" : "tdn"}">${sd > 0 ? "\u25b2" : "\u25bc"}${Math.abs(sd).toFixed(1)}</span> vs the previous ${n} days`; } }
+      // Dec 8 (owner): no big Share / Win rate / Rank tiles: one line in the head (dySum), with the rank and the players
+      { const sd = dy.sd; const nDk = [...data.decks, ...((MORE && MORE.decks) || [])].length, g = (d.w || 0) + (d.l || 0) + (d.t || 0), ch = (lab, tip) => `<button type="button" class="dkch" data-tip="${esc(tip)}">${lab}</button>`, sdT = sd == null ? "" : Math.abs(sd) < 0.3 ? `About the same as the previous ${WD_.length} days.` : `<b>${sd > 0 ? "+" : "\u2212"}${Math.abs(sd).toFixed(1)}</b> points vs the previous ${WD_.length} days.`;
+        dySum = (d.brk ? ch("Breakout", `<h3>Breakout</h3><p>A rare deck with a strong finish ${winWk()}.</p>`) : ch(`#${d.rank} of ${nDk}`, `<h3>Rank</h3><p>This deck is <b>#${d.rank}</b> of the <b>${nDk}</b> decks on the list ${winWk()}, by the number of players.</p>`))
+          + ch(`${d.count} player${d.count === 1 ? "" : "s"}`, `<h3>Players</h3><p><b>${d.count}</b> player${d.count === 1 ? "" : "s"} used this deck ${winWk()}, at every event with deck data.</p>`)
+          + (d.share != null ? ch(`${pct(d.share)} share${sd == null || Math.abs(sd) < 0.3 ? "" : ` <span class="${sd > 0 ? "tup" : "tdn"}">${sd > 0 ? "\u25b2" : "\u25bc"}${Math.abs(sd).toFixed(1)}</span>`}`, `<h3>Share</h3><p><b>${pct(d.share)}</b> of all players ${winWk()} used this deck. ${sdT}</p>`) : "")
+          + (d.win != null ? ch(`${pct(d.win)} win`, `<h3>Win rate</h3><p><b>${pct(d.win)}</b> of its games won ${winWk()}${g ? `: <b>${d.w}-${d.l}-${d.t}</b> in ${g} games` : ""} (a tie counts as half a win; mirror matches do not count).</p>`) : ""); }
+      DYC.set(d.id, { dy, WD: WD_ });
+      const c = document.createElement("section"); c.className = "dksec btile dyc dyc2 dyr"; c.dataset.dk = d.id;
+      c.insertAdjacentHTML("beforeend", `<div class="dyrb"></div>`); dyrDraw(c); k3.remove();
+      body.append(c);
+    } else if (k3 && dy && WD_ && WD_.length === dy.s.length) {
       const n = WD_.length, W = 340, cw = W / n, X = (i) => cw * i + cw / 2, few = (i) => dy.g[i] != null && dy.g[i] < 30;
       const dayAx = (y) => WD_.map((x, i) => `<text x="${X(i).toFixed(1)}" y="${y}" class="dyt" text-anchor="middle">${+x.slice(8)}</text>${i === 0 || x.slice(5, 7) !== WD_[i - 1].slice(5, 7) ? `<text x="${X(i).toFixed(1)}" y="${y + 11}" class="dyt dym" text-anchor="middle">${esc(monShort(x))}</text>` : ""}`).join("");
       const emG = (r, x, y, s) => `<g transform="translate(${(x - s / 2).toFixed(1)} ${(y - s / 2).toFixed(1)}) scale(${(s / 24).toFixed(3)})"><circle cx="12" cy="12" r="10.6" fill="#fbfbfd"/><path d="M1.4 12a10.6 10.6 0 0 1 21.2 0z" style="fill:url(#rkg-${r})"/>${RKG[r][2]}<path d="M1.6 12h20.8" style="fill:none;stroke:#272c38;stroke-width:1.7"/><circle cx="12" cy="12" r="3.3" style="fill:#fbfbfd;stroke:#272c38;stroke-width:1.6"/><circle cx="12" cy="12" r="10.6" style="fill:none;stroke:#272c38;stroke-width:1.5"/></g>`; // inline styles: the deck sheet's svg rules must not paint over them
@@ -6334,7 +6419,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const ev = box.querySelector(":scope > .dkev"); if (ev) body.append(ev);
     const sn = box.querySelector(":scope > .snotes"); if (sn) body.append(sn);
     const nDk = [...data.decks, ...((MORE && MORE.decks) || [])].length;
-    return { name, mu, head: `<p class="dksh">This deck \u00b7 all lists<span>${d.brk ? "Breakout" : `#${d.rank} of ${nDk}`} \u00b7 ${d.count} player${d.count === 1 ? "" : "s"}</span></p>`, body };
+    return { name, mu, head: dySum ? `<div class="dksh dkchh">This deck \u00b7 all lists<span class="dkchs">${dySum}</span></div>` : `<p class="dksh">This deck \u00b7 all lists<span>${d.brk ? "Breakout" : `#${d.rank} of ${nDk}`} \u00b7 ${d.count} player${d.count === 1 ? "" : "s"}</span></p>`, body };
   }
   const dkSheet2 = (d, st, M, V) => { const v = dkV2(d, st, M, V); return (v.name ? v.name.outerHTML : "") + v.head + v.body.outerHTML; };
   const dkMuSheet = (d, st, M, V) => { const v = dkV2(d, st, M, V), b = document.createElement("div"); b.className = "dkv2 dkmu"; if (v.mu) { v.mu.classList.remove("btile"); b.append(v.mu); } else b.innerHTML = `<p class="dysub">No matchups yet.</p>`;
