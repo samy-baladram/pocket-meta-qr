@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 34 (Dec 8, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 35 (Dec 8, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,9 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 35 (request R88 of the UI chat, Dec 8): `stats.json` `dy.ra` per deck: **every** entry of each day of the
+  window (any record, placed or dropped), for the chart "Players each day, by result". `rs`, `m`, `u` stay. stats.json
+  about +90 KB raw (+15 KB gzip). See "stats.json".
 - Version 34 (request R87 of the UI chat, owner, Dec 8): **new set launch + one-way window.** (1) On a new set's
   release day R (UTC) the page still shows the OLD set (its window ends on R − 1) and `data.json` gets **`nx`**
   (see the table); the new set shows from R + 1 00:00 UTC (with its first finished single-deck event, as before). (2) The
@@ -510,6 +513,9 @@ lists not shown), not only today's cards. So an old share link still shows its c
 | `tr.wd` | **new in v28.** the window length (days) of each trend day, so the page can mark the days where it changed |
 | `mu` | absent or `[[oppId, w, l, t], ...]`: this deck's record against each `top` deck (not itself) with **1+ games** (`MU_MIN` in `pipeline/export.py`; 10 until Nov 30, 2026: the page shows the games and marks small samples as unsure), in `top` order. Same rules as `win`: single-deck events, real matches, no mirrors. Win rate = (w + 0.5·t) / (w + l + t) |
 | `cu` | absent on `bc` and `nolist` decks; else `[[cardId, players, avg], ...]`, players high first (then avg): every card that any of the deck's top players played (the `of` finishes). `players` = top players with the card (`players` = `of`: core card, in every list); `avg` = average copies among them (1 decimal). A card = all prints with the **same name and text** (ability, trainer text, attacks with cost and damage; PocketDecks card data), so an alternate art does not split the count; same name with another text (2 different "Pikachu ex") = 2 rows. `cardId` = the `cards.json` display print of its most-played print; every `cardId` has a `c/` image and is in `packs.json` |
+| `wdays` | (Dec 6) the days of the window, oldest first; the day index of `dy` |
+| `dy` | (Dec 6) per deck, 1 value per day of `wdays` (`null` = no single-deck event that day): `s` share %, `w` win rate % (real matches, no mirrors), `g` games, `n` entries, `m` / `u` top results (W − L >= 3) with a top-8 place / without, `sd` share change vs the days before the window. `rs` = the top results `[day index, place, players, W, L, T, tid, pid]` (`place` 0 = dropped) |
+| `dy.ra` | **new in v35 (R88).** **every** entry of the deck in the window (any record, placed or dropped), the same entries as `n`, same row format as `rs` (`place` 0 = dropped). Sorted by day index, then the placed rows by place / players, then the dropped rows. Checks in the build test: rows per day = `n[i]`; rows with W − L >= 3 = `m[i] + u[i]`; every `rs` row is in `ra` |
 
 Checked on the first build (Nov 14 data): every deck's last `tr` values equal `share` / `win` / `rank` / `count`; every
 `mu` opponent is in `top`, no row under 10 games, the sums are at most the deck's `w`/`l`/`t`; the `cu` cards with

@@ -354,8 +354,10 @@ def main():
             continue
         arch_of[(tid, pid)] = arch
         x = dyd.setdefault(arch, {"n": [0] * len(wdays), "m": [0] * len(wdays), "u": [0] * len(wdays),
-                                  "r": [[0, 0, 0] for _ in wdays], "rs": []})
+                                  "r": [[0, 0, 0] for _ in wdays], "rs": [], "ra": []})
         x["n"][i] += 1
+        # R88 (Dec 8): every entry of the day (any record, placed or dropped; place 0 = dropped), same row format as rs
+        x["ra"].append([i, place or 0, npl or 0, w or 0, l or 0, t_ or 0, tid, pid])
         if (w or 0) - (l or 0) >= TOP_MIN_NET:
             x["m" if place is not None and place <= 8 else "u"][i] += 1
             # Dec 6 (owner): each top result of the day, for the tap on a day in Stats: [day index, place, players, W, L, T, tid, pid]
@@ -383,7 +385,9 @@ def main():
                    "g": [g[i] if tot[i] else None for i in range(len(wdays))],
                    "n": [x["n"][i] if tot[i] else None for i in range(len(wdays))],
                    "m": x["m"], "u": x["u"],
-                   "rs": sorted(x["rs"], key=lambda r: (r[0], r[1] / (r[2] or 1)))}
+                   "rs": sorted(x["rs"], key=lambda r: (r[0], r[1] / (r[2] or 1))),
+                   # R88: day, then placed rows by place / players, then the dropped rows (place 0) of that day
+                   "ra": sorted(x["ra"], key=lambda r: (r[0], r[1] == 0, r[1] / (r[2] or 1), -(r[3] - r[4]), r[6], r[7]))}
     # Dec 6, 2026 (owner): the share change over the window: this window vs the same number of days just before it
     # (share as in build_db 4.2: every deck of an entry counts 1, all tournaments of those days). None when those days
     # start before the current set's release (a different meta) or the deck had no entry then.
