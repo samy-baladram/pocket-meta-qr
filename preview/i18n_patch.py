@@ -234,7 +234,10 @@ one('const fold = (t, pv, body, open) => `<details class="sfold dkf"${open ? " o
 one('fold("Matchups", muPv, muBody, 1)', 'fold("Matchups", muPv, muBody, 1, "mu")')
 one('|| "steady"}`, trBody, 1)', '|| "steady"}`, trBody, 1, "tr")')
 one('too few to place it).</p>`)', 'too few to place it).</p>`, 0, "mm")')
-one('win rate.</p>${mapSvg}`)', 'win rate.</p>${mapSvg}`, 0, "mm")')
+for _t in ("more players.</p>${mapSvg}`)", "win rate.</p>${mapSvg}`)"):  # Dec 9 (R91): new map note ends "more players."; either page works
+    if s.count(_t) == 1:
+        one(_t, _t[:-1] + ', 0, "mm")'); break
+else: raise AssertionError("Meta map fold: ...</p>${mapSvg}`)")
 for _t in ("Core &amp; flex cards", "Cards"):  # Nov 29: the section is "Core & flex cards" (was "Cards"); either page works (before and after the sync)
     if s.count(f'fold("{_t}", cuPv, cuBody)') == 1:
         one(f'fold("{_t}", cuPv, cuBody)', f'fold("{_t}", cuPv, cuBody, 0, "cu")'); break

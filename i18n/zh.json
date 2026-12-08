@@ -1091,9 +1091,21 @@
 "· best",
 "· 最佳"
 ],
-"6d3ae60352": [
-"Popular + winning",
-"熱門＋好成績"
+"777bfeb498": [
+"Decks with 30+ players {0}, each at its win rate. A bigger bubble: more players.",
+"{0}使用者30人以上的牌組，依勝率排列。圓越大，玩家越多。"
+],
+"d53411b990": [
+"Tap the map to see the nearest deck.",
+"點選圖表即可查看最近的牌組。"
+],
+"7bae7884f2": [
+"Wins more →",
+"勝多 →"
+],
+"7cf488ad94": [
+"← Loses more",
+"← 敗多"
 ],
 "6ddd63c542": [
 "▲▼ share change",
@@ -1367,10 +1379,6 @@
 "Language",
 "語言"
 ],
-"89be098394": [
-"Popular, weak",
-"熱門但表現差"
-],
 "8bedfe5089": [
 "About and FAQ",
 "關於與常見問題"
@@ -1414,10 +1422,6 @@
 "9117c24769": [
 "&middot; {t0}{0}{t1} win",
 "&middot; 勝率{t0}{0}{t1}"
-],
-"91ea864ee0": [
-"Tap a dot to see the deck.",
-"點選圓點即可查看牌組。"
 ],
 "91fe8a113e": [
 "Could not load the packs. Try again later.",
@@ -1614,10 +1618,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "太少，不列入排名"
-],
-"4c4eb05449": [
-"Decks with 30+ players {0}: share vs. win rate. The lines mark the median share and a 50% win rate.",
-"{0}使用者30人以上的牌組：使用率與勝率的關係。線條為使用率中位數和50%勝率。"
 ],
 "9dadb1f9bd": [
 "The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
@@ -1867,10 +1867,6 @@
 "Top 10 packs",
 "前10名擴充包"
 ],
-"ce12647f54": [
-"Hidden gem",
-"隱藏強牌組"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "搜尋與篩選牌組"
@@ -1934,10 +1930,6 @@
 "d646073d7c": [
 "no meta cards",
 "沒有環境卡"
-],
-"d6aa410291": [
-"Niche",
-"冷門"
 ],
 "d6bb22ac07": [
 "Pokémon TCG Pocket Tournament Results ({0}) | Pocket Meta QR",

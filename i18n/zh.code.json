@@ -1162,6 +1162,12 @@
    "find": "b.replace(/^best /, '<span class=\"tprbw\">best </span>')",
    "replace": "b.replace(/^(最佳)/, '<span class=\"tprbw\">$1</span>')",
    "group": "decks"
+  },
+  {
+   "note": "meta map: rank by win rate in the head (R91)",
+   "find": "myQ = `${ordF(wRk)} best win rate of ${all.length}`",
+   "replace": "myQ = `勝率：${all.length}副牌組中${ordF(wRk)}`",
+   "group": "decks"
   }
  ]
 }

@@ -1091,9 +1091,21 @@
 "· best",
 "· mejor"
 ],
-"6d3ae60352": [
-"Popular + winning",
-"Popular y ganadora"
+"777bfeb498": [
+"Decks with 30+ players {0}, each at its win rate. A bigger bubble: more players.",
+"Barajas con 30 o más jugadores {0}, cada una en su % de victorias. Burbuja más grande: más jugadores."
+],
+"d53411b990": [
+"Tap the map to see the nearest deck.",
+"Toca el mapa para ver la baraja más cercana."
+],
+"7bae7884f2": [
+"Wins more →",
+"Gana más →"
+],
+"7cf488ad94": [
+"← Loses more",
+"← Pierde más"
 ],
 "6f02931a8a": [
 "which days count",
@@ -1363,10 +1375,6 @@
 "Language",
 "Idioma"
 ],
-"89be098394": [
-"Popular, weak",
-"Popular, floja"
-],
 "8bedfe5089": [
 "About and FAQ",
 "Información y preguntas"
@@ -1410,10 +1418,6 @@
 "9117c24769": [
 "&middot; {t0}{0}{t1} win",
 "&middot; {t0}{0}{t1} de victorias"
-],
-"91ea864ee0": [
-"Tap a dot to see the deck.",
-"Toca un punto para ver la baraja."
 ],
 "91fe8a113e": [
 "Could not load the packs. Try again later.",
@@ -1610,10 +1614,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "demasiado rara para clasificar"
-],
-"4c4eb05449": [
-"Decks with 30+ players {0}: share vs. win rate. The lines mark the median share and a 50% win rate.",
-"Barajas con 30 o más jugadores {0}, colocadas según su uso y su % de victorias. Las líneas marcan el uso mediano y el 50 % de victorias."
 ],
 "9dadb1f9bd": [
 "The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
@@ -1863,10 +1863,6 @@
 "Top 10 packs",
 "Top 10 sobres"
 ],
-"ce12647f54": [
-"Hidden gem",
-"Joya oculta"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "Buscar y filtrar barajas"
@@ -1930,10 +1926,6 @@
 "d646073d7c": [
 "no meta cards",
 "sin cartas meta"
-],
-"d6aa410291": [
-"Niche",
-"Nicho"
 ],
 "d6bb22ac07": [
 "Pokémon TCG Pocket Tournament Results ({0}) | Pocket Meta QR",

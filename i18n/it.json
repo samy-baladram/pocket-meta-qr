@@ -1091,9 +1091,21 @@
 "· best",
 "· migliore"
 ],
-"6d3ae60352": [
-"Popular + winning",
-"Popolare e vincente"
+"777bfeb498": [
+"Decks with 30+ players {0}, each at its win rate. A bigger bubble: more players.",
+"Mazzi con 30+ giocatori {0}, ognuno alla sua % di vittorie. Bolla più grande: più giocatori."
+],
+"d53411b990": [
+"Tap the map to see the nearest deck.",
+"Tocca la mappa per vedere il mazzo più vicino."
+],
+"7bae7884f2": [
+"Wins more →",
+"Vince di più →"
+],
+"7cf488ad94": [
+"← Loses more",
+"← Perde di più"
 ],
 "6ddd63c542": [
 "▲▼ share change",
@@ -1367,10 +1379,6 @@
 "Language",
 "Lingua"
 ],
-"89be098394": [
-"Popular, weak",
-"Popolare, debole"
-],
 "8bedfe5089": [
 "About and FAQ",
 "Info e FAQ"
@@ -1414,10 +1422,6 @@
 "9117c24769": [
 "&middot; {t0}{0}{t1} win",
 "&middot; {t0}{0}{t1} di vittorie"
-],
-"91ea864ee0": [
-"Tap a dot to see the deck.",
-"Tocca un punto per vedere il mazzo."
 ],
 "91fe8a113e": [
 "Could not load the packs. Try again later.",
@@ -1614,10 +1618,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "troppo raro per la classifica"
-],
-"4c4eb05449": [
-"Decks with 30+ players {0}: share vs. win rate. The lines mark the median share and a 50% win rate.",
-"Mazzi con 30+ giocatori {0}: utilizzo rispetto alla % di vittorie. Le linee indicano l’utilizzo mediano e il 50% di vittorie."
 ],
 "9dadb1f9bd": [
 "The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
@@ -1867,10 +1867,6 @@
 "Top 10 packs",
 "Top 10 delle buste"
 ],
-"ce12647f54": [
-"Hidden gem",
-"Chicca"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "Cerca e filtra i mazzi"
@@ -1934,10 +1930,6 @@
 "d646073d7c": [
 "no meta cards",
 "nessuna carta meta"
-],
-"d6aa410291": [
-"Niche",
-"Di nicchia"
 ],
 "d6bb22ac07": [
 "Pokémon TCG Pocket Tournament Results ({0}) | Pocket Meta QR",

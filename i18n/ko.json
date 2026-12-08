@@ -1091,9 +1091,21 @@
 "· best",
 "· 최고"
 ],
-"6d3ae60352": [
-"Popular + winning",
-"인기 · 호성적"
+"777bfeb498": [
+"Decks with 30+ players {0}, each at its win rate. A bigger bubble: more players.",
+"{0} 사용자가 30명 이상인 덱을 승률 위치에 나타낸 그림이에요. 원이 클수록 플레이어가 많아요."
+],
+"d53411b990": [
+"Tap the map to see the nearest deck.",
+"그림을 탭하면 가장 가까운 덱을 보여 줘요."
+],
+"7bae7884f2": [
+"Wins more →",
+"승이 많음 →"
+],
+"7cf488ad94": [
+"← Loses more",
+"← 패가 많음"
 ],
 "6ddd63c542": [
 "▲▼ share change",
@@ -1367,10 +1379,6 @@
 "Language",
 "언어"
 ],
-"89be098394": [
-"Popular, weak",
-"인기 · 부진"
-],
 "8bedfe5089": [
 "About and FAQ",
 "소개 및 FAQ"
@@ -1414,10 +1422,6 @@
 "9117c24769": [
 "&middot; {t0}{0}{t1} win",
 "&middot; 승률 {t0}{0}{t1}"
-],
-"91ea864ee0": [
-"Tap a dot to see the deck.",
-"점을 탭하면 덱을 볼 수 있어요."
 ],
 "91fe8a113e": [
 "Could not load the packs. Try again later.",
@@ -1614,10 +1618,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "너무 적어서 순위 없음"
-],
-"4c4eb05449": [
-"Decks with 30+ players {0}: share vs. win rate. The lines mark the median share and a 50% win rate.",
-"{0} 사용자가 30명 이상인 덱을 사용률과 승률로 나타낸 그림이에요. 선은 사용률 중앙값과 승률 50%예요."
 ],
 "9dadb1f9bd": [
 "The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
@@ -1867,10 +1867,6 @@
 "Top 10 packs",
 "TOP 10 팩"
 ],
-"ce12647f54": [
-"Hidden gem",
-"숨은 강자"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "덱 검색 · 필터"
@@ -1934,10 +1930,6 @@
 "d646073d7c": [
 "no meta cards",
 "메타 카드 없음"
-],
-"d6aa410291": [
-"Niche",
-"틈새"
 ],
 "d6bb22ac07": [
 "Pokémon TCG Pocket Tournament Results ({0}) | Pocket Meta QR",

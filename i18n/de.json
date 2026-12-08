@@ -1098,9 +1098,21 @@
 "· best",
 "· beste Platzierung:"
 ],
-"6d3ae60352": [
-"Popular + winning",
-"Beliebt + stark"
+"777bfeb498": [
+"Decks with 30+ players {0}, each at its win rate. A bigger bubble: more players.",
+"Decks mit 30+ Spielern {0}, jeweils bei ihrer Siegquote. Größere Blase: mehr Spieler."
+],
+"d53411b990": [
+"Tap the map to see the nearest deck.",
+"Tippe auf das Diagramm, um das nächstgelegene Deck zu sehen."
+],
+"7bae7884f2": [
+"Wins more →",
+"Mehr Siege →"
+],
+"7cf488ad94": [
+"← Loses more",
+"← Mehr Niederlagen"
 ],
 "6d90df3be4": [
 "Jun",
@@ -1378,10 +1390,6 @@
 "Language",
 "Sprache"
 ],
-"89be098394": [
-"Popular, weak",
-"Beliebt, schwach"
-],
 "8bedfe5089": [
 "About and FAQ",
 "Über und FAQ"
@@ -1425,10 +1433,6 @@
 "9117c24769": [
 "&middot; {t0}{0}{t1} win",
 "&middot; {t0}{0}{t1} Siegquote"
-],
-"91ea864ee0": [
-"Tap a dot to see the deck.",
-"Tippe auf einen Punkt, um das Deck zu sehen."
 ],
 "91fe8a113e": [
 "Could not load the packs. Try again later.",
@@ -1629,10 +1633,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "zu selten für einen Rang"
-],
-"4c4eb05449": [
-"Decks with 30+ players {0}: share vs. win rate. The lines mark the median share and a 50% win rate.",
-"Decks mit 30+ Spielern {0}: Anteil im Vergleich zur Siegquote. Die Linien zeigen den mittleren Anteil (Median) und 50 % Siegquote."
 ],
 "9dadb1f9bd": [
 "The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
@@ -1902,10 +1902,6 @@
 "Top 10 packs",
 "Top-10-Packs"
 ],
-"ce12647f54": [
-"Hidden gem",
-"Geheimtipp"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "Decks suchen und filtern"
@@ -1969,10 +1965,6 @@
 "d646073d7c": [
 "no meta cards",
 "keine Meta-Karten"
-],
-"d6aa410291": [
-"Niche",
-"Nische"
 ],
 "d6bb22ac07": [
 "Pokémon TCG Pocket Tournament Results ({0}) | Pocket Meta QR",

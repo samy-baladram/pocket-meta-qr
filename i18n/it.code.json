@@ -1300,6 +1300,12 @@
    "find": "b.replace(/^best /, '<span class=\"tprbw\">best </span>')",
    "replace": "b.replace(/^(migliore )/, '<span class=\"tprbw\">$1</span>')",
    "group": "decks"
+  },
+  {
+   "note": "meta map: rank by win rate in the head (R91)",
+   "find": "myQ = `${ordF(wRk)} best win rate of ${all.length}`",
+   "replace": "myQ = `${ordF(wRk)} su ${all.length} per % di vittorie`",
+   "group": "decks"
   }
  ]
 }

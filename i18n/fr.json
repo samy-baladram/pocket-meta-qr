@@ -1091,9 +1091,21 @@
 "· best",
 "· meilleure"
 ],
-"6d3ae60352": [
-"Popular + winning",
-"Populaire et gagnant"
+"777bfeb498": [
+"Decks with 30+ players {0}, each at its win rate. A bigger bubble: more players.",
+"Les decks joués par 30 joueurs ou plus {0}, chacun à son % de victoires. Bulle plus grosse : plus de joueurs."
+],
+"d53411b990": [
+"Tap the map to see the nearest deck.",
+"Touchez le graphique pour voir le deck le plus proche."
+],
+"7bae7884f2": [
+"Wins more →",
+"Gagne plus →"
+],
+"7cf488ad94": [
+"← Loses more",
+"← Perd plus"
 ],
 "6f02931a8a": [
 "which days count",
@@ -1363,10 +1375,6 @@
 "Language",
 "Langue"
 ],
-"89be098394": [
-"Popular, weak",
-"Populaire, faible"
-],
 "8bedfe5089": [
 "About and FAQ",
 "À propos et FAQ"
@@ -1410,10 +1418,6 @@
 "9117c24769": [
 "&middot; {t0}{0}{t1} win",
 "&middot; {t0}{0}{t1} de victoires"
-],
-"91ea864ee0": [
-"Tap a dot to see the deck.",
-"Touchez un point pour voir le deck."
 ],
 "91fe8a113e": [
 "Could not load the packs. Try again later.",
@@ -1610,10 +1614,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "trop rare pour être classé"
-],
-"4c4eb05449": [
-"Decks with 30+ players {0}: share vs. win rate. The lines mark the median share and a 50% win rate.",
-"Les decks joués par 30 joueurs ou plus {0}, placés selon leur présence et leur % de victoires. Les lignes marquent la présence médiane et 50 % de victoires."
 ],
 "9dadb1f9bd": [
 "The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
@@ -1863,10 +1863,6 @@
 "Top 10 packs",
 "Top 10 des boosters"
 ],
-"ce12647f54": [
-"Hidden gem",
-"Pépite"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "Chercher et filtrer les decks"
@@ -1930,10 +1926,6 @@
 "d646073d7c": [
 "no meta cards",
 "aucune carte méta"
-],
-"d6aa410291": [
-"Niche",
-"Niche"
 ],
 "d6bb22ac07": [
 "Pokémon TCG Pocket Tournament Results ({0}) | Pocket Meta QR",

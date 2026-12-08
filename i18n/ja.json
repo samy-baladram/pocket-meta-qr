@@ -1098,9 +1098,21 @@
 "· best",
 "· 最高"
 ],
-"6d3ae60352": [
-"Popular + winning",
-"人気・好成績"
+"777bfeb498": [
+"Decks with 30+ players {0}, each at its win rate. A bigger bubble: more players.",
+"{0}の使用者が30人以上のデッキを、勝率の位置に並べた図です。円が大きいほど使用者が多いデッキです。"
+],
+"d53411b990": [
+"Tap the map to see the nearest deck.",
+"図をタップすると、いちばん近いデッキを表示します。"
+],
+"7bae7884f2": [
+"Wins more →",
+"勝ち越し →"
+],
+"7cf488ad94": [
+"← Loses more",
+"← 負け越し"
 ],
 "6f02931a8a": [
 "which days count",
@@ -1370,10 +1382,6 @@
 "Language",
 "言語"
 ],
-"89be098394": [
-"Popular, weak",
-"人気・不振"
-],
 "8bedfe5089": [
 "About and FAQ",
 "サイトについて・FAQ"
@@ -1420,10 +1428,6 @@
 "9117c24769": [
 "&middot; {t0}{0}{t1} win",
 "&middot; 勝率{t0}{0}{t1}"
-],
-"91ea864ee0": [
-"Tap a dot to see the deck.",
-"点をタップするとデッキを表示します。"
 ],
 "91fe8a113e": [
 "Could not load the packs. Try again later.",
@@ -1620,10 +1624,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "少なすぎて順位なし"
-],
-"4c4eb05449": [
-"Decks with 30+ players {0}: share vs. win rate. The lines mark the median share and a 50% win rate.",
-"{0}の使用者が30人以上のデッキを、使用率と勝率で並べた図です。線は使用率の中央値と勝率50%を表します。"
 ],
 "9dadb1f9bd": [
 "The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
@@ -1873,10 +1873,6 @@
 "Top 10 packs",
 "トップ10パック"
 ],
-"ce12647f54": [
-"Hidden gem",
-"隠れた強デッキ"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "デッキを検索・絞り込み"
@@ -1940,10 +1936,6 @@
 "d646073d7c": [
 "no meta cards",
 "環境カードなし"
-],
-"d6aa410291": [
-"Niche",
-"ニッチ"
 ],
 "d6bb22ac07": [
 "Pokémon TCG Pocket Tournament Results ({0}) | Pocket Meta QR",
