@@ -116,12 +116,6 @@
    "group": "packs"
   },
   {
-   "note": "packs: card count under a card",
-   "find": "<small>${c.st ? `${c.decks.length} deck${c.decks.length > 1 ? \"s\" : \"\"}` : `${c.decks.length} small`}</small>",
-   "replace": "<small>${c.st ? `${c.decks.length} baralho${c.decks.length > 1 ? \"s\" : \"\"}` : `${c.decks.length} pequeno${c.decks.length > 1 ? \"s\" : \"\"}`}</small>",
-   "group": "tooltips"
-  },
-  {
    "note": "packs: card label",
    "find": "aria-label=\"${esc(c.n)}, in ${c.decks.length} deck${c.decks.length > 1 ? \"s\" : \"\"}\"",
    "replace": "aria-label=\"${esc(c.n)}, em ${c.decks.length} baralho${c.decks.length > 1 ? \"s\" : \"\"}\"",

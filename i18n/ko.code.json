@@ -195,21 +195,9 @@
    "group": "packs"
   },
   {
-   "note": "packs: card count under a card",
-   "find": "<small>${c.st ? `${c.decks.length} deck${c.decks.length > 1 ? \"s\" : \"\"}` : `${c.decks.length} small`}</small>",
-   "replace": "<small>${c.st ? `덱 ${c.decks.length}개` : `소규모 덱 ${c.decks.length}개`}</small>",
-   "group": "tooltips"
-  },
-  {
    "note": "packs: card label",
    "find": "aria-label=\"${esc(c.n)}, in ${c.decks.length} deck${c.decks.length > 1 ? \"s\" : \"\"}\"",
    "replace": "aria-label=\"${esc(c.n)}, 덱 ${c.decks.length}개에서 사용\"",
-   "group": "tooltips"
-  },
-  {
-   "note": "packs: picked card line",
-   "find": "&middot; in ${c.decks.length} ${c.st ? \"meta \" : \"\"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : ' <span class=\"pkd-chip\">smaller decks only</span>'}",
-   "replace": "&middot; ${c.st ? \"메타 \" : \"\"}덱 ${c.decks.length}개에서 사용${c.st ? \"\" : ' <span class=\"pkd-chip\">소규모 덱만</span>'}",
    "group": "tooltips"
   },
   {

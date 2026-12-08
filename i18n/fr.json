@@ -235,9 +235,189 @@
 "week{0} ago",
 "semaine{0}"
 ],
-"1fd12296da": [
-"deck{0}",
-"deck{0}"
+"966e4ff204": [
+"Players each day, by result",
+"Joueurs par jour, par résultat"
+],
+"55ccf0f809": [
+"Top 8 only",
+"Top 8 seul"
+],
+"8f8f1ce315": [
+"Made a top 8 with 3+ more wins than losses",
+"Top 8 avec 3+ victoires de plus que de défaites"
+],
+"a4adca7242": [
+"Winning records",
+"Bilan positif"
+],
+"f47ff99165": [
+"More wins than losses",
+"Plus de victoires que de défaites"
+],
+"c41233b2af": [
+"No losing drops",
+"Sans abandons"
+],
+"0c44bf15ae": [
+"Everyone except players who left with a losing record",
+"Tous sauf les joueurs partis avec un bilan négatif"
+],
+"733c0fe727": [
+"All players",
+"Tous les joueurs"
+],
+"af7cfc1d97": [
+"Plus players who left with a losing record",
+"Plus les joueurs partis avec un bilan négatif"
+],
+"8cf622d338": [
+"Dropped",
+"Abandon"
+],
+"00926d0eca": [
+"Ranks",
+"Rangs"
+],
+"de5a45b69c": [
+"Dropped{t0} left before the end, with an even or losing record",
+"Abandon{t0} parti avant la fin, avec un bilan à l’équilibre ou négatif"
+],
+"70384038cf": [
+"The number on a bar: players that day.{0} Tap a day to see its results.",
+"Le nombre sur une barre : les joueurs de ce jour.{0} Touchez un jour pour voir ses résultats."
+],
+"8d83496504": [
+"Dotted line: 50% win; a light dot: fewer than 15 games.",
+"Ligne pointillée : 50 % de victoires ; un point clair : moins de 15 matchs."
+],
+"e4690ad08d": [
+"Finished, losing",
+"Terminé, bilan négatif"
+],
+"fbf049469a": [
+"Left early, losing",
+"Parti tôt, bilan négatif"
+],
+"9d486254de": [
+"Top result",
+"Top résultat"
+],
+"5ccf64ba17": [
+"Losing record",
+"Bilan négatif"
+],
+"73568482e4": [
+"share{0}",
+"de présence{0}"
+],
+"1265b12b11": [
+"player{0} used this deck {1}, at every event with deck data.",
+"joueur{0} avec ce deck {1}, dans tous les tournois avec des données de deck."
+],
+"3f85253a54": [
+"of all players {0} used this deck.",
+"de tous les joueurs ont joué ce deck {0}."
+],
+"9980b54d5d": [
+"About the same as the previous {0} days.",
+"À peu près comme les {0} jours précédents."
+],
+"2018e3cd82": [
+"points vs the previous {0} days.",
+"points par rapport aux {0} jours précédents."
+],
+"d5b6e6e4cf": [
+"of its games won {0}{1} (a tie counts as half a win; mirror matches do not count).",
+"de ses matchs gagnés {0}{1} (une égalité vaut une demi-victoire ; les matchs miroirs ne comptent pas)."
+],
+"42627b8303": [
+": {t0}{0}-{1}-{2}{t1} in {3} games",
+" : {t0}{0}-{1}-{2}{t1} en {3} matchs"
+],
+"778749ca5c": [
+"A rare deck with a strong finish {0}.",
+"Un deck rare avec un gros résultat {0}."
+],
+"8112c4cbf1": [
+"{0}+ games",
+"{0}+ matchs"
+],
+"306b3fe0b8": [
+"Win rate against each deck {0}. Tap a deck to open it.",
+"% de victoires contre chaque deck {0}. Touchez un deck pour l’ouvrir."
+],
+"9c850df725": [
+"Green{t0} you win more than you lose",
+"Vert{t0} vous gagnez plus que vous ne perdez"
+],
+"47de8671f8": [
+"Red{t0} you lose more than you win",
+"Rouge{t0} vous perdez plus que vous ne gagnez"
+],
+"074d1e53e8": [
+"The line{t0} 50%: even",
+"La ligne{t0} 50 % : à égalité"
+],
+"702e964763": [
+"Record{t0} wins-losses-ties",
+"Bilan{t0} victoires-défaites-égalités"
+],
+"fae406d636": [
+"Few games{t0} fewer than 15: not enough to be sure. Tap {t1}15+ games{t2} to hide them.",
+"Peu de matchs{t0} moins de 15 : pas assez pour être sûr. Touchez {t1}15+ matchs{t2} pour les masquer."
+],
+"983e815659": [
+"Rank{t0} the deck&rsquo;s place in the meta",
+"Rang{t0} la place du deck dans la méta"
+],
+"16bab9819a": [
+"{0}-{1}-{2} · {3} games{4}",
+"{0}-{1}-{2} · {3} matchs{4}"
+],
+"8389460667": [
+"(fewer than 15 games: not enough to be sure)",
+"(moins de 15 matchs : pas assez pour être sûr)"
+],
+"f615ecec2f": [
+"Mirror: {0} matches",
+"Miroir : {0} matchs"
+],
+"41b4f86a71": [
+"in 90%+ of their top lists",
+"dans 90 %+ de leurs listes top"
+],
+"75a32c20ae": [
+"in some of their top lists",
+"dans certaines de leurs listes top"
+],
+"e6bfe39e0e": [
+"Hide card",
+"Masquer la carte"
+],
+"c6b1b5d204": [
+"New set: {0}{t0} is out! {1} Until then, you see the last {t1}{2}{t2} meta.",
+"Nouvelle extension : {0}{t0} est sortie ! {1} En attendant, vous voyez la dernière méta de {t1}{2}{t2}."
+],
+"abb3a5802c": [
+"Its results show here soon, after its first finished event.",
+"Ses résultats arriveront ici bientôt, après son premier tournoi terminé."
+],
+"677fa3b67f": [
+"Its results show here from {t0}{0}{t1}, after a full day of events.",
+"Ses résultats arriveront ici à partir du {t0}{0}{t1}, après une journée complète de tournois."
+],
+"9963169723": [
+"A new set came out today. For one day, the page keeps the results of {t0}{0}{t1}, up to the day before.",
+"Une nouvelle extension est sortie aujourd’hui. Pendant un jour, la page garde les résultats de {t0}{0}{t1}, jusqu’à la veille."
+],
+"329b054fec": [
+"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
+"En temps normal, les 7 derniers jours. À partir du 8e jour d’une extension, quand ces 7 jours comptent moins de 1 750 joueurs (souvent en fin d’extension), la page remonte aux 10 ou 14 derniers jours, pour que chaque chiffre repose sur assez de joueurs. Une fois la période allongée, elle ne revient plus à 7 jours dans la même extension. Les tournois antérieurs à la sortie de l’extension ne sont jamais comptés."
+],
+"fc94d8f520": [
+"View card &rsaquo;",
+"Voir la carte &rsaquo;"
 ],
 "21c1b89658": [
 "in {0}% of its top players’ lists",
@@ -539,10 +719,6 @@
 "· {0} win{1}",
 "· {0} victoire{1}"
 ],
-"479fe3b7a9": [
-"Loading events&hellip;",
-"Chargement des tournois&hellip;"
-],
 "47bd6e0200": [
 "Up in rank in the last 24 hours, or new in the list",
 "En progression sur les dernières 24 heures, ou nouveaux dans le classement"
@@ -662,10 +838,6 @@
 "53a6ed6f32": [
 "Promo card (not in a booster pack)",
 "Carte promo (pas dans un booster)"
-],
-"544face5f8": [
-"&middot; in {0} {1}deck{2}",
-"&middot; dans {0} deck{2}{1}"
 ],
 "aaca3c9b23": [
 "Win rate against the 10 most-played decks {0}, best first. Green bar: above 50%; red: below. {t0}Light bar{t1}: too few games to say that the result really differs from 50%. On the right: the number of games.",
@@ -2035,10 +2207,6 @@
 "Couldn’t load. Swipe away and back.",
 "Chargement impossible. Glissez vers une autre liste, puis revenez."
 ],
-"d6017b0b51": [
-"Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the set came out never count.",
-"En temps normal, les 7 derniers jours. Quand il y a peu de tournois (souvent en fin d’extension), la page remonte aux 10 ou 14 derniers jours, pour que chaque chiffre repose sur assez de joueurs. Les tournois antérieurs à la sortie de l’extension ne sont jamais comptés."
-],
 "f83481bd50": [
 "– {0} (your time)",
 "– {0} (votre heure)"
@@ -2363,10 +2531,6 @@
 "No matchups yet.",
 "Pas encore de matchups."
 ],
-"bb8b2d5eca": [
-"Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
-"% de victoires contre chaque deck {0}. #1, #2 : le rang du deck. La barre : vert pour les victoires, rouge pour les défaites ; une barre plus longue veut dire plus de matchs. Touchez un deck pour l’ouvrir."
-],
 "cd4e921211": [
 "By rank",
 "Par rang"
@@ -2386,10 +2550,6 @@
 "283e74d733": [
 "mirror, {0} matches",
 "miroir, {0} matchs"
-],
-"14202e85ea": [
-"Most played",
-"Plus joués"
 ],
 "850ecd4904": [
 "Worst",

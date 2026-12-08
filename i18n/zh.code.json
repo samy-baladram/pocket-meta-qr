@@ -147,21 +147,9 @@
    "group": "packs"
   },
   {
-   "note": "packs: card count under a card",
-   "find": "<small>${c.st ? `${c.decks.length} deck${c.decks.length > 1 ? \"s\" : \"\"}` : `${c.decks.length} small`}</small>",
-   "replace": "<small>${c.st ? `${c.decks.length}副牌組` : `小眾${c.decks.length}副牌組`}</small>",
-   "group": "tooltips"
-  },
-  {
    "note": "packs: card label",
    "find": "aria-label=\"${esc(c.n)}, in ${c.decks.length} deck${c.decks.length > 1 ? \"s\" : \"\"}\"",
    "replace": "aria-label=\"${esc(c.n)}，${c.decks.length}副牌組使用\"",
-   "group": "tooltips"
-  },
-  {
-   "note": "packs: picked card line",
-   "find": "&middot; in ${c.decks.length} ${c.st ? \"meta \" : \"\"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : ' <span class=\"pkd-chip\">smaller decks only</span>'}",
-   "replace": "&middot; ${c.st ? \"環境中\" : \"\"}${c.decks.length}副牌組使用${c.st ? \"\" : ' <span class=\"pkd-chip\">僅小眾牌組</span>'}",
    "group": "tooltips"
   },
   {

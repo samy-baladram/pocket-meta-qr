@@ -146,12 +146,6 @@
    "group": "packs"
   },
   {
-   "note": "packs: card count under a card",
-   "find": "<small>${c.st ? `${c.decks.length} deck${c.decks.length > 1 ? \"s\" : \"\"}` : `${c.decks.length} small`}</small>",
-   "replace": "<small>${c.st ? `${c.decks.length} mazz${c.decks.length > 1 ? \"i\" : \"o\"}` : `${c.decks.length} piccol${c.decks.length > 1 ? \"i\" : \"o\"}`}</small>",
-   "group": "tooltips"
-  },
-  {
    "note": "packs: card label",
    "find": "aria-label=\"${esc(c.n)}, in ${c.decks.length} deck${c.decks.length > 1 ? \"s\" : \"\"}\"",
    "replace": "aria-label=\"${esc(c.n)}, in ${c.decks.length} mazz${c.decks.length > 1 ? \"i\" : \"o\"}\"",

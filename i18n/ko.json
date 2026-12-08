@@ -235,9 +235,189 @@
 "week{0} ago",
 "{^}주 전{0!}"
 ],
-"1fd12296da": [
-"deck{0}",
-"덱{0!}"
+"966e4ff204": [
+"Players each day, by result",
+"날짜별 플레이어 수(성적별)"
+],
+"55ccf0f809": [
+"Top 8 only",
+"톱 8만"
+],
+"8f8f1ce315": [
+"Made a top 8 with 3+ more wins than losses",
+"승이 패보다 3번 이상 많고 톱 8 입상"
+],
+"a4adca7242": [
+"Winning records",
+"승이 패보다 많음"
+],
+"f47ff99165": [
+"More wins than losses",
+"승이 패보다 많음"
+],
+"c41233b2af": [
+"No losing drops",
+"패배 기권 제외"
+],
+"0c44bf15ae": [
+"Everyone except players who left with a losing record",
+"패가 더 많은 상태로 기권한 플레이어를 뺀 모두"
+],
+"733c0fe727": [
+"All players",
+"모든 플레이어"
+],
+"af7cfc1d97": [
+"Plus players who left with a losing record",
+"패가 더 많은 상태로 기권한 플레이어도 포함"
+],
+"8cf622d338": [
+"Dropped",
+"중도 기권"
+],
+"00926d0eca": [
+"Ranks",
+"랭크"
+],
+"de5a45b69c": [
+"Dropped{t0} left before the end, with an even or losing record",
+"중도 기권{t0} 승패가 같거나 패가 더 많은 상태로 도중에 빠짐"
+],
+"70384038cf": [
+"The number on a bar: players that day.{0} Tap a day to see its results.",
+"막대의 숫자는 그날의 플레이어 수예요.{0} 날짜를 탭하면 그날의 성적을 볼 수 있어요."
+],
+"8d83496504": [
+"Dotted line: 50% win; a light dot: fewer than 15 games.",
+"점선은 승률 50%, 연한 점은 15전 미만이에요."
+],
+"e4690ad08d": [
+"Finished, losing",
+"완주, 패가 더 많음"
+],
+"fbf049469a": [
+"Left early, losing",
+"중도 기권, 패가 더 많음"
+],
+"9d486254de": [
+"Top result",
+"상위 성적"
+],
+"5ccf64ba17": [
+"Losing record",
+"패가 더 많음"
+],
+"73568482e4": [
+"share{0}",
+"사용률{0}"
+],
+"1265b12b11": [
+"player{0} used this deck {1}, at every event with deck data.",
+"{^}명: {1} 이 덱을 쓴 플레이어(덱 데이터가 있는 모든 대회).{0!}"
+],
+"3f85253a54": [
+"of all players {0} used this deck.",
+"{^}: {0} 전체 플레이어 중 이 덱을 쓴 비율이에요."
+],
+"9980b54d5d": [
+"About the same as the previous {0} days.",
+"이전 {0}일과 거의 같아요."
+],
+"2018e3cd82": [
+"points vs the previous {0} days.",
+"{^}포인트(이전 {0}일 대비)."
+],
+"d5b6e6e4cf": [
+"of its games won {0}{1} (a tie counts as half a win; mirror matches do not count).",
+"{^}: {0} 경기 승률{1} (무승부는 0.5승, 미러전은 세지 않아요)."
+],
+"42627b8303": [
+": {t0}{0}-{1}-{2}{t1} in {3} games",
+" · {t0}{0}-{1}-{2}{t1} · {3}전"
+],
+"778749ca5c": [
+"A rare deck with a strong finish {0}.",
+"{0} 좋은 성적을 낸 드문 덱이에요."
+],
+"8112c4cbf1": [
+"{0}+ games",
+"{0}전 이상"
+],
+"306b3fe0b8": [
+"Win rate against each deck {0}. Tap a deck to open it.",
+"{0} 각 덱을 상대로 한 승률이에요. 덱을 탭하면 열려요."
+],
+"9c850df725": [
+"Green{t0} you win more than you lose",
+"초록{t0} 이기는 경우가 더 많음"
+],
+"47de8671f8": [
+"Red{t0} you lose more than you win",
+"빨강{t0} 지는 경우가 더 많음"
+],
+"074d1e53e8": [
+"The line{t0} 50%: even",
+"선{t0} 50%: 대등"
+],
+"702e964763": [
+"Record{t0} wins-losses-ties",
+"전적{t0} 승-패-무"
+],
+"fae406d636": [
+"Few games{t0} fewer than 15: not enough to be sure. Tap {t1}15+ games{t2} to hide them.",
+"대전 수 적음{t0} 15전 미만이라 아직 확실하지 않아요. {t1}15전 이상{t2}을 탭하면 숨길 수 있어요."
+],
+"983e815659": [
+"Rank{t0} the deck&rsquo;s place in the meta",
+"순위{t0} 메타에서 덱의 순위"
+],
+"16bab9819a": [
+"{0}-{1}-{2} · {3} games{4}",
+"{0}-{1}-{2} · {3}전{4}"
+],
+"8389460667": [
+"(fewer than 15 games: not enough to be sure)",
+"(15전 미만: 아직 확실하지 않아요)"
+],
+"f615ecec2f": [
+"Mirror: {0} matches",
+"미러전: {0}전"
+],
+"41b4f86a71": [
+"in 90%+ of their top lists",
+"상위 레시피의 90% 이상에 채용"
+],
+"75a32c20ae": [
+"in some of their top lists",
+"일부 상위 레시피에 채용"
+],
+"e6bfe39e0e": [
+"Hide card",
+"카드 숨기기"
+],
+"c6b1b5d204": [
+"New set: {0}{t0} is out! {1} Until then, you see the last {t1}{2}{t2} meta.",
+"새 확장팩: {0}{t0} 출시! {1} 그전까지는 {t1}{2}{t2}의 마지막 메타를 보여 줘요."
+],
+"abb3a5802c": [
+"Its results show here soon, after its first finished event.",
+"첫 대회가 끝나면 곧 여기에 성적이 표시돼요."
+],
+"677fa3b67f": [
+"Its results show here from {t0}{0}{t1}, after a full day of events.",
+"{t0}{0}{t1}부터, 하루 동안의 대회가 끝난 뒤 여기에 성적이 표시돼요."
+],
+"9963169723": [
+"A new set came out today. For one day, the page keeps the results of {t0}{0}{t1}, up to the day before.",
+"오늘 새 확장팩이 나왔어요. 하루 동안은 전날까지의 {t0}{0}{t1} 성적을 보여 줘요."
+],
+"329b054fec": [
+"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
+"기본은 최근 7일간이에요. 확장팩 출시 8일째부터, 그 7일간의 플레이어가 1,750명 미만이면(확장팩 후반에 자주 있어요) 수치마다 인원이 충분히 모이도록 10일이나 14일로 늘려요. 한 번 늘린 기간은 같은 확장팩 동안 7일로 돌아가지 않아요. 확장팩 출시 전 대회는 세지 않아요."
+],
+"fc94d8f520": [
+"View card &rsaquo;",
+"카드 보기 &rsaquo;"
 ],
 "21c1b89658": [
 "in {0}% of its top players’ lists",
@@ -539,10 +719,6 @@
 "· {0} win{1}",
 "· {0}회 우승{1!}"
 ],
-"479fe3b7a9": [
-"Loading events&hellip;",
-"대회를 불러오는 중&hellip;"
-],
 "47bd6e0200": [
 "Up in rank in the last 24 hours, or new in the list",
 "최근 24시간 동안 순위가 오른 덱, 또는 랭킹에 새로 오른 덱"
@@ -662,10 +838,6 @@
 "53a6ed6f32": [
 "Promo card (not in a booster pack)",
 "프로모 카드(팩에 들어 있지 않음)"
-],
-"544face5f8": [
-"&middot; in {0} {1}deck{2}",
-"&middot; {1}덱 {0}개{2!}"
 ],
 "aaca3c9b23": [
 "Win rate against the 10 most-played decks {0}, best first. Green bar: above 50%; red: below. {t0}Light bar{t1}: too few games to say that the result really differs from 50%. On the right: the number of games.",
@@ -2039,10 +2211,6 @@
 "Couldn’t load. Swipe away and back.",
 "불러오지 못했어요. 한 번 넘겼다가 다시 돌아와 주세요."
 ],
-"d6017b0b51": [
-"Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the set came out never count.",
-"기본은 최근 7일간이에요. 대회가 적은 시기(확장팩 후반에 자주 있어요)에는 수치마다 인원이 충분히 모이도록 10일이나 14일로 늘려요. 확장팩 출시 전 대회는 세지 않아요."
-],
 "f83481bd50": [
 "– {0} (your time)",
 "~ {0} (기기 시간)"
@@ -2363,10 +2531,6 @@
 "No matchups yet.",
 "아직 상성 데이터가 없어요."
 ],
-"bb8b2d5eca": [
-"Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
-"{0} 각 덱을 상대로 한 승률이에요. #1, #2는 덱 순위예요. 막대는 초록이 승, 빨강이 패이고, 길수록 대전 수가 많아요. 덱을 탭하면 열려요."
-],
 "cd4e921211": [
 "By rank",
 "순위순"
@@ -2386,10 +2550,6 @@
 "283e74d733": [
 "mirror, {0} matches",
 "미러전, {0}전"
-],
-"14202e85ea": [
-"Most played",
-"많이 만난 순"
 ],
 "850ecd4904": [
 "Worst",

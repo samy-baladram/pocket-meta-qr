@@ -238,9 +238,189 @@
 "week{0} ago",
 "週間前{0!}"
 ],
-"1fd12296da": [
-"deck{0}",
-"デッキ{0!}"
+"966e4ff204": [
+"Players each day, by result",
+"日別のプレイヤー数（成績別）"
+],
+"55ccf0f809": [
+"Top 8 only",
+"トップ8のみ"
+],
+"8f8f1ce315": [
+"Made a top 8 with 3+ more wins than losses",
+"3勝以上の勝ち越しでトップ8入り"
+],
+"a4adca7242": [
+"Winning records",
+"勝ち越し"
+],
+"f47ff99165": [
+"More wins than losses",
+"勝ちが負けより多い"
+],
+"c41233b2af": [
+"No losing drops",
+"負け棄権を除く"
+],
+"0c44bf15ae": [
+"Everyone except players who left with a losing record",
+"負け越しで途中棄権したプレイヤー以外の全員"
+],
+"733c0fe727": [
+"All players",
+"全プレイヤー"
+],
+"af7cfc1d97": [
+"Plus players who left with a losing record",
+"負け越しで途中棄権したプレイヤーも含む"
+],
+"8cf622d338": [
+"Dropped",
+"途中棄権"
+],
+"00926d0eca": [
+"Ranks",
+"ランク"
+],
+"de5a45b69c": [
+"Dropped{t0} left before the end, with an even or losing record",
+"途中棄権{t0} 五分または負け越しで途中で抜けた"
+],
+"70384038cf": [
+"The number on a bar: players that day.{0} Tap a day to see its results.",
+"バーの数字はその日のプレイヤー数です。{0}日付をタップすると、その日の成績が見られます。"
+],
+"8d83496504": [
+"Dotted line: 50% win; a light dot: fewer than 15 games.",
+"点線は勝率50%、薄い点は15戦未満です。"
+],
+"e4690ad08d": [
+"Finished, losing",
+"最後まで参加・負け越し"
+],
+"fbf049469a": [
+"Left early, losing",
+"途中棄権・負け越し"
+],
+"9d486254de": [
+"Top result",
+"上位成績"
+],
+"5ccf64ba17": [
+"Losing record",
+"負け越し"
+],
+"73568482e4": [
+"share{0}",
+"使用率{0}"
+],
+"1265b12b11": [
+"player{0} used this deck {1}, at every event with deck data.",
+"{^}名：{1}、このデッキを使ったプレイヤー（デッキデータのある全大会）。{0!}"
+],
+"3f85253a54": [
+"of all players {0} used this deck.",
+"{^}：{0}、全プレイヤーのうちこのデッキを使った割合です。"
+],
+"9980b54d5d": [
+"About the same as the previous {0} days.",
+"前の{0}日間とほぼ同じです。"
+],
+"2018e3cd82": [
+"points vs the previous {0} days.",
+"{^}ポイント（前の{0}日間比）。"
+],
+"d5b6e6e4cf": [
+"of its games won {0}{1} (a tie counts as half a win; mirror matches do not count).",
+"{^}：{0}の勝率{1}（引き分けは0.5勝、ミラー対戦は数えません）。"
+],
+"42627b8303": [
+": {t0}{0}-{1}-{2}{t1} in {3} games",
+"・{t0}{0}-{1}-{2}{t1}・{3}戦"
+],
+"778749ca5c": [
+"A rare deck with a strong finish {0}.",
+"{0}、上位に入った珍しいデッキです。"
+],
+"8112c4cbf1": [
+"{0}+ games",
+"{0}戦以上"
+],
+"306b3fe0b8": [
+"Win rate against each deck {0}. Tap a deck to open it.",
+"{0}の各デッキに対する勝率です。デッキをタップすると開きます。"
+],
+"9c850df725": [
+"Green{t0} you win more than you lose",
+"緑{t0} 勝ちが負けより多い"
+],
+"47de8671f8": [
+"Red{t0} you lose more than you win",
+"赤{t0} 負けが勝ちより多い"
+],
+"074d1e53e8": [
+"The line{t0} 50%: even",
+"線{t0} 50%：五分"
+],
+"702e964763": [
+"Record{t0} wins-losses-ties",
+"戦績{t0} 勝ち-負け-引き分け"
+],
+"fae406d636": [
+"Few games{t0} fewer than 15: not enough to be sure. Tap {t1}15+ games{t2} to hide them.",
+"対戦数が少ない{t0} 15戦未満で、まだ確かではありません。{t1}15戦以上{t2}をタップすると隠せます。"
+],
+"983e815659": [
+"Rank{t0} the deck&rsquo;s place in the meta",
+"順位{t0} 環境でのデッキの順位"
+],
+"16bab9819a": [
+"{0}-{1}-{2} · {3} games{4}",
+"{0}-{1}-{2} · {3}戦{4}"
+],
+"8389460667": [
+"(fewer than 15 games: not enough to be sure)",
+"（15戦未満：まだ確かではありません）"
+],
+"f615ecec2f": [
+"Mirror: {0} matches",
+"ミラー：{0}戦"
+],
+"41b4f86a71": [
+"in 90%+ of their top lists",
+"上位レシピの90%以上に採用"
+],
+"75a32c20ae": [
+"in some of their top lists",
+"一部の上位レシピに採用"
+],
+"e6bfe39e0e": [
+"Hide card",
+"カードを隠す"
+],
+"c6b1b5d204": [
+"New set: {0}{t0} is out! {1} Until then, you see the last {t1}{2}{t2} meta.",
+"新しい拡張パック：{0}{t0}が発売！{1}それまでは、{t1}{2}{t2}の最後の環境を表示しています。"
+],
+"abb3a5802c": [
+"Its results show here soon, after its first finished event.",
+"最初の大会が終わると、まもなくここに成績が表示されます。"
+],
+"677fa3b67f": [
+"Its results show here from {t0}{0}{t1}, after a full day of events.",
+"{t0}{0}{t1}から、丸一日分の大会を経てここに成績が表示されます。"
+],
+"9963169723": [
+"A new set came out today. For one day, the page keeps the results of {t0}{0}{t1}, up to the day before.",
+"今日、新しい拡張パックが発売されました。1日だけ、前日までの{t0}{0}{t1}の成績を表示します。"
+],
+"329b054fec": [
+"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
+"基本は直近7日間です。拡張パックの発売8日目以降、その7日間のプレイヤーが1,750人未満のとき（拡張パックの終盤によくあります）は、数値に十分な人数が集まるように10日または14日まで広げます。一度広げた期間は、同じ拡張パックの間は7日間に戻しません。拡張パックの発売前の大会は数えません。"
+],
+"fc94d8f520": [
+"View card &rsaquo;",
+"カードを見る &rsaquo;"
 ],
 "21c1b89658": [
 "in {0}% of its top players’ lists",
@@ -546,10 +726,6 @@
 "· {0} win{1}",
 "· {0}回優勝{1!}"
 ],
-"479fe3b7a9": [
-"Loading events&hellip;",
-"大会を読み込み中…"
-],
 "47bd6e0200": [
 "Up in rank in the last 24 hours, or new in the list",
 "直近24時間で順位が上がったデッキ、またはランキングに新登場したデッキ"
@@ -669,10 +845,6 @@
 "53a6ed6f32": [
 "Promo card (not in a booster pack)",
 "プロモカード（パックには入っていません）"
-],
-"544face5f8": [
-"&middot; in {0} {1}deck{2}",
-"&middot; {1}デッキ{0}個{2!}"
 ],
 "aaca3c9b23": [
 "Win rate against the 10 most-played decks {0}, best first. Green bar: above 50%; red: below. {t0}Light bar{t1}: too few games to say that the result really differs from 50%. On the right: the number of games.",
@@ -2045,10 +2217,6 @@
 "Couldn’t load. Swipe away and back.",
 "読み込めませんでした。一度スワイプで閉じて、もう一度開いてください。"
 ],
-"d6017b0b51": [
-"Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the set came out never count.",
-"基本は直近7日間です。大会が少ない時期（拡張パックの終盤によくあります）は、数値に十分な人数が集まるように10日または14日まで広げます。拡張パックの発売前の大会は数えません。"
-],
 "f83481bd50": [
 "– {0} (your time)",
 "〜{0}（端末の時刻）"
@@ -2373,10 +2541,6 @@
 "No matchups yet.",
 "まだ相性のデータはありません。"
 ],
-"bb8b2d5eca": [
-"Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
-"{0}の各デッキに対する勝率です。#1、#2はデッキの順位です。バーは緑が勝ち、赤が負けで、長いほど対戦数が多いことを表します。デッキをタップすると開きます。"
-],
 "cd4e921211": [
 "By rank",
 "順位順"
@@ -2396,10 +2560,6 @@
 "283e74d733": [
 "mirror, {0} matches",
 "ミラー、{0}戦"
-],
-"14202e85ea": [
-"Most played",
-"対戦数順"
 ],
 "850ecd4904": [
 "Worst",

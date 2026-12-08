@@ -235,9 +235,189 @@
 "week{0} ago",
 "週前{0!}"
 ],
-"1fd12296da": [
-"deck{0}",
-"副牌組{0!}"
+"966e4ff204": [
+"Players each day, by result",
+"每日玩家數（依成績）"
+],
+"55ccf0f809": [
+"Top 8 only",
+"僅前8"
+],
+"8f8f1ce315": [
+"Made a top 8 with 3+ more wins than losses",
+"淨勝3場以上且打進前8名"
+],
+"a4adca7242": [
+"Winning records",
+"勝多於敗"
+],
+"f47ff99165": [
+"More wins than losses",
+"勝場多於敗場"
+],
+"c41233b2af": [
+"No losing drops",
+"排除敗退者"
+],
+"0c44bf15ae": [
+"Everyone except players who left with a losing record",
+"排除以敗多於勝中途退出的玩家，其餘全部"
+],
+"733c0fe727": [
+"All players",
+"所有玩家"
+],
+"af7cfc1d97": [
+"Plus players who left with a losing record",
+"也包括以敗多於勝中途退出的玩家"
+],
+"8cf622d338": [
+"Dropped",
+"中途退出"
+],
+"00926d0eca": [
+"Ranks",
+"段位"
+],
+"de5a45b69c": [
+"Dropped{t0} left before the end, with an even or losing record",
+"中途退出{t0} 在勝敗相同或敗多於勝時提前離開"
+],
+"70384038cf": [
+"The number on a bar: players that day.{0} Tap a day to see its results.",
+"長條上的數字是當天的玩家數。{0}點選某一天即可查看當天的成績。"
+],
+"8d83496504": [
+"Dotted line: 50% win; a light dot: fewer than 15 games.",
+"虛線是勝率50%；淺色的點表示少於15場。"
+],
+"e4690ad08d": [
+"Finished, losing",
+"完賽，敗多於勝"
+],
+"fbf049469a": [
+"Left early, losing",
+"中途退出，敗多於勝"
+],
+"9d486254de": [
+"Top result",
+"頂尖成績"
+],
+"5ccf64ba17": [
+"Losing record",
+"敗多於勝"
+],
+"73568482e4": [
+"share{0}",
+"使用率{0}"
+],
+"1265b12b11": [
+"player{0} used this deck {1}, at every event with deck data.",
+"{^}名：{1}使用這副牌組的玩家（所有有牌組資料的比賽）。{0!}"
+],
+"3f85253a54": [
+"of all players {0} used this deck.",
+"{^}：{0}所有玩家中使用這副牌組的比例。"
+],
+"9980b54d5d": [
+"About the same as the previous {0} days.",
+"與前{0}天差不多。"
+],
+"2018e3cd82": [
+"points vs the previous {0} days.",
+"{^}個百分點（與前{0}天相比）。"
+],
+"d5b6e6e4cf": [
+"of its games won {0}{1} (a tie counts as half a win; mirror matches do not count).",
+"{^}：{0}的勝率{1}（平手算0.5勝，鏡像對戰不計）。"
+],
+"42627b8303": [
+": {t0}{0}-{1}-{2}{t1} in {3} games",
+"，{t0}{0}-{1}-{2}{t1}，共{3}場"
+],
+"778749ca5c": [
+"A rare deck with a strong finish {0}.",
+"{0}打出好成績的少見牌組。"
+],
+"8112c4cbf1": [
+"{0}+ games",
+"{0}場以上"
+],
+"306b3fe0b8": [
+"Win rate against each deck {0}. Tap a deck to open it.",
+"{0}對上各牌組的勝率。點選牌組即可開啟。"
+],
+"9c850df725": [
+"Green{t0} you win more than you lose",
+"綠色{t0} 勝多於敗"
+],
+"47de8671f8": [
+"Red{t0} you lose more than you win",
+"紅色{t0} 敗多於勝"
+],
+"074d1e53e8": [
+"The line{t0} 50%: even",
+"線{t0} 50%：勢均力敵"
+],
+"702e964763": [
+"Record{t0} wins-losses-ties",
+"戰績{t0} 勝-敗-和"
+],
+"fae406d636": [
+"Few games{t0} fewer than 15: not enough to be sure. Tap {t1}15+ games{t2} to hide them.",
+"場數少{t0} 少於15場，還不確定。點選{t1}15場以上{t2}即可隱藏。"
+],
+"983e815659": [
+"Rank{t0} the deck&rsquo;s place in the meta",
+"排名{t0} 牌組在環境中的名次"
+],
+"16bab9819a": [
+"{0}-{1}-{2} · {3} games{4}",
+"{0}-{1}-{2} · {3}場{4}"
+],
+"8389460667": [
+"(fewer than 15 games: not enough to be sure)",
+"（少於15場：還不確定）"
+],
+"f615ecec2f": [
+"Mirror: {0} matches",
+"鏡像：{0}場"
+],
+"41b4f86a71": [
+"in 90%+ of their top lists",
+"用於90%以上的頂尖卡表"
+],
+"75a32c20ae": [
+"in some of their top lists",
+"用於部分頂尖卡表"
+],
+"e6bfe39e0e": [
+"Hide card",
+"隱藏卡牌"
+],
+"c6b1b5d204": [
+"New set: {0}{t0} is out! {1} Until then, you see the last {t1}{2}{t2} meta.",
+"新擴充包：{0}{t0}推出了！{1}在那之前，顯示的是{t1}{2}{t2}的最後環境。"
+],
+"abb3a5802c": [
+"Its results show here soon, after its first finished event.",
+"第一場比賽結束後，成績很快就會顯示在這裡。"
+],
+"677fa3b67f": [
+"Its results show here from {t0}{0}{t1}, after a full day of events.",
+"從{t0}{0}{t1}起，累積一整天的比賽後，成績會顯示在這裡。"
+],
+"9963169723": [
+"A new set came out today. For one day, the page keeps the results of {t0}{0}{t1}, up to the day before.",
+"今天推出了新擴充包。這一天內，頁面會保留{t0}{0}{t1}到前一天為止的成績。"
+],
+"329b054fec": [
+"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
+"通常是最近7天。擴充包推出第8天起，若這7天的玩家少於1,750人（常見於擴充包後期），頁面會把期間拉長到最近10天或14天，讓每個數值都有足夠的玩家數支撐。期間一旦拉長，同一個擴充包內就不會再改回7天。擴充包推出前的比賽一律不計。"
+],
+"fc94d8f520": [
+"View card &rsaquo;",
+"查看卡牌 &rsaquo;"
 ],
 "21c1b89658": [
 "in {0}% of its top players’ lists",
@@ -539,10 +719,6 @@
 "· {0} win{1}",
 "· {0}次冠軍{1!}"
 ],
-"479fe3b7a9": [
-"Loading events&hellip;",
-"正在載入比賽&hellip;"
-],
 "47bd6e0200": [
 "Up in rank in the last 24 hours, or new in the list",
 "最近24小時排名上升或新上榜的牌組"
@@ -662,10 +838,6 @@
 "53a6ed6f32": [
 "Promo card (not in a booster pack)",
 "宣傳卡（不在擴充包中）"
-],
-"544face5f8": [
-"&middot; in {0} {1}deck{2}",
-"&middot; {0}副{1}牌組{2!}"
 ],
 "aaca3c9b23": [
 "Win rate against the 10 most-played decks {0}, best first. Green bar: above 50%; red: below. {t0}Light bar{t1}: too few games to say that the result really differs from 50%. On the right: the number of games.",
@@ -2039,10 +2211,6 @@
 "Couldn’t load. Swipe away and back.",
 "無法載入。請滑開後再回來。"
 ],
-"d6017b0b51": [
-"Usually the last 7 days. When there are only a few events (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Events from before the set came out never count.",
-"通常是最近7天。比賽較少時（常見於擴充包後期），頁面會把期間拉長到最近10天或14天，讓每個數值都有足夠的玩家數支撐。擴充包推出前的比賽一律不計。"
-],
 "f83481bd50": [
 "– {0} (your time)",
 "～{0}（你的時間）"
@@ -2363,10 +2531,6 @@
 "No matchups yet.",
 "還沒有對戰相性資料。"
 ],
-"bb8b2d5eca": [
-"Win rate against each deck {0}. #1, #2: the deck’s rank. The bar: green wins, red losses; a longer bar means more games. Tap a deck to open it.",
-"{0}對上各牌組的勝率。#1、#2是牌組的排名。長條的綠色是勝場、紅色是敗場，越長表示場數越多。點選牌組即可開啟。"
-],
 "cd4e921211": [
 "By rank",
 "依排名"
@@ -2386,10 +2550,6 @@
 "283e74d733": [
 "mirror, {0} matches",
 "鏡像，{0}場"
-],
-"14202e85ea": [
-"Most played",
-"最常對戰"
 ],
 "850ecd4904": [
 "Worst",
