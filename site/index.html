@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796697535-5c4a -->
+<!-- ui: artifact version 1796699120-55f0 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3655,9 +3655,10 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
 @keyframes pkcdIn { from { opacity: 0; translate: 18px 6px; scale: .94; } }
 @media all {
   :root:not(#_):not(#_) .pkx > .pkcd { position: relative; isolation: isolate; height: clamp(116px, 22vw, 150px); margin-top: 6px; padding: 0 14px; border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: var(--raised-sm), var(--bevel); }
-  :root:not(#_) .pkcd-i { --cw2: clamp(260px, 62%, 460px); position: absolute; z-index: -1; width: var(--cw2); right: calc(var(--cw2) * -.2); top: calc(50% - var(--cw2) * .46); rotate: -12deg; border-radius: 12px; box-shadow: none; -webkit-mask-image: linear-gradient(100deg, transparent 6%, rgba(0,0,0,.35) 24%, #000 44%); mask-image: linear-gradient(100deg, transparent 6%, rgba(0,0,0,.35) 24%, #000 44%); animation: pkcdIn .32s cubic-bezier(.2,.8,.3,1); }
+  :root:not(#_) .pkcd-i { --cw2: clamp(260px, 62%, 460px); position: absolute; z-index: -1; width: var(--cw2); right: calc(var(--cw2) * -.07); top: calc(50% - var(--cw2) * .455); rotate: -6deg; /* Dec 8 (owner): more of the art's top right in view (was -.2 / .46 / -12deg); the name bar stays just above the panel */ border-radius: 12px; box-shadow: none; -webkit-mask-image: linear-gradient(100deg, transparent 6%, rgba(0,0,0,.35) 24%, #000 44%); mask-image: linear-gradient(100deg, transparent 6%, rgba(0,0,0,.35) 24%, #000 44%); animation: pkcdIn .32s cubic-bezier(.2,.8,.3,1); }
   :root[data-motion="off"] .pkcd-i { animation: none; }
-  @media (min-width: 620px) and (max-width: 899px) { :root:not(#_) .pkcd-i { top: calc(50% - var(--cw2) * .54); } }
+  :root:not(#_) .pkcd-i.pm { margin-top: 15px; } /* Dec 8 (owner): Pokémon cards 15px lower than Trainers (was 10px) (their art starts lower: the HP and stage line) */
+  @media (min-width: 620px) and (max-width: 899px) { :root:not(#_) .pkcd-i { top: calc(50% - var(--cw2) * .535); } }
   @media (min-width: 900px) { :root:not(#_):not(#_) .pkx > .pkcd { height: 150px; margin-top: 2px; } }
   :root:not(#_):not(#_) .pkx > .pkcd { cursor: zoom-in; }
   .pkcd-t { max-width: 56%; text-shadow: 0 0 6px var(--surface), 0 0 2px var(--surface); }
@@ -5522,7 +5523,8 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const pd = sec.querySelector(".pkd"); /* Dec 7 (owner): small deck rows in the Meta Decks style (band, slant, 2 cards cut by the row bottom); the box as tall as its rows (up to 3.5) */
     pd.innerHTML = `<p class="pkuh"><span>Used by</span><b>${c.decks.length}</b></p><div class="pkd-l">${c.decks.map((r) => `<button type="button" class="pkd-r pkm" data-go="${esc(r.d.id)}" style="${bandStyle(r.d)}"><span class="pkm-i" aria-hidden="true">${(r.d.art || []).slice(0, 2).map((a, q) => `<img class="c${q + 1}" src="c/${esc(a)}.webp" alt="" loading="lazy">`).join("")}</span><span class="pkd-n">${esc(r.d.name)}</span><span class="pkd-s"><b>${pct(r.d.share)}</b>${r.c > 1 ? `<small>&times;${r.c}</small>` : ""}</span></button>`).join("")}</div>`;
     pd.scrollTop = 0; requestAnimationFrame(() => { pd.classList.toggle("scr", pd.scrollHeight > pd.clientHeight + 1); pd.classList.remove("end"); });  const cd = sec.querySelector(".pkcd"); if (cd) { const [code, num] = String(c.img).split("-"), x2 = PKV.find((p) => "pk-" + p.id === sec.id);
-      cd.innerHTML = `<img class="pkcd-i" src="z/${esc(c.img)}.webp" alt="${esc(c.n)}" width="367" height="512"><div class="pkcd-t"><b>${esc(c.n)}</b><span class="pkcd-c">${esc((code || "").toUpperCase())} ${esc(num || "")}</span><span class="pkcd-n">${PK_BOX}<b>${c.decks.length}</b> ${c.st ? "meta " : ""}deck${c.decks.length > 1 ? "s" : ""}${c.st ? "" : ' <span class="pkd-chip">smaller decks only</span>'}</span><button class="pkcd-v" type="button">View card &rsaquo;</button></div>`; } }
+      const pmon = !(CMAP_J && CMAP_J.byId.has(c.img) && CMAP_J.byId.get(c.img) >= 1e5); /* Dec 8 (owner): a Pokémon's art sits lower than a Trainer's (in-game number >= 100000 = Trainer) */
+      cd.innerHTML = `<img class="pkcd-i${pmon ? " pm" : ""}" src="z/${esc(c.img)}.webp" alt="${esc(c.n)}" width="367" height="512"><div class="pkcd-t"><b>${esc(c.n)}</b><span class="pkcd-c">${esc((code || "").toUpperCase())} ${esc(num || "")}</span><span class="pkcd-n">${PK_BOX}<b>${c.decks.length}</b> ${c.st ? "meta " : ""}deck${c.decks.length > 1 ? "s" : ""}${c.st ? "" : ' <span class="pkd-chip">smaller decks only</span>'}</span><button class="pkcd-v" type="button">View card &rsaquo;</button></div>`; } }
   // Nov 22: from a card popup ("Booster pack" tile) to the Packs tab, filtered by that card
   let pkTarget = null, pkCur = null, pkWant = null; // R31: pkCur = the last opened pack (its address on the site), pkWant = a pack to open when the view is built
   const pkRt = () => { if (typeof RPACK !== "undefined" && RPACK && !rtLock) syncRoute(false); };
