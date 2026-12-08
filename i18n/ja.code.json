@@ -1187,6 +1187,12 @@
    "find": "myQ = `${ordF(wRk)} best win rate of ${all.length}`",
    "replace": "myQ = `勝率：${all.length}デッキ中${ordF(wRk)}`",
    "group": "decks"
+  },
+  {
+   "note": "packs: card panel line, N meta decks / only N smaller decks (R92)",
+   "find": "<b>${c.decks.length}</b> ${c.st ? \"meta \" : \"smaller \"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : \" only\"}",
+   "replace": "${c.st ? \"環境デッキ\" : \"小規模デッキ\"}<b>${c.decks.length}</b>個${c.st ? \"\" : \"のみ\"}",
+   "group": "packs"
   }
  ],
  "_lb": "Limited Battle: deck notes, note labels, the event name and the card pool stay English. Do not add patches for them."

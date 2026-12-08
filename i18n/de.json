@@ -822,9 +822,37 @@
 "Show all",
 "Alle zeigen"
 ],
-"4fe854410e": [
-"The ▲ / ▼ number shows how many percentage points the share went up or down over the last {0} days (for example, 8.3% to 12.0% = ▲3.7).",
-"Die Zahl bei ▲ / ▼ zeigt, um wie viele Prozentpunkte der Anteil in den letzten {0} Tagen gestiegen oder gefallen ist (zum Beispiel von 8,3 % auf 12,0 % = ▲3,7)."
+"4a5e288ae0": [
+"The 10 most-played decks {0}. Drag the shelf, and tap a deck to open it.",
+"Die 10 meistgespielten Decks {0}. Zieh das Regal und tippe auf ein Deck, um es zu öffnen."
+],
+"a878f18ebf": [
+"Share{t0}: of all players, how many played the deck (12% is about 1 in 8).",
+"Anteil{t0}: wie viele von allen Spielern das Deck gespielt haben (12 % sind etwa 1 von 8)."
+],
+"8dec56c04d": [
+"▲ / ▼{t0}: how much the share moved over the last {0} days.",
+"▲ / ▼{t0}: wie stark sich der Anteil in den letzten {0} Tagen verändert hat."
+],
+"10250f45ba": [
+"The winning deck of each event, newest first. Tap one to open the event.",
+"Das Siegerdeck jedes Turniers, das neueste zuerst. Tippe auf eines, um das Turnier zu öffnen."
+],
+"75c7d363b3": [
+"An event shows up a few hours after it ends.",
+"Ein Turnier erscheint ein paar Stunden nach seinem Ende."
+],
+"d152dec64d": [
+"The 10 booster packs with the most cards from the meta decks {0}. Tap a pack to see its cards.",
+"Die 10 Boosterpacks mit den meisten Karten aus den Meta-Decks {0}. Tippe auf ein Pack, um seine Karten zu sehen."
+],
+"e75585d880": [
+"Meta card{t0}: half or more of a deck’s lists play it, in a deck with a 1.0% share or more.",
+"Meta-Karte{t0}: Die Hälfte oder mehr der Listen eines Decks mit 1,0 % Anteil oder mehr spielen sie."
+],
+"00d8816c4f": [
+"Show updates from",
+"Updates nach Tag"
 ],
 "51327aef98": [
 "Oct",
@@ -1069,10 +1097,6 @@
 "6b6bb5df03": [
 "change in 24 hours",
 "Änderung in 24 Stunden"
-],
-"0f2f3ac8fa": [
-"The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 3 more wins than losses.",
-"Die große Zahl ist der {t0}Anteil{t1} des Decks, also wie viele von {t2}allen Spielern{t3} dieser Turniere (jede Teilnahme zählt, egal mit welchem Ergebnis) dieses Deck gespielt haben. 12,0 % sind etwa 1 von 8 Spielern. Mit den „Top-Spielern“ hat das nichts zu tun: Die Zahl unter jeder Liste zählt nur Spieler mit mindestens 3 Siegen mehr als Niederlagen."
 ],
 "6cb6084c7f": [
 "Deck List ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
@@ -1522,10 +1546,6 @@
 "place",
 "Platz"
 ],
-"d78584f458": [
-"An event shows up here {t0}after it ends{t1}, usually a few hours after it starts. It&rsquo;s listed under the day it was played (in your time zone), so a new event can appear under &ldquo;Yesterday&rdquo;: look for &ldquo;added N h ago&rdquo;.",
-"Ein Turnier erscheint hier {t0}nach seinem Ende{t1}, meist ein paar Stunden nach dem Start. Es steht unter dem Tag, an dem es gespielt wurde (nach deiner Uhrzeit). Ein neues Turnier kann also unter „Gestern“ stehen: Achte auf „hinzugefügt vor N Std.“."
-],
 "9fcb4b1bfc": [
 "No lists stored for this event.",
 "Für dieses Turnier sind keine Listen gespeichert."
@@ -1582,10 +1602,6 @@
 "Download",
 "Herunterladen"
 ],
-"a54f387207": [
-"Rising{t0} / {t1}Falling{t2}: the decks whose share moved most.",
-"Aufsteiger{t0} / {t1}Absteiger{t2}: die Decks, deren Anteil sich am stärksten bewegt hat."
-],
 "a5916d4b4b": [
 "&middot; added {0}, after it ended",
 "&middot; hinzugefügt {0}, nach dem Ende"
@@ -1605,10 +1621,6 @@
 "a845d3d476": [
 "{0}Popular now",
 "{0}Gerade beliebt"
-],
-"0f9ed58020": [
-"A card counts as part of a deck when half or more of the deck’s lists play it. A {t0}meta card{t1} is played by at least one deck with a 1.0% share or more. Cards that only smaller decks play are faded, marked “small”, and counted separately. Pokémon and Trainers both count; rarity and your own collection don’t matter.",
-"Eine Karte gehört zu einem Deck, wenn die Hälfte oder mehr seiner Listen sie spielen. Eine {t0}Meta-Karte{t1} spielt mindestens ein Deck mit 1,0 % Anteil oder mehr. Karten, die nur kleinere Decks spielen, sind blass, haben „klein“ darunter und werden getrennt gezählt. Pokémon und Trainer zählen mit; Seltenheit und deine eigene Sammlung spielen keine Rolle."
 ],
 "aa13831f68": [
 "· {t0}{0}%{t1} of top players",
@@ -1633,10 +1645,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "zu selten für einen Rang"
-],
-"9dadb1f9bd": [
-"The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
-"Die 10 meistgespielten Decks {0} in öffentlichen Standard-Turnieren mit 8 oder mehr Spielern auf Limitless TCG. Platz 1 startet in der Mitte, und das Regal dreht sich von selbst (es hält an, sobald du es berührst). Du kannst es ziehen oder wischen, und ein Fingertipp auf ein Deck öffnet es."
 ],
 "ad0f717c5c": [
 "in the top",
@@ -1729,10 +1737,6 @@
 "b737558468": [
 "Jul",
 "Juli"
-],
-"64966e1469": [
-"The shelf shows the 10 packs with the most meta cards (#1 in the middle). Below it are all the packs, with the older series at the bottom. Tap a pack to see its cards, or a card to see the decks that play it.",
-"Das Regal zeigt die 10 Packs mit den meisten Meta-Karten (Platz 1 in der Mitte). Darunter stehen alle Packs, die älteren Serien ganz unten. Tippe auf ein Pack, um seine Karten zu sehen, und auf eine Karte, um die Decks zu sehen, die sie spielen."
 ],
 "b812e498b4": [
 "Pack: Meta Cards & Decks ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
@@ -2178,10 +2182,6 @@
 "Works in Safari, Chrome, Edge, Firefox and most other browsers (iOS 16.4 or later).",
 "Funktioniert in Safari, Chrome, Edge, Firefox und den meisten anderen Browsern (iOS 16.4 oder neuer)."
 ],
-"ebdf15db38": [
-"smaller decks only",
-"nur kleinere Decks"
-],
 "efc007a393": [
 "Save",
 "Speichern"
@@ -2217,14 +2217,6 @@
 "f1fccaaccd": [
 "Biggest",
 "Größtes"
-],
-"db5612c506": [
-"Which booster packs the cards of the meta decks {0} come from.",
-"Aus welchen Boosterpacks die Karten der Meta-Decks {0} kommen."
-],
-"5173853811": [
-"multi-deck event{0} (each player brings more than one deck) {1} not listed: there&rsquo;s no way to tell which deck won each match.",
-"Turnier{0} mit mehreren Decks pro Spieler {1!}nicht aufgeführt: Dort lässt sich nicht sagen, mit welchem Deck welches Match gewonnen wurde."
 ],
 "f314effecd": [
 "Full standings on Limitless",

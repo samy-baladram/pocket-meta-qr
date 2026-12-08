@@ -826,9 +826,37 @@
 "Show all",
 "すべて表示"
 ],
-"4fe854410e": [
-"The ▲ / ▼ number shows how many percentage points the share went up or down over the last {0} days (for example, 8.3% to 12.0% = ▲3.7).",
-"▲ / ▼ の数字は、直近{0}日間で使用率が何ポイント上下したかを表します（例：8.3% → 12.0% なら ▲3.7）。"
+"4a5e288ae0": [
+"The 10 most-played decks {0}. Drag the shelf, and tap a deck to open it.",
+"{0}よく使われた10デッキです。棚はドラッグで動かせて、デッキをタップすると開きます。"
+],
+"a878f18ebf": [
+"Share{t0}: of all players, how many played the deck (12% is about 1 in 8).",
+"使用率{t0}：全プレイヤーのうち、このデッキを使った人の割合です（12%ならおよそ8人に1人）。"
+],
+"8dec56c04d": [
+"▲ / ▼{t0}: how much the share moved over the last {0} days.",
+"▲ / ▼{t0}：直近{0}日間で使用率がどれだけ動いたかです。"
+],
+"10250f45ba": [
+"The winning deck of each event, newest first. Tap one to open the event.",
+"各大会の優勝デッキを新しい順に並べています。タップすると大会が開きます。"
+],
+"75c7d363b3": [
+"An event shows up a few hours after it ends.",
+"大会は終了の数時間後に表示されます。"
+],
+"d152dec64d": [
+"The 10 booster packs with the most cards from the meta decks {0}. Tap a pack to see its cards.",
+"{0}の環境デッキのカードが多いパックのトップ10です。パックをタップするとカードが見られます。"
+],
+"e75585d880": [
+"Meta card{t0}: half or more of a deck’s lists play it, in a deck with a 1.0% share or more.",
+"環境カード{t0}：使用率1.0%以上のデッキで、レシピの半分以上に入っているカードです。"
+],
+"00d8816c4f": [
+"Show updates from",
+"日付で絞り込む"
 ],
 "518e73b3a3": [
 "No deck or card found",
@@ -1069,10 +1097,6 @@
 "6b6bb5df03": [
 "change in 24 hours",
 "24時間の変動"
-],
-"0f2f3ac8fa": [
-"The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 3 more wins than losses.",
-"大きな数字はデッキの{t0}使用率{t1}です。これらの大会の{t2}全参加者{t3}（成績に関係なく全員）のうち、このデッキを使った人の割合を表します。12.0%なら、およそ8人に1人です。「上位プレイヤー」の人数とは別物です（各レシピの下の人数は、3勝以上勝ち越したプレイヤーだけを数えています）。"
 ],
 "6cb6084c7f": [
 "Deck List ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
@@ -1513,10 +1537,6 @@
 "place",
 "位"
 ],
-"d78584f458": [
-"An event shows up here {t0}after it ends{t1}, usually a few hours after it starts. It&rsquo;s listed under the day it was played (in your time zone), so a new event can appear under &ldquo;Yesterday&rdquo;: look for &ldquo;added N h ago&rdquo;.",
-"大会はここに{t0}終了後に{t1}表示されます。たいてい開始から数時間後です。開催日（端末の時刻）の下に並ぶので、新しい大会が「昨日」の下に出ることもあります。「N時間前に追加」の表示が目印です。"
-],
 "9fcb4b1bfc": [
 "No lists stored for this event.",
 "この大会のレシピは保存されていません。"
@@ -1573,10 +1593,6 @@
 "Download",
 "ダウンロード"
 ],
-"a54f387207": [
-"Rising{t0} / {t1}Falling{t2}: the decks whose share moved most.",
-"上昇{t0} / {t1}下降{t2}：使用率が最も大きく動いたデッキです。"
-],
 "a5916d4b4b": [
 "&middot; added {0}, after it ended",
 "&middot; 終了後に追加（{0}）"
@@ -1596,10 +1612,6 @@
 "a845d3d476": [
 "{0}Popular now",
 "{0}いま人気"
-],
-"0f9ed58020": [
-"A card counts as part of a deck when half or more of the deck’s lists play it. A {t0}meta card{t1} is played by at least one deck with a 1.0% share or more. Cards that only smaller decks play are faded, marked “small”, and counted separately. Pokémon and Trainers both count; rarity and your own collection don’t matter.",
-"デッキのレシピの半分以上に入っているカードを、そのデッキの採用カードとしています。{t0}環境カード{t1}とは、使用率1.0%以上のデッキが1つ以上採用しているカードです。小規模デッキだけが使うカードは薄く表示し、「小規模」と付けて別に数えています。対象はポケモンとトレーナーズで、レアリティや手持ちのカードは関係ありません。"
 ],
 "aa13831f68": [
 "· {t0}{0}%{t1} of top players",
@@ -1624,10 +1636,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "少なすぎて順位なし"
-],
-"9dadb1f9bd": [
-"The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
-"Limitless TCGの参加者8人以上の公開スタンダード大会で、{0}よく使われた10デッキです。1位が中央からスタートし、棚は自動で回ります（触ると止まります）。ドラッグやスワイプで動かせて、デッキをタップすると開きます。"
 ],
 "ad0f717c5c": [
 "in the top",
@@ -1716,10 +1724,6 @@
 "b6afb7ea54": [
 "next check in about {0} min",
 "次回のチェックは約{0}分後"
-],
-"64966e1469": [
-"The shelf shows the 10 packs with the most meta cards (#1 in the middle). Below it are all the packs, with the older series at the bottom. Tap a pack to see its cards, or a card to see the decks that play it.",
-"棚には、環境カードが多いパックのトップ10を表示しています（1位が中央）。下のリストには全パックがあり、以前のシリーズはさらに下にあります。パックをタップするとカードが、カードをタップするとそのカードを使うデッキが見られます。"
 ],
 "b812e498b4": [
 "Pack: Meta Cards & Decks ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
@@ -2145,10 +2149,6 @@
 "Works in Safari, Chrome, Edge, Firefox and most other browsers (iOS 16.4 or later).",
 "Safari、Chrome、Edge、Firefoxなど、ほとんどのブラウザで使えます（iOS 16.4以降）。"
 ],
-"ebdf15db38": [
-"smaller decks only",
-"小規模デッキのみ"
-],
 "efc007a393": [
 "Save",
 "保存"
@@ -2180,14 +2180,6 @@
 "f1fccaaccd": [
 "Biggest",
 "最大"
-],
-"db5612c506": [
-"Which booster packs the cards of the meta decks {0} come from.",
-"{0}の環境デッキのカードが出るパックです。"
-],
-"5173853811": [
-"multi-deck event{0} (each player brings more than one deck) {1} not listed: there&rsquo;s no way to tell which deck won each match.",
-"件の複数デッキ制の大会{0!}（1人が複数のデッキを持ち込む形式）は{1!}載せていません。どの対戦をどのデッキで勝ったのか、結果からわからないためです。"
 ],
 "f314effecd": [
 "Full standings on Limitless",

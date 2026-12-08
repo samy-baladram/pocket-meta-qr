@@ -1168,6 +1168,12 @@
    "find": "myQ = `${ordF(wRk)} best win rate of ${all.length}`",
    "replace": "myQ = `勝率：${all.length}副牌組中${ordF(wRk)}`",
    "group": "decks"
+  },
+  {
+   "note": "packs: card panel line, N meta decks / only N smaller decks (R92)",
+   "find": "<b>${c.decks.length}</b> ${c.st ? \"meta \" : \"smaller \"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : \" only\"}",
+   "replace": "${c.st ? \"\" : \"僅\"}<b>${c.decks.length}</b>副${c.st ? \"環境牌組\" : \"小眾牌組\"}",
+   "group": "packs"
   }
  ]
 }

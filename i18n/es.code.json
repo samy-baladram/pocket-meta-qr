@@ -1038,10 +1038,10 @@
    "group": "search"
   },
   {
-   "note": "latest events: multi-deck events left out (singular/plural verb)",
-   "find": "${skip} multi-deck event${skip > 1 ? \"s\" : \"\"} (each player brings more than one deck) ${skip > 1 ? \"are\" : \"is\"} not listed: there&rsquo;s no way to tell which deck won each match.",
-   "replace": "${skip} ${skip > 1 ? \"torneos multibaraja (en los que cada jugador lleva más de una baraja) se han quedado fuera\" : \"torneo multibaraja (en el que cada jugador lleva más de una baraja) se ha quedado fuera\"}, porque no hay forma de saber con qué baraja se ganó cada partida.",
-   "group": "tooltips"
+   "note": "packs: card panel line, N meta decks / only N smaller decks (R92)",
+   "find": "<b>${c.decks.length}</b> ${c.st ? \"meta \" : \"smaller \"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : \" only\"}",
+   "replace": "${c.st ? \"\" : \"solo \"}<b>${c.decks.length}</b> ${c.st ? (c.decks.length > 1 ? \"barajas meta\" : \"baraja meta\") : (c.decks.length > 1 ? \"barajas pequeñas\" : \"baraja pequeña\")}",
+   "group": "packs"
   },
   {
    "note": "info button of the Packs view: «Acerca de los sobres»",

@@ -819,9 +819,37 @@
 "Show all",
 "모두 보기"
 ],
-"4fe854410e": [
-"The ▲ / ▼ number shows how many percentage points the share went up or down over the last {0} days (for example, 8.3% to 12.0% = ▲3.7).",
-"▲ / ▼ 숫자는 최근 {0}일간 사용률이 몇 %p 오르내렸는지 보여 줘요(예: 8.3% → 12.0%면 ▲3.7)."
+"4a5e288ae0": [
+"The 10 most-played decks {0}. Drag the shelf, and tap a deck to open it.",
+"{0} 가장 많이 쓰인 덱 10개예요. 선반을 드래그하고, 덱을 탭하면 열려요."
+],
+"a878f18ebf": [
+"Share{t0}: of all players, how many played the deck (12% is about 1 in 8).",
+"사용률{t0}: 전체 플레이어 중 이 덱을 쓴 사람의 비율이에요(12%면 대략 8명 중 1명)."
+],
+"8dec56c04d": [
+"▲ / ▼{t0}: how much the share moved over the last {0} days.",
+"▲ / ▼{t0}: 최근 {0}일 동안 사용률이 얼마나 변했는지예요."
+],
+"10250f45ba": [
+"The winning deck of each event, newest first. Tap one to open the event.",
+"각 대회의 우승 덱을 최신순으로 보여 줘요. 탭하면 대회가 열려요."
+],
+"75c7d363b3": [
+"An event shows up a few hours after it ends.",
+"대회는 끝나고 몇 시간 뒤에 표시돼요."
+],
+"d152dec64d": [
+"The 10 booster packs with the most cards from the meta decks {0}. Tap a pack to see its cards.",
+"{0} 메타 덱의 카드가 많은 팩 TOP 10이에요. 팩을 탭하면 카드를 볼 수 있어요."
+],
+"e75585d880": [
+"Meta card{t0}: half or more of a deck’s lists play it, in a deck with a 1.0% share or more.",
+"메타 카드{t0}: 사용률 1.0% 이상인 덱에서 레시피의 절반 이상에 들어간 카드예요."
+],
+"00d8816c4f": [
+"Show updates from",
+"날짜별 업데이트"
 ],
 "518e73b3a3": [
 "No deck or card found",
@@ -1062,10 +1090,6 @@
 "6b6bb5df03": [
 "change in 24 hours",
 "24시간 변동"
-],
-"0f2f3ac8fa": [
-"The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 3 more wins than losses.",
-"큰 숫자는 덱의 {t0}사용률{t1}이에요. 이 대회들의 {t2}전체 참가자{t3}(성적과 상관없이 모두) 중 이 덱을 쓴 사람의 비율이에요. 12.0%면 대략 8명 중 1명이에요. '상위 플레이어' 수와는 달라요(각 레시피 아래 인원은 승이 패보다 3번 이상 많은 플레이어만 세요)."
 ],
 "6cb6084c7f": [
 "Deck List ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
@@ -1507,10 +1531,6 @@
 "place",
 "{^}위"
 ],
-"d78584f458": [
-"An event shows up here {t0}after it ends{t1}, usually a few hours after it starts. It&rsquo;s listed under the day it was played (in your time zone), so a new event can appear under &ldquo;Yesterday&rdquo;: look for &ldquo;added N h ago&rdquo;.",
-"대회는 {t0}끝난 뒤에{t1} 여기 표시돼요. 보통 시작하고 몇 시간 뒤예요. 개최일(기기 시간) 아래에 놓여서, 새 대회가 '어제' 아래에 나올 수도 있어요. 'N시간 전 추가' 표시를 찾아보세요."
-],
 "9fcb4b1bfc": [
 "No lists stored for this event.",
 "이 대회의 레시피는 저장되어 있지 않아요."
@@ -1567,10 +1587,6 @@
 "Download",
 "다운로드"
 ],
-"a54f387207": [
-"Rising{t0} / {t1}Falling{t2}: the decks whose share moved most.",
-"상승{t0} / {t1}하락{t2}: 사용률이 가장 크게 움직인 덱이에요."
-],
 "a5916d4b4b": [
 "&middot; added {0}, after it ended",
 "&middot; 종료 후 추가({0})"
@@ -1590,10 +1606,6 @@
 "a845d3d476": [
 "{0}Popular now",
 "{0}지금 인기"
-],
-"0f9ed58020": [
-"A card counts as part of a deck when half or more of the deck’s lists play it. A {t0}meta card{t1} is played by at least one deck with a 1.0% share or more. Cards that only smaller decks play are faded, marked “small”, and counted separately. Pokémon and Trainers both count; rarity and your own collection don’t matter.",
-"덱 레시피의 절반 이상에 들어간 카드를 그 덱의 채용 카드로 봐요. {t0}메타 카드{t1}는 사용률 1.0% 이상인 덱 중 하나라도 채용한 카드예요. 소규모 덱만 쓰는 카드는 옅게 표시하고, '소규모'를 붙여서 따로 세요. 포켓몬과 트레이너스가 대상이고, 레어도나 가지고 있는 카드와는 상관없어요."
 ],
 "aa13831f68": [
 "· {t0}{0}%{t1} of top players",
@@ -1618,10 +1630,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "너무 적어서 순위 없음"
-],
-"9dadb1f9bd": [
-"The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
-"Limitless TCG의 참가자 8명 이상 공개 스탠다드 대회에서 {0} 가장 많이 쓰인 덱 10개예요. 1위가 가운데에서 시작하고, 선반은 저절로 돌아가요(만지면 멈춰요). 드래그하거나 넘겨서 움직일 수 있고, 덱을 탭하면 열려요."
 ],
 "ad0f717c5c": [
 "in the top",
@@ -1710,10 +1718,6 @@
 "b6afb7ea54": [
 "next check in about {0} min",
 "다음 확인은 약 {0}분 후"
-],
-"64966e1469": [
-"The shelf shows the 10 packs with the most meta cards (#1 in the middle). Below it are all the packs, with the older series at the bottom. Tap a pack to see its cards, or a card to see the decks that play it.",
-"선반에는 메타 카드가 많은 팩 TOP 10을 보여 줘요(1위가 가운데). 아래 목록에는 모든 팩이 있고, 이전 시리즈는 그 밑에 있어요. 팩을 탭하면 카드를, 카드를 탭하면 그 카드를 쓰는 덱을 볼 수 있어요."
 ],
 "b812e498b4": [
 "Pack: Meta Cards & Decks ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
@@ -2139,10 +2143,6 @@
 "Works in Safari, Chrome, Edge, Firefox and most other browsers (iOS 16.4 or later).",
 "Safari, Chrome, Edge, Firefox 등 대부분의 브라우저에서 쓸 수 있어요(iOS 16.4 이상)."
 ],
-"ebdf15db38": [
-"smaller decks only",
-"소규모 덱만"
-],
 "efc007a393": [
 "Save",
 "저장"
@@ -2174,14 +2174,6 @@
 "f1fccaaccd": [
 "Biggest",
 "최대"
-],
-"db5612c506": [
-"Which booster packs the cards of the meta decks {0} come from.",
-"{0} 메타 덱의 카드가 나오는 팩이에요."
-],
-"5173853811": [
-"multi-deck event{0} (each player brings more than one deck) {1} not listed: there&rsquo;s no way to tell which deck won each match.",
-"{^}개의 다중 덱 대회{0!}(한 사람이 덱을 여러 개 가져오는 방식)는 넣지 않았어요{1!}. 결과만으로는 어떤 덱으로 이겼는지 알 수 없거든요."
 ],
 "f314effecd": [
 "Full standings on Limitless",

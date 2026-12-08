@@ -1228,6 +1228,12 @@
    "find": "myQ = `${ordF(wRk)} best win rate of ${all.length}`",
    "replace": "myQ = `승률 ${all.length}개 덱 중 ${ordF(wRk)}`",
    "group": "decks"
+  },
+  {
+   "note": "packs: card panel line, N meta decks / only N smaller decks (R92)",
+   "find": "<b>${c.decks.length}</b> ${c.st ? \"meta \" : \"smaller \"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : \" only\"}",
+   "replace": "${c.st ? \"메타 덱\" : \"소규모 덱\"} <b>${c.decks.length}</b>개${c.st ? \"\" : \"만\"}",
+   "group": "packs"
   }
  ]
 }

@@ -819,9 +819,37 @@
 "Show all",
 "顯示全部"
 ],
-"4fe854410e": [
-"The ▲ / ▼ number shows how many percentage points the share went up or down over the last {0} days (for example, 8.3% to 12.0% = ▲3.7).",
-"▲ / ▼ 的數字表示最近{0}天內使用率上升或下降了多少個百分點（例如從8.3%到12.0%＝▲3.7）。"
+"4a5e288ae0": [
+"The 10 most-played decks {0}. Drag the shelf, and tap a deck to open it.",
+"{0}最常使用的10副牌組。可以拖曳展示架，點一下牌組就能開啟。"
+],
+"a878f18ebf": [
+"Share{t0}: of all players, how many played the deck (12% is about 1 in 8).",
+"使用率{t0}：所有玩家中使用這副牌組的比例（12%大約是每8人中有1人）。"
+],
+"8dec56c04d": [
+"▲ / ▼{t0}: how much the share moved over the last {0} days.",
+"▲ / ▼{t0}：最近{0}天使用率的變化幅度。"
+],
+"10250f45ba": [
+"The winning deck of each event, newest first. Tap one to open the event.",
+"各比賽的冠軍牌組，由新到舊排列。點一下就能開啟比賽。"
+],
+"75c7d363b3": [
+"An event shows up a few hours after it ends.",
+"比賽會在結束幾小時後顯示。"
+],
+"d152dec64d": [
+"The 10 booster packs with the most cards from the meta decks {0}. Tap a pack to see its cards.",
+"{0}環境牌組卡牌最多的10種擴充包。點選擴充包即可查看卡牌。"
+],
+"e75585d880": [
+"Meta card{t0}: half or more of a deck’s lists play it, in a deck with a 1.0% share or more.",
+"環境卡{t0}：在使用率1.0%以上的牌組中，一半以上的卡表都放入的卡牌。"
+],
+"00d8816c4f": [
+"Show updates from",
+"依日期篩選更新"
 ],
 "518e73b3a3": [
 "No deck or card found",
@@ -1062,10 +1090,6 @@
 "6b6bb5df03": [
 "change in 24 hours",
 "24小時變動"
-],
-"0f2f3ac8fa": [
-"The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 3 more wins than losses.",
-"大數字是牌組的{t0}使用率{t1}：在這些比賽的{t2}所有玩家{t3}中（每一位參加者都算，不論成績），有多少比例使用這副牌組。12.0%大約是每8人中有1人。這和「頂尖玩家」無關：各卡表下方的人數只計算勝場比敗場多3場以上的玩家。"
 ],
 "6cb6084c7f": [
 "Deck List ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
@@ -1507,10 +1531,6 @@
 "place",
 "名次"
 ],
-"d78584f458": [
-"An event shows up here {t0}after it ends{t1}, usually a few hours after it starts. It&rsquo;s listed under the day it was played (in your time zone), so a new event can appear under &ldquo;Yesterday&rdquo;: look for &ldquo;added N h ago&rdquo;.",
-"比賽會在{t0}結束後{t1}顯示，通常是開始後幾小時。比賽依舉行日期（你的時區）排列，所以新比賽可能出現在「昨天」底下：請找「N小時前新增」。"
-],
 "9fcb4b1bfc": [
 "No lists stored for this event.",
 "這場比賽沒有儲存的卡表。"
@@ -1567,10 +1587,6 @@
 "Download",
 "下載"
 ],
-"a54f387207": [
-"Rising{t0} / {t1}Falling{t2}: the decks whose share moved most.",
-"上升{t0} / {t1}下降{t2}：使用率變動最大的牌組。"
-],
 "a5916d4b4b": [
 "&middot; added {0}, after it ended",
 "&middot; 結束後新增（{0}）"
@@ -1590,10 +1606,6 @@
 "a845d3d476": [
 "{0}Popular now",
 "{0}目前熱門"
-],
-"0f9ed58020": [
-"A card counts as part of a deck when half or more of the deck’s lists play it. A {t0}meta card{t1} is played by at least one deck with a 1.0% share or more. Cards that only smaller decks play are faded, marked “small”, and counted separately. Pokémon and Trainers both count; rarity and your own collection don’t matter.",
-"如果一副牌組有一半以上的卡表放入某張卡，這張卡就算是這副牌組的卡牌。{t0}環境卡{t1}是指至少被1副使用率1.0%以上的牌組使用的卡牌。只有小眾牌組使用的卡牌會以淺色顯示，下方標示「小眾」，並另外計算。寶可夢和訓練家都會計算；不考慮稀有度和你自己的收藏。"
 ],
 "aa13831f68": [
 "· {t0}{0}%{t1} of top players",
@@ -1618,10 +1630,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "太少，不列入排名"
-],
-"9dadb1f9bd": [
-"The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
-"{0}在Limitless TCG上8人以上的公開標準賽中最常使用的10副牌組。第1名從中間開始，展示架會自動轉動（一碰就會停下）。可以拖曳或滑動，點一下牌組就能開啟。"
 ],
 "ad0f717c5c": [
 "in the top",
@@ -1710,10 +1718,6 @@
 "b6afb7ea54": [
 "next check in about {0} min",
 "約{0}分鐘後進行下次檢查"
-],
-"64966e1469": [
-"The shelf shows the 10 packs with the most meta cards (#1 in the middle). Below it are all the packs, with the older series at the bottom. Tap a pack to see its cards, or a card to see the decks that play it.",
-"展示架顯示環境卡最多的10種擴充包（第1名在中間）；列表包含所有擴充包，較舊的系列在下方。點選擴充包可查看卡牌；點選卡牌可查看使用它的牌組。"
 ],
 "b812e498b4": [
 "Pack: Meta Cards & Decks ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
@@ -2139,10 +2143,6 @@
 "Works in Safari, Chrome, Edge, Firefox and most other browsers (iOS 16.4 or later).",
 "可在Safari、Chrome、Edge、Firefox等大多數瀏覽器使用（iOS 16.4以上）。"
 ],
-"ebdf15db38": [
-"smaller decks only",
-"僅小眾牌組"
-],
 "efc007a393": [
 "Save",
 "儲存"
@@ -2174,14 +2174,6 @@
 "f1fccaaccd": [
 "Biggest",
 "最大"
-],
-"db5612c506": [
-"Which booster packs the cards of the meta decks {0} come from.",
-"{0}環境牌組的卡牌出自哪些擴充包。"
-],
-"5173853811": [
-"multi-deck event{0} (each player brings more than one deck) {1} not listed: there&rsquo;s no way to tell which deck won each match.",
-"場多牌組比賽{0!}（每人可帶多副牌組）{1!}不列出：因為結果無法看出每場對戰是哪副牌組獲勝。"
 ],
 "f314effecd": [
 "Full standings on Limitless",

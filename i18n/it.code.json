@@ -8,9 +8,9 @@
    "group": "shell"
   },
   {
-   "note": "pack card sheet: in 3 mazzi meta (word order; the plural patch below gives mazzi/mazzo)",
-   "find": "${c.st ? \"meta \" : \"\"}deck",
-   "replace": "${c.st ? \" meta\" : \"\"}deck",
+   "note": "packs: card panel line, N meta decks / only N smaller decks (R92)",
+   "find": "<b>${c.decks.length}</b> ${c.st ? \"meta \" : \"smaller \"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : \" only\"}",
+   "replace": "${c.st ? \"\" : \"solo \"}<b>${c.decks.length}</b> ${c.st ? (c.decks.length > 1 ? \"mazzi meta\" : \"mazzo meta\") : (c.decks.length > 1 ? \"mazzi piccoli\" : \"mazzo piccolo\")}",
    "group": "packs"
   },
   {
@@ -1103,13 +1103,6 @@
    "group": "grammar"
   },
   {
-   "note": "plural: deck -> mazzi / mazzo (the Italian text writes mazz{n})",
-   "find": "deck${c.decks.length > 1 ? \"s\" : \"\"}",
-   "replace": "deck${c.decks.length > 1 ? \"i\" : \"o\"}",
-   "all": true,
-   "group": "grammar"
-  },
-  {
    "note": "plural: pack -> buste / busta (the Italian text writes bust{n})",
    "find": "pack${n > 1 ? \"s\" : \"\"}",
    "replace": "pack${n > 1 ? \"e\" : \"a\"}",
@@ -1176,27 +1169,6 @@
    "note": "plural: player -> giocatori / giocatore (the Italian text writes giocator{n})",
    "find": "player${c.u > 1 ? \"s\" : \"\"}",
    "replace": "player${c.u > 1 ? \"i\" : \"e\"}",
-   "all": true,
-   "group": "grammar"
-  },
-  {
-   "note": "plural: event -> tornei / torneo (the Italian text writes torne{n})",
-   "find": "event${skip > 1 ? \"s\" : \"\"}",
-   "replace": "event${skip > 1 ? \"i\" : \"o\"}",
-   "all": true,
-   "group": "grammar"
-  },
-  {
-   "note": "plural: event -> tornei / torneo (the Italian text writes torne{n})",
-   "find": "event${L.length > 1 ? \"s\" : \"\"}",
-   "replace": "event${L.length > 1 ? \"i\" : \"o\"}",
-   "all": true,
-   "group": "grammar"
-  },
-  {
-   "note": "plural: event -> tornei / torneo (the Italian text writes torne{n})",
-   "find": "event${ne > 1 ? \"s\" : \"\"}",
-   "replace": "event${ne > 1 ? \"i\" : \"o\"}",
    "all": true,
    "group": "grammar"
   },
@@ -1306,6 +1278,20 @@
    "find": "myQ = `${ordF(wRk)} best win rate of ${all.length}`",
    "replace": "myQ = `${ordF(wRk)} su ${all.length} per % di vittorie`",
    "group": "decks"
+  },
+  {
+   "note": "plural: event -> tornei / torneo (the Italian text writes torne{n})",
+   "find": "event${L.length > 1 ? \"s\" : \"\"}",
+   "replace": "event${L.length > 1 ? \"i\" : \"o\"}",
+   "all": true,
+   "group": "grammar"
+  },
+  {
+   "note": "plural: event -> tornei / torneo (the Italian text writes torne{n})",
+   "find": "event${ne > 1 ? \"s\" : \"\"}",
+   "replace": "event${ne > 1 ? \"i\" : \"o\"}",
+   "all": true,
+   "group": "grammar"
   }
  ]
 }

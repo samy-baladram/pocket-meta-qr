@@ -8,9 +8,9 @@
    "group": "shell"
   },
   {
-   "note": "pack card sheet: dans 3 decks méta",
-   "find": "${c.st ? \"meta \" : \"\"}deck",
-   "replace": "${c.st ? \"\\u00a0méta\" : \"\"}deck",
+   "note": "packs: card panel line, N meta decks / only N smaller decks (R92)",
+   "find": "<b>${c.decks.length}</b> ${c.st ? \"meta \" : \"smaller \"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : \" only\"}",
+   "replace": "${c.st ? \"\" : \"seulement \"}<b>${c.decks.length}</b> ${c.st ? (c.decks.length > 1 ? \"decks méta\" : \"deck méta\") : (c.decks.length > 1 ? \"petits decks\" : \"petit deck\")}",
    "group": "packs"
   },
   {
@@ -1046,12 +1046,6 @@
    "find": "${esc(ordN(v.pl))} place",
    "replace": "${(v.pl === 1 ? \"1re\" : v.pl + \"e\")} place",
    "group": "events"
-  },
-  {
-   "note": "latest events: multi-deck events left out (singular/plural verb)",
-   "find": "${skip} multi-deck event${skip > 1 ? \"s\" : \"\"} (each player brings more than one deck) ${skip > 1 ? \"are\" : \"is\"} not listed: there&rsquo;s no way to tell which deck won each match.",
-   "replace": "${skip} ${skip > 1 ? \"tournois multi-decks (où chaque joueur apporte plusieurs decks) ne sont pas listés\" : \"tournoi multi-decks (où chaque joueur apporte plusieurs decks) n’est pas listé\"} : impossible de savoir avec quel deck chaque match a été gagné.",
-   "group": "tooltips"
   },
   {
    "note": "info button of the event list: its screen-reader label (was English \"events\")",

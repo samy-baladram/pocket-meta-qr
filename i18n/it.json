@@ -819,9 +819,37 @@
 "Show all",
 "Mostra tutti"
 ],
-"4fe854410e": [
-"The ▲ / ▼ number shows how many percentage points the share went up or down over the last {0} days (for example, 8.3% to 12.0% = ▲3.7).",
-"Il numero ▲ / ▼ indica di quanti punti percentuali l’utilizzo è salito o sceso negli ultimi {0} giorni (per esempio, da 8,3% a 12,0% = ▲3,7)."
+"4a5e288ae0": [
+"The 10 most-played decks {0}. Drag the shelf, and tap a deck to open it.",
+"I 10 mazzi più giocati {0}. Trascina lo scaffale e tocca un mazzo per aprirlo."
+],
+"a878f18ebf": [
+"Share{t0}: of all players, how many played the deck (12% is about 1 in 8).",
+"Utilizzo{t0}: quanti, tra tutti i giocatori, hanno giocato il mazzo (12% è circa 1 su 8)."
+],
+"8dec56c04d": [
+"▲ / ▼{t0}: how much the share moved over the last {0} days.",
+"▲ / ▼{t0}: quanto è cambiato l’utilizzo negli ultimi {0} giorni."
+],
+"10250f45ba": [
+"The winning deck of each event, newest first. Tap one to open the event.",
+"Il mazzo vincitore di ogni torneo, dal più recente. Toccane uno per aprire il torneo."
+],
+"75c7d363b3": [
+"An event shows up a few hours after it ends.",
+"Un torneo compare qualche ora dopo la fine."
+],
+"d152dec64d": [
+"The 10 booster packs with the most cards from the meta decks {0}. Tap a pack to see its cards.",
+"Le 10 buste con più carte dei mazzi meta {0}. Tocca una busta per vederne le carte."
+],
+"e75585d880": [
+"Meta card{t0}: half or more of a deck’s lists play it, in a deck with a 1.0% share or more.",
+"Carta meta{t0}: la gioca la metà o più delle liste di un mazzo con l’1,0% di utilizzo o più."
+],
+"00d8816c4f": [
+"Show updates from",
+"Novità per giorno"
 ],
 "518e73b3a3": [
 "No deck or card found",
@@ -1062,10 +1090,6 @@
 "6b6bb5df03": [
 "change in 24 hours",
 "variazione in 24 ore"
-],
-"0f2f3ac8fa": [
-"The big number is the deck’s {t0}share{t1}: how many of {t2}all players{t3} in those events (every entry counts, whatever the result) played this deck. 12.0% is about 1 player in 8. This has nothing to do with “top players”: the count under each list only includes players with at least 3 more wins than losses.",
-"Il numero grande è l’{t0}utilizzo{t1} del mazzo: quanti, tra {t2}tutti i giocatori{t3} di quei tornei (conta ogni iscrizione, qualunque sia il risultato), hanno giocato questo mazzo. 12,0% vuol dire circa 1 giocatore su 8. Non c’entra con i «giocatori top»: il numero sotto ogni lista conta solo chi ha chiuso con almeno 3 vittorie in più delle sconfitte."
 ],
 "6cb6084c7f": [
 "Deck List ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
@@ -1507,10 +1531,6 @@
 "place",
 "posto"
 ],
-"d78584f458": [
-"An event shows up here {t0}after it ends{t1}, usually a few hours after it starts. It&rsquo;s listed under the day it was played (in your time zone), so a new event can appear under &ldquo;Yesterday&rdquo;: look for &ldquo;added N h ago&rdquo;.",
-"Un torneo compare qui {t0}dopo la fine{t1}, di solito qualche ora dopo l’inizio. È elencato sotto il giorno in cui si è giocato (nel tuo fuso orario), quindi un torneo nuovo può comparire sotto «Ieri»: cerca «aggiunto N h fa»."
-],
 "9fcb4b1bfc": [
 "No lists stored for this event.",
 "Nessuna lista salvata per questo torneo."
@@ -1567,10 +1587,6 @@
 "Download",
 "Scarica"
 ],
-"a54f387207": [
-"Rising{t0} / {t1}Falling{t2}: the decks whose share moved most.",
-"In crescita{t0} / {t1}In calo{t2}: i mazzi il cui utilizzo è cambiato di più."
-],
 "a5916d4b4b": [
 "&middot; added {0}, after it ended",
 "&middot; aggiunto {0}, dopo la fine"
@@ -1590,10 +1606,6 @@
 "a845d3d476": [
 "{0}Popular now",
 "{0}Popolare"
-],
-"0f9ed58020": [
-"A card counts as part of a deck when half or more of the deck’s lists play it. A {t0}meta card{t1} is played by at least one deck with a 1.0% share or more. Cards that only smaller decks play are faded, marked “small”, and counted separately. Pokémon and Trainers both count; rarity and your own collection don’t matter.",
-"Una carta fa parte di un mazzo quando la metà o più delle liste del mazzo la giocano. Una {t0}carta meta{t1} è giocata da almeno un mazzo con l’1,0% di utilizzo o più. Le carte giocate solo da mazzi piccoli sono sbiadite, con «piccoli» sotto, e contate a parte. Contano sia i Pokémon sia gli Allenatori; la rarità e la tua collezione non c’entrano."
 ],
 "aa13831f68": [
 "· {t0}{0}%{t1} of top players",
@@ -1618,10 +1630,6 @@
 "ac58ab84ed": [
 "too rare to rank",
 "troppo raro per la classifica"
-],
-"9dadb1f9bd": [
-"The 10 most-played decks {0} in public Standard events with 8 or more players on Limitless TCG. #1 starts in the middle, and the shelf turns by itself (it stops as soon as you touch it). You can drag or flick it, and tapping a deck opens it.",
-"I 10 mazzi più giocati {0} nei tornei pubblici in formato Standard con 8 o più giocatori su Limitless TCG. Il n. 1 parte dal centro, e lo scaffale gira da solo (si ferma appena lo tocchi). Puoi trascinarlo o scorrerlo, e basta toccare un mazzo per aprirlo."
 ],
 "ad0f717c5c": [
 "in the top",
@@ -1710,10 +1718,6 @@
 "b6afb7ea54": [
 "next check in about {0} min",
 "prossima verifica tra circa {0} min"
-],
-"64966e1469": [
-"The shelf shows the 10 packs with the most meta cards (#1 in the middle). Below it are all the packs, with the older series at the bottom. Tap a pack to see its cards, or a card to see the decks that play it.",
-"Lo scaffale mostra le 10 buste con più carte meta (la n. 1 al centro). Sotto trovi tutte le buste, con le serie precedenti in fondo. Tocca una busta per vedere le sue carte, o una carta per vedere i mazzi che la giocano."
 ],
 "b812e498b4": [
 "Pack: Meta Cards & Decks ({0}) – Pokémon TCG Pocket | Pocket Meta QR",
@@ -2139,10 +2143,6 @@
 "Works in Safari, Chrome, Edge, Firefox and most other browsers (iOS 16.4 or later).",
 "Funziona su Safari, Chrome, Edge, Firefox e la maggior parte degli altri browser (iOS 16.4 o successivo)."
 ],
-"ebdf15db38": [
-"smaller decks only",
-"solo mazzi minori"
-],
 "efc007a393": [
 "Save",
 "Salva"
@@ -2174,14 +2174,6 @@
 "f1fccaaccd": [
 "Biggest",
 "Il più grande"
-],
-"db5612c506": [
-"Which booster packs the cards of the meta decks {0} come from.",
-"Da quali buste vengono le carte dei mazzi meta {0}."
-],
-"5173853811": [
-"multi-deck event{0} (each player brings more than one deck) {1} not listed: there&rsquo;s no way to tell which deck won each match.",
-"torne{0} multi-mazzo (ogni giocatore porta più di un mazzo) fuori elenco{1!}: non c’è modo di sapere quale mazzo ha vinto ogni partita."
 ],
 "f314effecd": [
 "Full standings on Limitless",

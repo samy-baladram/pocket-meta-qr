@@ -1050,11 +1050,10 @@
    "group": "grammar"
   },
   {
-   "note": "plural: event${skip > 1 ? \"s\" : \"\"} -> \"e\" (Karte/n, Änderung/en, Turnier/e, Stunde/n, Turniersieg/e)",
-   "find": "event${skip > 1 ? \"s\" : \"\"}",
-   "replace": "event${skip > 1 ? \"e\" : \"\"}",
-   "all": true,
-   "group": "grammar"
+   "note": "packs: card panel line, N meta decks / only N smaller decks (R92)",
+   "find": "<b>${c.decks.length}</b> ${c.st ? \"meta \" : \"smaller \"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : \" only\"}",
+   "replace": "${c.st ? \"\" : \"nur \"}<b>${c.decks.length}</b> ${c.st ? (c.decks.length > 1 ? \"Meta-Decks\" : \"Meta-Deck\") : (c.decks.length > 1 ? \"kleinere Decks\" : \"kleineres Deck\")}",
+   "group": "packs"
   },
   {
    "note": "plural: event${ne > 1 ? \"s\" : \"\"} -> \"e\" (Karte/n, Änderung/en, Turnier/e, Stunde/n, Turniersieg/e)",

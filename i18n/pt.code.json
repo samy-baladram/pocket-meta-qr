@@ -1020,10 +1020,10 @@
    "group": "search"
   },
   {
-   "note": "latest events: multi-deck events left out (singular/plural verb)",
-   "find": "${skip} multi-deck event${skip > 1 ? \"s\" : \"\"} (each player brings more than one deck) ${skip > 1 ? \"are\" : \"is\"} not listed: there&rsquo;s no way to tell which deck won each match.",
-   "replace": "${skip} ${skip > 1 ? \"torneios multibaralho (em que cada jogador leva mais de um baralho) ficaram de fora\" : \"torneio multibaralho (em que cada jogador leva mais de um baralho) ficou de fora\"}, porque não dá para saber com qual baralho cada partida foi vencida.",
-   "group": "tooltips"
+   "note": "packs: card panel line, N meta decks / only N smaller decks (R92)",
+   "find": "<b>${c.decks.length}</b> ${c.st ? \"meta \" : \"smaller \"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : \" only\"}",
+   "replace": "${c.st ? \"\" : \"só \"}<b>${c.decks.length}</b> ${c.st ? (c.decks.length > 1 ? \"baralhos do meta\" : \"baralho do meta\") : (c.decks.length > 1 ? \"baralhos pequenos\" : \"baralho pequeno\")}",
+   "group": "packs"
   },
   {
    "note": "Limited Battle: the event name as in the Portuguese game (screenshot, Nov 25: Batalhas Limitadas Fusão Dupla (C1))",
