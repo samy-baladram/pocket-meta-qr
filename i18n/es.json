@@ -235,9 +235,53 @@
 "week{0} ago",
 "semana{0} atrás"
 ],
-"966e4ff204": [
-"Players each day, by result",
-"Jugadores por día, según resultado"
+"b7df5ff1ea": [
+"Top 8 players each day",
+"Jugadores top 8 por día"
+],
+"4dd358e3fa": [
+"Top results each day",
+"Resultados top por día"
+],
+"d58ffd7bbe": [
+"Winning records each day",
+"Balances positivos por día"
+],
+"5bacf4bef9": [
+"Players each day, no losing drops",
+"Jugadores por día, sin abandonos"
+],
+"102354c833": [
+"Everyone except players who left with an even or losing record",
+"Todos excepto quienes abandonaron con balance igualado o negativo"
+],
+"e51db32f49": [
+"All players each day",
+"Todos los jugadores por día"
+],
+"79635e1d61": [
+"Every player, by result",
+"Cada jugador, según su resultado"
+],
+"a6e6def4e2": [
+"About this chart",
+"Sobre este gráfico"
+],
+"06304c97af": [
+"Win rate each day",
+"% de victorias por día"
+],
+"6924bfa305": [
+"Dotted line: 50% win. A light dot: fewer than 15 games that day.",
+"Línea de puntos: 50% de victorias. Un punto claro: menos de 15 partidas ese día."
+],
+"6bbab6e899": [
+"The number on a bar: players that day.",
+"El número sobre una barra: jugadores de ese día."
+],
+"7ee6d2c3b8": [
+"Tap a day to see its results",
+"Toca un día para ver sus resultados"
 ],
 "55ccf0f809": [
 "Top 8 only",
@@ -259,41 +303,17 @@
 "No losing drops",
 "Sin abandonos"
 ],
-"0c44bf15ae": [
-"Everyone except players who left with a losing record",
-"Todos excepto quienes abandonaron con balance negativo"
-],
 "733c0fe727": [
 "All players",
 "Todos"
-],
-"af7cfc1d97": [
-"Plus players who left with a losing record",
-"Más quienes abandonaron con balance negativo"
 ],
 "8cf622d338": [
 "Dropped",
 "Abandono"
 ],
-"00926d0eca": [
-"Ranks",
-"Rangos"
-],
 "de5a45b69c": [
 "Dropped{t0} left before the end, with an even or losing record",
 "Abandono{t0} se fue antes del final, con balance igualado o negativo"
-],
-"70384038cf": [
-"The number on a bar: players that day.{0} Tap a day to see its results.",
-"El número sobre una barra: jugadores de ese día.{0} Toca un día para ver sus resultados."
-],
-"8d83496504": [
-"Dotted line: 50% win; a light dot: fewer than 15 games.",
-"Línea de puntos: 50% de victorias; un punto claro: menos de 15 partidas."
-],
-"e4690ad08d": [
-"Finished, losing",
-"Terminado, balance negativo"
 ],
 "fbf049469a": [
 "Left early, losing",

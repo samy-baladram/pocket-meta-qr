@@ -238,9 +238,53 @@
 "week{0} ago",
 "Woche{0!}n her"
 ],
-"966e4ff204": [
-"Players each day, by result",
-"Spieler pro Tag, nach Ergebnis"
+"b7df5ff1ea": [
+"Top 8 players each day",
+"Top-8-Spieler pro Tag"
+],
+"4dd358e3fa": [
+"Top results each day",
+"Top-Ergebnisse pro Tag"
+],
+"d58ffd7bbe": [
+"Winning records each day",
+"Positive Bilanzen pro Tag"
+],
+"5bacf4bef9": [
+"Players each day, no losing drops",
+"Spieler pro Tag, ohne Abbrecher"
+],
+"102354c833": [
+"Everyone except players who left with an even or losing record",
+"Alle außer Spielern, die mit ausgeglichener oder negativer Bilanz ausgestiegen sind"
+],
+"e51db32f49": [
+"All players each day",
+"Alle Spieler pro Tag"
+],
+"79635e1d61": [
+"Every player, by result",
+"Jeder Spieler, nach Ergebnis"
+],
+"a6e6def4e2": [
+"About this chart",
+"Über dieses Diagramm"
+],
+"06304c97af": [
+"Win rate each day",
+"Siegquote pro Tag"
+],
+"6924bfa305": [
+"Dotted line: 50% win. A light dot: fewer than 15 games that day.",
+"Gepunktete Linie: 50 % Siegquote. Ein heller Punkt: weniger als 15 Spiele an diesem Tag."
+],
+"6bbab6e899": [
+"The number on a bar: players that day.",
+"Die Zahl auf einem Balken: Spieler an diesem Tag."
+],
+"7ee6d2c3b8": [
+"Tap a day to see its results",
+"Tippe auf einen Tag, um seine Ergebnisse zu sehen"
 ],
 "55ccf0f809": [
 "Top 8 only",
@@ -262,41 +306,17 @@
 "No losing drops",
 "Ohne Abbrecher"
 ],
-"0c44bf15ae": [
-"Everyone except players who left with a losing record",
-"Alle außer Spielern, die mit negativer Bilanz ausgestiegen sind"
-],
 "733c0fe727": [
 "All players",
 "Alle Spieler"
-],
-"af7cfc1d97": [
-"Plus players who left with a losing record",
-"Plus Spieler, die mit negativer Bilanz ausgestiegen sind"
 ],
 "8cf622d338": [
 "Dropped",
 "Ausgestiegen"
 ],
-"00926d0eca": [
-"Ranks",
-"Ränge"
-],
 "de5a45b69c": [
 "Dropped{t0} left before the end, with an even or losing record",
 "Ausgestiegen{t0} vor dem Ende aufgehört, mit ausgeglichener oder negativer Bilanz"
-],
-"70384038cf": [
-"The number on a bar: players that day.{0} Tap a day to see its results.",
-"Die Zahl auf einem Balken: Spieler an diesem Tag.{0} Tippe auf einen Tag, um seine Ergebnisse zu sehen."
-],
-"8d83496504": [
-"Dotted line: 50% win; a light dot: fewer than 15 games.",
-"Gepunktete Linie: 50 % Siegquote; ein heller Punkt: weniger als 15 Spiele."
-],
-"e4690ad08d": [
-"Finished, losing",
-"Beendet, negative Bilanz"
 ],
 "fbf049469a": [
 "Left early, losing",

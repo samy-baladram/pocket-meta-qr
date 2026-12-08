@@ -238,9 +238,53 @@
 "week{0} ago",
 "週間前{0!}"
 ],
-"966e4ff204": [
-"Players each day, by result",
-"日別のプレイヤー数（成績別）"
+"b7df5ff1ea": [
+"Top 8 players each day",
+"日別のトップ8プレイヤー"
+],
+"4dd358e3fa": [
+"Top results each day",
+"日別の上位成績"
+],
+"d58ffd7bbe": [
+"Winning records each day",
+"日別の勝ち越し"
+],
+"5bacf4bef9": [
+"Players each day, no losing drops",
+"日別のプレイヤー（負け棄権を除く）"
+],
+"102354c833": [
+"Everyone except players who left with an even or losing record",
+"五分または負け越しで途中棄権したプレイヤー以外の全員"
+],
+"e51db32f49": [
+"All players each day",
+"日別の全プレイヤー"
+],
+"79635e1d61": [
+"Every player, by result",
+"全プレイヤーを成績別に表示"
+],
+"a6e6def4e2": [
+"About this chart",
+"このグラフについて"
+],
+"06304c97af": [
+"Win rate each day",
+"日別の勝率"
+],
+"6924bfa305": [
+"Dotted line: 50% win. A light dot: fewer than 15 games that day.",
+"点線は勝率50%です。薄い点は、その日の対戦が15戦未満です。"
+],
+"6bbab6e899": [
+"The number on a bar: players that day.",
+"バーの数字はその日のプレイヤー数です。"
+],
+"7ee6d2c3b8": [
+"Tap a day to see its results",
+"日付をタップすると、その日の成績が見られます"
 ],
 "55ccf0f809": [
 "Top 8 only",
@@ -262,41 +306,17 @@
 "No losing drops",
 "負け棄権を除く"
 ],
-"0c44bf15ae": [
-"Everyone except players who left with a losing record",
-"負け越しで途中棄権したプレイヤー以外の全員"
-],
 "733c0fe727": [
 "All players",
 "全プレイヤー"
-],
-"af7cfc1d97": [
-"Plus players who left with a losing record",
-"負け越しで途中棄権したプレイヤーも含む"
 ],
 "8cf622d338": [
 "Dropped",
 "途中棄権"
 ],
-"00926d0eca": [
-"Ranks",
-"ランク"
-],
 "de5a45b69c": [
 "Dropped{t0} left before the end, with an even or losing record",
 "途中棄権{t0} 五分または負け越しで途中で抜けた"
-],
-"70384038cf": [
-"The number on a bar: players that day.{0} Tap a day to see its results.",
-"バーの数字はその日のプレイヤー数です。{0}日付をタップすると、その日の成績が見られます。"
-],
-"8d83496504": [
-"Dotted line: 50% win; a light dot: fewer than 15 games.",
-"点線は勝率50%、薄い点は15戦未満です。"
-],
-"e4690ad08d": [
-"Finished, losing",
-"最後まで参加・負け越し"
 ],
 "fbf049469a": [
 "Left early, losing",
