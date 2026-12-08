@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796759309-14d1 -->
+<!-- ui: artifact version 1796759431-4e49 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -6286,14 +6286,14 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   new MutationObserver((m) => { if (m.some((x) => x.type === "childList" || x.target.matches?.(".cards > img") || x.target.classList?.contains("cards"))) selLater(); })
     .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
   addEventListener("resize", () => selRings.forEach((r, t) => selPlace(t, r)));
-  function fxPopShow(img, r0, up) { fxPopHide(); const g = img.closest(".cards"), id = cardId(img), n = img.dataset.n || img.alt, [code, num] = id.split("-");
+  function fxPopShow(img, r0, up, above) { /* Dec 9 (owner): above = an element: the popup ends just above it (the switch tray) */ fxPopHide(); const g = img.closest(".cards"), id = cardId(img), n = img.dataset.n || img.alt, [code, num] = id.split("-");
     const ims = [...g.querySelectorAll(":scope > img")], P = ims[5] ? ims[5].offsetTop - ims[0].offsetTop : img.offsetHeight + 4, gap = P - ims[0].offsetHeight;
     const el = document.createElement("div"); el.className = "fxcp"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", n);
     const D = 8, full = 3 * P - gap + 8 - D, t0 = ims[0].offsetTop + r0 * P - 4 + (up ? 0 : D); // Dec 8 (owner): D = more room between the tapped card and the popup
     // Dec 9 (owner): the same form and width as the Packs card popup: a big card (61% of the popup), name, code, booster pack; no "View card" (the card is big enough)
-    const WIDE_ = () => matchMedia("(min-width: 900px)").matches; /* wide: the popup stays within 3 card rows (the card gets smaller if needed) */ const put = () => { if (up) { const top0 = ims[0].offsetTop - 4, room = t0 + full - top0, im = el.querySelector(".fxcpi"); // Dec 9 (owner): above the card it must not pass the top of the grid (the panel cuts it): a smaller card if needed
+    const WIDE_ = () => matchMedia("(min-width: 900px)").matches; /* wide: the popup stays within 3 card rows (the card gets smaller if needed) */ const put = () => { const ab = above && above.isConnected ? (above.getBoundingClientRect().top - g.getBoundingClientRect().top) / ((g.getBoundingClientRect().width / g.offsetWidth) || 1) - 10 : null; if (up || ab != null) { const top0 = ims[0].offsetTop - 4, bot = ab != null ? ab : t0 + full, room = bot - top0, im = el.querySelector(".fxcpi"); // Dec 9 (owner): above the card it must not pass the top of the grid (the panel cuts it): a smaller card if needed
         if (im && el.offsetHeight > room) { const ih = im.offsetHeight - (el.offsetHeight - room); im.style.width = Math.max(80, ih * 367 / 512).toFixed(0) + "px"; }
-        el.style.top = Math.max(top0, t0 + full - el.offsetHeight) + "px"; } else el.style.top = t0 + "px"; }; // above the card: it keeps its bottom edge
+        el.style.top = Math.max(top0, bot - el.offsetHeight) + "px"; } else el.style.top = t0 + "px"; }; // above the card: it keeps its bottom edge
     const fill = () => { el.innerHTML = `<img class="fxcpi" src="z/${id}.webp" alt="${esc(n)}" width="367" height="512"${WIDE_() ? ` style="width:min(58%,${((full - 20) * 367 / 512).toFixed(0)}px)"` : ""}><div class="fxcpt"><b>${esc(n)}</b><span class="fxcpc">${esc((code || "").toUpperCase())} ${esc(num || "")}</span>${packBox(id, n)}</div>`; if (el.isConnected) put(); };
     fill(); if (!PK) loadPacks().then(() => { if (fxCp && fxCp.el === el) fill(); });
     g.append(el);
@@ -6358,7 +6358,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       return; }
     const op = e.target.closest(".fxo");
     if (op) { stop(); const j = s.open, k = +op.dataset.k; s.open = null;
-      if (op.dataset.cur) { s.open = j; const im = sl.querySelector(`.cards img[data-j="${j}"]`); if (im) { fxPopShow(im, 1); op.classList.add("fxpk"); } return; } // Dec 2 (owner): the card itself: its popup (rows 2-4); the options stay open
+      if (op.dataset.cur) { s.open = j; const im = sl.querySelector(`.cards img[data-j="${j}"]`); if (im) { fxPopShow(im, 1, false, op.closest(".fxt")); op.classList.add("fxpk"); } return; } // Dec 2 (owner): the card itself: its popup (rows 2-4); the options stay open
       track("flex-pick"); const from = reduced ? [] : [...op.querySelectorAll("img")].map((m) => ({ src: m.getAttribute("src"), r: m.getBoundingClientRect(), a: 0 })); /* Dec 4 (owner): the picked card flies from the tray to its cell */
       const old = fxOld(sl), b = s.order; s.order = fxPlace(X.L[k].m, b, j, op.dataset.n); s.marks = s.order.map((t, q) => t !== b[q]); s.c = k; fxRedraw(sl, d, i, x); fxFly(sl, from, old); return; } // Dec 2 (owner): back to closing after a pick (staying open showed the roads change)
     const ch = e.target.closest(".fxk");
