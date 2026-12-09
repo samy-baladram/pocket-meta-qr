@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796759431-4e49 -->
+<!-- ui: artifact version 1796785935-5edc -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -237,6 +237,8 @@ footer a { color: var(--muted); }
 /* Nov 12: the set, events and dates, then the Live chip on the same line (it wraps under them on narrow screens) */
 .hdr .mline { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 2px 2px 0; }
 .hdr .mline .live { margin: 0; }
+.mline { min-height: 34px; } /* Dec 9 (owner): A: the line keeps the height of its status pill also while "Loading…" (it was 8px shorter: a jump) */
+.mline.mlsk .live { pointer-events: none; } .mline.mlsk .live * { color: transparent !important; } .mline.mlsk .live .ldot { visibility: hidden; } .mline.mlsk .meta { opacity: .75; } /* B: last visit's line, its pill empty */
 /* Nov 28: the info line fits itself (fitTop in the script), in every language: when the Live chip would wrap, first the set name hides (the code stays),
    then the word "Live" (the dot and the time stay). The Limited Battle banner: when the days-left pill would wrap, the text before it hides. */
 .hdr.fit-nosn .meta .snm { display: none; }
@@ -3250,6 +3252,7 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
 :root:not(#_):not(#_) .evr > .arow > .shb { top: -4px; right: -4px; bottom: auto; left: auto; transform: none; margin: 0; } /* Dec 4 (owner): the event's share button: top-right corner at all widths (Stats is in the bottom-right corner) */
 :root:not(#_):not(#_) .evr > .arow > .dpill.epb b { font-weight: 700; color: inherit; } :root:not(#_):not(#_) .evr > .arow > .dpill.epb .spch { width: 6px; height: 8px; color: currentColor; margin: 0 0 1.5px; } @media (min-width: 620px) { .evr:has(.esleft) .dkl { position: sticky; top: calc(8px + env(safe-area-inset-top, 0px)); align-self: start; } } /* a long standings list: the open list stays in view */ /* wide: Event stats stays on the event row (the left card is the standings now) */
 .tile.t-dk.tlink { position: relative; text-align: left; cursor: pointer; padding-right: 22px; } .tile.t-dk.tlink .tic { position: absolute; right: 8px; top: 50%; translate: 0 -50%; width: 12px; height: 12px; }
+.fxghost, .fxghost * { animation: none !important; transition: none !important; } /* Dec 9 (owner): the frozen switch tray copy must not replay its open animation */
 .fxfly { position: fixed; z-index: 60; pointer-events: none; border-radius: 4px; filter: var(--card-dim); box-shadow: 0 6px 16px rgba(0, 0, 0, .28); will-change: transform; } /* Dec 4 (owner, prototype): a card flying from See more to the grid */
 .cards.fxg > img.fxf { animation: fxGlint .7s ease-out var(--fxd, 0ms); } /* no fill: the card is not bright while it waits (the old card under a flying card) */ /* Dec 3 (owner): the card does not move: a light passes over it (was a deal-in; many swaps looked like lag) */
 @keyframes fxGlint { 0% { filter: brightness(1.35) saturate(1.1); } 100% { filter: var(--card-dim, none); } } /* Dec 4 (owner): ends on the normal card filter and does not stay (backwards), so dark-mode cards keep the same brightness */
@@ -3877,8 +3880,11 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
     <div class="hrow">
     <h1 class="hsec">This week&rsquo;s Pok&eacute;mon TCG Pocket decks</h1>
     </div>
-    <div class="mline"><p class="meta" id="meta">Loading&hellip;</p>
+    <div class="mline" id="mline"><p class="meta" id="meta">Loading&hellip;</p>
     <p class="live" id="live" hidden></p></div>
+    <script>/* Dec 9 (owner): the header line of the last visit, shown at once (its pill as an empty shape), so the page does not jump when the data comes */
+    try { const c = JSON.parse(localStorage.getItem("pmq-mline:" + location.pathname) || "null"), ml = document.getElementById("mline");
+      if (c && c.h && ml) { ml.innerHTML = c.h; ml.classList.add("mlsk"); const hd = document.querySelector(".hdr"); if (hd && c.c) hd.classList.add(...c.c); } } catch (e) {}</script>
     </div>
     <section class="acc evr lbban" id="lbBan" hidden></section>
     <p class="nset" id="nset" role="note" hidden></p>
@@ -6148,7 +6154,23 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // then its light pass runs. Cells off screen keep only the light pass.
   // Dec 4 (owner): flight sources from any images: center, unrotated width and the tilt of the element and its parents
   const fxFrom = (imgs) => imgs.map((m) => { const r = m.getBoundingClientRect(); let a = 0, e = m; for (let q = 0; q < 3 && e; q++, e = e.parentElement) { const v = /matrix\(([^)]+)\)/.exec(getComputedStyle(e).transform || ""); if (v) { const [A, B] = v[1].split(",").map(Number); a += Math.atan2(B, A) * 180 / Math.PI; } }
-    return { src: m.getAttribute("src"), cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: m.offsetWidth, a }; });
+    let cl = null; for (let q = 0, e2 = m.parentElement; q < 4 && e2 && !cl; q++, e2 = e2.parentElement) { const cs = getComputedStyle(e2), cp = /^inset\(([^)]*)\)/.exec(cs.clipPath || ""); // Dec 9 (owner): the box that cuts the card (the chip: clip-path inset, or overflow)
+      if (cp) { const v = cp[1].split(" round")[0].trim().split(/\s+/).map(parseFloat), [t_, r_ = t_, b_ = t_, l_ = r_] = v, rr = e2.getBoundingClientRect(), kk = zoomK(); cl = { left: rr.left + l_ * kk, top: rr.top + t_ * kk, right: rr.right - r_ * kk, bottom: rr.bottom - b_ * kk }; }
+      else if (cs.overflow !== "visible") cl = e2.getBoundingClientRect(); }
+    return { src: m.getAttribute("src"), cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: m.offsetWidth, a, cl }; });
+  // Dec 9 (owner): the switch tray leaves instead of vanishing: a frozen copy (the picked option lit, the others dimmed, the picked
+  // cards hidden: they are flying) fades out from 150 ms, while the footer under it grows or shrinks to its new height and fades in.
+  // The real tray is redrawn at once, so the new options never show. Call before the redraw; run the returned function after it.
+  const fxTrayGhost = (sl, op) => { if (reduced) return null; const t = op.closest(".fxt"), f = sl.querySelector(".sfoot"); if (!t || !f) return null;
+    const kz = zoomK(), r = t.getBoundingClientRect(), h0 = f.getBoundingClientRect().height / kz, g = t.cloneNode(true), ops = [...t.querySelectorAll(".fxo")], pi = ops.indexOf(op);
+    g.querySelectorAll(".fxo").forEach((o, q) => { if (q === pi) { o.classList.add("fxpk"); o.querySelectorAll("img").forEach((m) => { m.style.visibility = "hidden"; }); } else o.style.opacity = ".4"; });
+    const sr = sl.getBoundingClientRect(), w = document.createElement("div"); w.className = "sfoot fxf fxghost"; w.appendChild(g); // inside the slide (its colour vars), in a .sfoot.fxf (the tray's own rules)
+    Object.assign(w.style, { position: "absolute", left: (r.left - sr.left) / kz + "px", top: (r.top - sr.top) / kz + "px", width: r.width / kz + "px", height: r.height / kz + "px", margin: "0", padding: "0", display: "block", zIndex: "8", pointerEvents: "none", background: "none", boxShadow: "none" });
+    Object.assign(g.style, { margin: "0", width: "100%", height: "100%", transition: "none" });
+    return () => { if (getComputedStyle(sl).position === "static") sl.style.position = "relative"; sl.appendChild(w); const f1 = sl.querySelector(".sfoot:not(.fxghost)"); w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: 150, easing: "ease-in", fill: "forwards" }).onfinish = () => w.remove(); setTimeout(() => w.remove(), 900);
+      if (!f1) return; const h1 = f1.getBoundingClientRect().height / kz;
+      if (Math.abs(h1 - h0) > 1) f1.animate([{ height: h0 + "px", overflow: "hidden" }, { height: h1 + "px", overflow: "hidden" }], { duration: 220, delay: 150, easing: "cubic-bezier(.3,.7,.3,1)", fill: "backwards" });
+      /* the tiles under the tray simply show as its copy fades (no fade of their own: the version chips stayed on screen and blinked) */ }; };
   const zoomK = () => ZK().k || 1; // Dec 8: rect px per CSS px (html zoom 1.15-1.5 from 1440px)
   const fxOld = (sl) => new Map([...sl.querySelectorAll(".cards.fxg > img[data-j]")].map((m) => [m.dataset.j, m.getAttribute("src")])); // the grid before a switch
   function fxFly(sl, from, old) { if (reduced || !from.length) return 0;
@@ -6171,6 +6193,12 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       // Dec 6 (owner): the flying copy keeps its large dark shadow (the jump at the landing was the light pass layer, fixed in CSS)
       const an = c.animate([{ transform: `translate(${dx}px, ${dy}px) rotate(${ag}deg) scale(${sc})`, offset: 0 }, { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 18}px) rotate(${ag * 0.4}deg) scale(${(sc + 1) / 2 * 1.06})`, offset: 0.55 }, { transform: "none", offset: 1 }],
         { duration: D, delay: dl, easing: "cubic-bezier(.35,.1,.25,1)", fill: "backwards" });
+      // Dec 9 (owner): a card that the chip cuts starts cut the same way and grows out of the chip (it was full at once: a jump).
+      // The chip's corners are mapped into the copy's own (untransformed) box: P = O + T + R*S*(L - O), so L = O + (R*S)^-1 (P - O - T)
+      if (f.cl) { const ox = t.left + t.width / 2, oy = t.top + t.height / 2, ra = -ag * Math.PI / 180, cs = Math.cos(ra), sn = Math.sin(ra), m = 40, W = t.width, H = t.height;
+        const loc = (px, py) => { const vx = px / kz - ox - dx, vy = py / kz - oy - dy, lx = (vx * cs - vy * sn) / sc, ly = (vx * sn + vy * cs) / sc; return `${(lx + W / 2).toFixed(1)}px ${(ly + H / 2).toFixed(1)}px`; };
+        const k0 = `polygon(${loc(f.cl.left, f.cl.top)}, ${loc(f.cl.right, f.cl.top)}, ${loc(f.cl.right, f.cl.bottom)}, ${loc(f.cl.left, f.cl.bottom)})`, k1 = `polygon(${-m}px ${-m}px, ${W + m}px ${-m}px, ${W + m}px ${H + m}px, ${-m}px ${H + m}px)`;
+        c.animate([{ clipPath: k0 }, { clipPath: k1, offset: 0.3 }, { clipPath: k1 }], { duration: D, delay: dl, easing: "ease-out", fill: "backwards" }); }
       const done = () => { if (im.getAttribute("src") !== nw) im.setAttribute("src", nw); im.style.visibility = ""; c.remove(); }; an.onfinish = done; an.oncancel = done; setTimeout(done, dl + D + 400); });
     return go.length ? (go.length - 1) * step + D : 0; }
   function fxTpGo(e) { const ctx = tpCtx; if (!ctx || !ctx.v || !ctx.v._fx) return;
@@ -6334,7 +6362,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const d = data && data.decks.find((y) => y.id === openId); if (!d || !d._fx) return;
     const i = +sl.dataset.i, v = d.lists && d.lists[i]; if (!v || !v._fx) return;
     const x = v._fx.x, X = d._fx.I[x], s = d._fx.st[x], stop = () => { e.preventDefault(); e.stopPropagation(); };
-    const go = (k, li) => { const from = !reduced && li ? [...li.querySelectorAll(".fxfc img")].map((m) => ({ src: m.getAttribute("src"), r: m.getBoundingClientRect() })) : [], old = fxOld(sl), sig = (r) => [...r.querySelectorAll(".fxfc img")].map((m) => m.getAttribute("src")).join(), was = new Map([...sl.querySelectorAll(".fxsel .fxl")].map((r) => [r.dataset.fk, sig(r)]));
+    const go = (k, li) => { const from = !reduced && li ? fxFrom([...li.querySelectorAll(".fxfc img")]) : [] /* Dec 9 (owner): with the tilt and the row's cut, as the chips */, old = fxOld(sl), sig = (r) => [...r.querySelectorAll(".fxfc img")].map((m) => m.getAttribute("src")).join(), was = new Map([...sl.querySelectorAll(".fxsel .fxl")].map((r) => [r.dataset.fk, sig(r)]));
       const b = s.order; s.order = fxPlace(X.L[k].m, b, null); s.marks = s.order.map((t, q) => t !== b[q]); s.c = k; s.open = null; fxRedraw(sl, d, i, x);
       if (!reduced) sl.querySelectorAll(".fxsel .fxl").forEach((r) => { if (was.has(r.dataset.fk) && was.get(r.dataset.fk) !== sig(r)) r.querySelectorAll(".fxfc").forEach((c, q) => { c.style.setProperty("--fxd", q * 90 + "ms"); c.classList.add("fxflp"); }); }); fxFly(sl, from, old); }; // Dec 2 (owner): the row cards that change flip
     const tb = e.target.closest('.sp[data-sk="tp"]');
@@ -6360,7 +6388,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (op) { stop(); const j = s.open, k = +op.dataset.k; s.open = null;
       if (op.dataset.cur) { s.open = j; const im = sl.querySelector(`.cards img[data-j="${j}"]`); if (im) { fxPopShow(im, 1, false, op.closest(".fxt")); op.classList.add("fxpk"); } return; } // Dec 2 (owner): the card itself: its popup (rows 2-4); the options stay open
       track("flex-pick"); const from = reduced ? [] : [...op.querySelectorAll("img")].map((m) => ({ src: m.getAttribute("src"), r: m.getBoundingClientRect(), a: 0 })); /* Dec 4 (owner): the picked card flies from the tray to its cell */
-      const old = fxOld(sl), b = s.order; s.order = fxPlace(X.L[k].m, b, j, op.dataset.n); s.marks = s.order.map((t, q) => t !== b[q]); s.c = k; fxRedraw(sl, d, i, x); fxFly(sl, from, old); return; } // Dec 2 (owner): back to closing after a pick (staying open showed the roads change)
+      const gh = fxTrayGhost(sl, op), old = fxOld(sl), b = s.order; s.order = fxPlace(X.L[k].m, b, j, op.dataset.n); s.marks = s.order.map((t, q) => t !== b[q]); s.c = k; fxRedraw(sl, d, i, x); fxFly(sl, from, old); if (gh) gh(); return; } // Dec 2 (owner): back to closing after a pick (staying open showed the roads change)
     const ch = e.target.closest(".fxk");
     if (ch) { stop(); const k = X.CH[+ch.dataset.k]; s.open = null;
       const from = !reduced && k !== s.c ? fxFrom([...ch.querySelectorAll(".fxkc img")]) : [], old = fxOld(sl);
@@ -8401,7 +8429,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       const win = data.window === "7d" ? "Last 7 days" : data.window === "3d" ? "Last 3 days" : data.window === "set" ? "Whole set" : "";
       if (sp) spanTxt = data.wd ? winSpan() : fmtSpan(sp[0], sp[1]); /* Dec 3: the window dates */
       // One quiet line: set, events, dates, age ("C1 Dual Fusion · 17 events · Nov 3 – 8 · updated 2 h ago")
-      $("meta").innerHTML = [`<b>${esc(data.set)}</b>${data.setName ? `<span class="snm"> ${esc(data.setName)}</span>` : ""}`,
+      $("mline").classList.remove("mlsk"); $("meta").innerHTML = [`<b>${esc(data.set)}</b>${data.setName ? `<span class="snm"> ${esc(data.setName)}</span>` : ""}`,
         sm ? `<span id="mEv" title="${sm.players.toLocaleString()} players, ${sm.matches.toLocaleString()} matches"><b>${sm.tournaments}</b> events</span>` : "",
         sp ? `<b>${spanTxt}</b>` : "", winChip()].filter(Boolean).join(" &middot; ");
       $("fwin").textContent = winLast().replace(/^in /, "");
@@ -8436,7 +8464,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       rtLock = false; syncRoute(false); // the address and title of the section shown (old #events / #limited links become /events/ / /limited/)
     })
     .catch(() => {
-      $("meta").innerHTML = "<span>Couldn\u2019t load the deck data.</span>";
+      $("mline").classList.remove("mlsk"); $("live").hidden = true; $("meta").innerHTML = "<span>Couldn\u2019t load the deck data.</span>";
       $("list").innerHTML = '<div class="empty">Couldn\u2019t load the deck data. Reload the page to try again.</div>'; $("t10").hidden = true;
     });
 
@@ -8513,6 +8541,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       hd.classList.remove("fit-nosn"); if (lc) lc.classList.remove("lvc");
       if (!one()) { hd.classList.add("fit-nosn"); if (!one() && lc) lc.classList.add("lvc"); }
     }
+    if (hd && m && lv && !lv.hidden && data) try { localStorage.setItem("pmq-mline:" + location.pathname, JSON.stringify({ h: $("mline").innerHTML, c: ["fit-nosn"].filter((k) => hd.classList.contains(k)) })); } catch (e) {} // Dec 9 (owner): for the next visit's skeleton
     document.querySelectorAll(".evsub").forEach((s) => { const w = s.querySelector(".lbw"), b = w && w.nextElementSibling; if (!b) return;
       s.classList.remove("fit-nolbw"); if (!sameLine(w, b)) s.classList.add("fit-nolbw"); });
   }
