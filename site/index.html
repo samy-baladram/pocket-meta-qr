@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796855744-238b -->
+<!-- ui: artifact version 1796856332-a35c -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -1356,6 +1356,9 @@ html { -webkit-tap-highlight-color: transparent; }
 :root:not(#_) .dyrfb { display: flex; align-items: center; justify-content: center; gap: 4px; } .dyrfn { font-size: 12px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; } .dyr .dyrf { margin-top: 6px; } .dyrfh .ii { vertical-align: -3px; margin-left: 2px; }
 .dyr .dyrt + .dyrfh { margin: -7px 0 6px; } :root:not(#_) .dyw { font-weight: 400; } .dyw .dyrt { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; } .dyw .dyrt > b { font-size: 14px; } .dyrfh { margin: 6px 0 2px 4px; font-size: 12px; color: var(--muted); } .dyrfl { font-size: 12.5px; color: var(--ink); }
 .dyleg .dyri { width: 13px; height: 13px; flex: none; } .rkleg .dyri { width: 16px; height: 16px; flex: none; } .dyleg .off { opacity: .4; } .tplh .dyri { width: 16px; height: 16px; flex: none; }
+/* Dec 10 (owner): the balls in the chart: a soft band in the same color behind each run of one rank (the fills are the bar colors) */
+.dyrh { opacity: .5; } .dyrh.m { fill: #a48af0; } .dyrh.u { fill: #f0c443; } .dyrh.g { fill: #76b0f5; } .dyrh.p { fill: #f2846a; } .dyrh.d { fill: #aab2be; }
+:root[data-theme="dark"] .dyrh { opacity: .6; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dyrh { opacity: .6; } }
 .dyrs.m { fill: #a48af0; } .dyrs.u { fill: #f0c443; } .dyrs.g { fill: #76b0f5; } .dyrs.p { fill: #f2846a; } .dyrs.d { fill: #c9cfd8; } /* Dec 8 (owner): rebalanced: Master a bit deeper, Poké softer (was #b39cf3 / #f3c948 / #7cb6fa / #f26a4f / #c3cad4) */
 /* Dec 8 (owner): dark mode: the same balance, less bright (D2) */ :root[data-theme="dark"] .dyrs.m { fill: #8a72d6; } :root[data-theme="dark"] .dyrs.u { fill: #c9a138; } :root[data-theme="dark"] .dyrs.g { fill: #5a8fcf; } :root[data-theme="dark"] .dyrs.p { fill: #c86a56; } :root[data-theme="dark"] .dyrs.d { fill: #485160; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dyrs.m { fill: #8a72d6; } :root:not([data-theme="light"]) .dyrs.u { fill: #c9a138; } :root:not([data-theme="light"]) .dyrs.g { fill: #5a8fcf; } :root:not([data-theme="light"]) .dyrs.p { fill: #c86a56; } :root:not([data-theme="light"]) .dyrs.d { fill: #485160; } }
 .dyrsep { stroke: var(--surface); stroke-width: 1.8; } .dyrc { font-size: 9px; font-weight: 700; fill: var(--ink); } .dyrc.dim { font-weight: 600; fill: var(--muted); opacity: .7; } /* Dec 8 (owner): with balls the count matters less */
@@ -4195,7 +4198,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Dec 8 (owner): "Players each day, by result": a stacked bar per day (rank parts, a ball inside each part that fits), or 1 ball
   // per player when the highest shown day has 12 players or fewer; a win rate line above; a cascading rank filter (a step shows
   // its rank and every rank above it); a tap on a day lists all that day's results. Rows: dy.ra = [day, place (0 = dropped), players, W, L, T, tid, pid]
-  const DYC = new Map(), DYK = ["m", "u", "g", "p", "d"], DYB = 12;
+  const DYC = new Map(), DYK = ["m", "u", "g", "p", "d"], DYB = 15, DYH = 12; // Dec 10 (owner): balls up to 15 a day, in the height of 12 (closer, a little overlap)
   let dyUp = 4, dyWl = false; try { const v = JSON.parse(localStorage.getItem("pmq-dyr2") || "null"); if (v) { dyUp = v.u ?? 4; dyWl = v.w ?? false; } } catch {} // Dec 8 (owner): the win rate line is off by default (new key, so an old "on" does not stay)
   const dyRk = (r) => { const k = rkF([r[1] || null, r[2], r[3], r[4], r[5]]); return k === 3 && !r[1] && r[3] <= r[4] ? 4 : k; }; // 4 = left early with no winning record
   const DYSTEP = [["Top 8 only", "Made a top 8 with 3+ more wins than losses", "Top 8 players each day"], ["Top results", "3+ more wins than losses", "Top results each day"], ["Winning records", "More wins than losses", "Winning records each day"], ["No losing drops", "Everyone except players who left with an even or losing record", "Players each day, no losing drops"], ["All players", "Every player, by result", "All players each day"]]; // Dec 8 (owner): [2] = the chart title for that step
@@ -4206,12 +4209,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const dyrDraw = (c) => { const X_ = DYC.get(c.dataset.dk), b = c.querySelector(".dyrb"); if (!X_ || !b) return; const { dy, WD } = X_, n = WD.length, W = 340, cw = W / n, X = (i) => cw * i + cw / 2;
     const K = WD.map(() => [0, 0, 0, 0, 0]); dy.ra.forEach((r) => { if (K[r[0]]) K[r[0]][dyRk(r)]++; });
     const tot = K.map((k) => k.reduce((a, v, j) => a + (j <= dyUp ? v : 0), 0)), mx = Math.max(1, ...tot), unit = mx <= DYB, P = 17, WB = 0; // Dec 8 (owner): the win rate is its own card under this one (dywDraw)
-    const H = DYB * P + 18 + WB, /* Dec 8 (owner): one fixed height for bars and balls: the filter under the chart never moves */ BASE = H, top = 18 + WB, bw = cw * 0.74, bs = Math.min(bw - 5, 15); let s = "";
+    const H = DYH * P + 18 + WB, Q = mx > DYH ? DYH * P / mx : P, /* Dec 10: the step between 2 balls (17px, or less past 12) */ /* Dec 8 (owner): one fixed height for bars and balls: the filter under the chart never moves */ BASE = H, top = 18 + WB, bw = cw * 0.74, bs = Math.min(bw - 5, 15); let s = "";
     K.forEach((k, i) => { const T = tot[i];
       if (dy.n[i] == null) { s += `<text x="${X(i).toFixed(1)}" y="${BASE - 4}" class="dyt" text-anchor="middle">\u2013</text>`; return; }
       if (!T) return;
-      if (unit) { let q = 0; for (let j = 4; j >= 0; j--) if (j <= dyUp) for (let z = 0; z < k[j]; z++) s += dyBall(DYK[j], X(i), BASE - P / 2 - q++ * P, 15);
-        s += `<text x="${X(i).toFixed(1)}" y="${(BASE - q * P - 4).toFixed(1)}" class="dyrc dim" text-anchor="middle">${T}</text>`; return; }
+      if (unit) { let q = 0, bl = []; const o = (P - Q) / 2; for (let j = 4; j >= 0; j--) if (j <= dyUp && k[j]) { s += `<rect x="${(X(i) - P / 2 + 0.3).toFixed(1)}" y="${(BASE - (q + k[j]) * Q - o * 2 + 0.3).toFixed(1)}" width="${(P - 0.6).toFixed(1)}" height="${(k[j] * Q + o * 2 - 0.6).toFixed(1)}" rx="${((P - 0.6) / 2).toFixed(1)}" class="dyrh ${DYK[j]}"/>`; for (let z = 0; z < k[j]; z++) bl.push(dyBall(DYK[j], X(i), BASE - P / 2 - q++ * Q, 15)); }
+        s += bl.reverse().join(""); // Dec 10: the top ball first, so each ball's colored top stays in view when they overlap // Dec 10 (owner): a soft band in the bar color behind each run of balls, so the 5 balls are easy to tell apart
+        s += `<text x="${X(i).toFixed(1)}" y="${(BASE - (q - 1) * Q - P - 4).toFixed(1)}" class="dyrc dim" text-anchor="middle">${T}</text>`; return; }
       const hT = T / mx * (H - top), x0 = X(i) - bw / 2; let y = BASE, parts = [];
       s += `<clipPath id="dyc${c.dataset.dk.length}-${i}"><rect x="${x0.toFixed(1)}" y="${(BASE - hT).toFixed(1)}" width="${bw.toFixed(1)}" height="${hT.toFixed(1)}" rx="4"/></clipPath><g clip-path="url(#dyc${c.dataset.dk.length}-${i})">`;
       for (let j = 4; j >= 0; j--) { if (j > dyUp || !k[j]) continue; const h = hT * k[j] / T; y -= h; s += `<rect x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${(h + 0.4).toFixed(1)}" class="dyrs ${DYK[j]}"/>`; parts.push([j, y, h]); }
