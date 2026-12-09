@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796822619-9f26 -->
+<!-- ui: artifact version 1796823451-c901 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3417,6 +3417,11 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
 .fxc > .sp.tpb .fxup { width: 9px; height: 7px; margin-top: 1px; } .fxc.solo > .sp.tpb .fxup { margin-left: auto; width: 11px; height: 9px; }
 .fxmed { display: inline-flex; gap: 3px; margin-left: 5px; vertical-align: -1px; } .fxmed i { width: 8px; height: 8px; border-radius: 50%; } .fxmed i.p1 { background: linear-gradient(135deg, #fbe07a, #d39a1c); } .fxmed i.p2 { background: linear-gradient(135deg, #f4f7fb, #8f9db0); } .fxmed i.p3 { background: linear-gradient(135deg, #f3b98a, #b8662b); }
 .sfoot.fxf > .fxsel { position: absolute; inset: -7px -6px -4px; /* Dec 2 (owner): a bit bigger than the QR + chips rows, so no corner shows */ z-index: 8; display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: var(--surface); box-shadow: var(--raised-sm), 0 8px 24px rgba(var(--sh), calc(0.14 * var(--shk))), var(--bevel); } .sfoot.fxf > .fxsel.anim { animation: fxSelIn .18s ease-out; } /* Dec 2 (owner): the fade-in only on open (a redraw blinked) */
+/* Dec 9 (owner): iPhone: when a list is picked, the QR and the tiles under the open list showed on top of it for a frame (a WebKit
+   layer glitch while the list is drawn again). They are fully covered while the list is open, so they are simply not drawn then;
+   and the list keeps its own layer. */
+.sfoot.fxf:has(> .fxsel) > :is(.info, .qcol, .fxc) { visibility: hidden; }
+.sfoot.fxf > .fxsel { isolation: isolate; transform: translateZ(0); }
 @keyframes fxSelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } } @media (prefers-reduced-motion: reduce) { .sfoot.fxf > .fxsel { animation: none; } }
 .fxsl { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; } .fxsl ol { list-style: none; margin: 0; padding: 0; }
 .sfoot.fxf:has(> .fxsel) > .fxc { visibility: hidden; } /* the popped chip would peek out */
