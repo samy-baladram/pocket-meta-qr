@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796785935-5edc -->
+<!-- ui: artifact version 1796791421-6c72 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -4450,7 +4450,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // a card in the deck sheet's Cards fold opens the card sheet
   $("iPop").addEventListener("click", (e) => { const g = e.target.closest(".dkev[data-evd]"); if (g) { const id = g.dataset.evd; hideTip(); setTab("events"); evDk = id; filtMode(true); renderEvents(); scrollTo({ top: $("evl").getBoundingClientRect().top + scrollY - 80, behavior: "smooth" }); track("deck-to-events"); } });
   // Dec 9 (owner): a tap or pointer anywhere on the meta map = the nearest bubble (distance to its edge), so small bubbles are easy to hit
-  const mmNear = (e) => { const svg = e.target.closest && e.target.closest(".mmap"); if (!svg) return null; const b = svg.getBoundingClientRect(), k = svg.viewBox.baseVal.width / b.width, x = (e.clientX - b.left) * k, y = (e.clientY - b.top) * k;
+  const mmNear = (e) => { const svg = e.target.closest && e.target.closest(".mmap"); if (!svg) return null; const M = svg.getScreenCTM(); if (!M) return null; const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(M.inverse()), x = pt.x, y = pt.y; // Dec 9 (owner): the screen matrix knows the letterbox (wide screens cap the map height, so the drawing is centred) and the zoom
     let best = null, bd = 1e9; svg.querySelectorAll("[data-mm]").forEach((c) => { const dd = Math.max(0, Math.hypot(+c.getAttribute("cx") - x, +c.getAttribute("cy") - y) - +c.getAttribute("r")); if (dd < bd) { bd = dd; best = c; } }); return best; };
   $("iPop").addEventListener("click", (e) => { const c = mmNear(e); if (!c) return; // Nov 15: meta map dot -> its numbers
     const [n, s, w, k] = c.dataset.mm.split("|"), svg = c.closest("svg"); svg.querySelectorAll("[data-mm].on").forEach((x) => x.classList.remove("on")); c.classList.add("on");
