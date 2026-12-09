@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796827937-5e24 -->
+<!-- ui: artifact version 1796855744-238b -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -3274,6 +3274,11 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
 .esnav { display: grid; grid-template-columns: 34px 1fr auto 34px; align-items: center; gap: 8px; margin: 8px 4px 0; font-size: 12.5px; } .esnav > span { font-weight: 600; text-align: center; } .esnav a { color: var(--acc-ink, var(--accent)); font-weight: 600; text-decoration: none; }
 .esnb { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: var(--raised-sm, 0 1px 4px rgba(0,0,0,.15)); cursor: pointer; } .esnb svg { width: 8px; height: 14px; } .esnb:disabled { opacity: .35; cursor: default; }
 .esmore { display: block; width: 100%; margin-top: 6px; padding: 10px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: var(--raised-sm, 0 1px 4px rgba(0,0,0,.12)); color: var(--acc-ink, var(--accent)); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+/* Dec 10 (owner): the event placeholder on a phone = the standings shape: same row and bar heights as the real ones */
+.estand.esk i { display: block; flex: none; height: 12px; border-radius: 6px; background: var(--tile); }
+.estand.esk .esgh i { width: 15px; height: 15px; border-radius: 50%; } .estand.esk .esgh i + i { width: 56px; height: 10px; border-radius: 5px; }
+.estand.esk .esr { cursor: default; } .estand.esk .esr i:nth-child(2) { width: 62px; height: 40px; border-radius: 4px; } .estand.esk .esr i:nth-child(3) { width: 78%; } .estand.esk .esr i:nth-child(4) { width: 34px; }
+.estand.esk .esmore { cursor: default; }
 .esback { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 8px; padding: 7px 12px 7px 10px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: var(--raised-sm, 0 1px 4px rgba(0,0,0,.12)); color: var(--acc-ink, var(--accent)); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; } .esback svg { width: 7px; height: 12px; }
 .esw .esr { grid-template-columns: 46px 48px minmax(0, 1.4fr) minmax(0, 1fr) auto; }
 .esleft .esb { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px 12px 12px; } .esleft .esrows { box-shadow: none; background: var(--tile, var(--bg)); } /* wide: the standings sit in the event's card (left), the list on the right */
@@ -6726,7 +6731,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => dpFit());
   let fxRe = false, fxCenter = null; // Dec 2: open() runs again for the List tabs of the flex view (no new track)
   function open(id, scroll = true) {
-    if (!fxRe) track("deck/" + id); fxRe = false;
+    const again = fxRe; if (!again) track("deck/" + id); fxRe = false; // Dec 9: again = drawn a 2nd time (the lists file came): no 2nd scroll when the deck already fits
     const d = data.decks.find((x) => x.id === id);
     if (!d) return;
     const boxOf = (el) => (el && el.classList.contains("pod") ? el.querySelector(".arow") : el); // podium sections have no box
@@ -6758,7 +6763,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if ((n > 1 || fxOk(d)) && !d.lists) listsOf(d).then((L) => { // first open: list 1 (the most played) comes from the order
       const s0 = p.querySelector('.slide[data-i="0"]');
       if (openId !== d.id || !s0 || !s0.isConnected) return;
-      if (d._fx) { const c = fxCenter; if (d._fx.I.length > 1) { fxRe = true; open(d.id, !!c); return; } s0.innerHTML = slideBody(L[0], d, 0); fitScores(s0); if (c) c(); return; } // Dec 2: center again with the real height // Dec 2: flex lists: 2+ List tabs: draw the panel again
+      if (d._fx) { const c = fxCenter; if (d._fx.I.length > 1) { fxRe = true; open(d.id, !!c); return; } s0.innerHTML = slideBody(L[0], d, 0); fitScores(s0); if (c) c(true); return; } // Dec 2: center again with the real height // Dec 2: flex lists: 2+ List tabs: draw the panel again
       // list 1 is drawn at once from data.json; draw it again only when another list is the most played
       if (L[0] !== d) { s0.innerHTML = slideBody(L[0], d, 0); fitScores(s0); }
       else if (L.length > 1) { s0.innerHTML = slideBody(L[0], d, 0); fitScores(s0); } // draw list 1 again with its loaded data (Favorite, swaps)
@@ -6770,7 +6775,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     fitScores(p);
     { const rec = p._piT != null && document.timeline.currentTime - p._piT < 700; panelIntro(sec, p, rec ? p._piT : null, rec); } // Dec 9 (owner): the list deals in, the banner cards fly into it (a redraw just after: same clock, no second flight)
     if (RDECK) syncRoute(false); else history.replaceState(history.state, "", "#" + id); // keep the back-gesture entry; R30: /decks/<id>/ on the site
-    const center = () => { // Dec 2: also after the flex view is drawn again (its height changes)
+    const center = (again) => { // Dec 2: also after the flex view is drawn again (its height changes)
       // Put the row at the top of the screen (closing a deck above has already shifted the layout).
       // Podium tiles scroll to the podium, 18px down so the medals and crowns stay in view; rows 8px down.
       const { box, gap } = anchorOf(sec);
@@ -6778,12 +6783,16 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       // Nov 22: center the open deck in the space under the tab band when it fits (any screen); a taller one starts at the top
       const avail = innerHeight - padTop(), h = sec.getBoundingClientRect().bottom - box.getBoundingClientRect().top + gap;
       if (h < avail) top -= Math.floor((avail - h) / 2) - Math.floor(gap / 2);
+      // Dec 9 (owner: the page jumped a 2nd time near the end of the list): drawn again and the row and its panel are still on the screen: stay
+      if (again && box.getBoundingClientRect().top >= padTop() - 1 && sec.getBoundingClientRect().bottom <= innerHeight + 1) {
+        const zk = ZK().k, body = document.documentElement.scrollHeight - (parseFloat(tail.style.height) || 0) * zk;
+        tail.style.height = Math.max(0, Math.ceil((scrollY + innerHeight - body) / zk)) + "px"; return; }
       tail.style.height = "0px";
       const max = document.documentElement.scrollHeight - innerHeight;
       if (top > max) tail.style.height = Math.ceil((top - max) / ZK().k) + "px";
       scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
     }; fxCenter = scroll ? center : null;
-    if (scroll) center();
+    if (scroll) center(again);
     else {
       // No auto-scroll: keep the clicked row where it was, even if an open deck above it just closed.
       const shift = boxOf(sec).getBoundingClientRect().top - pinTop;
@@ -8030,10 +8039,15 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (location.hash.startsWith("#e=")) history.replaceState(history.state, "", location.pathname + location.search);
     if (evIo) { evIo.disconnect(); evIo = null; }
     if (!sec) return;
+    // Dec 9 (owner: the page jumped when the last event closed): as a deck, the page must not get shorter under the screen: grow the
+    // space under the footer by the panel height first, close, then trim it to what is still needed
+    const y0 = scrollY, ap0 = sec.querySelector(".apanel"), th = (parseFloat(tail.style.height) || 0) + (ap0 && !ap0.hidden ? ap0.offsetHeight : 0);
+    tail.style.height = th + "px";
     const snap = sec; snap.classList.add("snap"); const mo = rowMorph(sec.querySelector(".arow"));
     sec.querySelector(".arow").setAttribute("aria-expanded", "false");
     void snap.offsetHeight; mo(); requestAnimationFrame(() => requestAnimationFrame(() => snap.classList.remove("snap")));
     const p = sec.querySelector(".apanel"); p.hidden = true; p.innerHTML = "";
+    { const zk = ZK().k, body = document.documentElement.scrollHeight - th * zk; tail.style.height = Math.max(0, Math.ceil((y0 + innerHeight - body) / zk)) + "px"; if (Math.abs(scrollY - y0) > 1) scrollTo(0, y0); }
   }
   async function evOpenId(tid) {
     const e = EV && EV.events.find((x) => x.tid === tid), sec = $("ev-" + tid);
@@ -8051,19 +8065,19 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     // deck; the placeholder shows only when the file takes more than 350 ms
     const wideSk = DKW.matches; // Nov 22: wide screens: the 2-panel shape at once (stats skeleton left, list placeholder right), like a deck
     p.innerHTML = wideSk ? `<div class="dk2"><div class="dks eks on"><div class="dkv2 dksb ekb ek2 eksk" aria-hidden="true"><i></i><i></i><i></i><i class="t"></i><i></i><i></i><i></i><i></i></div></div><div class="dkl"><div class="vwrap"><div class="vars"><div class="slide evs">${placeholder()}</div></div></div></div></div>`
-      : `<div class="vwrap"><div class="vars"><div class="slide evs">${placeholder()}</div></div></div>`;
+      : `<div class="estand esk" aria-hidden="true"><div class="esg"><p class="esgh"><i></i><i></i><span>\u00a0</span></p><div class="esrows">${'<div class="esr"><i></i><i></i><i></i><i></i></div>'.repeat(6)}</div></div><div class="esmore">\u00a0</div></div>`; // Dec 10 (owner): phone: the placeholder has the shape of the standings (6 rows + the "Show more" bar), so the panel keeps its height when the lists come
     p.hidden = !wideSk;
     const slow = setTimeout(() => { if (evOpen && evOpen.tid === tid && p.hidden) p.hidden = false; }, 350);
     let T; // Nov 22: no move to the top here; the event is centered once its lists are drawn (its height is known then)
     const evCtr = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (evOpen && evOpen.tid === tid) centerEl(sec); }));
-    try { T = await loadT(tid); } catch (err) { clearTimeout(slow); if (evOpen && evOpen.tid === tid) { p.hidden = false; p.querySelector(".slide").innerHTML = '<p class="note">The lists couldn\u2019t load. Close the event and open it again.</p>'; } return; }
+    try { T = await loadT(tid); } catch (err) { clearTimeout(slow); if (evOpen && evOpen.tid === tid) { p.hidden = false; (p.querySelector(".slide") || p).innerHTML = '<p class="note">The lists couldn\u2019t load. Close the event and open it again.</p>'; } return; }
     clearTimeout(slow);
     if (!evOpen || evOpen.tid !== tid) return;
     p.hidden = false; evCtr();
     if (T.lists.length) { evStandOpen(e, T, p, sec); return; }
     const L = T.lists.filter((v) => v.pl <= 8).slice(0, 8), n = L.length; // the top 8 only
     evOpen.T = { lists: L };
-    if (!n) { p.querySelector(".slide").innerHTML = '<p class="note">No public lists for this event.</p>'; return; }
+    if (!n) { (p.querySelector(".slide") || p).innerHTML = '<p class="note">No public lists for this event.</p>'; return; }
     // Only the first list is drawn now; the others when they come into view (like the deck lists)
     p.innerHTML = `<div class="vwrap"><div class="vars">${L.map((v, k) => `<div class="slide evs" data-k="${k}"${k ? ' data-pending="1"' : ""}>${k ? placeholder() : evSlide(e, v, k)}</div>`).join("")}</div>
       ${n > 1 ? `<button class="chev-btn prev" type="button" aria-label="Previous list" hidden>${CHEV_L}</button><button class="chev-btn next" type="button" aria-label="Next list">${CHEV_R}</button>` : ""}</div>
