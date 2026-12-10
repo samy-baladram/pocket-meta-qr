@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1796894058-0ee2 -->
+<!-- ui: artifact version 1796897733-af41 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
 <link rel="canonical" href="https://pocketmetaqr.com/">
@@ -5805,7 +5805,8 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // the card grid is built when the row opens (not for every pack at once)
   // Dec 7 (owner): an open pack = one panel like a deck list: the card grid (a deck badge on each card: number + deck box), a line, the decks
   // of the picked card (a list that scrolls), a line, the picked card's details. Wide: the details and the decks on the left, the grid on the right.
-  const PK_BOX = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.2" y="1.1" width="9.6" height="2.9" rx="1" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M2.7 4.7h6.6a.9.9 0 0 1 .9.9v4.4a1.2 1.2 0 0 1-1.2 1.2H3a1.2 1.2 0 0 1-1.2-1.2V5.6a.9.9 0 0 1 .9-.9zM6 5.55a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5zM1.8 7.05h2.5v.5H1.8zM7.7 7.05h2.5v.5H7.7z"/><circle cx="6" cy="7.3" r=".75" fill="currentColor"/></svg>'; // Dec 7 (owner): a deck box (the game's deck icon): a lid, the box, a round clasp on a thin line across the box
+  // Dec 10 (owner): the box's top corners are square (under the lid)
+  const PK_BOX = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.45" y="1.1" width="9.1" height="2.9" rx=".55" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M1.8 4.7h8.4v5.3a1.2 1.2 0 0 1-1.2 1.2H3a1.2 1.2 0 0 1-1.2-1.2zM6 5.55a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5zM1.8 7.05h2.5v.5H1.8zM7.7 7.05h2.5v.5H7.7z"/><circle cx="6" cy="7.3" r=".75" fill="currentColor"/></svg>'; // Dec 7 (owner): a deck box (the game's deck icon): a lid, the box, a round clasp on a thin line across the box
   const pkGrid = (x) => `<div class="pkx"><div class="pkg-w"><div class="pkg">${x.cards.map((c, k) => `<button type="button" class="pkc${k ? "" : " on"}${c.st ? "" : " lo"}" data-k="${k}" aria-label="${esc(c.n)}, in ${c.decks.length} deck${c.decks.length > 1 ? "s" : ""}"><span class="pkc-i"><span>${esc(c.n)}</span><img class="tcard" src="c/${esc(c.img)}.webp" alt="" data-n="${esc(c.n)}" loading="lazy"></span><span class="pkn" aria-hidden="true">${c.decks.length}${PK_BOX}</span></button>`).join("")}</div></div><div class="pkcp"><div class="pkcd"></div><div class="pkd"></div></div><div class="cpop pkcx" role="dialog" hidden></div></div>`; // Dec 9 (owner): one card panel: the picked card (art behind its name) and the decks that play it
   const pkFill = (a) => { const p = a.querySelector(".pkp"); if (p && !p.innerHTML) { const x = PKV.find((y) => "pk-" + y.id === a.id); if (x) p.innerHTML = pkGrid(x); } };
   function pkPick(sec, k) { const x = PKV.find((p) => "pk-" + p.id === sec.id), c = x && x.cards[k]; if (!c) return;
