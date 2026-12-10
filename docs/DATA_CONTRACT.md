@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 35 (Dec 8, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 36 (Dec 10, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,9 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 36 (request R94 of the deck builder chat, Dec 10): `search.json` cards get the card **kind** (`k`) and, for
+  Pokémon, the stage (`st`), the pre-evolution name (`ef`), the type (`ty`) and `ex` / `mg` flags; Fossil Items
+  get `fo: 1`. From the PocketDecks card data. search.json about +5.5 KB raw (+0.6 KB gzip). See "search.json".
 - Version 35 (request R88 of the UI chat, Dec 8): `stats.json` `dy.ra` per deck: **every** entry of each day of the
   window (any record, placed or dropped), for the chart "Players each day, by result". `rs`, `m`, `u` stay. stats.json
   about +90 KB raw (+15 KB gzip). See "stats.json".
@@ -536,6 +539,12 @@ merges 2 prints today (the rule is ready for alternate arts).
 | `id`, `n` | card id and card name (every `id` has a `c/` image) |
 | `u` | sum of the top players over all decks (the third value of each `decks` entry) |
 | `decks` | `[deckId, usual copies, top players]`, sorted by top players, high first. Top players = the deck's finishes in the window whose list has the card (all groups, also those not shown: the same population as `of`). Usual copies = the copies in the deck's most used shown list that has the card; else the most common count among those finishes. Only decks with at least 1 such finish |
+| `k` | **new in v36 (R94).** card kind: `p` Pokémon, `i` Item, `t` Pokémon Tool, `s` Supporter, `d` Stadium. These are all the kinds in the PocketDecks data today (Trainer subtypes Item, Tool, Supporter, Stadium); a new kind would get a new letter here. The build reports a problem when a card has no `k` |
+| `st` | **v36**, Pokémon only: `0` Basic, `1` Stage 1, `2` Stage 2 |
+| `ef` | **v36**, Pokémon only: the name it evolves from, as the card shows it (`"Charmeleon"`); `""` for a Basic. Mega Pokémon evolve from their line (Mega Charizard Y ex: `"Charmeleon"`, `st` 2) |
+| `ty` | **v36**, Pokémon only: the card type, lower case: `grass`, `fire`, `water`, `lightning`, `psychic`, `fighting`, `darkness`, `metal`, `dragon`, `colorless` |
+| `ex`, `mg` | **v36**, Pokémon only: `1` on ex Pokémon / Mega Pokémon; absent otherwise |
+| `fo` | **v36**, Items only: `1` on a Fossil Item (its text: "Play this card as if it were a 40-HP Basic [C] Pokémon"; 11 names in the data: Helix, Dome, Skull, Armor, Plume, Cover, Jaw, Sail, Claw, Root Fossil, Old Amber). **Deck rule:** a Fossil is an Item card, so it does **not** count as the "at least 1 Basic Pokémon" of a deck (the pipeline chat's reading; it is also not a Basic for the starting-hand rule, per mein-mmo.de; not tested in the game). The page can use `fo` to treat it as a Basic in play (grouping, Stage 1 pre-evolution of Omanyte, Kabuto, …) |
 
 Note: when a deck has more than 10 groups, a card can be in a group that is not shown. Then `decks` lists that deck,
 but no shown list or `alt` of it has the card. On Nov 9 this happens 0 times (no deck has more than 10 groups).

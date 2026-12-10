@@ -512,6 +512,21 @@ writeFileSync("site/more.json", JSON.stringify({ updatedAt: data.updatedAt, wind
   decks: decks.filter((d) => moreIds.has(d.id)),
   nolist: nolist.filter((x) => x.more).map(({ more, from, ...x }) => x) }));
 
+// R94 (Dec 10, 2026, deck builder): the kind of a card, from the PocketDecks card data. k: p Pokémon, i Item, t Tool,
+// s Supporter, d Stadium; Pokémon: st 0 / 1 / 2 (Basic / Stage 1 / Stage 2), ef (evolves from, "" for a Basic),
+// ty (type, lower case), ex: 1, mg: 1. Fossil Items ("Play this card as if it were a ... Basic ... Pokémon"): fo: 1.
+const KIND = { Item: "i", Tool: "t", Supporter: "s", Stadium: "d" };
+function cardKind(cid) {
+  const c = PD.get(cid);
+  if (!c) return {};
+  if (c.type === "Pokémon") {
+    return { k: "p", st: { Basic: 0, "Stage 1": 1, "Stage 2": 2 }[c.stage] ?? 0, ef: c.evolves_from || "",
+      ty: String(c.subtype || "").toLowerCase(), ...(c.ex ? { ex: 1 } : {}), ...(c.mega ? { mg: 1 } : {}) };
+  }
+  const k = KIND[c.subtype];
+  if (!k) return {};
+  return { k, ...(k === "i" && /as if it were an? .*Basic.*Pokémon/.test(c.card_text || "") ? { fo: 1 } : {}) };
+}
 // R6 (Nov 9, 2026): card index for the page's search -> site/search.json (loaded when the search box opens).
 // Cards = every card id in a shown list or an alt version ("in" card) of any deck on the page.
 // Per card and deck: [deckId, usual copies, top players]. Top players = the deck's finishes in the window whose
@@ -535,12 +550,14 @@ writeFileSync("site/more.json", JSON.stringify({ updatedAt: data.updatedAt, wind
       per.push([d.id, copies, counts.length]);
     }
     per.sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]));
-    cards.push({ id: cid, n: PD.get(cid)?.name ?? "?", u: per.reduce((t, x) => t + x[2], 0), decks: per });
+    cards.push({ id: cid, n: PD.get(cid)?.name ?? "?", u: per.reduce((t, x) => t + x[2], 0), decks: per, ...cardKind(cid) });
   }
   cards.sort((a, b) => b.u - a.u || a.id.localeCompare(b.id));
   writeFileSync("site/search.json", JSON.stringify({ cards }));
   const noImg = cards.filter((c) => !images.has(c.id)).map((c) => c.id);
   if (noImg.length) problems.push(`search: cards without an image: ${noImg.join(", ")}`);
+  const noKind = cards.filter((c) => !c.k || (c.k === "p" && !c.ty)).map((c) => c.id);
+  if (noKind.length) problems.push(`search: cards without a kind (R94): ${noKind.join(", ")}`);
   console.log(`search.json: ${cards.length} cards, ${cards.reduce((t, c) => t + c.decks.length, 0)} card-deck pairs`);
 }
 // R8 (Nov 10, 2026): "Latest Events" tab -> site/events.json (event list) + site/t/<tid>.json (lists of 1 event).
