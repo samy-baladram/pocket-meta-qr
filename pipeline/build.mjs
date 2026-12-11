@@ -347,10 +347,11 @@ for (const [rank, d] of input.decks.entries()) {
   // are marked on the page); a deck with none (Unproven / No top result) counts players and keeps every version.
   const anyTop = members.some((x) => x.tp), cnt = (a) => people(anyTop ? a.filter((x) => x.tp) : a);   // Dec 5: people
   of = cnt(members);
-  if (!d.bc) {   // R24: card usage of the deck's top players (1 per finish with a readable list = "of")
+  {   // R24: card usage of the deck's top players (1 per finish with a readable list = "of")
+    // R98 (Dec 12, 2026, owner): a deck with no top player (bc 1 / bc 2) counts ALL its players (stats.json "ca")
     const u = new Map();
     const seen = new Set();   // Dec 5 (owner): 1 per player (their best top finish), as "of"
-    for (const x of members.filter((y) => y.tp)) {
+    for (const x of members.filter((y) => d.bc || y.tp)) {
       if (seen.has(who(x))) continue; seen.add(who(x));
       const mine = new Map();
       for (const [pid, n] of x.m) {
@@ -364,7 +365,7 @@ for (const [rank, d] of input.decks.entries()) {
         u.set(k, c);
       }
     }
-    usage.set(id, { of: cnt(members), u });
+    usage.set(id, { of: d.bc ? seen.size : cnt(members), u, all: d.bc ? 1 : 0 });
   }
   const versions = new Map();
   for (const x of members) {
@@ -464,8 +465,10 @@ for (const [rank, d] of input.decks.entries()) {
   });
   if (vars.length > 1) writeFileSync(`site/v/${id}.json`, JSON.stringify({ id, vars: vars.slice(1).map(({ art, ...v }) => v) }));
   // For the search index (R6): every finish of the deck (all groups) and the shown lists + alt versions.
-  // R11: top players only, so a "below the cut" deck is not in search.json.
-  if (!d.bc) searchDecks.push({ id, finishes: groups.flatMap((g) => g.members.filter((x) => x.tp).map((x) => x.m)),
+  // R11: top players only. R98 (Dec 12, 2026, owner): a deck with no top player (bc 1 / bc 2) joins with ALL its
+  // players' finishes, flagged (all: 1 -> a 4th value 1 in its search.json entries; it adds 0 to the card's u).
+  searchDecks.push({ id, all: d.bc ? 1 : 0,
+    finishes: groups.flatMap((g) => g.members.filter((x) => d.bc || x.tp).map((x) => x.m)),
     shown: vars.map((v) => new Map(v.cards.map((c) => [c.id, c.c]))),
     altIn: vars.flatMap((v) => (v.alt || []).flatMap((a) => a.in.map((c) => c.id))) });
   const { art, ...best } = vars[0];
@@ -567,11 +570,13 @@ function cardKind(cid) {
 // the deck's most used shown list that has the card, else the most common count among those finishes.
 // Only decks with at least 1 such finish are listed.
 {
-  const ids = new Set(searchDecks.flatMap((d) => [...d.shown.flatMap((m) => [...m.keys()]), ...d.altIn]));
+  const idsOf = (L) => new Set(L.flatMap((d) => [...d.shown.flatMap((m) => [...m.keys()]), ...d.altIn]));
+  const topIds = idsOf(searchDecks.filter((d) => !d.all)), ids = new Set([...topIds, ...idsOf(searchDecks.filter((d) => d.all))]);
   const cards = [];
   for (const cid of ids) {
     const per = [];
     for (const d of searchDecks) {
+      if (!d.all && !topIds.has(cid)) continue;   // R98: a card that only no-top-player decks show keeps u 0 (top part as before)
       const counts = d.finishes.map((m) => m.get(cid) || 0).filter((n) => n > 0);
       if (!counts.length) continue;
       let copies = d.shown.find((m) => m.has(cid))?.get(cid);
@@ -580,10 +585,11 @@ function cardKind(cid) {
         counts.forEach((n) => freq.set(n, (freq.get(n) || 0) + 1));
         copies = [...freq].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0][0];
       }
-      per.push([d.id, copies, counts.length]);
+      per.push(d.all ? [d.id, copies, counts.length, 1] : [d.id, copies, counts.length]);
     }
-    per.sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]));
-    cards.push({ id: cid, n: PD.get(cid)?.name ?? "?", u: per.reduce((t, x) => t + x[2], 0), decks: per, ...cardKind(cid) });
+    // top-player entries first, then the R98 all-player entries (4 values); each by players, then id
+    per.sort((a, b) => (a.length - b.length) || b[2] - a[2] || a[0].localeCompare(b[0]));
+    cards.push({ id: cid, n: PD.get(cid)?.name ?? "?", u: per.reduce((t, x) => t + (x[3] ? 0 : x[2]), 0), decks: per, ...cardKind(cid) });
   }
   cards.sort((a, b) => b.u - a.u || a.id.localeCompare(b.id));
   writeFileSync("site/search.json", JSON.stringify({ cards }));
@@ -713,23 +719,24 @@ for (const [set, num] of input.allCards || []) { const id = pdId(set, num); if (
     if (d.dy) e.dy = d.dy;   // Dec 6 (owner): per day of the window: s share, w win rate, g games, n entries, m / u Master / Ultra results
     if (d.mu?.length) e.mu = d.mu;
     const us = usage.get(d.id);
-    if (us && us.of) {
-      e.cu = [...us.u.values()].map((c) => {
+    if (us && us.of) {   // R98: a deck with no top player writes "ca" (all players), never "cu"
+      const key = us.all ? "ca" : "cu";
+      e[key] = [...us.u.values()].map((c) => {
         const main = [...c.prints].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
         const nr = nrOf(main), disp = (nr != null && displayOf.get(nr)) || main;
         if (c.prints.size > 1) merged++;
         images.add(disp);
         return [disp, c.players, Math.round((c.copies / c.players) * 10) / 10, [...c.prints.keys()]];
       }).sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[0].localeCompare(b[0]));
-      statsLog.prints[d.id] = e.cu.filter((c) => c[3].length > 1).map((c) => `${c[0]} <- ${c[3].join("+")}`);
-      e.cu = e.cu.map(([id, n, avg]) => [id, n, avg]);
+      statsLog.prints[d.id] = e[key].filter((c) => c[3].length > 1).map((c) => `${c[0]} <- ${c[3].join("+")}`);
+      e[key] = e[key].map(([id, n, avg]) => [id, n, avg]);
     }
     out.d[d.id] = e;
   }
   writeFileSync("site/stats.json", JSON.stringify(out));
   statsLog.merged = merged;
   console.log(`stats.json: ${Object.keys(out.d).length} decks, ${input.trendDays[0]} .. ${input.trendDays.at(-1)}, top ${out.top.length}; ` +
-    `${Object.values(out.d).filter((x) => x.mu).length} with matchups, ${Object.values(out.d).filter((x) => x.cu).length} with card usage, ` +
+    `${Object.values(out.d).filter((x) => x.mu).length} with matchups, ${Object.values(out.d).filter((x) => x.cu).length} with card usage (+ ${Object.values(out.d).filter((x) => x.ca).length} all-player "ca"), ` +
     `${merged} card rows from 2+ prints; ${JSON.stringify(out).length} bytes`);
 }
 

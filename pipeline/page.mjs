@@ -318,7 +318,12 @@ function cardPages(full, dataDir, outDir, seenFile) {
   const decks = [...D.decks, ...((M && M.decks) || [])], dk = new Map(decks.map((d) => [d.id, d]));
   const allTop = decks.reduce((t, d) => t + (d.of || 0), 0);
   const byName = new Map();
-  for (const c of SE.cards) (byName.get(c.n) || byName.set(c.n, []).get(c.n)).push(c);
+  // R98 (Dec 12, 2026): search.json entries with a 4th value (players of a deck with no top player) are not top players:
+  // the card pages keep the top-player numbers only (a card only in such decks gets no page)
+  for (const c0 of SE.cards) {
+    const c = { ...c0, decks: c0.decks.filter((x) => !x[3]) };
+    if (c.decks.length) (byName.get(c.n) || byName.set(c.n, []).get(c.n)).push(c);
+  }
   // the main print's packs: [long, short]: "Dual Fusion Mega Mewtwo X or Pikachu pack", "Dual Fusion pack"; null = promo
   const orJoin = (L) => (L.length > 1 ? L.slice(0, -1).join(", ") + " or " + L.at(-1) : L[0]);
   const packText = (id) => {
