@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797007401-eba3 -->
+<!-- ui: artifact version 1797008751-2489 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -4887,6 +4887,8 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 :root[data-motion="off"] .bdlk.bdlk-hint::after { animation: none; }
 /* Dec 12 (owner): phones: "Start from a list" is a popup under its button (not a sheet), 8px from both screen edges */
 .ipop.tpm:has(.bdpk-l) { width: calc(100vw - 16px); max-width: none; }
+/* Dec 12 (owner: "the filter panel shadow is too close to the label like GRASS"): phones and tablets: the card list starts 4px lower (6px -> 10px) */
+@media (max-width: 899px) { .bdv .bdpg { padding-top: 10px; } }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -6679,12 +6681,12 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     root.querySelectorAll("img[data-src]").forEach((i) => pkIo.observe(i)); };
   function pkBuild(M) {
     const nm = (cid) => { const e = M.byNr.get(M.byId.get(cid)); return e ? e.n : null; }, by = {}, dk = new Map(data.decks.map((d) => [d.id, d]));
-    for (const d of data.decks) { const s = STD && STD.d && STD.d[d.id]; if (!s || !s.cu || !s.cu.length) continue;
-      const np = Math.max(...s.cu.map((c) => c[1])); if (!np) continue;
-      for (const [cid, n, avg] of s.cu) { if (n / np < 0.5) continue; const name = nm(cid) || cid;
+    for (const d of data.decks) { const s = STD && STD.d && STD.d[d.id], U = s && (s.cu && s.cu.length ? s.cu : s.ca); if (!U || !U.length) continue; // Dec 12 (R98): a deck with no top player uses ca (all its players)
+      const np = Math.max(...U.map((c) => c[1])), of = U === s.cu ? d.of || np : Math.max(d.of || 0, np); if (!np) continue;
+      for (const [cid, n, avg] of U) { if (n / np < 0.5) continue; const name = nm(cid) || cid;
         for (const p of PK.cards[cid] || []) { if (/^p[ab]-/.test(p) || !PK.packs[p]) continue;
           const P = by[p] || (by[p] = new Map()), c = P.get(name) || (P.set(name, { n: name, ids: new Map(), decks: new Map() }), P.get(name));
-          c.ids.set(cid, (c.ids.get(cid) || 0) + n); const o = c.decks.get(d.id) || { cp: 0, p: 0 }; c.decks.set(d.id, { cp: Math.max(o.cp, Math.round(avg)), p: Math.max(o.p, Math.min(1, n / (d.of || np))) }); } } } // Dec 8 (owner): p = share of the deck's top results with the card (as the deck sheet: Core >= 90 %)
+          c.ids.set(cid, (c.ids.get(cid) || 0) + n); const o = c.decks.get(d.id) || { cp: 0, p: 0 }; c.decks.set(d.id, { cp: Math.max(o.cp, Math.round(avg)), p: Math.max(o.p, Math.min(1, n / of)) }); } } } // Dec 8 (owner): p = share of the deck's top results with the card (as the deck sheet: Core >= 90 %)
     const out = Object.keys(PK.packs).filter((p) => !/^p[ab]-/.test(p) && (PK.sets[PK.packs[p].set] || {}).release).map((p) => {
       const k = PK.packs[p], st = PK.sets[k.set];
       const cards = [...(by[p] || new Map()).values()].map((c) => { const ds = [...c.decks].map(([id, o]) => ({ d: dk.get(id), c: o.cp, p: o.p, core: o.p >= 0.9 })).sort((a, z) => z.d.share - a.d.share);
@@ -8427,7 +8429,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // R32: a picked card; in the card view (cardAll) all prints of that name count (decks, copies, top players)
   function pickOf(id) { const I = searchIndex().cards, c = I.find((x) => x.id === id); if (!c || !fstate.cardAll) return c || null;
     const same = I.filter((x) => x.n === c.n); if (same.length < 2) return { ...c, dup: false };
-    const decks = new Set(), use = new Map(); same.forEach((x) => { x.decks.forEach((d) => decks.add(d)); if (x.use) x.use.forEach((v, k) => { const o = use.get(k); use.set(k, o ? [o[0] + v[0], Math.max(o[1], v[1])] : v.slice()); }); });
+    const decks = new Set(), use = new Map(); same.forEach((x) => { x.decks.forEach((d) => decks.add(d)); if (x.use) x.use.forEach((v, k) => { const o = use.get(k); use.set(k, o ? [o[0] + v[0], Math.max(o[1], v[1]), o[2] && v[2] ? 1 : 0] : v.slice()); }); });
     return { ...c, decks, use: c.use ? use : null, dup: false, u: same.reduce((a, x) => a + (x.u || 0), 0) }; }
   const cardMain = (n) => { const I = searchIndex().cards.filter((x) => x.n === n); return I.sort((a, b) => (b.u || 0) - (a.u || 0) || b.decks.size - a.decks.size)[0] || null; }; // the print a card page uses (the same rule as page.mjs)
   function applyFilter() {
@@ -8453,7 +8455,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       sec.querySelector(".fuse")?.remove();
       const use = ok && pickC && pickC.use && pickC.use.get(d.id);
       if (use) {
-        const full = `${use[0]}\u00d7 ${pickC.n}${pickC.dup ? " " + pickC.id.split("-")[0].toUpperCase() : ""} \u00b7 ${use[1]} top player${use[1] > 1 ? "s" : ""}`;
+        const full = `${use[0]}\u00d7 ${pickC.n}${pickC.dup ? " " + pickC.id.split("-")[0].toUpperCase() : ""} \u00b7 ${use[1]} ${use[2] ? "" : "top "}player${use[1] > 1 ? "s" : ""}`; // Dec 12 (R98): a deck with no top player counts all its players
         const pc = sec.querySelector(".pcard"); // podium tile: a short line under share and win ("2× · 19 players"); rows: a line under the name
         if (pc) pc.querySelector(".psub").insertAdjacentHTML("afterend", `<span class="fuse" title="${esc(full)}">${use[0]}\u00d7 \u00b7 ${use[1]} player${use[1] > 1 ? "s" : ""}</span>`);
         else sec.querySelector(".atext")?.insertAdjacentHTML("beforeend", `<span class="fuse">${esc(full)}</span>`);
@@ -8575,7 +8577,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     .then((j) => { SJ = j; if (!$("filt").hidden) renderSug(); }).catch(() => null));
   function searchIndex() {
     const m = new Map();
-    if (SJ && SJ.cards) SJ.cards.forEach((c) => m.set(c.id, { id: c.id, n: c.n, u: c.u, decks: new Set(c.decks.map((x) => x[0])), use: new Map(c.decks.map((x) => [x[0], [x[1], x[2]]])) }));
+    if (SJ && SJ.cards) SJ.cards.forEach((c) => m.set(c.id, { id: c.id, n: c.n, u: c.u, decks: new Set(c.decks.map((x) => x[0])), use: new Map(c.decks.map((x) => [x[0], [x[1], x[2], x[3] ? 1 : 0]])) }));
     else data.decks.forEach((d) => deckCards(d).forEach((n, id) => (m.get(id) || m.set(id, { id, n, decks: new Set() }).get(id)).decks.add(d.id)));
     const per = new Map();
     m.forEach((c) => per.set(c.n, (per.get(c.n) || 0) + 1));
@@ -8597,7 +8599,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       const pre = String(data.set || "").toLowerCase() + "-";
       const nw = idx.cards.filter((c) => c.id.startsWith(pre) && (c.u || 0) >= 2).sort((a, b) => (b.u || 0) - (a.u || 0) || b.decks.size - a.decks.size).slice(0, 20); // up to 20, 2+ top players
       $("fsug").innerHTML = nw.length ? `<span class="sgh">New in ${esc(data.setName || data.set)}<span class="sgo"> &middot; most played first</span></span><div class="sgg sgs">${nw.map((c) =>
-        `<button class="sgc" type="button" role="option" data-card="${c.id}" title="${esc(c.n)} \u00b7 ${c.u} top players \u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? "s" : ""}"><span class="sgcw"><img class="tcard s" src="c/${c.id}.webp" alt="" width="150" height="209" loading="lazy"><i class="sgu" aria-label="${c.u} top players">${PPL_I}${c.u}</i></span><span>${esc(c.n)}</span></button>`).join("")}</div>` : "";
+        `<button class="sgc" type="button" role="option" data-card="${c.id}" title="${esc(c.n)}${c.u ? ` \u00b7 ${c.u} top player${c.u > 1 ? "s" : ""}` : ""} \u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? "s" : ""}"><span class="sgcw"><img class="tcard s" src="c/${c.id}.webp" alt="" width="150" height="209" loading="lazy"><i class="sgu" aria-label="${c.u} top players">${PPL_I}${c.u}</i></span><span>${esc(c.n)}</span></button>`).join("")}</div>` : "";
       const g = $("fsug").querySelector(".sgs"); if (g) { const fit = () => { const t = g.querySelector(".sgc"); if (!t || !t.offsetHeight || !g.offsetParent) return; const gap = parseFloat(getComputedStyle(g).rowGap) || 0;
         const im = t.querySelector("img"); g.style.maxHeight = Math.round(t.offsetHeight + gap + (im ? im.offsetHeight : 0) * 0.2 + 4) + "px"; /* row 1 + 20 % of a card of row 2 (a straight cut) */ g.classList.toggle("end", g.scrollTop + g.clientHeight >= g.scrollHeight - 2); };
         requestAnimationFrame(fit); g.querySelectorAll("img").forEach((im) => im.addEventListener("load", fit, { once: true }));
@@ -9811,7 +9813,11 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
      Stage 1 that a Stage 2 evolves from -> its Basic (English names, from pokemon-tcg-pocket-cards v5; 119 names).
      bdPar(n) = the pool's `ef` for that name, else BD_S1. */
   const BD_S1 = {"Alolan Graveler":"Alolan Geodude","Amaura":"Sail Fossil","Anorith":"Claw Fossil","Archen":"Plume Fossil","Arctibax":"Frigibax","Bayleef":"Chikorita","Bisharp":"Pawniard","Boldore":"Roggenrola","Braixen":"Fennekin","Brionne":"Popplio","Carkol":"Rolycoly","Cascoon":"Wurmple","Charjabug":"Grubbin","Charmeleon":"Charmander","Combusken":"Torchic","Corvisquire":"Rookidee","Cosmoem":"Cosmog","Cranidos":"Skull Fossil","Crocalor":"Fuecoco","Croconaw":"Totodile","Dartrix":"Rowlet","Dewott":"Oshawott","Dipplin":"Applin","Dolliv":"Smoliv","Doublade":"Honedge","Dragonair":"Dratini","Drizzile":"Sobble","Duosion":"Solosis","Dusclops":"Duskull","Eelektrik":"Tynamo","Flaaffy":"Mareep","Fletchinder":"Fletchling","Floette":"Flabébé","Floragato":"Sprigatito","Fraxure":"Axew","Frogadier":"Froakie","Gabite":"Gible","Galarian Linoone":"Galarian Zigzagoon","Gloom":"Oddish","Golbat":"Zubat","Gothorita":"Gothita","Graveler":"Geodude","Grotle":"Turtwig","Grovyle":"Treecko","Gurdurr":"Timburr","Hakamo-o":"Jangmo-o","Hattrem":"Hatenna","Haunter":"Gastly","Herdier":"Lillipup","Hisuian Sliggoo":"Goomy","Ivysaur":"Bulbasaur","Kabuto":"Dome Fossil","Kadabra":"Abra","Kakuna":"Weedle","Kirlia":"Ralts","Klang":"Klink","Krokorok":"Sandile","Lairon":"Aron","Lampent":"Litwick","Lileep":"Root Fossil","Lombre":"Lotad","Loudred":"Whismur","Luxio":"Shinx","Machoke":"Machop","Magneton":"Magnemite","Marshtomp":"Mudkip","Metang":"Beldum","Metapod":"Caterpie","Monferno":"Chimchar","Morgrem":"Impidimp","Naclstack":"Nacli","Nidorina":"Nidoran♀","Nidorino":"Nidoran♂","Nuzleaf":"Seedot","Omanyte":"Helix Fossil","Palpitoad":"Tympole","Pawmo":"Pawmi","Pidgeotto":"Pidgey","Pignite":"Tepig","Piloswine":"Swinub","Poliwhirl":"Poliwag","Porygon2":"Porygon","Primeape":"Mankey","Prinplup":"Piplup","Pupitar":"Larvitar","Quaxwell":"Quaxly","Quilava":"Cyndaquil","Quilladin":"Chespin","Raboot":"Scorbunny","Rhydon":"Rhyhorn","Seadra":"Horsea","Sealeo":"Spheal","Servine":"Snivy","Shelgon":"Bagon","Shieldon":"Armor Fossil","Silcoon":"Wurmple","Skiploom":"Hoppip","Sliggoo":"Goomy","Spewpa":"Scatterbug","Staravia":"Starly","Steenee":"Bounsweet","Swadloon":"Sewaddle","Team Rocket's Tinkatuff":"Team Rocket's Tinkatink","Thwackey":"Grookey","Tinkatuff":"Tinkatink","Tirtouga":"Cover Fossil","Togetic":"Togepi","Torracat":"Litten","Tranquill":"Pidove","Trumbeak":"Pikipek","Tyrunt":"Jaw Fossil","Ursaring":"Teddiursa","Vanillish":"Vanillite","Vibrava":"Trapinch","Vigoroth":"Slakoth","Wartortle":"Squirtle","Weepinbell":"Bellsprout","Whirlipede":"Venipede","Zweilous":"Deino"};
-  function bdPar(n) { const m = bdPar.m || (SJ && SJ.cards && (bdPar.m = new Map(SJ.cards.filter((c) => c.ef).map((c) => [c.n, c.ef])))); return (m && m.get(n)) || BD_S1[n] || ""; }
+  /* Dec 12 (localization chat): BD_S1 has English names only, so on language pages it never matched (no "needs Deino (for Rare Candy)").
+     Now a Stage 1 that is in no deck gets its Basic from a Stage 2's `eb` (R97, in the page language): Stage 2 ef -> eb.
+     Order: the pool's ef, then that eb pair, then BD_S1 (English pages, a Stage 2 with no eb). */
+  function bdPar(n) { if (!bdPar.m && SJ && SJ.cards) { bdPar.m = new Map(SJ.cards.filter((c) => c.ef).map((c) => [c.n, c.ef])); bdPar.e = new Map(); SJ.cards.forEach((c) => { if (c.ef && c.eb && !bdPar.e.has(c.ef)) bdPar.e.set(c.ef, c.eb); }); }
+    return (bdPar.m && bdPar.m.get(n)) || (bdPar.e && bdPar.e.get(n)) || BD_S1[n] || ""; }
   function bdSort(ids) {
     const pk = ids.filter(bdIsPk), byName = new Map();
     pk.forEach((id) => { const n = bdName(id); if (!byName.has(n)) byName.set(n, id); });
@@ -10008,7 +10014,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     g.querySelectorAll(".bds[data-id]").forEach((s) => { const c = bdI(s.dataset.id), hit = on && !!c.k && bdFits(c, q); s.classList.toggle("bdhit", hit); s.classList.toggle("bdoff", on && !hit); if (hit) n++; });
     g.classList.toggle("bdfon", on); g.setAttribute("aria-label", on ? `Your deck: 20 slots, ${n} match the filter` : "Your deck: 20 slots"); }
   function bdPoolCards() { const meta = new Set(data.decks.filter((d) => d.share >= 0.5).map((d) => d.id)), /* data.decks can hold the smaller decks once more.json is shown */ q = bdFold(BD.q.trim());
-    return SJ.cards.map((c) => { const ds = c.decks.filter((x) => BD.more || meta.has(x[0])); return { c, n: ds.length, u: ds.reduce((t, x) => t + x[2], 0) }; })
+    return SJ.cards.map((c) => { const ds = c.decks.filter((x) => BD.more || meta.has(x[0])); return { c, n: ds.length, u: ds.reduce((t, x) => t + (x[3] ? 0 : x[2]), 0) }; /* Dec 12 (R98): players of a deck with no top player (4th value 1) are not top players */ })
       .filter((x) => x.n > 0 && bdFits(x.c, q))
       .sort((a, b) => b.u - a.u || b.n - a.n || a.c.n.localeCompare(b.c.n)); }
   // Dec 10 (owner): "Most meta" (most top players first) or "Newest" (as the Packs tab): the newest set first, a header
