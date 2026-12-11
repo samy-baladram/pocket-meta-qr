@@ -515,17 +515,50 @@ writeFileSync("site/more.json", JSON.stringify({ updatedAt: data.updatedAt, wind
 // R94 (Dec 10, 2026, deck builder): the kind of a card, from the PocketDecks card data. k: p Pokémon, i Item, t Tool,
 // s Supporter, d Stadium; Pokémon: st 0 / 1 / 2 (Basic / Stage 1 / Stage 2), ef (evolves from, "" for a Basic),
 // ty (type, lower case), ex: 1, mg: 1. Fossil Items ("Play this card as if it were a ... Basic ... Pokémon"): fo: 1.
+// R97 (Dec 12, 2026): eb on a Stage 2 = the evolves_from of its Stage 1 (looked up by name in the whole card package; the
+// Basic that Rare Candy needs; a Fossil line keeps the Fossil name); mt = the card names that the card's own text names
+// (card_text, ability, attack effects; whole names, longest first, each match blanked; not its own name).
 const KIND = { Item: "i", Tool: "t", Supporter: "s", Stadium: "d" };
+const S1_FROM = new Map();   // Stage 1 name -> its evolves_from (the most common one over the prints)
+{
+  const votes = new Map();
+  for (const c of PD.values()) {
+    if (c.type !== "Pokémon" || c.stage !== "Stage 1" || !c.evolves_from) continue;
+    const v = votes.get(c.name) || new Map(); v.set(c.evolves_from, (v.get(c.evolves_from) || 0) + 1); votes.set(c.name, v);
+  }
+  for (const [n, v] of votes) S1_FROM.set(n, [...v].sort((a, b) => b[1] - a[1])[0][0]);
+}
+const ALL_NAMES = [...new Set([...PD.values()].map((c) => c.name))].sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0));   // ties: A-Z (stable order)
+const NAME_RE = new Map(ALL_NAMES.map((n) => [n, new RegExp(`(?<![\\p{L}\\p{N}_])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}_])`, "gu")]));
+function cardText(c) {
+  const t = [c.card_text || "", c.ability?.effect || ""];
+  for (const a of Object.values(c.attacks || {})) t.push(a?.effect || "");
+  return t.join(" ");
+}
+function namesInText(c) {
+  let t = cardText(c);
+  const found = [];
+  for (const n of ALL_NAMES) {
+    if (n === c.name) continue;
+    const re = NAME_RE.get(n); re.lastIndex = 0;
+    if (re.test(t)) { found.push(n); t = t.replace(re, " "); }
+  }
+  return found;
+}
 function cardKind(cid) {
   const c = PD.get(cid);
   if (!c) return {};
+  const mt = namesInText(c);
+  const mtf = mt.length ? { mt } : {};
   if (c.type === "Pokémon") {
-    return { k: "p", st: { Basic: 0, "Stage 1": 1, "Stage 2": 2 }[c.stage] ?? 0, ef: c.evolves_from || "",
-      ty: String(c.subtype || "").toLowerCase(), ...(c.ex ? { ex: 1 } : {}), ...(c.mega ? { mg: 1 } : {}) };
+    const st = { Basic: 0, "Stage 1": 1, "Stage 2": 2 }[c.stage] ?? 0;
+    const eb = st === 2 && c.evolves_from ? S1_FROM.get(c.evolves_from) : undefined;
+    return { k: "p", st, ef: c.evolves_from || "", ...(eb ? { eb } : {}),
+      ty: String(c.subtype || "").toLowerCase(), ...(c.ex ? { ex: 1 } : {}), ...(c.mega ? { mg: 1 } : {}), ...mtf };
   }
   const k = KIND[c.subtype];
-  if (!k) return {};
-  return { k, ...(k === "i" && /as if it were an? .*Basic.*Pokémon/.test(c.card_text || "") ? { fo: 1 } : {}) };
+  if (!k) return mtf;
+  return { k, ...(k === "i" && /as if it were an? .*Basic.*Pokémon/.test(c.card_text || "") ? { fo: 1 } : {}), ...mtf };
 }
 // R6 (Nov 9, 2026): card index for the page's search -> site/search.json (loaded when the search box opens).
 // Cards = every card id in a shown list or an alt version ("in" card) of any deck on the page.
