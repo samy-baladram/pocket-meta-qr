@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797004348-5452 -->
+<!-- ui: artifact version 1797007401-eba3 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -998,6 +998,8 @@ html { -webkit-tap-highlight-color: transparent; }
   padding: 8px 14px; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: var(--fs-m); font-weight: 600; white-space: nowrap;
   border: 1px solid var(--line-strong); box-shadow: 0 6px 20px rgba(var(--sh), calc(0.18 * var(--shk))); transition: opacity 0.3s, transform 0.3s; pointer-events: none; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* Dec 12 (owner: "the popup when the deck has 20 cards goes past the screen"): a long toast wraps (centered, 2 lines) inside the screen with 12px on each side; a short one stays 1 line (width: max-content: with left 50% the box would otherwise wrap at half the screen) */
+.toast { width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; white-space: normal; text-align: center; border-radius: 22px; }
 .toast.newp { pointer-events: auto; cursor: pointer; font-family: inherit; line-height: inherit; font-size: var(--fs-m); font-weight: 600; } /* "New data · Refresh" (browser tab) */
 .toast.newp b { color: var(--acc-ink); }
 .hsteps { margin: 8px 0; padding-left: 20px; } .hsteps li { margin: 4px 0; }
@@ -4883,6 +4885,8 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
   pointer-events: none; opacity: 0; --bpx: 1.6; --bpy: 1.6; animation: bdgoPulse 1.3s ease-out 0.5s 3; }
 @media (prefers-reduced-motion: reduce) { .bdlk.bdlk-hint::after { animation: none; } }
 :root[data-motion="off"] .bdlk.bdlk-hint::after { animation: none; }
+/* Dec 12 (owner): phones: "Start from a list" is a popup under its button (not a sheet), 8px from both screen edges */
+.ipop.tpm:has(.bdpk-l) { width: calc(100vw - 16px); max-width: none; }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -7989,7 +7993,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   $("aboutBtn").dataset.tip = `<h3>About Pocket Meta QR</h3>${$("abv").querySelector(".about").outerHTML}`; // Nov 22: the text lives in the static #abv section (search engines read it on /about/)
   ipop.addEventListener("click", (e) => {
     if (e.target.closest(".qssave")) saveQR(e);
-    if (e.target.closest(".qslink")) shareLink(e);
+    if (e.target.closest(".qslink:not(.bdcopy)")) shareLink(e); /* Dec 12 (owner): "Edit a copy" has the .qslink look but is not the share link (it opened the share sheet too) */
   });
   let tipBtn = null, tipAt = 0, tpM = false; // tpM: the phone Top players popup (Nov 29) // tipAt: open time (a scroll just after the click, e.g. the browser bringing the button into view, does not close it)
   function placeTip() {
@@ -8024,7 +8028,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (tipBtn === btn) { hideTip(); return; }
     if (!cpop.hidden) hidePop(true);
     if (tipBtn) tipBtn.setAttribute("aria-expanded", "false");
-    const tpm0 = tpM; tpM = !FLOAT && !!html && (btn.matches('.sp[data-sk="tp"]') && !!btn.closest(".dkl .slide") || btn.matches(".bdwb")); // Nov 29 (owner): phones: Top players = a popup over the deck (as on wide screens), no title; not a sheet
+    const tpm0 = tpM; tpM = !FLOAT && !!html && (btn.matches('.sp[data-sk="tp"]') && !!btn.closest(".dkl .slide") || btn.matches(".bdwb, #bdPick")); /* Dec 12 (owner): phones: "Start from a list" = a popup under its button, not a sheet */ // Nov 29 (owner): phones: Top players = a popup over the deck (as on wide screens), no title; not a sheet
     if (!ipop.hidden && tpm0 !== tpM) { ipop.hidden = true; ipop.classList.remove("on", "tpfit", "tpm", "tplayer"); cscrim.classList.remove("on"); cscrim.hidden = true; dropState("tip"); } // sheet <-> popup: open fresh
     if (!FLOAT && !tpM) ["left", "top", "width", "height", "maxHeight", "overflowY"].forEach((k) => { ipop.style[k] = ""; }); // Nov 29: a sheet after the Top players popup (Stats tapped while it was open) does not keep the popup's place and size
     tipBtn = btn; btn.setAttribute("aria-expanded", "true"); tipAt = Date.now();
@@ -9858,14 +9862,13 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   const BD_DOTS = '<svg class="bdtg-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/></svg>';
   const BD_EDIT = '<svg class="bden-v" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.8 5 6.2l2.5-2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const BD_WARN = '<svg class="mtwn bdnw-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.6 14 13H2Z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><rect class="wm" x="7.05" y="5.6" width="1.9" height="4.3" rx=".95"/><circle class="wm" cx="8" cy="11.45" r="1.05"/></svg>'; // the matchups' warning sign (few games), for one look
-  const BD_LK1 = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.6" fill="var(--lkh)"/></svg>';
-  const BD_LK0 = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 13.4v4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  let bdLocked = true; try { bdLocked = localStorage.getItem("pmq-build-lock") !== "0"; } catch (err) {}
-  let bdWbWas = null; document.addEventListener("pointerdown", (e) => { const wb = e.target.closest && e.target.closest("#bdv .bdwb"); bdWbWas = wb && !ipop.hidden && tipBtn === wb ? wb : null; }, true);
+  let bdLocked = false; /* Dec 12 (owner): no more screen lock (with the page locked, a zoom on a card on iPhone moved the page to the footer). The button is now "Fit to screen": one tap scrolls the builder back to fill the screen. */
+  const BD_FIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>';
+  let bdWbWas = null; document.addEventListener("pointerdown", (e) => { const wb = e.target.closest && e.target.closest("#bdv .bdwb, #bdPick"); bdWbWas = wb && !ipop.hidden && tipBtn === wb ? wb : null; }, true);
   function bdShell() {
     /* Dec 11 (owner: "the builder starts too suddenly"; option A of the header mockups): a slim title strip above the panels,
        tablets with room (700px+ wide, 900px+ tall) and wide screens only (CSS); phones keep all their height */
-    return `<header class="bdhd"><h2 class="bdhd-t">Deck Builder</h2><p class="bdhd-s">Build from this week's meta cards</p><p class="bdhd-r" id="bdHdR"></p></header><div class="bdw"><aside class="bdinfo" id="bdInfo" aria-label="Card details" aria-live="polite"></aside><div class="bdtop"><div class="bdside"><button type="button" class="bdtg" id="bdTg" aria-expanded="false" aria-controls="bdBar" aria-label="Deck tools"></button><button type="button" class="bdlk" id="bdLk" aria-pressed="false"></button></div><div class="bdbar" id="bdBar"><button type="button" class="bdb bdtr" data-a="clear" aria-label="Clear the deck" title="Clear the deck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.6c0-.6.5-1.1 1.1-1.1h2.8c.6 0 1.1.5 1.1 1.1v1.9M6.5 6.5l.9 12.6c.1 1 .9 1.9 2 1.9h5.2c1.1 0 1.9-.9 2-1.9l.9-12.6M10.2 10.3v6.6M13.8 10.3v6.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="bdb bdpick" id="bdPick" data-a="pick" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop">Start from a list</button><button type="button" class="bden" id="bdEn" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop"></button></div>
+    return `<header class="bdhd"><h2 class="bdhd-t">Deck Builder</h2><p class="bdhd-s">Build from this week's meta cards</p><p class="bdhd-r" id="bdHdR"></p></header><div class="bdw"><aside class="bdinfo" id="bdInfo" aria-label="Card details" aria-live="polite"></aside><div class="bdtop"><div class="bdside"><button type="button" class="bdtg" id="bdTg" aria-expanded="false" aria-controls="bdBar" aria-label="Deck tools"></button><button type="button" class="bdlk" id="bdLk" aria-label="Fit the builder to the screen" title="Fit the builder to the screen"></button></div><div class="bdbar" id="bdBar"><button type="button" class="bdb bdtr" data-a="clear" aria-label="Clear the deck" title="Clear the deck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.6c0-.6.5-1.1 1.1-1.1h2.8c.6 0 1.1.5 1.1 1.1v1.9M6.5 6.5l.9 12.6c.1 1 .9 1.9 2 1.9h5.2c1.1 0 1.9-.9 2-1.9l.9-12.6M10.2 10.3v6.6M13.8 10.3v6.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="bdb bdpick" id="bdPick" data-a="pick" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop">Start from a list</button><button type="button" class="bden" id="bdEn" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop"></button></div>
       <p class="bdnear" id="bdNear" aria-live="polite"></p>
       <span class="bdwm" aria-hidden="true"><svg viewBox="0 0 24 24" overflow="visible"><g transform="skewX(-12) translate(2.5 0)"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="13.45" y="2.95" width="7.6" height="7.6" rx="1.9"/><rect x="2.95" y="13.45" width="7.6" height="7.6" rx="1.9"/></g><g fill="currentColor"><path d="M2.009 6A4.8 4.8 0 0 1 11.491 6H9.448A2.8 2.8 0 0 0 4.052 6ZM2.009 7.5A4.8 4.8 0 0 0 11.491 7.5H9.448A2.8 2.8 0 0 1 4.052 7.5Z"/><circle cx="6.75" cy="6.75" r="1.785"/><rect x="15.4" y="4.9" width="3.4" height="3.4" rx="0.75"/><rect x="4.9" y="15.4" width="3.4" height="3.4" rx="0.75"/><circle cx="14.5" cy="14.5" r="1.5"/><circle cx="20" cy="14.5" r="1.5"/><circle cx="17.25" cy="17.25" r="1.5"/><circle cx="14.5" cy="20" r="1.5"/><circle cx="20" cy="20" r="1.5"/></g></g></svg></span><p class="bdttl" id="bdTtl"><b></b><span><i>0</i> / 20</span></p><div class="bdgw bdrail-off"><div class="bdrail" id="bdRail" aria-label="Related cards" aria-hidden="true" inert></div><div class="bdg" id="bdG" role="list" aria-label="Your deck: 20 slots"></div></div><p class="bdnote" id="bdNote" aria-live="polite" hidden></p>
       <div class="bdfoot"><button type="button" class="bdgo" id="bdGo"></button></div></div>
@@ -10091,7 +10094,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     p.querySelectorAll(".bdc").forEach((b) => { const id = b.dataset.id, k = cnt.get(id) || 0, mx = bdNameCount(bdName(id)) >= 2;
       b.classList.toggle("max", mx); b.classList.toggle("has", k > 0); b.querySelector(".bdq-a").textContent = k || ""; }); }
   // Dec 10 (owner): "Start from a list" opens a popup (the site's popover; a sheet on phones), not a panel in the page
-  const bdPickHTML = () => `<h3>Start from a list</h3><p class="bdpk-h">Copy list 1 of a meta deck. You can change it after.</p><div class="bdpk-l">${data.decks.filter((d) => d.share >= 0.5 && d.cards).map((d) => `<button type="button" class="bdpk" data-id="${esc(d.id)}"><span class="bdpk-a">${(d.art || []).slice(0, 2).map((a) => `<img src="c/${esc(a)}.webp" alt="" width="150" height="209" loading="lazy">`).join("")}</span><span class="bdpk-n">${esc(d.name)}</span><span class="bdpk-s">${pct(d.share)}</span></button>`).join("")}</div>`;
+  const bdPickHTML = () => `<h3>Start from a list</h3><p class="bdpk-h">Copy list 1 of a meta deck. You can change it after.</p><div class="bdpk-l">${data.decks.filter((d) => d.cards).sort((a, b) => b.share - a.share) /* Dec 12 (owner): every ranked deck with a list, down to the smallest (more.json, 0.2%) */.map((d) => `<button type="button" class="bdpk" data-id="${esc(d.id)}"><span class="bdpk-a">${(d.art || []).slice(0, 2).map((a) => `<img src="c/${esc(a)}.webp" alt="" width="150" height="209" loading="lazy">`).join("")}</span><span class="bdpk-n">${esc(d.name)}</span><span class="bdpk-s">${pct(d.share)}</span></button>`).join("")}</div>`;
   function bdRender() { const v = $("bdv"); if (!v) return;
     if (!data || !SJ) { v.innerHTML = `<p class="bdload">Loading the meta cards…</p>`; bdReady = false; return; }
     bdIndex(); if (!bdReady) { v.innerHTML = bdShell(); bdReady = true; { const so = v.querySelector(".bdflt .bdsort"), po = v.querySelector(".bdpool"); if (so && po) po.append(so); } /* Dec 11 (owner): the sort button is a round corner button of the card-list panel on every width (phones: fixed, as before) */ $("bdQ").value = BD.q; bdPkSync(); }
@@ -10114,11 +10117,11 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (data && SJ) { bdRender(); requestAnimationFrame(() => { bdFit(); bdLockApply(false); bdSideWake(); bdLkHint(); }); return; } bdRender(); const go = () => { if (curTab === "build") { bdRender(); requestAnimationFrame(() => { bdFit(); bdSideWake(); bdLkHint(); }); } };
     loadSearch().then(go); if (!data) { const t = setInterval(() => { if (data) { clearInterval(t); go(); } }, 300); setTimeout(() => clearInterval(t), 20000); } }
   // Load a list into the builder (Edit a copy, Start from a list). The old draft can come back once (a notice).
-  function bdLoad(cards, energy, deckId, name) { const prev = { c: BD.c.slice(), e0: BD.e0.slice(), src: BD.src };
+  function bdLoad(cards, energy, deckId, name, quiet) { const prev = { c: BD.c.slice(), e0: BD.e0.slice(), src: BD.src };
     cards.forEach((c) => { if (c.n) BDN.set(c.id, c.n); });
     BD.c = cards.flatMap((c) => Array(c.c).fill(c.id)).slice(0, 20); BD.e0 = (energy || []).slice(0, 3); BD.src = deckId || ""; bdSave();
     const same = prev.c.length === BD.c.length && [...prev.c].sort().join() === [...BD.c].sort().join();
-    if (prev.c.length && !same) notice(`<b>${esc(name || "A copy")}</b> is in the builder. Tap to get your old draft back.`, () => { Object.assign(BD, prev); bdSave(); if (curTab === "build") bdRender(); track("build-undo"); }, 7000); }
+    if (prev.c.length && !same && !quiet) notice(`<b>${esc(name || "A copy")}</b> is in the builder. Tap to get your old draft back.`, () => { Object.assign(BD, prev); bdSave(); if (curTab === "build") bdRender(); track("build-undo"); }, 7000); }
   async function bdQR() { const ck = bdCheck(); if (ck.n !== 20 || !ck.basic || !ck.en) return;
     const M = await loadCardMap().catch(() => null), nr = bdNear(), en = bdEnergy();
     const cards = [...bdCount(BD.c)].map(([id, c]) => ({ id, c })), code = M && deckCode(cards, en, M), pc = code && parseCode(code);
@@ -10233,8 +10236,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // (as in the game). On by default; the choice is kept. Off = the page scrolls (to reach the tabs, the footer).
   function bdLockApply(snap) { const v = $("bdv"), on = bdLocked && !!v && !v.hidden && curTab === "build" && !bdWide();
     document.documentElement.classList.toggle("bdlock", on); const b = $("bdLk");
-    if (b) { b.setAttribute("aria-pressed", String(bdLocked)); b.innerHTML = bdLocked ? BD_LK1 : BD_LK0;
-      const l = bdLocked ? "Screen locked: only the cards scroll. Tap to unlock" : "Screen unlocked: the page scrolls. Tap to lock"; b.setAttribute("aria-label", l); b.title = l; }
+    if (b && !b.firstChild) b.innerHTML = BD_FIT;
     if (on && snap) bdFit(true); }
   document.addEventListener("touchmove", (e) => { if (!document.documentElement.classList.contains("bdlock")) return;
     if (e.target.closest && e.target.closest("#bdP, #iPop, .bdpp, #bdSq, .bdrail-l")) return; if (e.cancelable) e.preventDefault(); }, { passive: false });
@@ -10298,11 +10300,11 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       if (set.has(v)) set.delete(v); else set.add(v); sp.setAttribute("aria-pressed", String(set.has(v))); bdPkSync(); bdPool(); track("build-pk-filter"); return; } // a 2nd tap on the chosen type = All
     const a = t.closest(".bdb"); if (a && a.dataset.a === "clear") { if (!BD.c.length) return; const prev = { c: BD.c.slice(), e0: BD.e0.slice(), src: BD.src }; BD.c = []; BD.e0 = []; BD.src = ""; bdInfoId = null; bdSave(); bdGrid(); track("build-clear"); /* Dec 11 (owner): the trash can also clears the card details (the hint shows) */
       notice("Deck cleared. Tap to undo.", () => { Object.assign(BD, prev); bdSave(); if (curTab === "build") bdRender(); }, 6000); return; }
-    if (t.closest("#bdLk")) { bdLocked = !bdLocked; try { localStorage.setItem("pmq-build-lock", bdLocked ? "1" : "0"); } catch (err) {}
-      bdLockApply(true); toast(bdLocked ? "Screen locked. Only the cards scroll." : "Screen unlocked. The page scrolls."); track(bdLocked ? "build-lock" : "build-unlock"); return; }
+    if (t.closest("#bdLk")) { bdFit(); track("build-fit"); return; } /* Dec 12: "Fit to screen" (was the lock) */
     if (t.closest("#bdNear")) { bdMq(); return; }
     if (t.closest("#bdEn")) { bdEnPick(); return; }
-    if (a && a.dataset.a === "pick") { showTip(a, bdPickHTML(), true); track("build-pick"); return; }
+    if (a && a.dataset.a === "pick" && bdWbWas === a) { bdWbWas = null; return; } /* Dec 12 (owner): a 2nd tap on "Start from a list" closes its popup (the outside-tap rule already closed it at this click) */
+    if (a && a.dataset.a === "pick") { showTip(a, bdPickHTML(), true); track("build-pick"); loadMore().then((j) => { if (j && tipBtn === a) { const l = ipop.querySelector(".bdpk-l"), y = l ? l.scrollTop : 0; $("iPopIn").innerHTML = bdPickHTML(); const l2 = ipop.querySelector(".bdpk-l"); if (l2) l2.scrollTop = y; placeTip(); } }).catch(() => {}); return; } /* Dec 12: the smaller decks join the list when more.json arrives */
     const pb = t.closest(".bdi-p"); if (pb) { track("build-to-packs"); pkGo(pb.dataset.pk.split(" "), pb.dataset.cn); return; }
     if (t.closest("#bdGo")) { const ck = bdCheck(); if ($("bdGo").classList.contains("ok")) bdQR(); else if (ck.n === 20 && ck.basic && !ck.en) bdEnPick(); else bdNudge($("bdGo")); } });
   // Dec 11 (owner): "it keeps changing whenever I move my mouse": the details change only when the mouse rests on a card for 700 ms (a pass over cards does nothing); a click / add still shows the card at once
@@ -10325,7 +10327,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (i >= 0) BD.e0.splice(i, 1); else if (BD.e0.length < 3) BD.e0.push(en); else return; BD.e0 = EN_IDS.filter((x) => BD.e0.includes(x)); bdSave(); bdGrid();
     const g = ipop.querySelector(".bden-g"); if (g) g.outerHTML = bdEnHTML().slice(bdEnHTML().indexOf('<div class="bden-g"')); }); // the picker stays open
   ipop.addEventListener("click", (e) => { const pk = e.target.closest(".bdpk"); if (!pk) return; e.stopPropagation(); const d = data.decks.find((x) => x.id === pk.dataset.id); if (!d) return;
-    hideTip(); bdLoad(d.cards, d.energy, d.id, d.name); if (curTab === "build") { bdRender(); bdDeckWave(); } track("build-from-list"); });
+    const ph = matchMedia("(max-width: 539px)").matches; hideTip(); bdLoad(d.cards, d.energy, d.id, d.name, ph); if (curTab === "build") { bdRender(); bdDeckWave(); } if (ph) bdBarOpen(false); track("build-from-list"); }); /* Dec 12 (owner): phones: the deck bar folds at once and no "Tap to get your old draft back" notice (it covered the cards) */
   // "Edit a copy" in a list's QR panel: that list (or the version shown) goes into the builder
   ipop.addEventListener("click", async (e) => { if (!e.target.closest(".bdcopy")) return; e.stopPropagation(); const d = dlgDeck; if (!d) return;
     const v = await listFor(d, dlgI), a = dlgAlt == null ? null : (v.alt || [])[dlgAlt];
