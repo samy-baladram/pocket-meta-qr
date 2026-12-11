@@ -738,12 +738,6 @@
    "group": "decks"
   },
   {
-   "note": "label: back to cards",
-   "find": "aria-label=\"Back to the cards\"",
-   "replace": "aria-label=\"카드로 돌아가기\"",
-   "group": "shell"
-  },
-  {
    "note": "label: forget shared list",
    "find": "aria-label=\"Forget this shared list\"",
    "replace": "aria-label=\"이 공유 레시피 지우기\"",

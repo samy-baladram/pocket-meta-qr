@@ -665,12 +665,6 @@
    "group": "decks"
   },
   {
-   "note": "label: back to cards",
-   "find": "aria-label=\"Back to the cards\"",
-   "replace": "aria-label=\"カードに戻る\"",
-   "group": "shell"
-  },
-  {
    "note": "label: forget shared list",
    "find": "aria-label=\"Forget this shared list\"",
    "replace": "aria-label=\"この共有レシピを消す\"",

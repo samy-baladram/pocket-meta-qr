@@ -799,12 +799,6 @@
    "group": "decks"
   },
   {
-   "note": "label: back to cards",
-   "find": "aria-label=\"Back to the cards\"",
-   "replace": "aria-label=\"Voltar às cartas\"",
-   "group": "shell"
-  },
-  {
    "note": "label: forget shared list",
    "find": "aria-label=\"Forget this shared list\"",
    "replace": "aria-label=\"Esquecer esta lista compartilhada\"",

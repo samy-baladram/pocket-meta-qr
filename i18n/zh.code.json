@@ -690,12 +690,6 @@
    "group": "decks"
   },
   {
-   "note": "label: back to cards",
-   "find": "aria-label=\"Back to the cards\"",
-   "replace": "aria-label=\"返回卡牌\"",
-   "group": "shell"
-  },
-  {
    "note": "label: forget shared list",
    "find": "aria-label=\"Forget this shared list\"",
    "replace": "aria-label=\"清除這份分享的卡表\"",
