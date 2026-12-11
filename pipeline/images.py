@@ -3,7 +3,7 @@
 site/c/<id>.webp     : card thumbnail, THUMB_W px wide (deck icons, card grid; shown at about 50-130 px)
 site/z/<id>.webp     : card for the zoom view, the full PocketDecks source (367 px), copied without re-encoding
 site/p/<pack>.webp   : booster pack image, PACK_W px wide (packs.json says which card comes from which pack)
-site/e/<energy>.webp : energy icon, cut from the type icon (top right) of a basic card
+site/e/<type>.webp   : type icon (8 energy types + dragon, colorless), cut from the top right of a basic card
 Reads images.json written by build.mjs. Existing files are skipped; c/ and p/ are made again when their width
 changes (the width is stored in site/c/.width and site/p/.width).
 """
@@ -82,7 +82,9 @@ for pk in spec.get("packs", []):
 
 # Energy icons: type icon at the top right of a plain A1 basic card (367x512 source)
 ENERGY_CARD = {"grass": "a1-001", "fire": "a1-033", "water": "a1-053", "lightning": "a1-094",
-               "psychic": "a1-113", "fighting": "a1-137", "darkness": "a1-164", "metal": "a1-178"}
+               "psychic": "a1-113", "fighting": "a1-137", "darkness": "a1-164", "metal": "a1-178",
+               "dragon": "a1-183", "colorless": "a1-186"}  # R95 (Dec 11): Dratini, Pidgey. Icons for the 10 Pokémon
+# types (Build tab). Dragon and Colorless are not Energy Zone types: the page's energy lists and the deck code stay at 8.
 for energy, cid in ENERGY_CARD.items():
     out = f"site/e/{energy}.webp"
     if done(f"e/{energy}.webp"):
