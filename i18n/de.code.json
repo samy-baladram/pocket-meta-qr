@@ -1190,6 +1190,24 @@
    "find": "myQ = `${ordF(wRk)} best win rate of ${all.length}`",
    "replace": "myQ = `${ordF(wRk)} von ${all.length} nach Siegquote`",
    "group": "decks"
+  },
+  {
+   "note": "builder: QR button: N more cards (R96)",
+   "find": "`${left} more card${left === 1 ? \"\" : \"s\"}`",
+   "replace": "`Noch ${left} ${left === 1 ? \"Karte\" : \"Karten\"}`",
+   "group": "grammar"
+  },
+  {
+   "note": "builder: details kind line: Stage N Pokémon (R96)",
+   "find": "[\"Basic\", \"Stage 1\", \"Stage 2\"][c.st || 0] + \" Pok\\u00e9mon\"",
+   "replace": "[\"Basis-Pokémon\", \"Phase-1-Pokémon\", \"Phase-2-Pokémon\"][c.st || 0]",
+   "group": "grammar"
+  },
+  {
+   "note": "builder: Newest set header: N cards, plural (R96)",
+   "find": "${xs.length} card${xs.length === 1 ? \"\" : \"s\"}",
+   "replace": "${xs.length} ${xs.length === 1 ? \"Karte\" : \"Karten\"}",
+   "group": "grammar"
   }
  ]
 }

@@ -1292,6 +1292,30 @@
    "replace": "event${ne > 1 ? \"i\" : \"o\"}",
    "all": true,
    "group": "grammar"
+  },
+  {
+   "note": "builder: QR button: N more cards (R96)",
+   "find": "`${left} more card${left === 1 ? \"\" : \"s\"}`",
+   "replace": "(left === 1 ? \"Manca 1 carta\" : `Mancano ${left} carte`)",
+   "group": "grammar"
+  },
+  {
+   "note": "builder: details kind line: Stage N Pokémon (R96)",
+   "find": "[\"Basic\", \"Stage 1\", \"Stage 2\"][c.st || 0] + \" Pok\\u00e9mon\"",
+   "replace": "[\"Pokémon Base\", \"Pokémon Fase 1\", \"Pokémon Fase 2\"][c.st || 0]",
+   "group": "grammar"
+  },
+  {
+   "note": "builder: Newest set header: N cards, plural (R96)",
+   "find": "${xs.length} card${xs.length === 1 ? \"\" : \"s\"}",
+   "replace": "${xs.length} ${xs.length === 1 ? \"carta\" : \"carte\"}",
+   "group": "grammar"
+  },
+  {
+   "note": "builder: Played in N decks, plural (R96)",
+   "find": "Played in ${ds.length} deck${ds.length === 1 ? \"\" : \"s\"}",
+   "replace": "In ${ds.length} ${ds.length === 1 ? \"mazzo\" : \"mazzi\"}",
+   "group": "grammar"
   }
  ]
 }

@@ -32,6 +32,7 @@ GROUPS = {
     "shared":   "words several areas use: periods (this week, last N days), months, 'N ago', counters",
     "seo":      "page titles and descriptions (search results, link previews)",
     "whatsnew": "What's new entries",
+    "builder":  "Deck Builder: Build tab, deck, card list, details panel, warnings and toasts",
     "grammar":  "code changes only: numbers, dates, plurals, ordinals, word order",
     "other":    "not sorted yet: set a group by hand",
 }
@@ -64,6 +65,9 @@ ANCHOR = {
     "setMV": "packs", "pkv": "packs", "cPop": "packs",
     # Limited Battle
     "renderLB": "limited", "lbTab": "limited", "lbApply": "limited", "lbl": "limited", "evWide": "limited",
+    # Deck Builder (R96, Dec 11)
+    "bdv": "builder", "bdShell": "builder", "bdRender": "builder", "bdPool0": "builder", "bdHd": "builder", "bdQR": "builder",
+    "bdPickHTML": "builder", "bdCheck": "builder",
     # search results and link previews
     "rtHead": "seo", "PGV": "seo", "-": "seo",
 }

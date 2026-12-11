@@ -105,6 +105,24 @@ to `page.mjs`. A new language needs one sentence there.
   (Nov 29), so its image `alt` texts need no patch. To find English that is left:
   build the page, then look for attributes with Latin words and no Japanese.
 
+## Deck Builder game words (R96, Dec 11, 2026)
+
+The Build tab uses the game's card words. Same words in every place (filters, details panel, warnings):
+
+| | de | es | fr | it | pt | ja | ko | zh |
+|---|---|---|---|---|---|---|---|---|
+| Basic / Stage 1 | Basis / Phase 1 | Básico / Fase 1 | De base / Niveau 1 | Base / Fase 1 | Básico / Estágio 1 | たね / 1進化 | 기본 / 1진화 | 基礎 / 1階進化 |
+| Supporter | Unterstützer | Partidario | Supporter | Aiuto | Apoiador | サポート | 서포트 | 支援者 |
+| Item | Item | Objeto | Objet | Strumento | Item | グッズ | 아이템 | 物品 |
+| Pokémon Tool | Pokémon-Ausrüstung | Herramienta Pokémon | Outil Pokémon | Oggetto Pokémon | Ferramenta Pokémon | ポケモンのどうぐ | 포켓몬의 도구 | 寶可夢道具 |
+| Stadium | Stadion | Estadio | Stade | Stadio | Estádio | スタジアム | 스타디움 | 競技場 |
+| Rare Candy | Sonderbonbon | Caramelo Raro | Super Bonbon | Caramella Rara | Doce Raro | ふしぎなアメ | 이상한사탕 | 神奇糖果 |
+
+Code rules (note "builder: …"): the QR button "N more cards" and the details kind line ("Stage 1 Pokémon") in every
+language; warnings and "Same list as / N of 20 match" word order in ja, ko, zh; plurals in de, it. The texts that only
+these rules replace (`needs …`, `Same list as`, `of 20 cards match`, de/it `card{0}`, it `Played in {0} deck{1}`) stay in
+the catalogs as a fallback. `BD_S1` (English Stage 1 names) is in `skipVars`.
+
 ## Japanese dates, times and numbers (agreed with the owner, Nov 23, 2026)
 - Dates in text and labels: 11月14日. Small cells and chart axes (result rows, Top players rows, trend axes): 11/14.
 - The year only when it is not the current year: 2025年11月14日. This also goes for the pack release dates.

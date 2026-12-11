@@ -1455,6 +1455,274 @@
 "Share this list",
 "이 레시피 공유"
 ],
+"bbd80cf7e2": [
+"Build",
+"만들기"
+],
+"7741ca9673": [
+"Deck builder",
+"덱 빌더"
+],
+"2fd34009f2": [
+"Deck Builder",
+"덱 빌더"
+],
+"a5232009c5": [
+"Build from this week's meta cards",
+"이번 주 메타 카드로 덱을 만들어 보세요"
+],
+"1ee20e6523": [
+"cards from {t0}{0}{t1} decks{1}",
+"{^}장 · {t0}{0}{t1}개 덱에서{1}"
+],
+"e30a84898b": [
+"Deck Builder: Build a Deck from Meta Cards | Pocket Meta QR",
+"덱 빌더: 메타 카드로 덱 만들기 | Pocket Meta QR"
+],
+"ada55d92a2": [
+"Build a deck from meta cards",
+"메타 카드로 덱 만들기"
+],
+"76c345fe54": [
+"Loading the meta cards…",
+"메타 카드를 불러오는 중…"
+],
+"b830ade1e7": [
+"Pokémon",
+"포켓몬"
+],
+"b748173ca9": [
+"Supporter",
+"서포트"
+],
+"ecdda59aea": [
+"Item",
+"아이템"
+],
+"112bbed7f0": [
+"Pokémon Tool",
+"포켓몬의 도구"
+],
+"f86ac7b5ac": [
+"Stadium",
+"스타디움"
+],
+"aa2c96dacf": [
+"Basic",
+"기본"
+],
+"2efd0a1b95": [
+"Stage 1",
+"1진화"
+],
+"754b2c1e33": [
+"Stage 2",
+"2진화"
+],
+"2bd3960dac": [
+"Not ex",
+"ex 제외"
+],
+"4b67ded681": [
+"Fossil (Item)",
+"화석 (아이템)"
+],
+"785f610f6f": [
+"Rare Candy",
+"이상한사탕"
+],
+"a49b09ba8f": [
+"Start from a list",
+"레시피로 시작"
+],
+"562d94c5a9": [
+"Start from a list{0}",
+"레시피로 시작{0}"
+],
+"333049dacb": [
+"Deck: {0}. Start from a list",
+"덱: {0}. 레시피로 시작"
+],
+"911d0e8a64": [
+"Energy: {0}. Change",
+"에너지: {0}. 변경"
+],
+"2a2eca2bdb": [
+"Deck tools: clear, start from a list, Energy",
+"덱 도구: 비우기, 레시피로 시작, 에너지"
+],
+"8cfff83d22": [
+"Choose up to 3 types. A dot = a type of the Pokémon in your deck.",
+"타입을 최대 3개까지 고르세요. 점 = 덱에 있는 포켓몬의 타입이에요."
+],
+"0c273c51ef": [
+"Copy list 1 of a meta deck. You can change it after.",
+"메타 덱의 레시피 1을 복사해요. 나중에 바꿀 수 있어요."
+],
+"d35a1530fb": [
+"Your deck: 20 slots",
+"내 덱: 20칸"
+],
+"20e0ade4ec": [
+"Your deck: 20 slots, {0} match the filter",
+"내 덱: 20칸, 필터에 맞는 카드 {0}장"
+],
+"ffb7b4c220": [
+"(not in this week’s meta)",
+"(이번 주 메타에 없음)"
+],
+"6e7b87389c": [
+"Add a Basic Pokémon",
+"기본 포켓몬을 넣어 주세요"
+],
+"43f217d54d": [
+"Choose Energy",
+"에너지 고르기"
+],
+"2df2dd29d7": [
+"Show QR code",
+"QR 코드 보기"
+],
+"aba4884b57": [
+"Your deck",
+"내 덱"
+],
+"88f90ecbbc": [
+"Could not make the QR code for this deck",
+"이 덱의 QR 코드를 만들지 못했어요"
+],
+"72716ab49b": [
+"Tap cards in the pool to fill your deck.",
+"아래 카드를 탭해서 덱을 채워 보세요."
+],
+"792728b24a": [
+"Add a Basic Pokémon to get the QR code",
+"QR 코드를 받으려면 기본 포켓몬을 넣어 주세요"
+],
+"7879e837a5": [
+"Choose an Energy type to get the QR code",
+"QR 코드를 받으려면 에너지 타입을 골라 주세요"
+],
+"edb0489b23": [
+"needs",
+"필요:"
+],
+"b26236e272": [
+"needs {0} or",
+"필요: {0} 또는"
+],
+"2c9d8ef844": [
+"needs {0} (for {1})",
+"필요: {0} ({1} 사용 시)"
+],
+"4a049cb584": [
+"Same list as",
+"같은 레시피:"
+],
+"4b636be94a": [
+"of 20 cards match",
+"/20장 일치:"
+],
+"b9212eda96": [
+"By type",
+"타입순"
+],
+"cb0a1646cf": [
+"Find a card",
+"카드 찾기"
+],
+"e9b450d14b": [
+"Done",
+"완료"
+],
+"7b199e3379": [
+"Find among {0} cards",
+"카드 {0}장에서 찾기"
+],
+"7523d5451e": [
+"No card fits.",
+"맞는 카드가 없어요."
+],
+"0b453db466": [
+"Cards from a deck",
+"덱의 카드"
+],
+"97645d9c8a": [
+"No card or deck fits.",
+"맞는 카드나 덱이 없어요."
+],
+"ab2e2a762e": [
+"card{0}",
+"{^}장{0!}"
+],
+"83f58c8596": [
+"Tap a card to add it. Hold a card to see its details.",
+"카드를 탭하면 추가하고, 길게 누르면 자세히 볼 수 있어요."
+],
+"1118fff961": [
+"Click a card to add it. Rest the pointer on a card to see it on the left.",
+"카드를 클릭하면 추가하고, 포인터를 올리면 왼쪽에 보여 줘요."
+],
+"ce175fb531": [
+"Related cards",
+"관련 카드"
+],
+"85e1119494": [
+"Rest the pointer on a card to see it here.",
+"카드에 포인터를 올리면 여기에 보여 줘요."
+],
+"44c686fd60": [
+"Played in {0} deck{1}",
+"{0}개 덱에서 사용{1!}"
+],
+"61f571ca93": [
+"+{0} more",
+"외 {0}개"
+],
+"f15c5acca4": [
+"Your deck has 20 cards. Tap a card in the deck to take it out.",
+"덱이 20장이에요. 덱의 카드를 탭하면 뺄 수 있어요."
+],
+"e7b2b24b92": [
+"2 copies of {0} is the most a deck can have",
+"{0}: 한 덱에 최대 2장까지 넣을 수 있어요"
+],
+"7638a55b39": [
+"Deck cleared. Tap to undo.",
+"덱을 비웠어요. 탭하면 되돌려요."
+],
+"2b79710b05": [
+"is in the builder. Tap to get your old draft back.",
+"덱을 빌더에 넣었어요. 탭하면 이전 초안으로 돌아가요."
+],
+"4058258c03": [
+"A copy",
+"복사본"
+],
+"f8256a4399": [
+"Screen locked. Only the cards scroll.",
+"화면을 고정했어요. 카드만 스크롤돼요."
+],
+"caa3f2c988": [
+"Screen unlocked. The page scrolls.",
+"화면 고정을 풀었어요. 페이지가 스크롤돼요."
+],
+"45e32349d7": [
+"Screen locked: only the cards scroll. Tap to unlock",
+"화면 고정 중: 카드만 스크롤돼요. 탭하면 풀려요"
+],
+"d1d70f575b": [
+"Screen unlocked: the page scrolls. Tap to lock",
+"고정 안 함: 페이지가 스크롤돼요. 탭하면 고정돼요"
+],
+"518d14afab": [
+"Edit a copy",
+"복사해서 편집"
+],
+"158b2d2723": [
+"Back to the cards",
+"카드로 돌아가기"
+],
 "9259f0b1c8": [
 "Live tournament data",
 "실시간 대회 데이터"

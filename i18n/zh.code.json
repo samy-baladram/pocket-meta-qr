@@ -1174,6 +1174,30 @@
    "find": "<b>${c.decks.length}</b> ${c.st ? \"meta \" : \"smaller \"}deck${c.decks.length > 1 ? \"s\" : \"\"}${c.st ? \"\" : \" only\"}",
    "replace": "${c.st ? \"\" : \"僅\"}<b>${c.decks.length}</b>副${c.st ? \"環境牌組\" : \"小眾牌組\"}",
    "group": "packs"
+  },
+  {
+   "note": "builder: warnings, word order (R96)",
+   "find": "if (c.st !== 2) return r(`${B(n)} needs ${B(c.ef)}`); if (!rc) return r(`${B(n)} needs ${B(c.ef)} or ${B(RC)}`); const b = pre(c.ef); return r(b && !names.has(b) ? `${B(n)} needs ${B(b)} (for ${B(RC)})` : \"\");",
+   "replace": "if (c.st !== 2) return r(`${B(n)}需要${B(c.ef)}`); if (!rc) return r(`${B(n)}需要${B(c.ef)}或${B(RC)}`); const b = pre(c.ef); return r(b && !names.has(b) ? `${B(n)}需要${B(b)}（使用${B(RC)}時）` : \"\");",
+   "group": "grammar"
+  },
+  {
+   "note": "builder: same list / N of 20 match, word order (R96)",
+   "find": "nr.off === 0 ? `Same list as <b>${esc(nr.d.name)}</b>` : `${20 - nr.off} of 20 cards match <b>${esc(nr.d.name)}</b>`",
+   "replace": "nr.off === 0 ? `與<b>${esc(nr.d.name)}</b>的卡表相同` : `20張中有${20 - nr.off}張與<b>${esc(nr.d.name)}</b>相同`",
+   "group": "grammar"
+  },
+  {
+   "note": "builder: QR button: N more cards (R96)",
+   "find": "`${left} more card${left === 1 ? \"\" : \"s\"}`",
+   "replace": "`還差${left}張`",
+   "group": "grammar"
+  },
+  {
+   "note": "builder: details kind line: Stage N Pokémon (R96)",
+   "find": "[\"Basic\", \"Stage 1\", \"Stage 2\"][c.st || 0] + \" Pok\\u00e9mon\"",
+   "replace": "[\"基礎寶可夢\", \"1階進化寶可夢\", \"2階進化寶可夢\"][c.st || 0]",
+   "group": "grammar"
   }
  ]
 }

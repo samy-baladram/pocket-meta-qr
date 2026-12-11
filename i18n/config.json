@@ -1,5 +1,6 @@
 {
  "skipVars": [
+"BD_S1",
   "LB",
   "RAWC",
   "SUN",
@@ -7,6 +8,12 @@
   "EN_IDS"
  ],
  "skipText": [
+"bdon",
+"dk",
+"perspective(700px) rotateY(90deg)",
+"perspective(700px) rotateY(55deg)",
+"perspective(700px) rotateY(0deg)",
+"more card{0}",
 "only",
 "best win rate of",
 "lt",

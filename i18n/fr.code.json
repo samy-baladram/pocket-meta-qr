@@ -1095,6 +1095,18 @@
    "find": "myQ = `${ordF(wRk)} best win rate of ${all.length}`",
    "replace": "myQ = `${ordF(wRk)} sur ${all.length} en % de victoires`",
    "group": "decks"
+  },
+  {
+   "note": "builder: QR button: N more cards (R96)",
+   "find": "`${left} more card${left === 1 ? \"\" : \"s\"}`",
+   "replace": "`Encore ${left} carte${left === 1 ? \"\" : \"s\"}`",
+   "group": "grammar"
+  },
+  {
+   "note": "builder: details kind line: Stage N Pokémon (R96)",
+   "find": "[\"Basic\", \"Stage 1\", \"Stage 2\"][c.st || 0] + \" Pok\\u00e9mon\"",
+   "replace": "[\"Pokémon de base\", \"Pokémon Niveau 1\", \"Pokémon Niveau 2\"][c.st || 0]",
+   "group": "grammar"
   }
  ]
 }

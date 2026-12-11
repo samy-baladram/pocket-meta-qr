@@ -1455,6 +1455,274 @@
 "Share this list",
 "分享這份卡表"
 ],
+"bbd80cf7e2": [
+"Build",
+"組牌"
+],
+"7741ca9673": [
+"Deck builder",
+"組牌工具"
+],
+"2fd34009f2": [
+"Deck Builder",
+"組牌工具"
+],
+"a5232009c5": [
+"Build from this week's meta cards",
+"用本週的環境卡組一副牌"
+],
+"1ee20e6523": [
+"cards from {t0}{0}{t1} decks{1}",
+"{^}張卡牌，來自{t0}{0}{t1}副牌組{1}"
+],
+"e30a84898b": [
+"Deck Builder: Build a Deck from Meta Cards | Pocket Meta QR",
+"組牌工具：用環境卡組一副牌 | Pocket Meta QR"
+],
+"ada55d92a2": [
+"Build a deck from meta cards",
+"用環境卡組一副牌"
+],
+"76c345fe54": [
+"Loading the meta cards…",
+"正在載入環境卡…"
+],
+"b830ade1e7": [
+"Pokémon",
+"寶可夢"
+],
+"b748173ca9": [
+"Supporter",
+"支援者"
+],
+"ecdda59aea": [
+"Item",
+"物品"
+],
+"112bbed7f0": [
+"Pokémon Tool",
+"寶可夢道具"
+],
+"f86ac7b5ac": [
+"Stadium",
+"競技場"
+],
+"aa2c96dacf": [
+"Basic",
+"基礎"
+],
+"2efd0a1b95": [
+"Stage 1",
+"1階進化"
+],
+"754b2c1e33": [
+"Stage 2",
+"2階進化"
+],
+"2bd3960dac": [
+"Not ex",
+"非ex"
+],
+"4b67ded681": [
+"Fossil (Item)",
+"化石（物品）"
+],
+"785f610f6f": [
+"Rare Candy",
+"神奇糖果"
+],
+"a49b09ba8f": [
+"Start from a list",
+"從卡表開始"
+],
+"562d94c5a9": [
+"Start from a list{0}",
+"從卡表開始{0}"
+],
+"333049dacb": [
+"Deck: {0}. Start from a list",
+"牌組：{0}。從卡表開始"
+],
+"911d0e8a64": [
+"Energy: {0}. Change",
+"能量：{0}。變更"
+],
+"2a2eca2bdb": [
+"Deck tools: clear, start from a list, Energy",
+"牌組工具：清空、從卡表開始、能量"
+],
+"8cfff83d22": [
+"Choose up to 3 types. A dot = a type of the Pokémon in your deck.",
+"最多可選3種屬性。圓點代表你牌組中寶可夢的屬性。"
+],
+"0c273c51ef": [
+"Copy list 1 of a meta deck. You can change it after.",
+"複製環境牌組的卡表1，之後可以再修改。"
+],
+"d35a1530fb": [
+"Your deck: 20 slots",
+"你的牌組：20格"
+],
+"20e0ade4ec": [
+"Your deck: 20 slots, {0} match the filter",
+"你的牌組：20格，符合篩選的有{0}張"
+],
+"ffb7b4c220": [
+"(not in this week’s meta)",
+"（不在本週環境中）"
+],
+"6e7b87389c": [
+"Add a Basic Pokémon",
+"加入基礎寶可夢"
+],
+"43f217d54d": [
+"Choose Energy",
+"選擇能量"
+],
+"2df2dd29d7": [
+"Show QR code",
+"顯示QR碼"
+],
+"aba4884b57": [
+"Your deck",
+"你的牌組"
+],
+"88f90ecbbc": [
+"Could not make the QR code for this deck",
+"無法產生這副牌組的QR碼"
+],
+"72716ab49b": [
+"Tap cards in the pool to fill your deck.",
+"點選下方的卡牌來填滿你的牌組。"
+],
+"792728b24a": [
+"Add a Basic Pokémon to get the QR code",
+"加入基礎寶可夢才能產生QR碼"
+],
+"7879e837a5": [
+"Choose an Energy type to get the QR code",
+"選擇能量屬性才能產生QR碼"
+],
+"edb0489b23": [
+"needs",
+"需要"
+],
+"b26236e272": [
+"needs {0} or",
+"需要{0}或"
+],
+"2c9d8ef844": [
+"needs {0} (for {1})",
+"需要{0}（使用{1}時）"
+],
+"4a049cb584": [
+"Same list as",
+"與此卡表相同："
+],
+"4b636be94a": [
+"of 20 cards match",
+"{^}/20張相同："
+],
+"b9212eda96": [
+"By type",
+"依屬性"
+],
+"cb0a1646cf": [
+"Find a card",
+"搜尋卡牌"
+],
+"e9b450d14b": [
+"Done",
+"完成"
+],
+"7b199e3379": [
+"Find among {0} cards",
+"從{0}張卡牌中搜尋"
+],
+"7523d5451e": [
+"No card fits.",
+"沒有符合的卡牌。"
+],
+"0b453db466": [
+"Cards from a deck",
+"牌組中的卡牌"
+],
+"97645d9c8a": [
+"No card or deck fits.",
+"沒有符合的卡牌或牌組。"
+],
+"ab2e2a762e": [
+"card{0}",
+"{^}張{0!}"
+],
+"83f58c8596": [
+"Tap a card to add it. Hold a card to see its details.",
+"點選卡牌即可加入，長按可查看詳細資料。"
+],
+"1118fff961": [
+"Click a card to add it. Rest the pointer on a card to see it on the left.",
+"點擊卡牌即可加入，將游標移到卡牌上可在左側查看。"
+],
+"ce175fb531": [
+"Related cards",
+"相關卡牌"
+],
+"85e1119494": [
+"Rest the pointer on a card to see it here.",
+"將游標移到卡牌上即可在此查看。"
+],
+"44c686fd60": [
+"Played in {0} deck{1}",
+"用於{0}副牌組{1!}"
+],
+"61f571ca93": [
+"+{0} more",
+"還有{0}副"
+],
+"f15c5acca4": [
+"Your deck has 20 cards. Tap a card in the deck to take it out.",
+"牌組已有20張。點選牌組中的卡牌即可移除。"
+],
+"e7b2b24b92": [
+"2 copies of {0} is the most a deck can have",
+"每副牌組最多只能放2張{0}"
+],
+"7638a55b39": [
+"Deck cleared. Tap to undo.",
+"已清空牌組。點選即可復原。"
+],
+"2b79710b05": [
+"is in the builder. Tap to get your old draft back.",
+"{^}已放入組牌工具。點選即可取回先前的草稿。"
+],
+"4058258c03": [
+"A copy",
+"副本"
+],
+"f8256a4399": [
+"Screen locked. Only the cards scroll.",
+"已鎖定畫面，只有卡牌會捲動。"
+],
+"caa3f2c988": [
+"Screen unlocked. The page scrolls.",
+"已解除鎖定，頁面會捲動。"
+],
+"45e32349d7": [
+"Screen locked: only the cards scroll. Tap to unlock",
+"畫面已鎖定：只有卡牌會捲動。點選即可解鎖"
+],
+"d1d70f575b": [
+"Screen unlocked: the page scrolls. Tap to lock",
+"畫面未鎖定：頁面會捲動。點選即可鎖定"
+],
+"518d14afab": [
+"Edit a copy",
+"編輯副本"
+],
+"158b2d2723": [
+"Back to the cards",
+"返回卡牌"
+],
 "9259f0b1c8": [
 "Live tournament data",
 "即時比賽數據"

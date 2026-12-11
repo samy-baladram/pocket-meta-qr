@@ -1461,6 +1461,274 @@
 "Share this list",
 "このレシピを共有"
 ],
+"bbd80cf7e2": [
+"Build",
+"構築"
+],
+"7741ca9673": [
+"Deck builder",
+"デッキ構築"
+],
+"2fd34009f2": [
+"Deck Builder",
+"デッキ構築"
+],
+"a5232009c5": [
+"Build from this week's meta cards",
+"今週の環境カードでデッキを組もう"
+],
+"1ee20e6523": [
+"cards from {t0}{0}{t1} decks{1}",
+"{^}枚（{t0}{0}{t1}デッキから）{1}"
+],
+"e30a84898b": [
+"Deck Builder: Build a Deck from Meta Cards | Pocket Meta QR",
+"デッキ構築：環境カードでデッキを組む | Pocket Meta QR"
+],
+"ada55d92a2": [
+"Build a deck from meta cards",
+"環境カードでデッキを組む"
+],
+"76c345fe54": [
+"Loading the meta cards…",
+"環境カードを読み込み中…"
+],
+"b830ade1e7": [
+"Pokémon",
+"ポケモン"
+],
+"b748173ca9": [
+"Supporter",
+"サポート"
+],
+"ecdda59aea": [
+"Item",
+"グッズ"
+],
+"112bbed7f0": [
+"Pokémon Tool",
+"ポケモンのどうぐ"
+],
+"f86ac7b5ac": [
+"Stadium",
+"スタジアム"
+],
+"aa2c96dacf": [
+"Basic",
+"たね"
+],
+"2efd0a1b95": [
+"Stage 1",
+"1進化"
+],
+"754b2c1e33": [
+"Stage 2",
+"2進化"
+],
+"2bd3960dac": [
+"Not ex",
+"ex以外"
+],
+"4b67ded681": [
+"Fossil (Item)",
+"化石（グッズ）"
+],
+"785f610f6f": [
+"Rare Candy",
+"ふしぎなアメ"
+],
+"a49b09ba8f": [
+"Start from a list",
+"レシピから始める"
+],
+"562d94c5a9": [
+"Start from a list{0}",
+"レシピから始める{0}"
+],
+"333049dacb": [
+"Deck: {0}. Start from a list",
+"デッキ：{0}。レシピから始める"
+],
+"911d0e8a64": [
+"Energy: {0}. Change",
+"エネルギー：{0}。変更"
+],
+"2a2eca2bdb": [
+"Deck tools: clear, start from a list, Energy",
+"デッキの操作：クリア、レシピから始める、エネルギー"
+],
+"8cfff83d22": [
+"Choose up to 3 types. A dot = a type of the Pokémon in your deck.",
+"タイプを3つまで選べます。点は、デッキに入っているポケモンのタイプです。"
+],
+"0c273c51ef": [
+"Copy list 1 of a meta deck. You can change it after.",
+"環境デッキのレシピ1をコピーします。あとから変更できます。"
+],
+"d35a1530fb": [
+"Your deck: 20 slots",
+"あなたのデッキ：20枠"
+],
+"20e0ade4ec": [
+"Your deck: 20 slots, {0} match the filter",
+"あなたのデッキ：20枠、絞り込みに合うカード{0}枚"
+],
+"ffb7b4c220": [
+"(not in this week’s meta)",
+"（今週の環境にないカード）"
+],
+"6e7b87389c": [
+"Add a Basic Pokémon",
+"たねポケモンを入れてください"
+],
+"43f217d54d": [
+"Choose Energy",
+"エネルギーを選ぶ"
+],
+"2df2dd29d7": [
+"Show QR code",
+"QRコードを表示"
+],
+"aba4884b57": [
+"Your deck",
+"あなたのデッキ"
+],
+"88f90ecbbc": [
+"Could not make the QR code for this deck",
+"このデッキのQRコードを作れませんでした"
+],
+"72716ab49b": [
+"Tap cards in the pool to fill your deck.",
+"下のカードをタップして、デッキを埋めましょう。"
+],
+"792728b24a": [
+"Add a Basic Pokémon to get the QR code",
+"QRコードを作るには、たねポケモンを入れてください"
+],
+"7879e837a5": [
+"Choose an Energy type to get the QR code",
+"QRコードを作るには、エネルギーのタイプを選んでください"
+],
+"edb0489b23": [
+"needs",
+"には次が必要："
+],
+"b26236e272": [
+"needs {0} or",
+"には{0}か次が必要："
+],
+"2c9d8ef844": [
+"needs {0} (for {1})",
+"には{0}が必要（{1}を使う場合）"
+],
+"4a049cb584": [
+"Same list as",
+"同じレシピ："
+],
+"4b636be94a": [
+"of 20 cards match",
+"{^}/20枚が一致："
+],
+"b9212eda96": [
+"By type",
+"タイプ順"
+],
+"cb0a1646cf": [
+"Find a card",
+"カードを探す"
+],
+"e9b450d14b": [
+"Done",
+"完了"
+],
+"7b199e3379": [
+"Find among {0} cards",
+"{0}枚から探す"
+],
+"7523d5451e": [
+"No card fits.",
+"合うカードがありません。"
+],
+"0b453db466": [
+"Cards from a deck",
+"デッキのカード"
+],
+"97645d9c8a": [
+"No card or deck fits.",
+"合うカードもデッキもありません。"
+],
+"ab2e2a762e": [
+"card{0}",
+"{^}枚{0!}"
+],
+"83f58c8596": [
+"Tap a card to add it. Hold a card to see its details.",
+"タップでカードを追加、長押しで詳細を表示します。"
+],
+"1118fff961": [
+"Click a card to add it. Rest the pointer on a card to see it on the left.",
+"クリックでカードを追加、カーソルを乗せると左に表示します。"
+],
+"ce175fb531": [
+"Related cards",
+"関連カード"
+],
+"85e1119494": [
+"Rest the pointer on a card to see it here.",
+"カーソルを乗せたカードがここに表示されます。"
+],
+"44c686fd60": [
+"Played in {0} deck{1}",
+"{0}デッキで採用{1!}"
+],
+"61f571ca93": [
+"+{0} more",
+"ほか{0}デッキ"
+],
+"f15c5acca4": [
+"Your deck has 20 cards. Tap a card in the deck to take it out.",
+"デッキは20枚です。デッキのカードをタップすると外せます。"
+],
+"e7b2b24b92": [
+"2 copies of {0} is the most a deck can have",
+"{0}は1つのデッキに2枚までです"
+],
+"7638a55b39": [
+"Deck cleared. Tap to undo.",
+"デッキをクリアしました。タップで元に戻せます。"
+],
+"2b79710b05": [
+"is in the builder. Tap to get your old draft back.",
+"{^}をデッキ構築に入れました。タップで前の下書きに戻せます。"
+],
+"4058258c03": [
+"A copy",
+"コピー"
+],
+"f8256a4399": [
+"Screen locked. Only the cards scroll.",
+"画面を固定しました。カードだけがスクロールします。"
+],
+"caa3f2c988": [
+"Screen unlocked. The page scrolls.",
+"画面の固定を解除しました。ページがスクロールします。"
+],
+"45e32349d7": [
+"Screen locked: only the cards scroll. Tap to unlock",
+"画面を固定中：カードだけがスクロールします。タップで解除"
+],
+"d1d70f575b": [
+"Screen unlocked: the page scrolls. Tap to lock",
+"固定なし：ページがスクロールします。タップで固定"
+],
+"518d14afab": [
+"Edit a copy",
+"コピーを編集"
+],
+"158b2d2723": [
+"Back to the cards",
+"カード一覧に戻る"
+],
 "9259f0b1c8": [
 "Live tournament data",
 "リアルタイムの大会データ"
