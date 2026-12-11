@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797000991-7829 -->
+<!-- ui: artifact version 1797004348-5452 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -4868,6 +4868,21 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 @keyframes bdgoPulse { 0% { opacity: 0.95; transform: scale(1, 1); } 70% { opacity: 0.25; } 100% { opacity: 0; transform: scale(var(--bpx), var(--bpy)); } }
 @media (prefers-reduced-motion: reduce) { .bdv.bdready .bdgo.ok::after { animation: none; } }
 :root[data-motion="off"] .bdv.bdready .bdgo.ok::after { animation: none; }
+/* Dec 12 (owner: "on the Home Screen app the lock pushes the top of the deck, with a narrow gap; in the browser it is fine"):
+   the app draws the page under the iPhone status bar. --bdsat = that height (0 in a browser tab). bdFit scrolls to 12px
+   under it, and the phone layout is that much shorter, so the card list still ends at the bottom of the screen. */
+.bdv { --bdsat: env(safe-area-inset-top, 0px); }
+.bdsat-p { position: absolute; left: 0; top: 0; width: 1px; height: var(--bdsat); visibility: hidden; pointer-events: none; }
+@media (max-width: 539px) { .bdv .bdw { height: calc(100vh - var(--bdsat) + var(--bdo, 0px)); height: calc(100svh - var(--bdsat) + var(--bdo, 0px)); } }
+/* Dec 12 (owner): the lock hint: the QR button's ring (bdgoPulse, SELECT_GLOW_ANIMATION colors) pulses out of the lock
+   button 3 times when the Build tab first shows locked; a soft cyan glow while it runs. Transform + opacity, once (ANIMATION_RULES);
+   none with reduced motion / Animations off. */
+.bdlk.bdlk-hint { box-shadow: 0 0 10px 2px rgba(var(--sel-viv), 0.5), var(--raised); } /* tablets: the lock is fixed, so its ::after already has a box */
+@media (max-width: 539px) { .bdv .bdside .bdlk.bdlk-hint { position: relative; inset: auto; } } /* phones: static in the deck column; relative gives ::after its box, inset: auto keeps the fixed-style right / bottom from moving it */
+.bdlk.bdlk-hint::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2.5px solid rgb(var(--sel-rip)); box-shadow: 0 0 8px rgba(var(--sel-viv), 0.8);
+  pointer-events: none; opacity: 0; --bpx: 1.6; --bpy: 1.6; animation: bdgoPulse 1.3s ease-out 0.5s 3; }
+@media (prefers-reduced-motion: reduce) { .bdlk.bdlk-hint::after { animation: none; } }
+:root[data-motion="off"] .bdlk.bdlk-hint::after { animation: none; }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -10085,10 +10100,18 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const unk = BD.c.filter((id) => !bdInfo.has(id) && !BDN.has(id));
     if (unk.length) loadCardMap().then((M) => { unk.forEach((id) => { const c = M.byNr.get(M.byId.get(id)); if (c) BDN.set(id, c.n); }); if (curTab === "build") bdGrid(); }).catch(() => {}); }
   // 900px+: the 3 panels fill the window, so the view scrolls to them when they do not fit under the header
-  const bdFit = (now) => { const v = $("bdv"); if (!bdWide()) { bdStick(); const hd = v.querySelector(".bdhd"), hdOn = hd && hd.offsetHeight > 0 && matchMedia("(min-width: 540px)").matches, t = hdOn ? hd : v.querySelector(".bdtop"), y = t.getBoundingClientRect().top + scrollY + (hdOn ? 0 : parseFloat(t.style.getPropertyValue("--bdo")) || 0) - (matchMedia("(min-width: 540px)").matches ? 8 : 12); /* Dec 11: phones: 12px above the deck panel (its round top shows) */ /* Dec 11: tablets with the header: the header 8px from the top */ /* tablet: 8px above the raised panels */ if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: reduced || now === true ? "auto" : "smooth" }); return; } // phones: the grid at the top of the screen
+  /* Dec 12 (owner: "on the Home Screen app the deck touches the top"): the height of the status bar area that the page draws
+     under (env(safe-area-inset-top), via --bdsat; 0 in a browser tab). A hidden probe, because JS cannot read env(). */
+  const bdSafeTop = () => { const v = $("bdv"); if (!v) return 0; let pr = v.querySelector(".bdsat-p"); if (!pr) { pr = document.createElement("i"); pr.className = "bdsat-p"; pr.setAttribute("aria-hidden", "true"); v.append(pr); } return pr.offsetHeight || 0; };
+  /* Dec 12 (owner: "the default state is locked; a glow hint like the QR code at the very start, in case someone does not know
+     the screen is locked"): the first time the Build tab shows in a visit, if the lock is on and its button shows (phones,
+     tablets), the lock gets the QR button's cyan ring, 3 pulses (CSS .bdlk-hint); a tap on the lock ends it. */
+  let bdLkHinted = false;
+  function bdLkHint() { const b = $("bdLk"); if (bdLkHinted || !b || !bdLocked || !b.offsetWidth) return; bdLkHinted = true; b.classList.add("bdlk-hint"); b.addEventListener("pointerdown", () => b.classList.remove("bdlk-hint"), { once: true }); setTimeout(() => b.classList.remove("bdlk-hint"), 5200); }
+  const bdFit = (now) => { const v = $("bdv"); if (!bdWide()) { bdStick(); const hd = v.querySelector(".bdhd"), hdOn = hd && hd.offsetHeight > 0 && matchMedia("(min-width: 540px)").matches, t = hdOn ? hd : v.querySelector(".bdtop"), y = t.getBoundingClientRect().top + scrollY + (hdOn ? 0 : parseFloat(t.style.getPropertyValue("--bdo")) || 0) - (matchMedia("(min-width: 540px)").matches ? 8 : 12) - bdSafeTop(); /* Dec 12: the Home Screen app draws under the status bar (black-translucent): keep the gap under it */ /* Dec 11: phones: 12px above the deck panel (its round top shows) */ /* Dec 11: tablets with the header: the header 8px from the top */ /* tablet: 8px above the raised panels */ if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: reduced || now === true ? "auto" : "smooth" }); return; } // phones: the grid at the top of the screen
     if (v.getBoundingClientRect().bottom > innerHeight + 2) v.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" }); };
   function bdShow() { loadMore().then(() => { if (curTab === "build" && bdReady) bdGrid(); }).catch(() => {}); // Dec 10 (owner): the smaller decks are always in the pool (their names for the details and the closest deck)
-    if (data && SJ) { bdRender(); requestAnimationFrame(() => { bdFit(); bdLockApply(false); bdSideWake(); }); return; } bdRender(); const go = () => { if (curTab === "build") { bdRender(); requestAnimationFrame(() => { bdFit(); bdSideWake(); }); } };
+    if (data && SJ) { bdRender(); requestAnimationFrame(() => { bdFit(); bdLockApply(false); bdSideWake(); bdLkHint(); }); return; } bdRender(); const go = () => { if (curTab === "build") { bdRender(); requestAnimationFrame(() => { bdFit(); bdSideWake(); bdLkHint(); }); } };
     loadSearch().then(go); if (!data) { const t = setInterval(() => { if (data) { clearInterval(t); go(); } }, 300); setTimeout(() => clearInterval(t), 20000); } }
   // Load a list into the builder (Edit a copy, Start from a list). The old draft can come back once (a notice).
   function bdLoad(cards, energy, deckId, name) { const prev = { c: BD.c.slice(), e0: BD.e0.slice(), src: BD.src };
