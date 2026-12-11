@@ -173,7 +173,12 @@ one(top, top + r'''  // Nov 23 (i18n test): card image language. IMGP = the path
   var l10nDeep = (o) => { if (!L10N || !o || typeof o !== "object") return o;
     if (Array.isArray(o)) { o.forEach(l10nDeep); return o; }
     if (typeof o.name === "string" && Array.isArray(o.art)) { if (!("nameEn" in o)) o.nameEn = o.name; o.name = trDeck(o.nameEn); }
-    if (typeof o.n === "string" && typeof o.id === "string" && /^[a-z0-9]+-\d+$/.test(o.id)) { if (!("nEn" in o)) o.nEn = o.n; o.n = trCard(o.nEn); }
+    if (typeof o.n === "string" && typeof o.id === "string" && /^[a-z0-9]+-\d+$/.test(o.id)) { if (!("nEn" in o)) o.nEn = o.n; o.n = trCard(o.nEn);
+      // Dec 12 (Deck Builder): the builder reads the English name as `en` (search, Rare Candy, related cards) and compares
+      // `ef` / `eb` (evolves from / Basic of a Stage 2) with the page's card names, so both are in the page language too.
+      // `mt` (card names in the card text) stays English: the builder compares it with `en`.
+      if (!("en" in o)) o.en = o.nEn;
+      for (const k of ["ef", "eb"]) if (typeof o[k] === "string") { if (!((k + "En") in o)) o[k + "En"] = o[k]; o[k] = trCard(o[k + "En"]); } }
     if (typeof o.pl === "string") o.pl = trPl(o.pl);
     if (typeof o.setName === "string" && typeof o.set === "string") { if (!("setNameEn" in o)) o.setNameEn = o.setName; o.setName = trSet(o.set, o.setNameEn); }
     for (const v of Object.values(o)) if (v && typeof v === "object") l10nDeep(v);
