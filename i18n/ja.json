@@ -1705,22 +1705,6 @@
 "A copy",
 "コピー"
 ],
-"f8256a4399": [
-"Screen locked. Only the cards scroll.",
-"画面を固定しました。カードだけがスクロールします。"
-],
-"caa3f2c988": [
-"Screen unlocked. The page scrolls.",
-"画面の固定を解除しました。ページがスクロールします。"
-],
-"45e32349d7": [
-"Screen locked: only the cards scroll. Tap to unlock",
-"画面を固定中：カードだけがスクロールします。タップで解除"
-],
-"d1d70f575b": [
-"Screen unlocked: the page scrolls. Tap to lock",
-"固定なし：ページがスクロールします。タップで固定"
-],
 "518d14afab": [
 "Edit a copy",
 "コピーを編集"
@@ -2512,10 +2496,6 @@
 "d3781a19b2": [
 "Could not copy:",
 "コピーできませんでした："
-],
-"d579d7b438": [
-"{0}× {1}{2} · {3} top player{4}",
-"{0}× {1}{2} · 上位プレイヤー{3}人{4!}"
 ],
 "d5f3362f81": [
 "Since your last visit",

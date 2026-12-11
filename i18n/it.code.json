@@ -2,6 +2,12 @@
  "_": "Code changes for the it page (i18n/build.mjs applies them before the texts). Made from the reviewed fr.code.json (Nov 24). What's new is English on this page (enOnly in config.json). Limited Battle: the fixed parts are translated, the deck notes stay English (note on the page). Italian plurals change the last vowel, so the last patches change the English plural code word${n > 1 ? \"s\" : \"\"} to the Italian endings of that word (deck${…? \"i\" : \"o\"}): the English text and its id stay the same, and the Italian text writes the stem (mazz{1}, giocator{1}, torne{1}, cart{1}, bust{1}, posizion{1}, modific{1}).",
  "patches": [
   {
+   "note": "R99: search deck row: N players / N top players (a deck with no top player counts all players)",
+   "find": " \\u00b7 ${use[1]} ${use[2] ? \"\" : \"top \"}player${use[1] > 1 ? \"s\" : \"\"}`",
+   "replace": " \\u00b7 ${use[1]} ${use[1] > 1 ? \"giocatori\" : \"giocatore\"}${use[2] ? \"\" : \" top\"}`",
+   "group": "search"
+  },
+  {
    "note": "tab: Ultimi tornei (wide) / Tornei (phone)",
    "find": "<span class=\"tlx\">Latest </span>Events",
    "replace": "<span class=\"tlx\">Ultimi tornei</span><span class=\"tls\">Tornei</span>",
@@ -706,9 +712,9 @@
    "group": "events"
   },
   {
-   "note": "search card tip",
-   "find": "title=\"${esc(c.n)} \\u00b7 ${c.u} top players \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
-   "replace": "title=\"${esc(c.n)} \\u00b7 ${c.u} giocator${c.u > 1 ? \"i\" : \"e\"} top \\u00b7 in ${c.decks.size} mazz${c.decks.size > 1 ? \"i\" : \"o\"}\"",
+   "note": "search card tip (R99: no top-player part when 0)",
+   "find": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 ${c.u} top player${c.u > 1 ? \"s\" : \"\"}` : \"\"} \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
+   "replace": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 ${c.u} giocator${c.u > 1 ? \"i\" : \"e\"} top` : \"\"} \\u00b7 in ${c.decks.size} mazz${c.decks.size > 1 ? \"i\" : \"o\"}\"",
    "group": "tooltips"
   },
   {
@@ -1310,6 +1316,12 @@
    "find": "Played in ${ds.length} deck${ds.length === 1 ? \"\" : \"s\"}",
    "replace": "In ${ds.length} ${ds.length === 1 ? \"mazzo\" : \"mazzi\"}",
    "group": "grammar"
+  },
+  {
+   "note": "R99: label: Fit the builder to the screen",
+   "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
+   "replace": "aria-label=\"Adatta allo schermo\" title=\"Adatta allo schermo\"",
+   "group": "builder"
   }
  ]
 }

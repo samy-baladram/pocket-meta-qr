@@ -2,6 +2,12 @@
  "_": "Code changes for the fr page (i18n/build.mjs applies them before the texts). Made from the reviewed es.code.json (Nov 24). What's new is English on this page (enOnly in config.json). Limited Battle: the fixed parts are translated, the deck notes stay English (note on the page). French plurals take \"s\" like the English code, so there are no plural patches.",
  "patches": [
   {
+   "note": "R99: search deck row: N players / N top players (a deck with no top player counts all players)",
+   "find": " \\u00b7 ${use[1]} ${use[2] ? \"\" : \"top \"}player${use[1] > 1 ? \"s\" : \"\"}`",
+   "replace": " \\u00b7 ${use[1]} ${use[2] ? \"\" : \"top \"}joueur${use[1] > 1 ? \"s\" : \"\"}`",
+   "group": "search"
+  },
+  {
    "note": "tab: Derniers tournois (wide) / Tournois (phone)",
    "find": "<span class=\"tlx\">Latest </span>Events",
    "replace": "<span class=\"tlx\">Derniers tournois</span><span class=\"tls\">Tournois</span>",
@@ -706,9 +712,9 @@
    "group": "events"
   },
   {
-   "note": "search card tip",
-   "find": "title=\"${esc(c.n)} \\u00b7 ${c.u} top players \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
-   "replace": "title=\"${esc(c.n)} \\u00b7 ${c.u} top joueur${c.u > 1 ? \"s\" : \"\"} \\u00b7 dans ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
+   "note": "search card tip (R99: no top-player part when 0)",
+   "find": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 ${c.u} top player${c.u > 1 ? \"s\" : \"\"}` : \"\"} \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
+   "replace": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 ${c.u} top joueur${c.u > 1 ? \"s\" : \"\"}` : \"\"} \\u00b7 dans ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
    "group": "tooltips"
   },
   {
@@ -1101,6 +1107,12 @@
    "find": "[\"Basic\", \"Stage 1\", \"Stage 2\"][c.st || 0] + \" Pok\\u00e9mon\"",
    "replace": "[\"Pokémon de base\", \"Pokémon Niveau 1\", \"Pokémon Niveau 2\"][c.st || 0]",
    "group": "grammar"
+  },
+  {
+   "note": "R99: label: Fit the builder to the screen",
+   "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
+   "replace": "aria-label=\"Adapter à l’écran\" title=\"Adapter à l’écran\"",
+   "group": "builder"
   }
  ]
 }

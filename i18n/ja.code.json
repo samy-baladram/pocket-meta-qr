@@ -2,6 +2,12 @@
  "_": "Code changes for the ja page (i18n/build.mjs applies them before the texts). find: exact code of the page; all: change each place (else the first). A find that is not in the page is reported, not used.",
  "patches": [
   {
+   "note": "R99: search deck row: N players / N top players (a deck with no top player counts all players)",
+   "find": " \\u00b7 ${use[1]} ${use[2] ? \"\" : \"top \"}player${use[1] > 1 ? \"s\" : \"\"}`",
+   "replace": " \\u00b7 ${use[2] ? \"プレイヤー\" : \"上位プレイヤー\"}${use[1]}人`",
+   "group": "search"
+  },
+  {
    "note": "list: 上位プレイヤーN人が使用",
    "find": "<span class=\"tpu\">Used by</span><b>${T}</b><span>top player${T === 1 ? \"\" : \"s\"}</span>",
    "replace": "<span class=\"tpu\">上位プレイヤー</span><b>${T}</b><span>人が使用</span>",
@@ -542,9 +548,9 @@
    "group": "events"
   },
   {
-   "note": "search card tip (top players)",
-   "find": "title=\"${esc(c.n)} \\u00b7 ${c.u} top players \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
-   "replace": "title=\"${esc(c.n)} \\u00b7 上位プレイヤー${c.u}人 \\u00b7 ${c.decks.size}デッキで使用\"",
+   "note": "search card tip (top players) (R99: no top-player part when 0)",
+   "find": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 ${c.u} top player${c.u > 1 ? \"s\" : \"\"}` : \"\"} \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
+   "replace": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 上位プレイヤー${c.u}人` : \"\"} \\u00b7 ${c.decks.size}デッキで使用\"",
    "group": "tooltips"
   },
   {
@@ -1211,6 +1217,12 @@
    "find": "[\"Basic\", \"Stage 1\", \"Stage 2\"][c.st || 0] + \" Pok\\u00e9mon\"",
    "replace": "[\"たねポケモン\", \"1進化ポケモン\", \"2進化ポケモン\"][c.st || 0]",
    "group": "grammar"
+  },
+  {
+   "note": "R99: label: Fit the builder to the screen",
+   "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
+   "replace": "aria-label=\"画面に合わせる\" title=\"画面に合わせる\"",
+   "group": "builder"
   }
  ],
  "_lb": "Limited Battle: deck notes, note labels, the event name and the card pool stay English. Do not add patches for them."

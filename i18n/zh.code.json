@@ -3,6 +3,12 @@
  "_lb": "Limited Battle: deck notes and note labels stay English; the event name, cards line and tip are Chinese (patches at the top).",
  "patches": [
   {
+   "note": "R99: search deck row: N players / N top players (a deck with no top player counts all players)",
+   "find": " \\u00b7 ${use[1]} ${use[2] ? \"\" : \"top \"}player${use[1] > 1 ? \"s\" : \"\"}`",
+   "replace": " \\u00b7 ${use[2] ? \"玩家\" : \"頂尖玩家\"}${use[1]}人`",
+   "group": "search"
+  },
+  {
    "note": "Limited Battle: the event name as in the Chinese game (screenshot, Nov 24: 雙元融合（C1）限定對戰)",
    "find": "const LB_DEMO = ",
    "replace": "LB.name = { \"Dual Fusion Limited Battle\": \"雙元融合（C1）限定對戰\" }[LB.name] || LB.name; const LB_DEMO = ",
@@ -567,9 +573,9 @@
    "group": "events"
   },
   {
-   "note": "search card tip (top players)",
-   "find": "title=\"${esc(c.n)} \\u00b7 ${c.u} top players \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
-   "replace": "title=\"${esc(c.n)} \\u00b7 頂尖玩家${c.u}人 \\u00b7 ${c.decks.size}副牌組使用\"",
+   "note": "search card tip (top players) (R99: no top-player part when 0)",
+   "find": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 ${c.u} top player${c.u > 1 ? \"s\" : \"\"}` : \"\"} \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
+   "replace": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 頂尖玩家${c.u}人` : \"\"} \\u00b7 ${c.decks.size}副牌組使用\"",
    "group": "tooltips"
   },
   {
@@ -1192,6 +1198,12 @@
    "find": "[\"Basic\", \"Stage 1\", \"Stage 2\"][c.st || 0] + \" Pok\\u00e9mon\"",
    "replace": "[\"基礎寶可夢\", \"1階進化寶可夢\", \"2階進化寶可夢\"][c.st || 0]",
    "group": "grammar"
+  },
+  {
+   "note": "R99: label: Fit the builder to the screen",
+   "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
+   "replace": "aria-label=\"符合螢幕大小\" title=\"符合螢幕大小\"",
+   "group": "builder"
   }
  ]
 }

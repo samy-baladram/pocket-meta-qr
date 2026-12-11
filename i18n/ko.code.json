@@ -3,6 +3,12 @@
  "_lb": "Limited Battle: deck notes and note labels stay English; the event name, cards line and tip are Korean (patches at the top).",
  "patches": [
   {
+   "note": "R99: search deck row: N players / N top players (a deck with no top player counts all players)",
+   "find": " \\u00b7 ${use[1]} ${use[2] ? \"\" : \"top \"}player${use[1] > 1 ? \"s\" : \"\"}`",
+   "replace": " \\u00b7 ${use[2] ? \"플레이어\" : \"상위 플레이어\"} ${use[1]}명`",
+   "group": "search"
+  },
+  {
    "note": "Limited Battle: the event name as in the Korean game (screenshot, Nov 24: 듀얼 퓨전(C1) 한정 배틀); a new event keeps its English name until it is added here",
    "find": "const LB_DEMO = ",
    "replace": "LB.name = { \"Dual Fusion Limited Battle\": \"듀얼 퓨전(C1) 한정 배틀\" }[LB.name] || LB.name; const LB_DEMO = ",
@@ -615,9 +621,9 @@
    "group": "events"
   },
   {
-   "note": "search card tip (top players)",
-   "find": "title=\"${esc(c.n)} \\u00b7 ${c.u} top players \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
-   "replace": "title=\"${esc(c.n)} \\u00b7 상위 플레이어 ${c.u}명 \\u00b7 덱 ${c.decks.size}개에서 사용\"",
+   "note": "search card tip (top players) (R99: no top-player part when 0)",
+   "find": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 ${c.u} top player${c.u > 1 ? \"s\" : \"\"}` : \"\"} \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
+   "replace": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 상위 플레이어 ${c.u}명` : \"\"} \\u00b7 덱 ${c.decks.size}개에서 사용\"",
    "group": "tooltips"
   },
   {
@@ -1252,6 +1258,12 @@
    "find": "[\"Basic\", \"Stage 1\", \"Stage 2\"][c.st || 0] + \" Pok\\u00e9mon\"",
    "replace": "[\"기본 포켓몬\", \"1진화 포켓몬\", \"2진화 포켓몬\"][c.st || 0]",
    "group": "grammar"
+  },
+  {
+   "note": "R99: label: Fit the builder to the screen",
+   "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
+   "replace": "aria-label=\"화면에 맞추기\" title=\"화면에 맞추기\"",
+   "group": "builder"
   }
  ]
 }

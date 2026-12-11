@@ -2,6 +2,12 @@
  "_": "Code changes for the pt page (Brazilian Portuguese) (i18n/build.mjs applies them before the texts). Same format as ja.code.json. What's new is English on this page (enOnly in config.json). Limited Battle: the fixed parts are translated, the deck notes stay English (note on the page).",
  "patches": [
   {
+   "note": "R99: search deck row: N players / N top players (a deck with no top player counts all players)",
+   "find": " \\u00b7 ${use[1]} ${use[2] ? \"\" : \"top \"}player${use[1] > 1 ? \"s\" : \"\"}`",
+   "replace": " \\u00b7 ${use[1]} ${use[1] > 1 ? \"jogadores\" : \"jogador\"}${use[2] ? \"\" : \" top\"}`",
+   "group": "search"
+  },
+  {
    "note": "tab: Últimos torneios (wide) / Torneios (phone)",
    "find": "<span class=\"tlx\">Latest </span>Events",
    "replace": "<span class=\"tlx\">Últimos torneios</span><span class=\"tls\">Torneios</span>",
@@ -676,9 +682,9 @@
    "group": "events"
   },
   {
-   "note": "search card tip",
-   "find": "title=\"${esc(c.n)} \\u00b7 ${c.u} top players \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
-   "replace": "title=\"${esc(c.n)} \\u00b7 ${c.u} jogador${c.u > 1 ? \"es\" : \"\"} top \\u00b7 em ${c.decks.size} baralho${c.decks.size > 1 ? \"s\" : \"\"}\"",
+   "note": "search card tip (R99: no top-player part when 0)",
+   "find": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 ${c.u} top player${c.u > 1 ? \"s\" : \"\"}` : \"\"} \\u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? \"s\" : \"\"}\"",
+   "replace": "title=\"${esc(c.n)}${c.u ? ` \\u00b7 ${c.u} jogador${c.u > 1 ? \"es\" : \"\"} top` : \"\"} \\u00b7 em ${c.decks.size} baralho${c.decks.size > 1 ? \"s\" : \"\"}\"",
    "group": "tooltips"
   },
   {
@@ -1097,6 +1103,12 @@
    "find": "[\"Basic\", \"Stage 1\", \"Stage 2\"][c.st || 0] + \" Pok\\u00e9mon\"",
    "replace": "[\"Pokémon Básico\", \"Pokémon de Estágio 1\", \"Pokémon de Estágio 2\"][c.st || 0]",
    "group": "grammar"
+  },
+  {
+   "note": "R99: label: Fit the builder to the screen",
+   "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
+   "replace": "aria-label=\"Ajustar à tela\" title=\"Ajustar à tela\"",
+   "group": "builder"
   }
  ]
 }
