@@ -74,7 +74,9 @@ for cid in urls:
 # once into cache/ (a browser User-Agent: the site refuses the default Python one); a failure never stops the build.
 CARD_BACK = "https://archives.bulbagarden.net/media/upload/a/a7/CardbackPocket.png"
 try:
-    path = f"{CACHE}/cardback.png"
+    path = "pipeline/assets/cardback.png"   # Dec 13: the site answers 403 to GitHub's runners, so a committed copy comes first
+    if not os.path.exists(path):
+        path = f"{CACHE}/cardback.png"
     if not os.path.exists(path):
         req = urllib.request.Request(CARD_BACK, headers={"User-Agent": "Mozilla/5.0 (pocket-meta-qr site build; "
                                      "https://github.com/samy-baladram/pocket-meta-qr)"})
