@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797044155-ff63 -->
+<!-- ui: artifact version 1797049018-5f8b -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -4929,7 +4929,7 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .bdlk.bdlk-hint::after { animation: none; } }
 :root[data-motion="off"] .bdlk.bdlk-hint::after { animation: none; }
 /* Dec 12 (owner): phones: "Start from a list" is a popup under its button (not a sheet), 8px from both screen edges */
-.ipop.tpm:has(.bdpk-l) { width: calc(100vw - 16px); max-width: none; }
+.ipop.tpm:has(.bdpk-l), .ipop.tpm:has(.bden-g) { width: calc(100vw - 16px); max-width: none; } /* Dec 12: the Energy popup too */
 /* Dec 12 (owner: "the filter panel shadow is too close to the label like GRASS"): phones and tablets: the card list starts 4px lower (6px -> 10px) */
 @media (max-width: 899px) { .bdv .bdpg { padding-top: 10px; } }
 /* Dec 12 (owner): the empty slots stay under the deck cards while they turn in (bdDeckWave) */
@@ -5004,6 +5004,73 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
    (.tlx, 600px+) and the short "Builder" (.tln, phones), so each language can word both freely (no "Deck " + "Builder" split) */
 .tabs .tln { display: none; }
 @media (max-width: 599px) { .tabs .tln { display: inline; } }
+/* Dec 12 (owner, in-game look; all screens): the trash can is now a "— Remove all" pill (red minus + red text, as in the game) */
+.bdv .bdtr.bdra { width: auto; flex: none; gap: 8px; padding: 0 14px 0 12px; color: #e0464e; font-weight: 600; white-space: nowrap; }
+.bdra-m { flex: none; width: 13px; height: 2.5px; border-radius: 2px; background: currentColor; }
+.bdv .bdtr.bdra.bdra-0 { opacity: 0.45; cursor: default; }
+:root[data-theme="dark"] .bdv .bdtr.bdra { color: #ff7a80; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bdv .bdtr.bdra { color: #ff7a80; } }
+.bdpick-i { flex: none; width: 1.15em; height: 1.15em; opacity: 0.7; }
+.bdv .bdpick { justify-content: center; } .bdv .bdpick .bdpick-n { flex: 0 1 auto; }
+/* Dec 12 (owner: "we can afford the deck bar back on phones, with a lower height"): phones: the bar is always shown above the deck
+   (no more ⋮ fold button), 30px high */
+@media (max-width: 539px) {
+  .bdv .bdtg { display: none; }
+  .bdv .bdbar { --bdBH: 30px; position: static; z-index: auto; margin: 0 0 8px; padding: 0; border-radius: 0; background: none; box-shadow: none;
+    opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: none; }
+  .bdv .bdtr.bdra { padding: 0 12px 0 10px; gap: 7px; }
+}
+@media (max-width: 539px) { .bdv .bdside { top: 46px; } .bdv .bdwm { top: 48px; } } /* under the deck bar (30px + 8px) */
+/* Dec 12 (owner: "make the buttons narrower, the Energy too; the list icon with the same line width as the minus of Remove all,
+   a thinner minus"; phones: "the list name and 20/20 are not useful"):
+   - the 3 bar buttons are as wide as their content and sit together in the middle (Start from a list no longer fills the row)
+   - one line width for both icons: --bdLW = 5 % of the bar height, at least 1.5px (30px bar: 1.5px; 42px: 2.1px); the list
+     icon's lines do not scale with the icon (non-scaling-stroke), so they match the minus exactly
+   - phones: no deck title line (name + 20/20) above the deck */
+.bdv .bdbar { --bdLW: max(1.5px, calc(var(--bdBH, 32px) * 0.05)); }
+.bdra-m { height: var(--bdLW, 2px); }
+.bdpick-i path { vector-effect: non-scaling-stroke; stroke-width: var(--bdLW, 2px); }
+/* Dec 12 (owner: "not narrower, shorter: the length was fine"): the widths are back (Start from a list fills the row, Energy at
+   the right); the bar is lower on every screen: phones 30 -> 26px, tablets 32 -> 28px, wide 36–46 -> 30–38px */
+@media (min-width: 540px) and (max-width: 899px) { .bdv .bdbar { --bdBH: 28px; } .bdv .bdbar .bdb, .bdv .bdbar .bden { height: var(--bdBH); } .bdv .bdtr.bdra { padding: 0 12px 0 10px; } }
+@media (min-width: 900px) { .bdv { --bdBH: clamp(30px, calc(var(--bdH) * 0.042), 38px); } }
+@media (max-width: 539px) { .bdv .bdbar { --bdBH: 26px; } .bdv .bdbar .bdb, .bdv .bdbar .bden { font-size: 12px; } .bdv .bdtr.bdra { padding: 0 11px 0 9px; gap: 6px; } .bdv .bdside { top: 42px; } .bdv .bdwm { top: 44px; } }
+@media (max-width: 539px) { .bdv .bdttl { display: none; } }
+/* Dec 12 (owner: "make it centered; also Start from a list and its description"): the Energy and Start from a list popups:
+   title and description lines centered; the energy grid centered in the popup */
+.ipop:has(.bden-g) > h3, .ipop:has(.bden-g) .bdpk-h, .ipop:has(.bdpk-l) > h3, .ipop:has(.bdpk-l) .bdpk-h,
+#iPopIn:has(> .bden-g) > h3, #iPopIn:has(> .bden-g) > .bdpk-h, #iPopIn:has(> .bdpk-l) > h3, #iPopIn:has(> .bdpk-l) > .bdpk-h { text-align: center; }
+.ipop .bden-g { justify-content: center; }
+/* Dec 12 (owner): Energy and Start from a list: the chevron turns up while their popup is open (a tap on the same button closes it),
+   0.22s; no turn animation with reduced motion / Animations off (it still points up) */
+/* Dec 12 (owner: "copy the Pokémon filter's chevron"): the same turn as .bdf-p .bdchev: 0.18s ease, muted when closed, ink when open */
+#bdPick .bden-v, #bdEn .bden-v { color: var(--muted); transition: transform 0.18s ease; }
+#bdPick[aria-expanded="true"] .bden-v, #bdEn[aria-expanded="true"] .bden-v { transform: rotate(180deg); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { #bdPick .bden-v, #bdEn .bden-v { transition: none; } }
+:root[data-motion="off"] #bdPick .bden-v, :root[data-motion="off"] #bdEn .bden-v { transition: none; }
+/* Dec 12 (owner: "the Poké Ball chevron is smoother"): the same 12px size as .bdchev (was 8–13px with the bar height: a small
+   icon turns in pixel steps), and its own compositor layer (will-change), so the turn keeps going while the popup is built */
+#bdPick .bden-v, #bdEn .bden-v { width: 12px; height: 12px; will-change: transform; }
+/* Dec 12 (owner: "the chevron should agree with the other icons' line width"): the 3 chevrons (Poké Ball filter, Start from a
+   list, Energy) draw their line in the same width as the Remove-all minus and the list icon: --bdLW, now set on the whole
+   builder (phones 1.5px; tablets 1.5px; wide 1.5–1.9px with the bar height), not scaled with the icon; a slightly wider,
+   flatter shape (2.2–7.8 wide, was 2.5–7.5) so the thinner line still reads at 12px */
+.bdv { --bdLW: max(1.5px, calc(var(--bdBH, 32px) * 0.05)); }
+.bdv .bdchev path, .bdv .bden-v path { vector-effect: non-scaling-stroke; stroke-width: var(--bdLW, 1.5px); }
+@media (max-width: 899px) { .bdv { --bdLW: 1.5px; } } /* phones and tablets: the filter row has its own --bdBH; one fixed width there */
+/* Dec 12 (owner: "a long press now selects text / elements on phones"): iOS Safari needs the -webkit- prefix of user-select,
+   and it starts a selection on any text near the finger (set headers, counts, badges). No selection, no callout and no image
+   drag in the whole card list, the deck and the rail; the long press (450 ms) then opens the card details again */
+#bdv .bdpg, #bdv .bdpg *, #bdv .bdg, #bdv .bdg *, #bdv .bdrail, #bdv .bdrail * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#bdv .bdpg img, #bdv .bdg img, #bdv .bdrail img { -webkit-user-drag: none; }
+#bdv .bdrail-s { cursor: pointer; }
+#bdv .bdhold { font-weight: 500; opacity: 0.85; }
+/* Dec 12: narrow tablets (540–699px; the deck bar is 282–405px wide): "Remove all" shows its minus only (a round button),
+   so "Start from a list" keeps its whole text (it was cut to "S" at 540px); the aria-label still says "Remove all cards from the deck" */
+@media (min-width: 540px) and (max-width: 699px) {
+  .bdv .bdtr.bdra { width: var(--bdBH); padding: 0; justify-content: center; } .bdv .bdtr.bdra span { display: none; }
+  .bdv .bdbar .bdpick { padding: 0 8px; gap: 5px; }
+}
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -8145,7 +8212,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (tipBtn === btn) { hideTip(); return; }
     if (!cpop.hidden) hidePop(true);
     if (tipBtn) tipBtn.setAttribute("aria-expanded", "false");
-    const tpm0 = tpM; tpM = !FLOAT && !!html && (btn.matches('.sp[data-sk="tp"]') && !!btn.closest(".dkl .slide") || btn.matches(".bdwb, #bdPick")); /* Dec 12 (owner): phones: "Start from a list" = a popup under its button, not a sheet */ // Nov 29 (owner): phones: Top players = a popup over the deck (as on wide screens), no title; not a sheet
+    const tpm0 = tpM; tpM = !FLOAT && !!html && (btn.matches('.sp[data-sk="tp"]') && !!btn.closest(".dkl .slide") || btn.matches(".bdwb, #bdPick, #bdEn")); /* Dec 12 (owner): the Energy picker too: a popup under its button on phones */ /* Dec 12 (owner): phones: "Start from a list" = a popup under its button, not a sheet */ // Nov 29 (owner): phones: Top players = a popup over the deck (as on wide screens), no title; not a sheet
     if (!ipop.hidden && tpm0 !== tpM) { ipop.hidden = true; ipop.classList.remove("on", "tpfit", "tpm", "tplayer"); cscrim.classList.remove("on"); cscrim.hidden = true; dropState("tip"); } // sheet <-> popup: open fresh
     if (!FLOAT && !tpM) ["left", "top", "width", "height", "maxHeight", "overflowY"].forEach((k) => { ipop.style[k] = ""; }); // Nov 29: a sheet after the Top players popup (Stats tapped while it was open) does not keep the popup's place and size
     tipBtn = btn; btn.setAttribute("aria-expanded", "true"); tipAt = Date.now();
@@ -9976,20 +10043,21 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   };
   // Dec 10 (owner): the Pokémon row: the 8 energy icons of the site (e/) + Dragon and Colorless (drawn: no e/ icon)
   const BD_PT = ["grass", "fire", "water", "lightning", "psychic", "fighting", "darkness", "metal", "dragon", "colorless"];
-  const BD_CHEV = '<svg class="bdchev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.8 5 6.2l2.5-2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const BD_CHEV = '<svg class="bdchev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.6l2.8-2.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const BD_TY = [["p", "Pok\u00e9mon"], ["s", "Supporter"], ["i", "Item"], ["t", "Pok\u00e9mon Tool"], ["d", "Stadium"]];
   const BD_QR = '<svg class="bdgo-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v.01M14.5 20.5h.01M17.5 18.5v2h3v-3" stroke-linecap="round"/></svg>';
   const BD_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const BD_DOTS = '<svg class="bdtg-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/></svg>';
-  const BD_EDIT = '<svg class="bden-v" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 3.8 5 6.2l2.5-2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const BD_EDIT = '<svg class="bden-v" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.6l2.8-2.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const BD_WARN = '<svg class="mtwn bdnw-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.6 14 13H2Z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><rect class="wm" x="7.05" y="5.6" width="1.9" height="4.3" rx=".95"/><circle class="wm" cx="8" cy="11.45" r="1.05"/></svg>'; // the matchups' warning sign (few games), for one look
   let bdLocked = false; /* Dec 12 (owner): no more screen lock (with the page locked, a zoom on a card on iPhone moved the page to the footer). The button is now "Fit to screen": one tap scrolls the builder back to fill the screen. */
   const BD_FIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>';
-  let bdWbWas = null, bdWbT = 0; document.addEventListener("pointerdown", (e) => { const wb = e.target.closest && e.target.closest("#bdv .bdwb, #bdPick"); bdWbWas = wb && !ipop.hidden && tipBtn === wb ? wb : null; }, true);
+  let bdWbWas = null, bdWbT = 0; document.addEventListener("pointerdown", (e) => { const wb = e.target.closest && e.target.closest("#bdv .bdwb, #bdPick, #bdEn"); bdWbWas = wb && !ipop.hidden && tipBtn === wb ? wb : null;
+    /* Dec 12 (owner: chevron smoothness): the turn starts at the press, one frame before the popup is built (aria-expanded follows the real state after) */ if (wb && wb.id && !bdWbWas) { wb.setAttribute("aria-expanded", "true"); clearTimeout(bdWbT); bdWbT = setTimeout(() => { if (ipop.hidden || tipBtn !== wb) wb.setAttribute("aria-expanded", "false"); }, 700); } }, true); /* a press that did not open it (a scroll, a cancel): the chevron turns back */
   function bdShell() {
     /* Dec 11 (owner: "the builder starts too suddenly"; option A of the header mockups): a slim title strip above the panels,
        tablets with room (700px+ wide, 900px+ tall) and wide screens only (CSS); phones keep all their height */
-    return `<header class="bdhd"><h2 class="bdhd-t">Deck Builder</h2><p class="bdhd-s">Build from this week's meta cards</p><p class="bdhd-r" id="bdHdR"></p></header><div class="bdw"><aside class="bdinfo" id="bdInfo" aria-label="Card details" aria-live="polite"></aside><div class="bdtop"><div class="bdside"><button type="button" class="bdtg" id="bdTg" aria-expanded="false" aria-controls="bdBar" aria-label="Deck tools"></button><button type="button" class="bdlk" id="bdLk" aria-label="Fit the builder to the screen" title="Fit the builder to the screen"></button></div><div class="bdbar" id="bdBar"><button type="button" class="bdb bdtr" data-a="clear" aria-label="Clear the deck" title="Clear the deck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6.5V4.6c0-.6.5-1.1 1.1-1.1h2.8c.6 0 1.1.5 1.1 1.1v1.9M6.5 6.5l.9 12.6c.1 1 .9 1.9 2 1.9h5.2c1.1 0 1.9-.9 2-1.9l.9-12.6M10.2 10.3v6.6M13.8 10.3v6.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="bdb bdpick" id="bdPick" data-a="pick" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop">Start from a list</button><button type="button" class="bden" id="bdEn" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop"></button></div>
+    return `<header class="bdhd"><h2 class="bdhd-t">Deck Builder</h2><p class="bdhd-s">Build from this week's meta cards</p><p class="bdhd-r" id="bdHdR"></p></header><div class="bdw"><aside class="bdinfo" id="bdInfo" aria-label="Card details" aria-live="polite"></aside><div class="bdtop"><div class="bdside"><button type="button" class="bdtg" id="bdTg" aria-expanded="false" aria-controls="bdBar" aria-label="Deck tools"></button><button type="button" class="bdlk" id="bdLk" aria-label="Fit the builder to the screen" title="Fit the builder to the screen"></button></div><div class="bdbar" id="bdBar"><button type="button" class="bdb bdtr bdra" data-a="clear" aria-label="Remove all cards from the deck" title="Remove all cards from the deck"><i class="bdra-m" aria-hidden="true"></i><span>Remove all</span></button><button type="button" class="bdb bdpick" id="bdPick" data-a="pick" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop">Start from a list</button><button type="button" class="bden" id="bdEn" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop"></button></div>
       <p class="bdnear" id="bdNear" aria-live="polite"></p>
       <span class="bdwm" aria-hidden="true"><svg viewBox="0 0 24 24" overflow="visible"><g transform="skewX(-12) translate(2.5 0)"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="13.45" y="2.95" width="7.6" height="7.6" rx="1.9"/><rect x="2.95" y="13.45" width="7.6" height="7.6" rx="1.9"/></g><g fill="currentColor"><path d="M2.009 6A4.8 4.8 0 0 1 11.491 6H9.448A2.8 2.8 0 0 0 4.052 6ZM2.009 7.5A4.8 4.8 0 0 0 11.491 7.5H9.448A2.8 2.8 0 0 1 4.052 7.5Z"/><circle cx="6.75" cy="6.75" r="1.785"/><rect x="15.4" y="4.9" width="3.4" height="3.4" rx="0.75"/><rect x="4.9" y="15.4" width="3.4" height="3.4" rx="0.75"/><circle cx="14.5" cy="14.5" r="1.5"/><circle cx="20" cy="14.5" r="1.5"/><circle cx="17.25" cy="17.25" r="1.5"/><circle cx="14.5" cy="20" r="1.5"/><circle cx="20" cy="20" r="1.5"/></g></g></svg></span><p class="bdttl" id="bdTtl"><b></b><span><i>0</i> / 20</span></p><div class="bdgw bdrail-off"><div class="bdrail" id="bdRail" aria-label="Related cards" aria-hidden="true" inert></div><div class="bdg" id="bdG" role="list" aria-label="Your deck: 20 slots"></div></div><p class="bdnote" id="bdNote" aria-live="polite" hidden></p>
       <div class="bdfoot"><button type="button" class="bdgo" id="bdGo"></button></div></div>
@@ -10000,13 +10068,13 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     g.innerHTML = Array.from({ length: 20 }, (_, k) => { const id = BD.c[k]; if (!id) return `<span class="bds e" role="listitem" aria-label="Empty slot">${BD_PLUS}</span>`;
       const n = bdName(id), old = bdInfo.size && !bdInfo.has(id); return `<button type="button" class="bds${old ? " old" : ""}" role="listitem" data-k="${k}" data-id="${esc(id)}" aria-label="${esc(n)}${old ? " (not in this week\u2019s meta)" : ""}${ck.missBy.has(n) ? ". " + esc(ck.missBy.get(n).replace(/[\u0001\u0002]/g, "")) : ""}: tap to remove"${old ? ` title="Not in this week\u2019s meta"` : ""}><img class="tcard" src="c/${esc(id)}.webp" alt="${esc(n)}" data-n="${esc(n)}" width="150" height="209" draggable="false">${ck.missBy.has(n) ? `<span class="bdwb" data-wn="${esc(n)}" aria-hidden="true"><i></i></span>` : ""}</button>`; }).join(""); /* Dec 11 (owner): phones: the warning is a "!" badge on the card (a tap = a popup with the text); tablet / wide keep the warning line */
     const nr = bdNear(), en = bdEnergy(); bdEnBtn();
-    const nearH = BD.c.length < 8 ? "Tap cards in the pool to fill your deck." : !nr ? "" : nr.off === 0 ? `Same list as <b>${esc(nr.d.name)}</b>` : `${20 - nr.off} of 20 cards match <b>${esc(nr.d.name)}</b>`; // Dec 11 (owner): "3 cards from X" read as "3 of my cards come from X"
+    const nearH = BD.c.length < 8 ? "Tap cards in the pool to fill your deck." + bdHoldH() : !nr ? "" : nr.off === 0 ? `Same list as <b>${esc(nr.d.name)}</b>` : `${20 - nr.off} of 20 cards match <b>${esc(nr.d.name)}</b>`; // Dec 11 (owner): "3 cards from X" read as "3 of my cards come from X"
     const wl = [...(ck.n === 20 && !ck.basic ? ["Add a Basic Pok\u00e9mon to get the QR code"] : ck.n === 20 && !ck.en ? ["Choose an Energy type to get the QR code"] : []), ...ck.miss]; // Dec 10 (owner): phones show no button until the deck is ready, so this line says why
     const nl = $("bdNear"); nl.classList.toggle("bdnw", wl.length > 0); if (wl.length) { const t = wl.join(" \u00b7 "); if (nl.dataset.t !== t || !nl.querySelector(".bdnw-t")) { const again = nl.dataset.t !== t; nl.dataset.t = t; delete nl.dataset.h; nl.innerHTML = `${BD_WARN}<span class="bdnw-t"><span class="bdnw-in">${esc(t).replace(/\u0001/g, "<b>").replace(/\u0002/g, "</b>")}</span></span>`; if (again) requestAnimationFrame(() => bdMq(true)); } nl.title = t.replace(/[\u0001\u0002]/g, ""); } else { nl.removeAttribute("title"); delete nl.dataset.t; if (nl.dataset.h !== nearH || !nl.querySelector(".bdnw-t")) { nl.dataset.h = nearH; nl.innerHTML = nearH ? `<span class="bdnw-t"><span class="bdnw-in">${nearH}</span></span>` : ""; if (nearH) requestAnimationFrame(() => bdMq(true)); } } // Dec 11 (owner): centered; a long line scrolls once too // Dec 10 (owner): the warnings take the place of the closest-deck line; Dec 11: a long one scrolls once
     { /* Dec 11 (owner): phones: the line under the deck bar is gone (no closest-deck text); a note under the deck says "Tap cards …"
          only while the deck is empty, or why the QR code is not ready (20 cards, no Basic / no Energy); else it is hidden and the card list gets the room */
-      const no = $("bdNote"), q = ck.n === 20 && !ck.basic ? "Add a Basic Pok\u00e9mon to get the QR code" : ck.n === 20 && !ck.en ? "Choose an Energy type to get the QR code" : "", tx = !ck.n ? "Tap cards in the pool to fill your deck." : q;
-      if (no) { if (no.textContent !== tx) no.textContent = tx; no.hidden = !tx; no.classList.toggle("bdnw", !!q); } }
+      const no = $("bdNote"), q = ck.n === 20 && !ck.basic ? "Add a Basic Pok\u00e9mon to get the QR code" : ck.n === 20 && !ck.en ? "Choose an Energy type to get the QR code" : "", tx = !ck.n ? "Tap cards in the pool to fill your deck." + bdHoldH(true) : q;
+      if (no) { if (no.dataset.h !== tx) { no.dataset.h = tx; no.innerHTML = tx; } /* Dec 12: may hold the <br> + hold hint (bdHoldH) */ no.hidden = !tx; no.classList.toggle("bdnw", !!q); } }
     bdPickBtn(nr); { const tt = $("bdTtl"); if (tt) { const all = [...data.decks, ...((MORE && MORE.decks) || [])], d = BD.c.length >= 8 && nr ? nr.d : BD.src && BD.c.length ? all.find((x) => x.id === BD.src) : null, nm = d ? d.name : "Deck Builder";
       if (tt.firstChild.textContent !== nm) tt.firstChild.textContent = nm; tt.querySelector("i").textContent = BD.c.length; tt.classList.toggle("bdttl-0", !d); } } /* Dec 11 (owner): phones: the deck name (or "Deck Builder") + "N / 20" above the grid */
     const b = $("bdGo"), left = 20 - ck.n, ok = left === 0 && ck.basic && ck.en;
@@ -10017,11 +10085,17 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // Dec 10 (owner): the Energy button (deck bar) and its picker: up to 3 of the 8 types; the types of the deck's Pokémon have a dot
   // Dec 11 (owner): the deck button fills the bar: the deck the list is from / closest to (2 cut cards + its name), else
   // "Start from a list". A long warning scrolls once (no loop: ANIMATION_RULES); a tap plays it again.
-  function bdPickBtn(nr) { const b = $("bdPick"); if (!b) return; const all = [...data.decks, ...((MORE && MORE.decks) || [])];
-    const d = BD.c.length >= 8 && nr ? nr.d : BD.src && BD.c.length ? all.find((x) => x.id === BD.src) : null; const key = d ? d.id : ""; /* Dec 11 (owner): an empty deck has no deck name (trash, or every card taken out) */
-    if (b.dataset.k === key && b.innerHTML) return; b.dataset.k = key; b.classList.toggle("bdpick-d", !!d);
-    b.innerHTML = d ? `<span class="bdpick-a">${(d.art || []).slice(0, 2).map((a) => `<img src="c/${esc(a)}.webp" alt="" width="150" height="209">`).join("")}</span><span class="bdpick-n">${esc(d.name)}</span>${BD_EDIT}` : `Start from a list${BD_EDIT}`;
-    b.setAttribute("aria-label", d ? `Deck: ${d.name}. Start from a list` : "Start from a list"); }
+  /* Dec 12 (owner: "the list name does not change; an icon in front"; all screens): the button always says "Start from a list"
+     (the loaded deck's name shows in the deck title / the "Same list as" line), with a list icon in front. "Remove all" is
+     dimmed while the deck is empty. */
+  const BD_LIST = '<svg class="bdpick-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11" fill="none" stroke="currentColor" stroke-linecap="round"/><circle cx="4.6" cy="6.5" r="1.5"/><circle cx="4.6" cy="12" r="1.5"/><circle cx="4.6" cy="17.5" r="1.5"/></svg>';
+  /* Dec 12 (owner): touch screens: the empty-deck hint also says how to see a card's details (a long press); mouse screens
+     already have "Rest the pointer on a card" under the card list */
+  const BD_HOLD = "Hold a card to see its details."; /* a plain string: the i18n extractor reads it (not one inside ${}) */
+  const bdHoldH = (br) => (matchMedia("(hover: hover) and (pointer: fine)").matches ? "" : `${br ? "<br>" : " "}<span class="bdhold">${BD_HOLD}</span>`); /* br: the phone note (2 lines); the line under the bar stays 1 line (no deck jump at 8 cards) */
+  function bdPickBtn() { const ra = document.querySelector("#bdBar .bdra"); if (ra) { ra.classList.toggle("bdra-0", !BD.c.length); ra.setAttribute("aria-disabled", String(!BD.c.length)); }
+    const b = $("bdPick"); if (!b || b.dataset.k === "1") return; b.dataset.k = "1"; b.classList.remove("bdpick-d");
+    b.innerHTML = `${BD_LIST}<span class="bdpick-n">Start from a list</span>${BD_EDIT}`; b.setAttribute("aria-label", "Start from a list"); }
   // Dec 11 (owner: "the text seems incomplete"): a line a little too long (up to 12 %) gets a smaller font and fits whole,
   // no motion; a longer one rests with "…" at its end and scrolls once (new text, or a tap) to the end and back.
   function bdMq(fresh) { const t = document.querySelector("#bdNear .bdnw-t"); if (!t) return; const i = t.firstElementChild;
@@ -10092,7 +10166,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (!bdRailId || !L.length) { clearTimeout(bdRailT); w.classList.add("bdrail-off"); el.setAttribute("aria-hidden", "true"); el.inert = true; return; }
     bdRailIdle();
     w.classList.remove("bdrail-off"); el.removeAttribute("aria-hidden"); el.inert = false; el.classList.remove("bdrail-e"); el.setAttribute("aria-label", `Related to ${bdName(bdRailId)}: tap to add`);
-    el.innerHTML = `<div class="bdrail-s" title="Related to ${esc(bdName(bdRailId))}"><img src="c/${esc(bdRailId)}.webp" alt="" width="150" height="209" draggable="false"><span class="bdrail-i">${BD_LINK}</span></div><div class="bdrail-l" role="list">${L.map((x) => `<button type="button" class="bdrl" role="listitem" data-id="${esc(x.id)}" aria-label="Add ${esc(x.n)}" title="${esc(x.n)}"><img src="c/${esc(x.id)}.webp" alt="" width="150" height="209" loading="lazy" draggable="false"><span class="bdrl-k"></span></button>`).join("")}</div>`;
+    el.innerHTML = `<div class="bdrail-s" title="Related to ${esc(bdName(bdRailId))}"><img class="tcard" src="c/${esc(bdRailId)}.webp" alt="${esc(bdName(bdRailId))}" data-n="${esc(bdName(bdRailId))}" width="150" height="209" draggable="false"><span class="bdrail-i">${BD_LINK}</span></div><div class="bdrail-l" role="list">${L.map((x) => `<button type="button" class="bdrl" role="listitem" data-id="${esc(x.id)}" aria-label="Add ${esc(x.n)}" title="${esc(x.n)}"><img src="c/${esc(x.id)}.webp" alt="" width="150" height="209" loading="lazy" draggable="false"><span class="bdrl-k"></span></button>`).join("")}</div>`;
     bdRelMarks(el); }
   function bdRelMarks(el) { el.querySelectorAll(".bdrl").forEach((b) => { const k = BD.c.filter((x) => x === b.dataset.id).length, t = k ? `${k}/2` : "+"; const s = b.lastElementChild; if (s.textContent !== t) s.textContent = t; b.classList.toggle("has", k > 0); }); }
   // Dec 11 (owner: "the big card needs a bit of animation"): a cross-fade. The old card stays on top as a copy and fades
@@ -10320,7 +10394,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       el = t; x0 = e.clientX; y0 = e.clientY; tm = setTimeout(() => { if (!el) return; const im = el.querySelector("img"); bdLp = el; el = null; if (im) { track("build-hold"); if (bdLp.dataset.id) bdRail(bdLp.dataset.id); cardClick(im); } }, 450); }, { passive: true });
     addEventListener("pointermove", (e) => { if (el && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) stop(); }, { passive: true });
     addEventListener("pointerup", () => { clearTimeout(tm); el = null; }, { passive: true }); addEventListener("pointercancel", stop); addEventListener("scroll", stop, { passive: true });
-    document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest("#bdv .bdc, #bdv .bds")) e.preventDefault(); });
+    document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest("#bdv .bdc, #bdv .bds, #bdv .bdrl, #bdv .bdrail-s")) e.preventDefault(); }); /* Dec 12: + the rail cards */
     // the click that ends a hold: stopped first (window, capture), so no other handler closes the card popup it opened
     addEventListener("click", (e) => { if (!bdLp) return; const t = e.target.closest && e.target.closest("#bdv .bdc, #bdv .bds"); const was = bdLp; bdLp = null; if (t === was) { e.stopPropagation(); e.preventDefault(); } }, true); })();
   function bdTlOn() { const v = $("bdv"); if (!v) return; const qb = $("bdQb"), sb = v.querySelector(".bdsort .pks-b"); if (qb) qb.classList.toggle("bdon", !!BD.q.trim() || !!BD.dk); if (sb) sb.classList.toggle("bdon", BD.sort !== "type"); }
@@ -10460,6 +10534,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (t.closest("#bdQb")) { if ($("bdSq").hidden) bdQOpen(); else bdQClose(); return; }
     { const L = $("bdSq"); if (L && !L.hidden && (!t.closest("#bdSq") || t === L)) { bdQClose(); return; } } // a click outside closes it (phones: the clear part of the layer)
     const sr = t.closest(".bdsr"); if (sr) { bdAdd(sr); bdSqList(); return; }
+    const rs = t.closest(".bdrail-s"); if (rs) { e.stopPropagation(); const im = rs.querySelector("img"); if (im) { track("build-rail-card"); cardClick(im); } bdRailIdle(); return; } /* Dec 12 (owner): a tap on the rail's linked card (the card the related cards are for) shows its details */
     const rl = t.closest(".bdrl"); if (rl) { bdAdd(rl); if (rl.closest("#bdRail")) bdRailIdle(); track("build-add-related"); return; }
     const sk = t.closest(".bdsk"); if (sk) { BD.dk = BD.dk === sk.dataset.dk ? "" : sk.dataset.dk; if (BD.q.trim()) { BD.q = ""; $("bdQ").value = ""; } bdQClose(); bdPool(); bdTlOn(); $("bdP").scrollTop = 0; track("build-deck-filter"); return; }
     const ph = t.closest("[data-ph]"); if (ph) { if (ph.dataset.ph === "q") { BD.q = ""; $("bdQ").value = ""; } else BD.dk = ""; bdPool(); bdTlOn(); return; }
@@ -10482,7 +10557,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       notice("Deck cleared. Tap to undo.", () => { Object.assign(BD, prev); bdSave(); if (curTab === "build") bdRender(); }, 6000); return; }
     if (t.closest("#bdLk")) { bdFit(); track("build-fit"); return; } /* Dec 12: "Fit to screen" (was the lock) */
     if (t.closest("#bdNear")) { bdMq(); return; }
-    if (t.closest("#bdEn")) { bdEnPick(); return; }
+    if (t.closest("#bdEn")) { if (bdWbWas === $("bdEn")) { bdWbWas = null; return; } bdEnPick(); return; } /* Dec 12: a 2nd tap closes the Energy popup */
     if (a && a.dataset.a === "pick" && bdWbWas === a) { bdWbWas = null; return; } /* Dec 12 (owner): a 2nd tap on "Start from a list" closes its popup (the outside-tap rule already closed it at this click) */
     if (a && a.dataset.a === "pick") { showTip(a, bdPickHTML(), true); track("build-pick"); loadMore().then((j) => { if (j && tipBtn === a) { const l = ipop.querySelector(".bdpk-l"), y = l ? l.scrollTop : 0; $("iPopIn").innerHTML = bdPickHTML(); const l2 = ipop.querySelector(".bdpk-l"); if (l2) l2.scrollTop = y; placeTip(); } }).catch(() => {}); return; } /* Dec 12: the smaller decks join the list when more.json arrives */
     const pb = t.closest(".bdi-p"); if (pb) { track("build-to-packs"); pkGo(pb.dataset.pk.split(" "), pb.dataset.cn); return; }
