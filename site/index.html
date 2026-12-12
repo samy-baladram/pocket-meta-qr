@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797042647-2fb8 -->
+<!-- ui: artifact version 1797044155-ff63 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -3986,7 +3986,7 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
   <div class="cpop ipop" id="iPop" role="dialog" aria-label="About this label" tabindex="-1" hidden><span class="grab" aria-hidden="true"></span><span class="parr" aria-hidden="true"></span><div class="ibody" id="iPopIn"></div><button class="sx" type="button" aria-label="Close" data-close="iPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="cpop" id="cPop" role="dialog" aria-label="Card details" tabindex="-1" hidden><span class="grab" aria-hidden="true"></span><span class="parr" aria-hidden="true"></span><div id="cPopIn"></div><button class="sx" type="button" aria-label="Close" data-close="cPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="tbar" id="tbar">
-  <div class="tabs" id="tabs" role="tablist" aria-label="View"><a role="tab" id="tabM" href="/" aria-selected="true" aria-controls="list" aria-label="Meta Decks">Meta<span class="tlx"> Decks</span></a><a role="tab" id="tabE" href="/events/" aria-selected="false" aria-controls="evl" aria-label="Latest Events"><span class="tlx">Latest </span>Events</a><a role="tab" id="tabP" href="/packs/" aria-selected="false" aria-controls="pkv" aria-label="Packs to Open">Packs to Open</a><button type="button" role="tab" id="tabL" aria-selected="false" aria-controls="lbl" hidden></button><button type="button" role="tab" id="tabB" aria-selected="false" aria-controls="bdv">Build</button></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="View"><a role="tab" id="tabM" href="/" aria-selected="true" aria-controls="list" aria-label="Meta Decks">Meta<span class="tlx"> Decks</span></a><a role="tab" id="tabE" href="/events/" aria-selected="false" aria-controls="evl" aria-label="Latest Events"><span class="tlx">Latest </span>Events</a><a role="tab" id="tabP" href="/packs/" aria-selected="false" aria-controls="pkv" aria-label="Packs to Open">Packs to Open</a><button type="button" role="tab" id="tabL" aria-selected="false" aria-controls="lbl" hidden></button><button type="button" role="tab" id="tabB" aria-selected="false" aria-controls="bdv" aria-label="Deck Builder"><span class="tlx">Deck Builder</span><span class="tln">Builder</span></button></div>
   <div class="fwrap">
     <button class="theme-btn filt-btn" id="filtBtn" type="button" aria-label="Search and filter decks" title="Search and filter" aria-expanded="false" aria-controls="filt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6.2 7.4V18l-3.6 2v-7.6z"/></svg><span class="fdot" id="fdot" hidden></span></button>
     <div class="filt" id="filt" hidden>
@@ -4085,10 +4085,6 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
 .bdchev { flex: none; width: 12px; height: 12px; color: var(--muted); transition: transform 0.18s ease; margin-right: -4px; }
 .bdf-p[aria-expanded="true"] .bdchev { transform: rotate(180deg); color: var(--ink); }
 /* the Pokémon row: line 1 = the 10 types (they fill the width), line 2 = Stage (3) and ex (2) as segmented buttons */
-.bdmsep { display: block; height: 1px; margin: 4px 6px; background: var(--line); }
-.bdsw { position: relative; flex: none; width: 30px; height: 18px; border-radius: 9px; background: var(--line-strong); transition: background 0.15s; }
-.bdsw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform 0.15s; }
-.bdm[aria-checked="true"] .bdsw { background: var(--accent); } .bdm[aria-checked="true"] .bdsw::after { transform: translateX(12px); }
 
 
 /* Dec 10 (owner): phones, as in the game: the builder is 1 screen tall; the deck and the filter row stay put and only
@@ -4168,7 +4164,6 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
 .bdi-p { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding: 6px 8px; border: 0; border-radius: var(--r-tile); background: var(--tile); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .bdi-p small { display: block; font-size: 11px; color: var(--muted); } .bdi-p b { font-size: 13px; }
 .bdi-pi { display: flex; flex: none; } .bdi-pi img { width: 26px; height: auto; } .bdi-pi img + img { margin-left: -12px; }
-.bdi-u { margin: 10px 0 0; font-size: 13px; color: var(--muted); } .bdi-u b { color: var(--ink); }
 .bdi-h { margin: 12px 0 4px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 .bdi-d { margin: 0; padding: 0; list-style: none; font-size: 13px; } .bdi-d li { display: flex; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); color: var(--ink); }
 .bdi-d li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bdi-d li b { flex: none; color: var(--muted); } .bdi-d .bdi-m { color: var(--muted); }
@@ -4292,8 +4287,6 @@ html.bdlock, html.bdlock body { overflow: hidden; overscroll-behavior: none; }
 
 /* Dec 11 (owner): the Pokémon panel = 2 lines; the clear icon at the end of the 2nd line (nothing to clear = all cards) */
 .bdpp { padding: 10px; }
-.bdpp-c { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--tile); color: var(--muted); cursor: pointer; }
-.bdpp-c svg { width: 17px; height: 17px; } .bdpp-c:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 899px) { .bdpp { padding: 12px 10px; } }
 @container (max-width: 240px) { .bdpp-t { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } }
 @container (max-width: 340px) { .bdpp-r { flex-wrap: wrap; row-gap: 6px; } .bdpp-g { flex: 1 1 100%; } .bdpp-g2 { flex: 1 1 0; } } /* a narrow wide-mode pool panel: Stage on its own line */
@@ -5004,6 +4997,13 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
    over the first 2/3 of the push (--btq), no time-based transition; a scroll back up brings it back the same way. */
 .bdpool.bdtk:not(.bdtk3) > .bdflt .bdrow { opacity: clamp(0, calc(1 - var(--btq, 0) * 1.5), 1); transition: none; }
 .bdpool.bdtk.bdtkh:not(.bdtk3) > .bdflt .bdrow { opacity: clamp(0, calc(1 - var(--btq, 0) * 1.5), 1); }
+/* Dec 12 (diagnostic): --bdfh (the filter block's height, for the card list's top padding) is set on #bdP and is not inherited,
+   so a change re-styles #bdP only, not its ~3,800 card elements */
+@property --bdfh { syntax: "<length>"; inherits: false; initial-value: 0px; }
+/* Dec 12 (owner: "Build" was too common a word for translators, and had no long name): the tab = 2 whole texts, "Deck Builder"
+   (.tlx, 600px+) and the short "Builder" (.tln, phones), so each language can word both freely (no "Deck " + "Builder" split) */
+.tabs .tln { display: none; }
+@media (max-width: 599px) { .tabs .tln { display: inline; } }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -10065,7 +10065,8 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   function bdRoot(n) { for (let k = 0; k < 4; k++) { const p = bdPar(n); if (!p || p === n) break; n = p; } return n; } // the top of the line, past a missing Stage 1
   /* Dec 11 (owner): "limit related cards to Pokémon": only a Pokémon card has related cards, and they are only Pokémon
      (no trainers such as Blue's Provocation or Clemont's Backpack); owner: "make an exception for Fossils": a Fossil Item counts as a Pokémon here; so the phone rail stays off for trainers */
-  function bdRel(id) { const c = bdI(id); if (!c.n || !SJ || (c.k !== "p" && !c.fo)) return []; const nm = c.en || c.n, r = bdRoot(c.n), wd = (a, b) => new RegExp("(^|[^\\p{L}])" + b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^\\p{L}])", "u").test(a);
+  const bdRxC = new Map();
+  function bdRel(id) { const c = bdI(id); if (!c.n || !SJ || (c.k !== "p" && !c.fo)) return []; const nm = c.en || c.n, r = bdRoot(c.n), wd = (a, b) => { let x = bdRxC.get(b); if (!x) { x = new RegExp("(^|[^\\p{L}])" + b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^\\p{L}])", "u"); bdRxC.set(b, x); } return x.test(a); }; /* Dec 12 (diagnostic): one RegExp per name, kept (was a new one per card pair: ~12 ms a list load) */
     const pool = SJ.cards.filter((x) => x.id !== id && (x.k === "p" || x.fo) && x.decks && x.decks.length), out = [], seen = new Set(), put = (x, g) => { if (!seen.has(x.id)) { seen.add(x.id); out.push([x, g]); } };
     pool.filter((x) => (x.k === "p" || x.fo) && (c.k === "p" || c.fo) && bdRoot(x.n) === r).sort((a, b) => (a.fo ? -1 : a.st || 0) - (b.fo ? -1 : b.st || 0) || b.u - a.u).forEach((x) => put(x, 0));
     pool.filter((x) => { const xn = x.en || x.n; return xn !== nm && (wd(xn, nm) || wd(nm, xn)); }).sort((a, b) => b.u - a.u).forEach((x) => put(x, 1));
@@ -10198,7 +10199,8 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // after the first draw (all cards), load and decode every card image in idle time, so a later filter never shows a
   // blank card (175 small webp, about 1 MB in all)
   let bdWarm = false;
-  function bdWarmUp() { if (bdWarm || bdNodes.size < 20) return; bdWarm = true; const go = () => bdNodes.forEach((n) => { const i = n.querySelector("img"); if (!i) return; i.loading = "eager"; if (i.decode) i.decode().catch(() => {}); });
+  function bdWarmUp() { if (bdWarm || bdNodes.size < 20) return; bdWarm = true;
+    const cn = navigator.connection; if (cn && (cn.saveData || /2g|3g/.test(cn.effectiveType || ""))) return; /* Dec 12 (diagnostic): no warm-up with Data Saver on or on a 2G / 3G connection (all pool images ≈ 3.5–4 MB); the cards then load as they scroll into view (loading="lazy") */ const go = () => bdNodes.forEach((n) => { const i = n.querySelector("img"); if (!i) return; i.loading = "eager"; if (i.decode) i.decode().catch(() => {}); });
     if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 800); }
   function bdPut(p, parts) { const f = document.createDocumentFragment(); parts.forEach(([h, xs]) => { bdHtmlNodes(h).forEach((n) => f.appendChild(n)); xs.forEach((x) => f.appendChild(bdNode(x))); }); p.replaceChildren(f); bdWarmUp(); }
   // Dec 11: the header's right line: "175 cards from 35 decks · Nov 25 – Dec 4" (every card the builder offers, the decks they come from, the data dates)
@@ -10397,30 +10399,38 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // Dec 12 (owner): "some scroll up makes it appear": o = how far the filter is pushed; it follows the scroll both ways
   // (down = more hidden, up = back in view) at any point of the list, not only at its top. o <= scrollTop: at the top the
   // filter is always fully there.
-  let bdTkRO = null, bdTkF = 0, bdTkO = 0, bdTkY = 0;
+  let bdTkRO = null, bdTkF = 0, bdTkO = 0, bdTkY = 0, bdTkM = null, bdTkMF = 0;
+  /* Dec 12 (diagnostic): the panel heights (--bdfh, --bdh1, --bdh2) were set on .bdpool, so each bdTuck re-styled all ~3,800
+     card-list elements (22–30 ms a panel open / close on a desktop CPU). Now: --bdfh on #bdP only (registered as not inherited,
+     see bd.css), --bdh1 / --bdh2 on the filter block (+ the sticky set headers for --bdh2); a value is written only when it changes. */
+  const bdTkV = (pl, k, v) => { const f = pl.querySelector(".bdflt"), P = $("bdP"); (k === "--bdfh" ? [P] : k === "--bdh1" ? [f] : [f, ...(P ? P.querySelectorAll(":scope > .bdsh") : [])]).forEach((x) => { if (x && x.style.getPropertyValue(k) !== v) x.style.setProperty(k, v); }); };
+  const bdTkG = (pl, k) => { const x = k === "--bdfh" ? $("bdP") : pl.querySelector(".bdflt"); return x ? parseFloat(x.style.getPropertyValue(k)) || 0 : 0; };
   function bdTkSet() { bdTkF = 0; const pl = document.querySelector("#bdv .bdpool.bdtk"), P = $("bdP"); if (!pl || !P) return;
-    const st = Math.max(0, Math.min(P.scrollTop, P.scrollHeight - P.clientHeight)), h1 = parseFloat(pl.style.getPropertyValue("--bdh1")) || 0, h2 = pl.classList.contains("bdtk0") ? 0 : parseFloat(pl.style.getPropertyValue("--bdh2")) || 0;
+    const st = Math.max(0, Math.min(P.scrollTop, P.scrollHeight - P.clientHeight)), h1 = bdTkG(pl, "--bdh1"), h2 = pl.classList.contains("bdtk0") ? 0 : bdTkG(pl, "--bdh2");
     bdTkO = Math.min(st, Math.max(0, Math.min(h1 + h2, bdTkO + (st - bdTkY)))); bdTkY = st;
     const t1 = Math.min(bdTkO, h1), t2 = !h2 ? 0 : Math.min(1, Math.max(0, (bdTkO - h1) / h2));
     /* Dec 12 (owner: "the panel's movement feels staggered"): the 3 values go on the filter block (and the few sticky set headers on
        wide), not on .bdpool: there every scroll frame re-styled all ~3,800 card-list elements (4–5 ms a frame on a desktop CPU) */
     const f = pl.querySelector(".bdflt"), a = t1.toFixed(1), b = t2.toFixed(3), q = h1 ? (t1 / h1).toFixed(3) : "0";
     if (f && (f.style.getPropertyValue("--bt1") !== a || f.style.getPropertyValue("--bt2") !== b)) { f.style.setProperty("--bt1", a); f.style.setProperty("--bt2", b); f.style.setProperty("--btq", q); }
-    if (bdWide()) P.querySelectorAll(":scope > .bdsh").forEach((h) => { if (h.style.getPropertyValue("--bt1") !== a || h.style.getPropertyValue("--bt2") !== b) { h.style.setProperty("--bt1", a); h.style.setProperty("--bt2", b); } }); /* new headers after a re-render too */
+    if (bdWide()) { const h2v = f ? f.style.getPropertyValue("--bdh2") : ""; P.querySelectorAll(":scope > .bdsh").forEach((h) => { if (h.style.getPropertyValue("--bt1") !== a || h.style.getPropertyValue("--bt2") !== b) { h.style.setProperty("--bt1", a); h.style.setProperty("--bt2", b); } if (h.style.getPropertyValue("--bdh2") !== h2v) h.style.setProperty("--bdh2", h2v); }); } /* new headers after a re-render too */
     pl.classList.toggle("bdtkz", t2 >= 1); pl.classList.toggle("bdtkh", h1 > 0 && t1 > h1 * 0.7 && !pl.classList.contains("bdtk3")); }
   function bdTuck() { const v = $("bdv"), pl = v && v.querySelector(".bdpool"), f = pl && pl.querySelector(".bdflt"), pp = $("bdSub"); if (!pl || !f) return;
     const ph = matchMedia("(max-width: 539px)").matches, open = !!pp && !pp.hidden, none = !open && BD.f === "all" && !BD.q.trim() && !BD.dk, sq = !open && !none; // Dec 12 (owner): sq = a type (or search / deck) picked, panel closed: the row gets shorter
     const on = ph || bdWide(); // Dec 12 (owner): the 3-panel layout too (1-line filter row, scroll to hide and fade)
     v.classList.toggle("bdtkv", on);
-    if (!on) { if (pl.classList.contains("bdtk")) { pl.classList.remove("bdtk", "bdtk0", "bdtk2", "bdtk3", "bdtkz", "bdtkh"); ["--bdfh", "--bdh1", "--bdh2"].forEach((k) => pl.style.removeProperty(k)); [f, ...pl.querySelectorAll("#bdP > .bdsh")].forEach((x) => ["--bt1", "--bt2", "--btq"].forEach((k) => x.style.removeProperty(k))); } return; }
+    if (!on) { if (pl.classList.contains("bdtk")) { pl.classList.remove("bdtk", "bdtk0", "bdtk2", "bdtk3", "bdtkz", "bdtkh"); [f, $("bdP"), ...pl.querySelectorAll("#bdP > .bdsh")].forEach((x) => x && ["--bdfh", "--bdh1", "--bdh2", "--bt1", "--bt2", "--btq"].forEach((k) => x.style.removeProperty(k))); } return; }
     const was = pl.classList.contains("bdtk"); if (!was) { bdTkO = 0; bdTkY = Math.max(0, ($("bdP") || {}).scrollTop || 0); } pl.classList.add("bdtk"); pl.classList.toggle("bdtk0", none); pl.classList.toggle("bdtk3", sq); pl.classList.toggle("bdtk2", open && !BD.ps.size && !BD.px.size);
-    const m = () => { const fr = f.getBoundingClientRect(), q = sq ? parseFloat(f.style.getPropertyValue("--btq")) || 0 : 0; pl.style.setProperty("--bdfh", Math.round(f.offsetHeight + 24 * q) + "px"); /* the full height (not the squished one) */
-      if (sq) { pl.style.setProperty("--bdh1", "24px"); pl.style.setProperty("--bdh2", "0px"); bdTkSet(); return; } /* 40 -> 26px buttons + 10px of margins */
-      if (!open) { pl.style.setProperty("--bdh1", Math.max(0, Math.round(f.offsetHeight + f.offsetTop - 18)) + "px"); pl.style.setProperty("--bdh2", "0px"); bdTkSet(); return; } /* the last 18px stay (with a small handle) */
+    const m = () => { const fr = f.getBoundingClientRect(), q = sq ? parseFloat(f.style.getPropertyValue("--btq")) || 0 : 0; bdTkV(pl, "--bdfh", Math.round(f.offsetHeight + 24 * q) + "px"); /* the full height (not the squished one) */
+      if (sq) { bdTkV(pl, "--bdh1", "24px"); bdTkV(pl, "--bdh2", "0px"); bdTkSet(); return; } /* 40 -> 26px buttons + 10px of margins */
+      if (!open) { bdTkV(pl, "--bdh1", Math.max(0, Math.round(f.offsetHeight + f.offsetTop - 18)) + "px"); bdTkV(pl, "--bdh2", "0px"); bdTkSet(); return; } /* the last 18px stay (with a small handle) */
       const et = pp.querySelector(".bdpp-t"), sr = pp.querySelector(".bdpp-r"); if (!et || !sr) return; const er = et.getBoundingClientRect(), rr = sr.getBoundingClientRect();
-      pl.style.setProperty("--bdh1", Math.max(0, Math.round(er.top - fr.top + f.offsetTop - (bdWide() ? 6 : 10))) + "px"); /* Dec 12 (owner: "the top margin of the energy row is still too wide"): pushed, the energy row stops 6px under the panel top on wide (was 14px), 10px on phones (4px under the band; was 14 / 8) */ /* Dec 12 (owner): the energy row stops 14px under the pool top (8px under the band) */
-      pl.style.setProperty("--bdh2", Math.max(0, Math.round(rr.bottom - er.bottom + 2)) + "px"); bdTkSet(); }; /* Dec 12 (owner): the new bottom edge ~6px under the energy row (was ~12px) */
-    m(); requestAnimationFrame(m); if (!was) { if (!bdTkRO) bdTkRO = new ResizeObserver(() => { if (document.querySelector("#bdv .bdpool.bdtk:not(.bdtk3)")) bdTuck(); }); /* squished buttons change the height every frame: not a reason to measure */ bdTkRO.disconnect(); bdTkRO.observe(f); } }
+      bdTkV(pl, "--bdh1", Math.max(0, Math.round(er.top - fr.top + f.offsetTop - (bdWide() ? 6 : 10))) + "px"); /* Dec 12 (owner: "the top margin of the energy row is still too wide"): pushed, the energy row stops 6px under the panel top on wide (was 14px), 10px on phones (4px under the band; was 14 / 8) */ /* Dec 12 (owner): the energy row stops 14px under the pool top (8px under the band) */
+      bdTkV(pl, "--bdh2", Math.max(0, Math.round(rr.bottom - er.bottom + 2)) + "px"); bdTkSet(); }; /* Dec 12 (owner): the new bottom edge ~6px under the energy row (was ~12px) */
+    /* Dec 12 (diagnostic): measure once a frame, not now + next frame (each now-measure forced a layout of the whole card list:
+       14–31 ms a panel open / close / filter). The first time it measures now (first paint right); then the last call of the frame
+       measures in requestAnimationFrame, which runs before that frame is painted, so no frame shows old values. */
+    bdTkM = m; if (!was) m(); if (!bdTkMF) bdTkMF = requestAnimationFrame(() => { bdTkMF = 0; const g = bdTkM; bdTkM = null; if (g) g(); }); if (!was) { if (!bdTkRO) bdTkRO = new ResizeObserver(() => { if (document.querySelector("#bdv .bdpool.bdtk:not(.bdtk3)")) bdTuck(); }); /* squished buttons change the height every frame: not a reason to measure */ bdTkRO.disconnect(); bdTkRO.observe(f); } }
   $("bdv").addEventListener("scroll", (e) => { if (e.target.id === "bdP" && !bdTkF && document.querySelector("#bdv .bdpool.bdtk")) bdTkF = requestAnimationFrame(bdTkSet); }, { capture: true, passive: true });
   addEventListener("resize", () => { if (curTab === "build") bdTuck(); }, { passive: true });
   let bdPkMem = null; // Dec 12 (owner): the Pokémon filters at the last close by the Poké Ball (they clear, and come back on the next tap)
