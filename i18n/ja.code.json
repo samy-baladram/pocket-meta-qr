@@ -1223,12 +1223,6 @@
    "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
    "replace": "aria-label=\"画面に合わせる\" title=\"画面に合わせる\"",
    "group": "builder"
-  },
-  {
-   "note": "tab: Build = デッキ構築 (wide) / 構築 (phone; .tls in preview/i18n_patch.py). Change the find when the English tab becomes \"Deck Builder\".",
-   "find": "aria-controls=\"bdv\">Build</button>",
-   "replace": "aria-controls=\"bdv\" aria-label=\"デッキ構築\"><span class=\"tlx\">デッキ構築</span><span class=\"tls\">構築</span></button>",
-   "group": "shell"
   }
  ],
  "_lb": "Limited Battle: deck notes, note labels, the event name and the card pool stay English. Do not add patches for them."

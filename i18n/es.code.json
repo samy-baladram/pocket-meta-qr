@@ -1115,12 +1115,6 @@
    "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
    "replace": "aria-label=\"Ajustar a la pantalla\" title=\"Ajustar a la pantalla\"",
    "group": "builder"
-  },
-  {
-   "note": "tab: Build = Crear baraja (wide) / Tu baraja (phone; .tls in preview/i18n_patch.py). Change the find when the English tab becomes \"Deck Builder\".",
-   "find": "aria-controls=\"bdv\">Build</button>",
-   "replace": "aria-controls=\"bdv\" aria-label=\"Crear baraja\"><span class=\"tlx\">Crear baraja</span><span class=\"tls\">Tu baraja</span></button>",
-   "group": "shell"
   }
  ]
 }
