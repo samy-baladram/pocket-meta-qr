@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797049018-5f8b -->
+<!-- ui: artifact version 1797050002-f2ac -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -5071,6 +5071,10 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
   .bdv .bdtr.bdra { width: var(--bdBH); padding: 0; justify-content: center; } .bdv .bdtr.bdra span { display: none; }
   .bdv .bdbar .bdpick { padding: 0 8px; gap: 5px; }
 }
+/* Dec 12 (owner: tablets use the long press too): the details panel's card picture and its related cards: no selection,
+   no callout, no image drag (its text lines stay selectable) */
+#bdv .bdinfo .bdi-c, #bdv .bdinfo .bdi-c *, #bdv .bdinfo .bdi-r, #bdv .bdinfo .bdi-r * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#bdv .bdinfo img { -webkit-user-drag: none; }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -10394,7 +10398,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       el = t; x0 = e.clientX; y0 = e.clientY; tm = setTimeout(() => { if (!el) return; const im = el.querySelector("img"); bdLp = el; el = null; if (im) { track("build-hold"); if (bdLp.dataset.id) bdRail(bdLp.dataset.id); cardClick(im); } }, 450); }, { passive: true });
     addEventListener("pointermove", (e) => { if (el && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) stop(); }, { passive: true });
     addEventListener("pointerup", () => { clearTimeout(tm); el = null; }, { passive: true }); addEventListener("pointercancel", stop); addEventListener("scroll", stop, { passive: true });
-    document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest("#bdv .bdc, #bdv .bds, #bdv .bdrl, #bdv .bdrail-s")) e.preventDefault(); }); /* Dec 12: + the rail cards */
+    document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest("#bdv .bdc, #bdv .bds, #bdv .bdrl, #bdv .bdrail-s, #bdv .bdi-c")) e.preventDefault(); }); /* Dec 12: + the rail cards, + the details picture (tablets) */
     // the click that ends a hold: stopped first (window, capture), so no other handler closes the card popup it opened
     addEventListener("click", (e) => { if (!bdLp) return; const t = e.target.closest && e.target.closest("#bdv .bdc, #bdv .bds"); const was = bdLp; bdLp = null; if (t === was) { e.stopPropagation(); e.preventDefault(); } }, true); })();
   function bdTlOn() { const v = $("bdv"); if (!v) return; const qb = $("bdQb"), sb = v.querySelector(".bdsort .pks-b"); if (qb) qb.classList.toggle("bdon", !!BD.q.trim() || !!BD.dk); if (sb) sb.classList.toggle("bdon", BD.sort !== "type"); }
