@@ -403,13 +403,13 @@
 "Mirror: {0} matches",
 "미러전: {0}전"
 ],
-"41b4f86a71": [
-"in 90%+ of their top lists",
-"상위 레시피의 90% 이상에 채용"
+"c5738ed8c4": [
+"in 90%+ of their lists",
+"레시피의 90% 이상에 채용"
 ],
-"75a32c20ae": [
-"in some of their top lists",
-"일부 상위 레시피에 채용"
+"0e02162fd1": [
+"in some of their lists",
+"일부 레시피에 채용"
 ],
 "e6bfe39e0e": [
 "Hide card",
@@ -2035,9 +2035,9 @@
 "What do “Core” and “Flex” mean?",
 "'고정'과 '자유'는 무슨 뜻인가요?"
 ],
-"bd5f811311": [
-"They tell you how much a deck needs the card. A {t0}Core{t1} deck plays it in almost all of its top lists (90% or more). A {t2}Flex{t3} deck plays it in only some of its lists. A card with many Core decks is a safe pick for your collection.",
-"덱에 그 카드가 얼마나 필요한지를 알려 줘요. {t0}고정{t1}인 덱은 상위 레시피의 거의 전부(90% 이상)에 그 카드를 넣어요. {t2}자유{t3}인 덱은 일부 레시피에만 넣어요. 고정인 덱이 많은 카드는 모아 둬서 손해 볼 일이 없어요."
+"4ca23059db": [
+"They tell you how much a deck needs the card. A {t0}Core{t1} deck plays it in almost all of its lists (90% or more). A {t2}Flex{t3} deck plays it in only some of its lists. A card with many Core decks is a safe pick for your collection.",
+"덱에 그 카드가 얼마나 필요한지를 알려 줘요. {t0}고정{t1}인 덱은 레시피의 거의 전부(90% 이상)에 그 카드를 넣어요. {t2}자유{t3}인 덱은 일부 레시피에만 넣어요. 고정인 덱이 많은 카드는 모아 둬서 손해 볼 일이 없어요."
 ],
 "1de4978674": [
 "What should I play in a Limited Battle?",
