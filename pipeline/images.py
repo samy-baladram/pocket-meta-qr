@@ -4,6 +4,8 @@ site/c/<id>.webp     : card thumbnail, THUMB_W px wide (deck icons, card grid; s
 site/z/<id>.webp     : card for the zoom view, the full PocketDecks source (367 px), copied without re-encoding
 site/p/<pack>.webp   : booster pack image, PACK_W px wide (packs.json says which card comes from which pack)
 site/e/<type>.webp   : type icon (8 energy types + dragon, colorless), cut from the top right of a basic card
+site/c/back.webp, site/z/back.webp : the game's card back (Dec 13, 2026, owner: Bulbagarden Archives "CardbackPocket.png",
+                       taken from the game), at the c/ and z/ widths
 Reads images.json written by build.mjs. Existing files are skipped; c/ and p/ are made again when their width
 changes (the width is stored in site/c/.width and site/p/.width).
 """
@@ -67,6 +69,26 @@ for cid in urls:
         shutil.copyfile(f"{CACHE}/{cid}.webp", f"site/z/{cid}.webp")
     except Exception as e:
         failed.append(f"zoom {cid}: {e}")
+
+# Card back (Dec 13, 2026, owner): the game's own card back from Bulbagarden Archives (ripped from the game). Downloaded
+# once into cache/ (a browser User-Agent: the site refuses the default Python one); a failure never stops the build.
+CARD_BACK = "https://archives.bulbagarden.net/media/upload/a/a7/CardbackPocket.png"
+try:
+    path = f"{CACHE}/cardback.png"
+    if not os.path.exists(path):
+        req = urllib.request.Request(CARD_BACK, headers={"User-Agent": "Mozilla/5.0 (pocket-meta-qr site build; "
+                                     "https://github.com/samy-baladram/pocket-meta-qr)"})
+        with urllib.request.urlopen(req, timeout=30) as r, open(path, "wb") as f:
+            f.write(r.read())
+    back = Image.open(path).convert("RGBA")
+    for folder, w in (("c", THUMB_W), ("z", 367)):
+        out = f"site/{folder}/back.webp"
+        if done(f"{folder}/back.webp"):
+            continue
+        back.resize((w, round(back.height * w / back.width)), Image.LANCZOS).save(out, "WEBP", quality=85, method=6)
+    print(f"card back: source {back.width} x {back.height}; c/back.webp {THUMB_W} px, z/back.webp 367 px wide")
+except Exception as e:
+    failed.append(f"card back: {e}")
 
 # Booster pack images
 for pk in spec.get("packs", []):
