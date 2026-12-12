@@ -1113,6 +1113,12 @@
    "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
    "replace": "aria-label=\"Adapter à l’écran\" title=\"Adapter à l’écran\"",
    "group": "builder"
+  },
+  {
+   "note": "tab: Build = Créer un deck (wide) / Mon deck (phone; .tls in preview/i18n_patch.py). Change the find when the English tab becomes \"Deck Builder\".",
+   "find": "aria-controls=\"bdv\">Build</button>",
+   "replace": "aria-controls=\"bdv\" aria-label=\"Créer un deck\"><span class=\"tlx\">Créer un deck</span><span class=\"tls\">Mon deck</span></button>",
+   "group": "shell"
   }
  ]
 }
