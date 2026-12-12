@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797052850-c909 -->
+<!-- ui: artifact version 1797055699-c287 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -10296,6 +10296,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
      a filter would be. Web Animations, transform + opacity, once per load, 20 cards at most; none with reduced motion /
      Animations off. */
   let bdWv = [];
+  const BD_WAVE = false; /* Dec 12 (owner): the diagonal turn-in reveal after "Start from a list" is off for now; set true to bring it back */
   function bdDeckWave() { bdWv.forEach((a) => a.cancel()); bdWv = []; document.querySelectorAll("#bdG .bdgh").forEach((x) => x.remove()); if (bdNoMo()) return; requestAnimationFrame(() => {
     /* Dec 12 (owner: "the empty card slot with + is still there, the cards come covering them"): an empty-slot copy (.bdgh, not in the
        a11y tree) sits under each card while it turns in, and goes when the last card is in */
@@ -10649,7 +10650,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (i >= 0) BD.e0.splice(i, 1); else if (BD.e0.length < 3) BD.e0.push(en); else return; BD.e0 = EN_IDS.filter((x) => BD.e0.includes(x)); bdSave(); bdGrid();
     const g = ipop.querySelector(".bden-g"); if (g) g.outerHTML = bdEnHTML().slice(bdEnHTML().indexOf('<div class="bden-g"')); }); // the picker stays open
   ipop.addEventListener("click", (e) => { const pk = e.target.closest(".bdpk"); if (!pk) return; e.stopPropagation(); const d = data.decks.find((x) => x.id === pk.dataset.id); if (!d) return;
-    const ph = matchMedia("(max-width: 539px)").matches; hideTip(); bdLoad(d.cards, d.energy, d.id, d.name, ph); if (curTab === "build") { bdRender(); bdDeckWave(); } if (ph) bdBarOpen(false); track("build-from-list"); }); /* Dec 12 (owner): phones: the deck bar folds at once and no "Tap to get your old draft back" notice (it covered the cards) */
+    const ph = matchMedia("(max-width: 539px)").matches; hideTip(); bdLoad(d.cards, d.energy, d.id, d.name, ph); if (curTab === "build") { bdRender(); if (BD_WAVE) bdDeckWave(); } if (ph) bdBarOpen(false); track("build-from-list"); }); /* Dec 12 (owner): phones: the deck bar folds at once and no "Tap to get your old draft back" notice (it covered the cards) */
   // "Edit a copy" in a list's QR panel: that list (or the version shown) goes into the builder
   ipop.addEventListener("click", async (e) => { if (!e.target.closest(".bdcopy")) return; e.stopPropagation(); const d = dlgDeck; if (!d) return;
     const v = await listFor(d, dlgI), a = dlgAlt == null ? null : (v.alt || [])[dlgAlt];
