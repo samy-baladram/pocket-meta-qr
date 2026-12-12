@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 38 (Dec 12, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 39 (Dec 12, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,8 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 39 (request R100 of the UI chat, owner Dec 12): `stats.json` **`ca`** (card usage of all players) on
+  **every** deck with lists, not only on decks with no top player. `cu` is unchanged (top players only). See "stats.json".
 - Version 38 (request R98 of the deck builder chat, owner Dec 12): decks with **no top player** (`bc: 1` and `bc: 2`)
   give their cards too. `search.json`: a 4th value `1` in their `decks` entries (= all players, not top players; adds 0
   to `u`); `stats.json`: **`ca`** (card usage of all players) on those decks. `cu` and the top-player numbers do not
@@ -522,7 +524,7 @@ lists not shown), not only today's cards. So an old share link still shows its c
 | `tr.wd` | **new in v28.** the window length (days) of each trend day, so the page can mark the days where it changed |
 | `mu` | absent or `[[oppId, w, l, t], ...]`: this deck's record against each `top` deck (not itself) with **1+ games** (`MU_MIN` in `pipeline/export.py`; 10 until Nov 30, 2026: the page shows the games and marks small samples as unsure), in `top` order. Same rules as `win`: single-deck events, real matches, no mirrors. Win rate = (w + 0.5·t) / (w + l + t) |
 | `cu` | absent on `bc` and `nolist` decks; else `[[cardId, players, avg], ...]`, players high first (then avg): every card that any of the deck's top players played (the `of` finishes). `players` = top players with the card (`players` = `of`: core card, in every list); `avg` = average copies among them (1 decimal). A card = all prints with the **same name and text** (ability, trainer text, attacks with cost and damage; PocketDecks card data), so an alternate art does not split the count; same name with another text (2 different "Pikachu ex") = 2 rows. `cardId` = the `cards.json` display print of its most-played print; every `cardId` has a `c/` image and is in `packs.json` |
-| `ca` | **new in v38 (R98).** only on a deck with **no top player** (`bc: 1` / `bc: 2`; such a deck never has `cu`): the same as `cu` (`[cardId, players, avg]`, the same print merge and display print, players high first; every `cardId` has a `c/` image and is in `packs.json`), but over **all** its players in the window (1 per player). For "Packs to Open" (`cu || ca`). `cu` stays the top players only |
+| `ca` | **new in v38 (R98); on every deck since v39 (R100).** the same as `cu` (`[cardId, players, avg]`, the same print merge and display print, players high first; every `cardId` has a `c/` image and is in `packs.json`), but over **all** the deck's players in the window with a stored list (1 per player, their best finish). On a deck with a top player it is next to `cu`; on a deck with no top player (`bc: 1` / `bc: 2`) it is alone (no `cu`). The first row's `players` is about the deck's players with a list (`nl`). For "Packs to Open" (`ca || cu`). `cu` stays the top players only |
 | `wdays` | (Dec 6) the days of the window, oldest first; the day index of `dy` |
 | `dy` | (Dec 6) per deck, 1 value per day of `wdays` (`null` = no single-deck event that day): `s` share %, `w` win rate % (real matches, no mirrors), `g` games, `n` entries, `m` / `u` top results (W − L >= 3) with a top-8 place / without, `sd` share change vs the days before the window. `rs` = the top results `[day index, place, players, W, L, T, tid, pid]` (`place` 0 = dropped) |
 | `dy.ra` | **new in v35 (R88).** **every** entry of the deck in the window (any record, placed or dropped), the same entries as `n`, same row format as `rs` (`place` 0 = dropped). Sorted by day index, then the placed rows by place / players, then the dropped rows. Checks in the build test: rows per day = `n[i]`; rows with W − L >= 3 = `m[i] + u[i]`; every `rs` row is in `ra` |
