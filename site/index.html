@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797050002-f2ac -->
+<!-- ui: artifact version 1797052850-c909 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -5075,6 +5075,51 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
    no callout, no image drag (its text lines stay selectable) */
 #bdv .bdinfo .bdi-c, #bdv .bdinfo .bdi-c *, #bdv .bdinfo .bdi-r, #bdv .bdinfo .bdi-r * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 #bdv .bdinfo img { -webkit-user-drag: none; }
+/* Dec 12 (owner): the landing cue (bdCue): one soft cyan ring where a flying card lands, 650 ms, transform + opacity only */
+.bdcue { position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; border: 2px solid rgb(214, 250, 255);
+  box-shadow: inset 0 0 0 1px rgba(18, 206, 242, 0.9), inset 0 0 8px 1px rgba(18, 206, 242, 0.55), 0 0 8px 2px rgba(18, 206, 242, 0.5);
+  opacity: 0; animation: bdCue 0.65s ease-out forwards; }
+.bdc > .bdcue { inset: -2px; border-radius: 6px; }
+@keyframes bdCue { 0% { opacity: 0; transform: scale(0.96); } 22% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.06); } }
+:root[data-theme="dark"] .bdcue { opacity: 0; border-color: rgb(200, 248, 255); }
+@media (prefers-reduced-motion: reduce) { .bdcue { display: none; } } :root[data-motion="off"] .bdcue { display: none; }
+/* Dec 12 (owner: "the selected card feels busy"; option A): a card in the deck keeps its full colors (no slate film, no big
+   number, no − + bar): a still cyan ring (the picked-card colors), its count as a small dark pill in the top-right corner
+   ("1/2"), and the small − at the top left (takes out 1 copy). A tap on the card adds a copy, as before.
+   The "played in N decks" pill is gone from every card in the list (the details still say it). */
+#bdP .pkn { display: none; }
+#bdP .bdc.has .bdq, :root[data-theme="dark"] #bdP .bdc.has .bdq { background: none; border-radius: 2px;
+  box-shadow: inset 0 0 0 2px rgb(18, 206, 242), 0 0 0 1px rgba(214, 250, 255, 0.95), 0 0 7px 1px rgba(18, 206, 242, 0.5); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #bdP .bdc.has .bdq { background: none; } }
+#bdP .bdc.has .bdq-p, #bdP .bdc.has .bdq-s { display: none; }
+#bdP .bdc.has .bdq-n { left: auto; right: 3cqw; top: 3cqw; width: auto; height: auto; transform: none; display: flex; align-items: baseline; gap: 0;
+  padding: 2cqw 6cqw 2.5cqw; border-radius: 999px; background: rgba(15, 20, 27, 0.8); color: #fff; text-shadow: none; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+#bdP .bdc.has .bdq-a, #bdP .bdc.has .bdq-b { position: static; font-size: 15cqw; font-weight: 700; line-height: 1; }
+#bdP .bdc.has .bdq-b { opacity: 0.75; } #bdP .bdc.has .bdq-b::before { content: "/"; }
+:root[data-theme="dark"] #bdP .bdc.has .bdq-n { color: #fff; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #bdP .bdc.has .bdq-n { color: #fff; } }
+#bdP .bdc.has .bdq-x { width: 24cqw; height: 24cqw; left: -3cqw; top: -3cqw; } #bdP .bdc.has .bdq-x i { width: 11cqw; }
+#bdP .bdc.has .bdq-x::after { content: ""; position: absolute; inset: -8px; } /* a bigger touch area than it looks */
+/* Dec 12 (owner: "in the game, a cyan glow means a card can be played / needs an action"): no cyan for "in your deck" or for
+   the landing cue. The picked state uses the builder's chosen color (--seld: the dark slate of the picked chips; light grey in
+   dark mode): a 2px ring, no glow; the count pill in the same --seld fill and --seld-ink text. The landing cue is a white ring
+   with a soft slate shadow. */
+#bdP .bdc.has .bdq, :root[data-theme="dark"] #bdP .bdc.has .bdq { box-shadow: inset 0 0 0 2px var(--seld), 0 1px 4px rgba(20, 30, 45, 0.25); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #bdP .bdc.has .bdq { box-shadow: inset 0 0 0 2px var(--seld), 0 1px 4px rgba(0, 0, 0, 0.4); } }
+#bdP .bdc.has .bdq-n, :root[data-theme="dark"] #bdP .bdc.has .bdq-n { background: var(--seld); color: var(--seld-ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #bdP .bdc.has .bdq-n { background: var(--seld); color: var(--seld-ink); } }
+#bdP .bdc.has .bdq-b { opacity: 0.72; }
+.bdcue, :root[data-theme="dark"] .bdcue { border-color: rgba(255, 255, 255, 0.95); box-shadow: inset 0 0 0 1px rgba(76, 92, 116, 0.35), 0 0 8px 1px rgba(76, 92, 116, 0.35); }
+/* Dec 12 (owner: "any kind of glow"): the picked ring is a plain 2px slate line (no shadow, no blur) */
+#bdP .bdc.has .bdq, :root[data-theme="dark"] #bdP .bdc.has .bdq { box-shadow: inset 0 0 0 2px var(--seld); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #bdP .bdc.has .bdq { box-shadow: inset 0 0 0 2px var(--seld); } }
+#bdP .bdc.has .bdq-n { box-shadow: none; }
+/* Dec 12 (owner): a thicker picked line: 2px -> 3px (phones), about 3.5px on wide cards (5 % of the card width, 3–4.5px) */
+#bdP .bdc.has .bdq, :root[data-theme="dark"] #bdP .bdc.has .bdq { box-shadow: inset 0 0 0 clamp(3px, 5cqw, 4.5px) var(--seld); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #bdP .bdc.has .bdq { box-shadow: inset 0 0 0 clamp(3px, 5cqw, 4.5px) var(--seld); } }
+/* Dec 12 (owner: "the corner 1/2 slightly wider, with rounded corners, so it blends with the outline"): the count is a corner
+   tab joined to the picked line: flush in the top-right corner (same --seld fill), a wider shape, its outer corner follows the
+   card corner and its inner bottom-left corner is round */
+#bdP .bdc.has .bdq-n { right: 0; top: 0; padding: 2.5cqw 6.5cqw 3.5cqw 9cqw; border-radius: 0 0 0 11cqw; } /* only the bottom-left corner is round; the other 3 are square and join the line */
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -10359,11 +10404,18 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   function bdShine(slot) { if (!slot || !slot.isConnected || bdNoMo()) return; const im = slot.querySelector("img"); slot.querySelectorAll(".fxsh").forEach((x) => x.remove());
     const sh = document.createElement("span"); sh.className = "fxsh"; sh.style.setProperty("--fxd", "0ms"); sh.innerHTML = "<i></i>"; slot.appendChild(sh);
     if (im) { im.classList.remove("bdglint"); void im.offsetWidth; im.classList.add("bdglint"); } setTimeout(() => { sh.remove(); if (im) im.classList.remove("bdglint"); }, 1000); }
+  /* Dec 12 (owner: "the landing cue, in general"): where a flying card lands (a deck slot or the card in the list), one soft
+     cyan ring (the picked-card colors) grows a little and fades out once: 650 ms, transform + opacity only; none without motion */
+  /* Dec 12 (owner: "in the game any kind of glow means the card needs an action"): the landing cue has no light at all now:
+     the card where the copy lands gives one short scale pop (1 -> 1.06 -> 1, 420 ms, transform only, added on top of any
+     move it is doing) */
+  function bdCue(el) { if (!el || !el.isConnected || bdNoMo()) return;
+    el.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)", offset: 0.35 }, { transform: "scale(1)" }], { duration: 420, easing: "ease-out", composite: "add" }); }
   // from = the start box (CSS px); target() = the element to land on (looked up again every frame); land = hide the target until the landing
-  function bdFly(from, target, src, land) { if (!BD_FLY || bdNoMo() || !from) return; const t0el = target(); if (!t0el) return; const kz = zoomK(), D = 480;
+  function bdFly(from, target, src, land, o = {}) { if (!BD_FLY || bdNoMo() || !from) return; const t0el = target(); if (!t0el) return; const kz = zoomK(), D = o.d || 480;
     const b0 = bdBox(t0el.getBoundingClientRect(), kz); if (!b0.w) return;
     const c = document.createElement("img"); c.src = src; c.alt = ""; c.className = "fxfly bdfly"; Object.assign(c.style, { left: b0.l + "px", top: b0.t + "px", width: b0.w + "px", height: b0.h + "px", transformOrigin: "50% 50%" });
-    document.body.appendChild(c); let last = b0, st = 0, end = false; const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    document.body.appendChild(c); let last = b0, st = 0, end = false; const ease = o.out ? (t) => 1 - Math.pow(1 - t, 2) : (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); /* Dec 12: o.out = a calm ease-out (deck -> list) */
     const hide = (el, on) => { const im = el && (el.tagName === "IMG" ? el : el.querySelector("img")); if (im) im.style.visibility = on ? "hidden" : ""; const sl = el && el.closest && el.closest(".bds"); if (sl) { sl.classList.toggle("bdland", !!on); const p = sl.querySelector(".bdlp"); if (on && !p) sl.insertAdjacentHTML("beforeend", `<span class="bdlp" aria-hidden="true">${BD_PLUS}</span>`); else if (!on && p) p.remove(); } }; // Dec 11 (owner): the waiting slot looks like the empty "+" slot until the copy lands
     const frame = (now) => { if (end) return; if (!st) st = now; const t = Math.min(1, (now - st) / D), e = ease(t), el = target();
       if (el) { const r = el.getBoundingClientRect(); if (r.width) last = bdBox(r, kz); if (land) hide(el, t < 1); }
@@ -10371,7 +10423,14 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       const x = fx + (tx - fx) * e - (b0.l + b0.w / 2), y = fy + (ty - fy) * e - 22 * Math.sin(Math.PI * e) - (b0.t + b0.h / 2), s = (w / b0.w) * (1 + 0.06 * Math.sin(Math.PI * e)), rot = 5 * Math.sin(Math.PI * e) * (tx < fx ? -1 : 1);
       c.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${s})`;
       if (t < 1) requestAnimationFrame(frame); else done(); };
-    const done = () => { if (end) return; end = true; c.remove(); const el = target(); if (land) { hide(el, false); bdShine(el && el.closest ? el.closest(".bds") || el : el); } };
+    const done = () => { if (end) return; end = true; c.remove(); const el = target(); if (land) { hide(el, false); bdShine(el && el.closest ? el.closest(".bds") || el : el); } else bdCue(el && el.closest ? el.closest(".bdc") : null); }; /* Dec 12 (owner): list -> deck lands with the white light pass (bdShine, no cyan); deck -> list with the scale pop (bdCue) */
+    /* Dec 12 (owner: "it still stutters before landing"): a target that does not move (o.fixed: the deck -> list trip, after the
+       list jump) gets the whole path at once as keyframes (24 steps of the same curve), played by the compositor (WAAPI), so the
+       work of drawing the newly shown part of the list cannot stall it; a moving target keeps the per-frame path */
+    if (o.fixed) { const r = t0el.getBoundingClientRect(); if (r.width) last = bdBox(r, kz); const fx = from.l + from.w / 2, fy = from.t + from.h / 2, tx = last.l + last.w / 2, ty = last.t + last.h / 2, K = [];
+      for (let i = 0; i <= 24; i++) { const e = ease(i / 24), w = from.w + (last.w - from.w) * e, x = fx + (tx - fx) * e - (b0.l + b0.w / 2), y = fy + (ty - fy) * e - 22 * Math.sin(Math.PI * e) - (b0.t + b0.h / 2), sc = (w / b0.w) * (1 + 0.06 * Math.sin(Math.PI * e)), rot = 5 * Math.sin(Math.PI * e) * (tx < fx ? -1 : 1);
+        K.push({ transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) scale(${sc.toFixed(4)})` }); }
+      c.style.transform = K[0].transform; const a = c.animate(K, { duration: D, easing: "linear", fill: "forwards" }); a.onfinish = done; a.oncancel = done; setTimeout(done, D + 600); return; }
     requestAnimationFrame(frame); setTimeout(done, D + 600); }
   function bdAdd(btn) { const id = btn.dataset.id; if (!btn.classList.contains("bdrl")) bdRail(id); // the rail follows every card tap, an add or not (2 copies, 20 cards)
     if (BD.c.length >= 20) { toast("Your deck has 20 cards. Tap a card in the deck to take it out."); bdNudge(btn); return; }
@@ -10382,14 +10441,18 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (bdNoMo()) return; bdFly(from, () => bdSlotOf(id), im.getAttribute("src"), true); }
   // Dec 11 (owner): a card taken out from the deck grid = the card list scrolls so that card's row is in the middle of the
   // list (smooth; at once with reduced motion). Only the list moves, never the page. If a filter hides the card: nothing.
-  function bdPoolTo(id) { const P = $("bdP"); if (!P || !id) return; const c = [...P.querySelectorAll(".bdc[data-id]")].find((x) => x.dataset.id === id); if (!c || !c.isConnected) return;
+  function bdPoolTo(id, jump) { const P = $("bdP"); if (!P || !id) return; const c = [...P.querySelectorAll(".bdc[data-id]")].find((x) => x.dataset.id === id); if (!c || !c.isConnected) return;
     const pr = P.getBoundingClientRect(), cr = c.getBoundingClientRect(); if (!pr.height || !cr.height) return;
     const top = Math.max(0, Math.min(P.scrollHeight - P.clientHeight, P.scrollTop + (cr.top - pr.top) - (P.clientHeight - cr.height) / 2));
-    if (Math.abs(top - P.scrollTop) < 2) return; P.scrollTo({ top, behavior: reduced || document.documentElement.dataset.motion === "off" ? "auto" : "smooth" }); }
+    if (Math.abs(top - P.scrollTop) < 2) return; if (jump) { P.scrollTop = top; if (!bdNoMo()) P.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 180, easing: "ease-out" }); return; } P.scrollTo({ top, behavior: reduced || document.documentElement.dataset.motion === "off" ? "auto" : "smooth" }); }
   function bdDel(slot) { const k = +slot.dataset.k, id = BD.c[k]; if (!id) return; const im = slot.querySelector("img"), from = bdBox(im.getBoundingClientRect(), zoomK()), snap = bdSnap();
     BD.c.splice(k, 1); bdSave(); bdGrid(); bdFlip(snap, null); bdDetail(id); track("build-remove");
-    const to = () => $("bdP").querySelector(`.bdc[data-id="${CSS.escape(id)}"] img`); // the copy follows the card while the list scrolls to it (bdPoolTo)
-    if (to()) bdFly(from, to, im.getAttribute("src"), false); }
+    /* Dec 12 (owner: "the scroll had to move a lot, so the flying card felt rushed"): the list jumps to the card at once (no smooth
+       scroll) and fades in (50 % -> 100 %, 180 ms) if it moved; then the copy flies a fixed, calm path (420 ms, ease-out) to a card that
+       no longer moves, and a soft ring marks where it landed */
+    bdPoolTo(id, true);
+    const to = () => $("bdP").querySelector(`.bdc[data-id="${CSS.escape(id)}"] img`);
+    if (to()) bdFly(from, to, im.getAttribute("src"), false, { d: 420, out: true, fixed: true } /* Dec 12 (owner): 420 ms with the softer (quadratic) ease-out: the "almost instant" feel came from the cubic curve, not the time */); }
   function bdNudge(el) { if (reduced) return; el.animate([{ transform: "none" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "none" }], { duration: 220, easing: "ease-out" }); }
   // Hold a card (450 ms) = the card popup; the tap that ends the hold does not add or remove the card
   (() => { let tm = 0, x0 = 0, y0 = 0, el = null;
@@ -10547,9 +10610,9 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const q = t.closest(".bdc.has [data-q]"); if (q) { const b = q.closest(".bdc"), id = b.dataset.id, a = q.dataset.q;
       if (a === "+") { bdAdd(b); return; }
       if (a === "-") { const sl = [...$("bdG").querySelectorAll(".bds[data-id]")].filter((x) => x.dataset.id === id).pop(); if (sl) bdDel(sl); return; }
-      BD.c = BD.c.filter((x) => x !== id); bdSave(); bdGrid(); bdDetail(id); track("build-remove-all"); return; } // the − badge: every copy out
+      BD.c = BD.c.filter((x) => x !== id); bdSave(); bdGrid(); bdDetail(id); track("build-remove-all"); return; } // the − badge: every copy out (Dec 12, owner: kept as "remove all of this card")
     const pc = t.closest(".bdc"); if (pc) { bdAdd(pc); return; }
-    const sl = t.closest(".bds[data-k]"); if (sl) { const rid = sl.dataset.id; bdDel(sl); bdPoolTo(rid); return; }
+    const sl = t.closest(".bds[data-k]"); if (sl) { bdDel(sl); return; } /* Dec 12: bdDel moves the list itself (a jump, before the fly) */
     const f = t.closest(".bdch .bdf"); if (f) { const k = f.dataset.f; if (k === "p" && BD.f === "p") { if ($("bdSub").hidden) { bdPkOpen(true); return; } bdPkMem = { pt: [...BD.pt], ps: [...BD.ps], px: [...BD.px] }; BD.pt.clear(); BD.ps.clear(); BD.px.clear(); bdPkSync(); bdPkOpen(false); BD.f = "all"; bdTypeSet(); track("build-type-all"); return; } // the chosen Poké Ball: a closed panel opens; Dec 12 (owner): an open one closes AND clears (all filters off, all cards; the clear button is gone)
       if (k === "p" && BD.f !== "p" && bdPkMem) { bdPkMem.pt.forEach((x) => BD.pt.add(x)); bdPkMem.ps.forEach((x) => BD.ps.add(x)); bdPkMem.px.forEach((x) => BD.px.add(x)); bdPkSync(); } // Dec 12 (owner): the Poké Ball again = the last Pokémon filters come back
       BD.f = k === BD.f ? "all" : k; bdPkOpen(BD.f === "p"); bdTypeSet(); track("build-type-" + BD.f); return; }
