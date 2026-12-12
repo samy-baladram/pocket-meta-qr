@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797035143-68e4 -->
+<!-- ui: artifact version 1797042647-2fb8 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -4939,6 +4939,71 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 .ipop.tpm:has(.bdpk-l) { width: calc(100vw - 16px); max-width: none; }
 /* Dec 12 (owner: "the filter panel shadow is too close to the label like GRASS"): phones and tablets: the card list starts 4px lower (6px -> 10px) */
 @media (max-width: 899px) { .bdv .bdpg { padding-top: 10px; } }
+/* Dec 12 (owner): the empty slots stay under the deck cards while they turn in (bdDeckWave) */
+#bdG { position: relative; isolation: isolate; }
+#bdG .bdgh { position: absolute; z-index: -1; pointer-events: none; margin: 0; }
+/* Dec 12 (owner: "on iPad portrait the 3 panels have different heights; the Pokémon details panel can be wider and the deck
+   list narrower"): wide (900px+): the 3 panels are as tall as the deck panel's content (the deck panel sets the row height;
+   the details and card-list panels have no height of their own (contain: size) and stretch to it, and scroll inside).
+   900–1099px: the details column is 26 % of the builder (221px at 900, 254px at 1024; was 200px), its card picture
+   fills it; the deck grid gets the rest after the 220px card list. */
+@media (min-width: 900px) {
+  .bdv .bdw { height: auto; align-items: stretch; }
+  .bdv .bdtop { height: auto; align-self: stretch; }
+  .bdv .bdinfo, .bdv .bdpool { height: auto; min-height: 0; contain: size; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .bdv { --bdIW: calc(var(--bdW) * 0.26); --bdGW: min(calc((var(--bdH) - 140px - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - var(--bdIW) - 284px)); }
+  .bdv .bdw { grid-template-columns: var(--bdIW) minmax(0, calc(var(--bdGW) + 32px)) minmax(220px, 1fr); }
+  .bdv .bdinfo .bdi-c img { max-width: 100%; }
+}
+/* Dec 12 (owner: "always use the 1 line for filters for all 3 panel format and do the same scroll to hide and fade thing; less gap
+   between the panels, the card selector a bit wider, the deck list narrower; everything shorter is ok"): wide (900px+):
+   - the filter row is 1 line, as on phones and tablets (Poké Ball, 4 types, search; was 2 rows)
+   - bdTuck push mode (.bdtk) runs here too: the filter block lies over the top of the card list, the list scroll pushes it up
+     (clipped by the panel's round top) and the Stage / ex chips fade, the same as on phones
+   - panel gaps 16 -> 10px; the card list at least 300px (was 220 / 240px); the deck grid gives up the width */
+@media (min-width: 900px) {
+  .bdrow { display: flex; } .bdrow .bdch { display: flex; flex: 1 1 auto; min-width: 0; }
+  .bdch .bdf-p { grid-row: auto; grid-column: auto; flex: 1.6 1 0; } .bdrow .bdtls { grid-row: auto; grid-column: auto; }
+  .bdv .bdw { gap: 10px; grid-template-columns: 250px minmax(0, calc(var(--bdGW) + 32px)) minmax(300px, 1fr); }
+  .bdv { --bdGW: min(calc((var(--bdH) - 140px - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - 250px - 300px - 52px)); }
+  .bdv .bdpool { overflow: hidden; }
+  .bdv .bdpool.bdtk { padding-top: 0; }
+  .bdv .bdpool.bdtk > .bdflt { margin: 0; padding: 12px 12px 6px; background: var(--surface); border-radius: var(--r-card) var(--r-card) 0 0;
+    box-shadow: 0 9px 12px -6px rgba(var(--sh), calc(0.18 * var(--shk))); }
+  :root[data-theme="dark"] .bdv .bdpool.bdtk > .bdflt { box-shadow: 0 9px 12px -6px rgba(0, 0, 0, 0.7); }
+  .bdv .bdpool.bdtk #bdP { padding-top: calc(8px + var(--bdfh, 0px)); }
+  .bdv .bdpool.bdtk .bdsh { top: calc(-10px - var(--bt1, 0) * 1px); } /* the set header sticks just under the filter block (sticky top counts from the list padding: 8px + --bdfh) */
+  .bdv .bdpool.bdtk .bdpp { box-shadow: none; background: transparent; margin: 4px 0 0; padding-left: 0; padding-right: 0; } /* the Pokémon panel lies flat in the filter block (its surface), as on phones, so the block's edge can come up */
+  .bdv .bdpool.bdtk.bdtk2 .bdsh { top: calc(-10px - var(--bt1, 0) * 1px - var(--bt2, 0) * var(--bdh2, 0px)); } /* no Stage / ex picked: the block's bottom edge comes up */
+}
+@media (min-width: 900px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bdv .bdpool.bdtk > .bdflt { box-shadow: 0 9px 12px -6px rgba(0, 0, 0, 0.7); } }
+@media (min-width: 900px) and (max-width: 1099px) {
+  .bdv { --bdGW: min(calc((var(--bdH) - 140px - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - var(--bdIW) - 300px - 52px)); }
+  .bdv .bdw { grid-template-columns: var(--bdIW) minmax(0, calc(var(--bdGW) + 32px)) minmax(300px, 1fr); }
+}
+/* Dec 12 (owner: "all the chips the same size; the Poké Ball a bit wider (a fixed number of px) for its chevron"): wide:
+   the 4 type buttons and the Poké Ball share the row equally; the Poké Ball gets 20px more for the chevron */
+@media (min-width: 900px) {
+  .bdv .bdrow .bdch .bdf { flex: 1 1 0; min-width: 0; padding-left: 0; padding-right: 0; }
+  .bdv .bdrow .bdch .bdf-p { flex: 1 1 20px; gap: 4px; }
+}
+/* Dec 12 (owner: "when a filter button (not the Poké Ball) is tapped, all chips shift up a few px"): wide: the phone rule for a
+   picked type (.bdtk3: padding-top 8px -> 4px while scrolling) beat the wide 12px top padding, so the row jumped 4px up.
+   Wide keeps 12px and goes to 8px with the same scroll (--btq). */
+@media (min-width: 900px) { #bdv .bdpool.bdtk.bdtk3 > .bdflt { padding-top: calc(12px - 4px * var(--btq, 0)); } }
+/* Dec 12 (owner: "3 panels: the gap between the chips and the energy row is too wide"): wide, Pokémon panel open: 17px -> 6px */
+@media (min-width: 900px) { #bdv .bdpool.bdtk .bdpp { margin-top: -4px; padding-top: 3px; } }
+/* Dec 12 (owner: "iPad portrait is perfect, but on much wider screens the cards in the card list do not grow enough"): wide:
+   the smallest card width grows with the screen (58px up to ~1100px wide, then 5.2vw, at most 96px), so a wide screen
+   gets bigger cards, not only more columns */
+@media (min-width: 900px) { .bdv .bdpg { grid-template-columns: repeat(auto-fill, minmax(clamp(58px, 5.2vw, 96px), 1fr)); } }
+/* Dec 12 (owner: "the pushed filter's closing does not feel smooth"; phones and wide): the button row slid up whole, was cut
+   by the edge, and at 70 % of the push it went out in one 0.2s step (.bdtkh). Now its opacity follows the scroll: 1 -> 0
+   over the first 2/3 of the push (--btq), no time-based transition; a scroll back up brings it back the same way. */
+.bdpool.bdtk:not(.bdtk3) > .bdflt .bdrow { opacity: clamp(0, calc(1 - var(--btq, 0) * 1.5), 1); transition: none; }
+.bdpool.bdtk.bdtkh:not(.bdtk3) > .bdflt .bdrow { opacity: clamp(0, calc(1 - var(--btq, 0) * 1.5), 1); }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -10107,11 +10172,16 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
      a filter would be. Web Animations, transform + opacity, once per load, 20 cards at most; none with reduced motion /
      Animations off. */
   let bdWv = [];
-  function bdDeckWave() { bdWv.forEach((a) => a.cancel()); bdWv = []; if (bdNoMo()) return; requestAnimationFrame(() => {
+  function bdDeckWave() { bdWv.forEach((a) => a.cancel()); bdWv = []; document.querySelectorAll("#bdG .bdgh").forEach((x) => x.remove()); if (bdNoMo()) return; requestAnimationFrame(() => {
+    /* Dec 12 (owner: "the empty card slot with + is still there, the cards come covering them"): an empty-slot copy (.bdgh, not in the
+       a11y tree) sits under each card while it turns in, and goes when the last card is in */
+    const G = $("bdG"), gh = [];
     document.querySelectorAll("#bdG .bds[data-k]").forEach((el) => { const k = +el.dataset.k, d = Math.floor(k / 5) + (k % 5);
+      if (G) { const x = document.createElement("span"); x.className = "bds e bdgh"; x.setAttribute("aria-hidden", "true"); x.innerHTML = BD_PLUS; x.style.cssText = `left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px`; gh.push(x); }
       /* Dec 11 (owner): + "grows from the center, like a card flipping": each card turns in on its upright axis (rotateY 90° → 0,
          with perspective) (owner: "let's not do grow there": no scale, the turn only); it is see-through only for the first part of the turn */
-      bdWv.push(el.animate([{ opacity: 0, transform: "perspective(700px) rotateY(90deg)" }, { opacity: 1, offset: .3, transform: "perspective(700px) rotateY(55deg)" }, { opacity: 1, transform: "perspective(700px) rotateY(0deg)" }], { duration: 560, delay: d * 120, easing: "cubic-bezier(.25,.8,.3,1)", fill: "backwards" })); }); }); }
+      bdWv.push(el.animate([{ opacity: 0, transform: "perspective(700px) rotateY(90deg)" }, { opacity: 1, offset: .3, transform: "perspective(700px) rotateY(55deg)" }, { opacity: 1, transform: "perspective(700px) rotateY(0deg)" }], { duration: 560, delay: d * 120, easing: "cubic-bezier(.25,.8,.3,1)", fill: "backwards" })); });
+    if (G && gh.length) { G.prepend(...gh); const W = bdWv.slice(); Promise.all(W.map((a) => a.finished.catch(() => {}))).then(() => { if (bdWv[0] === W[0]) gh.forEach((x) => x.remove()); }); } }); }
   // Dec 11 (owner): the pool's top line says what limits it (the search text, a deck) with a × each; nothing when no limit
   function bdPh() { const p = $("bdP"); if (!p) return; document.querySelectorAll("#bdv .bdflt > .bdph").forEach((x) => x.remove()); const sq = $("bdSq"), q = sq && !sq.hidden ? "" : BD.q.trim() /* Dec 11 (owner): the text chip comes after the search closes (no list jump while typing) */, d = BD.dk && bdDeck(BD.dk); if (!q && !d) return;
     // Dec 11 (owner: "the chips from the card search can go in the same panel as the filter icons, so they stay when scrolled"): phones: under the pill row in .bdflt
@@ -10332,18 +10402,23 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const st = Math.max(0, Math.min(P.scrollTop, P.scrollHeight - P.clientHeight)), h1 = parseFloat(pl.style.getPropertyValue("--bdh1")) || 0, h2 = pl.classList.contains("bdtk0") ? 0 : parseFloat(pl.style.getPropertyValue("--bdh2")) || 0;
     bdTkO = Math.min(st, Math.max(0, Math.min(h1 + h2, bdTkO + (st - bdTkY)))); bdTkY = st;
     const t1 = Math.min(bdTkO, h1), t2 = !h2 ? 0 : Math.min(1, Math.max(0, (bdTkO - h1) / h2));
-    pl.style.setProperty("--bt1", t1.toFixed(1)); pl.style.setProperty("--bt2", t2.toFixed(3)); pl.style.setProperty("--btq", h1 ? (t1 / h1).toFixed(3) : "0"); pl.classList.toggle("bdtkz", t2 >= 1); pl.classList.toggle("bdtkh", h1 > 0 && t1 > h1 * 0.7 && !pl.classList.contains("bdtk3")); }
+    /* Dec 12 (owner: "the panel's movement feels staggered"): the 3 values go on the filter block (and the few sticky set headers on
+       wide), not on .bdpool: there every scroll frame re-styled all ~3,800 card-list elements (4–5 ms a frame on a desktop CPU) */
+    const f = pl.querySelector(".bdflt"), a = t1.toFixed(1), b = t2.toFixed(3), q = h1 ? (t1 / h1).toFixed(3) : "0";
+    if (f && (f.style.getPropertyValue("--bt1") !== a || f.style.getPropertyValue("--bt2") !== b)) { f.style.setProperty("--bt1", a); f.style.setProperty("--bt2", b); f.style.setProperty("--btq", q); }
+    if (bdWide()) P.querySelectorAll(":scope > .bdsh").forEach((h) => { if (h.style.getPropertyValue("--bt1") !== a || h.style.getPropertyValue("--bt2") !== b) { h.style.setProperty("--bt1", a); h.style.setProperty("--bt2", b); } }); /* new headers after a re-render too */
+    pl.classList.toggle("bdtkz", t2 >= 1); pl.classList.toggle("bdtkh", h1 > 0 && t1 > h1 * 0.7 && !pl.classList.contains("bdtk3")); }
   function bdTuck() { const v = $("bdv"), pl = v && v.querySelector(".bdpool"), f = pl && pl.querySelector(".bdflt"), pp = $("bdSub"); if (!pl || !f) return;
     const ph = matchMedia("(max-width: 539px)").matches, open = !!pp && !pp.hidden, none = !open && BD.f === "all" && !BD.q.trim() && !BD.dk, sq = !open && !none; // Dec 12 (owner): sq = a type (or search / deck) picked, panel closed: the row gets shorter
-    const on = ph;
+    const on = ph || bdWide(); // Dec 12 (owner): the 3-panel layout too (1-line filter row, scroll to hide and fade)
     v.classList.toggle("bdtkv", on);
-    if (!on) { if (pl.classList.contains("bdtk")) { pl.classList.remove("bdtk", "bdtk0", "bdtk2", "bdtk3", "bdtkz", "bdtkh"); ["--bdfh", "--bdh1", "--bdh2", "--bt1", "--bt2", "--btq"].forEach((k) => pl.style.removeProperty(k)); } return; }
+    if (!on) { if (pl.classList.contains("bdtk")) { pl.classList.remove("bdtk", "bdtk0", "bdtk2", "bdtk3", "bdtkz", "bdtkh"); ["--bdfh", "--bdh1", "--bdh2"].forEach((k) => pl.style.removeProperty(k)); [f, ...pl.querySelectorAll("#bdP > .bdsh")].forEach((x) => ["--bt1", "--bt2", "--btq"].forEach((k) => x.style.removeProperty(k))); } return; }
     const was = pl.classList.contains("bdtk"); if (!was) { bdTkO = 0; bdTkY = Math.max(0, ($("bdP") || {}).scrollTop || 0); } pl.classList.add("bdtk"); pl.classList.toggle("bdtk0", none); pl.classList.toggle("bdtk3", sq); pl.classList.toggle("bdtk2", open && !BD.ps.size && !BD.px.size);
-    const m = () => { const fr = f.getBoundingClientRect(), q = sq ? parseFloat(pl.style.getPropertyValue("--btq")) || 0 : 0; pl.style.setProperty("--bdfh", Math.round(f.offsetHeight + 24 * q) + "px"); /* the full height (not the squished one) */
+    const m = () => { const fr = f.getBoundingClientRect(), q = sq ? parseFloat(f.style.getPropertyValue("--btq")) || 0 : 0; pl.style.setProperty("--bdfh", Math.round(f.offsetHeight + 24 * q) + "px"); /* the full height (not the squished one) */
       if (sq) { pl.style.setProperty("--bdh1", "24px"); pl.style.setProperty("--bdh2", "0px"); bdTkSet(); return; } /* 40 -> 26px buttons + 10px of margins */
       if (!open) { pl.style.setProperty("--bdh1", Math.max(0, Math.round(f.offsetHeight + f.offsetTop - 18)) + "px"); pl.style.setProperty("--bdh2", "0px"); bdTkSet(); return; } /* the last 18px stay (with a small handle) */
       const et = pp.querySelector(".bdpp-t"), sr = pp.querySelector(".bdpp-r"); if (!et || !sr) return; const er = et.getBoundingClientRect(), rr = sr.getBoundingClientRect();
-      pl.style.setProperty("--bdh1", Math.max(0, Math.round(er.top - fr.top + f.offsetTop - 14)) + "px"); /* Dec 12 (owner): the energy row stops 14px under the pool top (8px under the band) */
+      pl.style.setProperty("--bdh1", Math.max(0, Math.round(er.top - fr.top + f.offsetTop - (bdWide() ? 6 : 10))) + "px"); /* Dec 12 (owner: "the top margin of the energy row is still too wide"): pushed, the energy row stops 6px under the panel top on wide (was 14px), 10px on phones (4px under the band; was 14 / 8) */ /* Dec 12 (owner): the energy row stops 14px under the pool top (8px under the band) */
       pl.style.setProperty("--bdh2", Math.max(0, Math.round(rr.bottom - er.bottom + 2)) + "px"); bdTkSet(); }; /* Dec 12 (owner): the new bottom edge ~6px under the energy row (was ~12px) */
     m(); requestAnimationFrame(m); if (!was) { if (!bdTkRO) bdTkRO = new ResizeObserver(() => { if (document.querySelector("#bdv .bdpool.bdtk:not(.bdtk3)")) bdTuck(); }); /* squished buttons change the height every frame: not a reason to measure */ bdTkRO.disconnect(); bdTkRO.observe(f); } }
   $("bdv").addEventListener("scroll", (e) => { if (e.target.id === "bdP" && !bdTkF && document.querySelector("#bdv .bdpool.bdtk")) bdTkF = requestAnimationFrame(bdTkSet); }, { capture: true, passive: true });
