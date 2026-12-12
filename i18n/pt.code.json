@@ -1109,6 +1109,12 @@
    "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
    "replace": "aria-label=\"Ajustar à tela\" title=\"Ajustar à tela\"",
    "group": "builder"
+  },
+  {
+   "note": "R103: label: Remove all cards from the deck",
+   "find": "aria-label=\"Remove all cards from the deck\" title=\"Remove all cards from the deck\"",
+   "replace": "aria-label=\"Remover todas as cartas do baralho\" title=\"Remover todas as cartas do baralho\"",
+   "group": "builder"
   }
  ]
 }

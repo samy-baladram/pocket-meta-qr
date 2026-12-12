@@ -1264,6 +1264,12 @@
    "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
    "replace": "aria-label=\"화면에 맞추기\" title=\"화면에 맞추기\"",
    "group": "builder"
+  },
+  {
+   "note": "R103: label: Remove all cards from the deck",
+   "find": "aria-label=\"Remove all cards from the deck\" title=\"Remove all cards from the deck\"",
+   "replace": "aria-label=\"덱에서 카드를 모두 빼기\" title=\"덱에서 카드를 모두 빼기\"",
+   "group": "builder"
   }
  ]
 }

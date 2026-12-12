@@ -1204,6 +1204,12 @@
    "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
    "replace": "aria-label=\"符合螢幕大小\" title=\"符合螢幕大小\"",
    "group": "builder"
+  },
+  {
+   "note": "R103: label: Remove all cards from the deck",
+   "find": "aria-label=\"Remove all cards from the deck\" title=\"Remove all cards from the deck\"",
+   "replace": "aria-label=\"從牌組移除所有卡牌\" title=\"從牌組移除所有卡牌\"",
+   "group": "builder"
   }
  ]
 }

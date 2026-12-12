@@ -1214,6 +1214,12 @@
    "find": "aria-label=\"Fit the builder to the screen\" title=\"Fit the builder to the screen\"",
    "replace": "aria-label=\"An den Bildschirm anpassen\" title=\"An den Bildschirm anpassen\"",
    "group": "builder"
+  },
+  {
+   "note": "R103: label: Remove all cards from the deck",
+   "find": "aria-label=\"Remove all cards from the deck\" title=\"Remove all cards from the deck\"",
+   "replace": "aria-label=\"Alle Karten aus dem Deck entfernen\" title=\"Alle Karten aus dem Deck entfernen\"",
+   "group": "builder"
   }
  ]
 }
