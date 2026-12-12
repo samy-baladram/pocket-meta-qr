@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797087566-2732 -->
+<!-- ui: artifact version 1797091238-33b3 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -5171,6 +5171,67 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 /* Dec 12 (owner): Psychic, Stadium and Pokémon Tool looked a bit high: less lift */
 .bdth .bdti[data-t="psychic"], .bdth .bdth-d { transform: translateY(-1.25px); }
 .bdth .bdth-t { transform: translateY(-.5px); }
+/* Dec 13 (owner): phones: the card list ends as a card too. It gets the deck panel's surface, round bottom corners and a
+   shadow, and the builder ends 12px (+ the Home Screen app's bottom safe area) above the screen bottom. After "Fit to screen"
+   the whole builder is one card: 12px gap at the top (bdFit), 12px at the bottom. */
+@media (max-width: 539px) {
+  .bdv .bdw { height: calc(100vh - var(--bdsat) + var(--bdo, 0px) - 2px - env(safe-area-inset-bottom, 0px)); height: calc(100svh - var(--bdsat) + var(--bdo, 0px) - 2px - env(safe-area-inset-bottom, 0px)); }
+  .bdv .bdpool { margin: 0 -16px; }
+  .bdv #bdP { margin: 0; background: var(--surface); border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 14px -6px rgba(var(--sh), calc(0.32 * var(--shk))), 0 2px 3px -1px rgba(var(--sh), calc(0.22 * var(--shk))); }
+  .bdv .bdpool .bdflt { margin: 0; }
+}
+:root[data-theme="dark"] .bdv #bdP { box-shadow: 0 10px 16px -6px rgba(0, 0, 0, 0.7), 0 2px 3px -1px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bdv #bdP { box-shadow: 0 10px 16px -6px rgba(0, 0, 0, 0.7), 0 2px 3px -1px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05); } }
+@media (min-width: 540px) { :root[data-theme="dark"] .bdv #bdP, :root:not([data-theme="light"]) .bdv #bdP { box-shadow: none; } }
+@media (max-width: 539px) { .bdv .bdpool .bdflt { margin: 0 8px; } } /* the filter panel keeps its 8px side inset */
+/* Dec 13 (owner): the list's bottom uses the deck list panel's shadow (--raised + --bevel, light and dark); its top edge is cut
+   (clip-path), so no shadow falls on the deck panel above */
+@media (max-width: 539px) {
+  .bdv #bdP, :root[data-theme="dark"] .bdv #bdP, :root:not([data-theme="light"]) .bdv #bdP { box-shadow: var(--raised); clip-path: inset(0 -24px -32px -24px); } /* no --bevel: its inset lines would run down the screen edges */
+}
+/* Dec 13 (owner): the list's bottom edge 10px lower (the gap under it 2px, was 12px): more room for the cards */
+/* Dec 13 (owner): darker: the list's bottom uses the filter panel's shadow (0 9px 12px -6px + --raised; dark: black 0.7) */
+@media (max-width: 539px) {
+  .bdv #bdP { box-shadow: 0 9px 12px -6px rgba(var(--sh), calc(0.22 * var(--shk))), var(--raised); }
+  :root[data-theme="dark"] .bdv #bdP { box-shadow: 0 9px 12px -6px rgba(0, 0, 0, 0.7), var(--raised); }
+}
+@media (max-width: 539px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bdv #bdP { box-shadow: 0 9px 12px -6px rgba(0, 0, 0, 0.7), var(--raised); } }
+/* Dec 13 (owner): tighter filter block. Closed: 4px less under the filter icons. Open: the type row 5px closer to them. */
+#bdv:not(.bdppo) .bdflt .bdrow { margin-bottom: 2px; }
+#bdv #bdSub .bdpp-t { margin-top: -5px; }
+/* Dec 13 (owner): the Deck Builder title pill: less room above and under it, and a stronger white tint so its text stands
+   off the purple header (light 0.16 -> 0.55; dark: a darker glass so the white text reads) */
+@media (min-width: 540px) { #bdv .bdhd { margin-top: -8px; } }
+@media (max-width: 539px) { #bdv .bdhd { margin-top: -8px; margin-bottom: 2px; } }
+#bdv .bdhd { background: rgba(255, 255, 255, 0.55); border-color: rgba(255, 255, 255, 0.6); }
+:root[data-theme="dark"] #bdv .bdhd { background: rgba(10, 14, 22, 0.42); border-color: rgba(255, 255, 255, 0.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #bdv .bdhd { background: rgba(10, 14, 22, 0.42); border-color: rgba(255, 255, 255, 0.1); } }
+/* Dec 13 (owner): phones and tablets: the search pill 6px shorter (44 -> 38px) */
+@media (max-width: 899px) {
+  #bdSq .bdsq-h { padding: 3px 3px 3px 5px; border-radius: 19px; } #bdSq .bdsq-h .bdqs input { height: 32px; border-radius: 16px; }
+  #bdSq .bdqd { height: 30px; border-radius: 15px; } #bdSq .bdqx { width: 28px; height: 28px; }
+}
+/* Dec 13 (owner: the gap under the icons grew when a filter is on): the filter-on mode (bdtk3) has its own row margin (6px,
+   shrinking while the list scrolls); with the Pokémon panel closed it is 2px too (shrinks to 0 the same way) */
+#bdv:not(.bdppo) .bdpool.bdtk.bdtk3 > .bdflt > .bdrow { margin-bottom: calc(2px - 2px * var(--btq, 0)); }
+/* Dec 13 (owner): picking or clearing a type never pulls the pushed filter shelf back: a short list gets an empty last row
+   (--bdkeep, set by the type tap, removed at the next list render), so it can stay scrolled to the shelf's push */
+#bdP::after { content: ""; display: block; grid-column: 1 / -1; height: var(--bdkeep, 0px); pointer-events: none; }
+/* Dec 13 (owner): pushed with a Supporter / Item / Tool / Stadium filter on: more room above the icons, less under them
+   (at full push: 8px above, was 4px; the row's bottom margin -4px, was 0, so the panel keeps its height) */
+#bdv .bdpool.bdtk.bdtk3 > .bdflt { padding-top: 8px; } /* phones and tablets: 8px at rest and pushed */
+@media (min-width: 900px) { #bdv .bdpool.bdtk.bdtk3 > .bdflt { padding-top: 12px; } } /* wide: 12px at rest and pushed (was 12 -> 8) */
+#bdv:not(.bdppo) .bdpool.bdtk.bdtk3 > .bdflt > .bdrow { margin-bottom: calc(2px - 6px * var(--btq, 0)); }
+/* Dec 13 (owner): the pool's remove badge (top left) bigger (24 -> 30% of the card width) with a thinner minus line (2 -> 1.5%) */
+#bdP .bdc.has .bdq-x { width: 30cqw; height: 30cqw; left: -4cqw; top: -4cqw; }
+#bdP .bdc.has .bdq-x i { width: 13.8cqw; height: max(0.9px, 1.5cqw); border-radius: 1cqw; }
+/* Dec 13 (owner): the 1/2 · 2/2 text 1px down and 1px left; the tab keeps its size (1px of padding moves) */
+#bdP .bdc.has .bdq-n { padding: calc(2.5cqw + 1px) calc(6.5cqw + 1px) calc(3.5cqw - 1px) calc(9cqw - 1px); }
+/* Dec 13 (owner): dark mode: the "in your deck" frame and count tab on pool cards were near white (--seld #c5d1de), like most
+   card edges. Now a mid slate (light mode's slate family, a bit lighter so it shows on the dark page) with white text. */
+:root[data-theme="dark"] #bdP { --seld: #5d7290; --seld-ink: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #bdP { --seld: #5d7290; --seld-ink: #ffffff; } }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -10343,7 +10404,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       out.push([`<h3 class="bdsh bdth"><svg class="bdth-${k}" viewBox="0 0 24 24" aria-hidden="true">${BD_ICO[k]}</svg><span class="bdsh-n">${l}</span><span class="bdsh-d">${xs.length}</span></h3>`, xs]); });
     const rest = L.filter((x) => !isPk(x.c) && !BD_TG.some(([k]) => k === x.c.k)); if (rest.length) out.push(["", rest]); // old data without kinds
     return out; }
-  function bdPool() { bdPool0(); bdPh(); bdDeckDim(); bdTuck(); }
+  function bdPool() { const P = $("bdP"); if (P && P.style.getPropertyValue("--bdkeep")) P.style.removeProperty("--bdkeep"); /* Dec 13: drop the room added to hold the shelf push */ bdPool0(); bdPh(); bdDeckDim(); bdTuck(); }
   /* Dec 11 (owner): the filter wave was "too much" and is gone. Only "Start from a list" animates: the loaded deck's cards
      come in one diagonal at a time from the top left (slot k: row k / 5, column k % 5; step = row + column), slower than
      a filter would be. Web Animations, transform + opacity, once per load, 20 cards at most; none with reduced motion /
@@ -10532,7 +10593,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const kb = bdH0 - h > 120, bh = (L.querySelector(".bdsq-h") || {}).offsetHeight || 52, f = document.querySelector("#bdv .bdflt"), fr = f && f.getBoundingClientRect();
     // Dec 11 (owner: "it does a lot of jumping"): the bar rests just above the filter row; it moves up only when the keyboard
     // would cover it (then 8px above the keyboard). No filter row in view = the middle of the screen.
-    const bot = fr && fr.height && fr.top > t + bh + 60 ? Math.min(fr.top - 11, t + h - 8) /* Dec 11 (owner): 5px higher (was 6px over the row) */ : t + h / 2 + bh / 2;
+    const bot = fr && fr.height && fr.top > t + bh + 60 ? Math.min(fr.top - 18, t + h - 8) /* Dec 13 (owner): a wider gap over the filter row (was 11px) */ /* Dec 11 (owner): 5px higher (was 6px over the row) */ : t + h / 2 + bh / 2;
     L.style.setProperty("--vvt", Math.round(t) + "px"); L.style.setProperty("--vvh", Math.round(h) + "px");
     L.style.setProperty("--sqb", Math.max(8, Math.round(t + h - bot)) + "px"); L.classList.toggle("bdkb", kb); }
   if (window.visualViewport) { visualViewport.addEventListener("resize", bdVV); visualViewport.addEventListener("scroll", bdVV); }
@@ -10673,7 +10734,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const pa = t.closest("[data-pa]"); if (pa) { const a = pa.dataset.pa; if (a === "clear") { if (BD.pt.size + BD.ps.size + BD.px.size) { BD.pt.clear(); BD.ps.clear(); BD.px.clear(); bdPkSync(); bdPool(); return; } bdPkOpen(false); BD.f = "all"; bdTypeSet(); track("build-type-all"); return; } // Dec 11 (owner): 1 icon; nothing to clear = all cards
       bdPkOpen(false); if (a === "all") { BD.f = "all"; bdTypeSet(); track("build-type-all"); } return; }
     const sp = t.closest("[data-pt], [data-ps], [data-px]"); if (sp) { const [set, v] = sp.dataset.pt ? [BD.pt, sp.dataset.pt] : sp.dataset.ps ? [BD.ps, +sp.dataset.ps] : [BD.px, sp.dataset.px];
-      if (set.has(v)) set.delete(v); else set.add(v); sp.setAttribute("aria-pressed", String(set.has(v))); bdPkSync(); bdPool(); track("build-pk-filter"); return; } // a 2nd tap on the chosen type = All
+      if (set.has(v)) set.delete(v); else set.add(v); sp.setAttribute("aria-pressed", String(set.has(v))); /* Dec 13 (owner): a type / stage / ex tap while the shelf is pushed up keeps it there: the new list starts at the same push */ const P = $("bdP"), keep = P && document.querySelector("#bdv .bdpool.bdtk") ? bdTkO : 0; bdPkSync(); bdPool(); if (keep > 0 && P) { const last = P.lastElementChild, used = last ? last.getBoundingClientRect().bottom - P.getBoundingClientRect().top + P.scrollTop + parseFloat(getComputedStyle(P).paddingBottom) : 0, need = Math.ceil(P.clientHeight + keep - used); if (need > 0) P.style.setProperty("--bdkeep", need + "px"); /* a short list gets just enough room under it (an empty last row, #bdP::after) to hold the push */ P.scrollTop = keep; bdTkY = P.scrollTop; bdTkO = Math.min(keep, bdTkY); bdTkSet(); } track("build-pk-filter"); return; } // a 2nd tap on the chosen type = All
     const a = t.closest(".bdb"); if (a && a.dataset.a === "clear") { if (!BD.c.length) return; const prev = { c: BD.c.slice(), e0: BD.e0.slice(), src: BD.src }; BD.c = []; BD.e0 = []; BD.src = ""; bdInfoId = null; bdSave(); bdGrid(); track("build-clear"); /* Dec 11 (owner): the trash can also clears the card details (the hint shows) */
       notice("Deck cleared. Tap to undo.", () => { Object.assign(BD, prev); bdSave(); if (curTab === "build") bdRender(); }, 6000); return; }
     if (t.closest("#bdLk")) { bdFit(); track("build-fit"); return; } /* Dec 12: "Fit to screen" (was the lock) */
