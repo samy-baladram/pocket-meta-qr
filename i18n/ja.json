@@ -1885,9 +1885,77 @@
 "See what wins.{t0} The top decks of the week, ranked by how many players use them. A Pok&eacute; Ball rank shows how well each list did.",
 "勝っているデッキがわかる。{t0}今週の上位デッキを、使っているプレイヤーの多い順に並べています。レシピごとにボールのランクが付いているので、どれだけ勝てたのかもひと目でわかるでしょう。"
 ],
-"91a2e326a6": [
-"Make it your own.{t0} Swap a card or switch to another version. Every choice is a real list that a real player took to a tournament, so you never play a guess.",
-"自分好みにアレンジ。{t0}カードを1枚だけ入れ替えたり、別のバージョンに丸ごと切り替えたりできます。どの選択肢も実際のプレイヤーが大会に持ち込んだレシピなので、根拠のない予想で戦うことはありません。"
+"a19778e72e": [
+"Make it your own.{t0} Swap a card or switch to another version: every choice is a real list from a real tournament. Or build your own deck from this week’s meta cards in the {t1}Deck Builder{t2}.",
+"自分好みにアレンジ。{t0}カードを1枚だけ入れ替えたり、別のバージョンに切り替えたりできます。どの選択肢も実際の大会で使われた本物のレシピです。今週の環境カードから自分だけのデッキを作るなら、{t1}デッキ構築{t2}をどうぞ。"
+],
+"47f2c668f3": [
+"Build your own deck",
+"自分だけのデッキを作る"
+],
+"df58f0d538": [
+"What is the Deck Builder?",
+"デッキ構築って何？"
+],
+"4fb13a48cb": [
+"It is where you make your own deck from this week’s meta cards. Open the {t0}Deck Builder{t1} tab, tap cards to add them, and get a QR code for the game. The card list shows only the cards that players use in this week’s decks.",
+"今週の環境カードを使って、自分だけのデッキを作れる場所です。{t0}デッキ構築{t1}タブを開いて、カードをタップして入れていけば、ゲーム用のQRコードも作れます。カード一覧には、今週のデッキで実際に使われているカードだけが並んでいます。"
+],
+"a987483ce2": [
+"How do I start a deck?",
+"デッキ作りはどこから始めればいい？"
+],
+"e15d51fd5c": [
+"The fastest way: tap {t0}Edit a copy{t1} under the QR code of any list. That list opens in the builder, and you can change it. In the builder, you can also tap {t2}Start from a list{t3} and pick a meta deck, or start from an empty deck.",
+"いちばん手軽なのは、好きなレシピのQRコードの下にある{t0}コピーを編集{t1}をタップする方法です。そのレシピがデッキ構築で開くので、そこから自由に変えられます。デッキ構築の中で{t2}レシピから始める{t3}をタップして環境デッキを選んだり、空のデッキから始めたりすることもできます。"
+],
+"7106fa7209": [
+"How do I add and remove cards?",
+"カードを入れたり外したりするには？"
+],
+"5b1c6b3142": [
+"Tap a card in the card list to add it. Tap a card in your deck to remove it. A card that is in your deck shows {t0}1/2{t1} or {t2}2/2{t3}, with {t4}−{t5} and {t6}+{t7} to change the number of copies. Press and hold a card to see it up close.",
+"カード一覧のカードをタップするとデッキに入り、デッキのカードをタップすると外れます。デッキに入っているカードには{t0}1/2{t1}や{t2}2/2{t3}と表示され、{t4}−{t5}と{t6}+{t7}で枚数を変えられます。カードを長押しすると、大きく表示されます。"
+],
+"69004d2d9f": [
+"How do I find the cards I need?",
+"欲しいカードを探すには？"
+],
+"658659e6b5": [
+"Use the buttons above the card list: {t0}Pokémon{t1}, {t2}Supporter{t3}, {t4}Item{t5}, {t6}Pokémon Tool{t7} and {t8}Stadium{t9}. Tap the Poké Ball to choose Pokémon types and stages, for example Fire and Stage 2. Tap the search icon to find a card by its name, or type a deck name to see only the cards of that deck. The sort button sorts the cards: {t10}By type{t11}, {t12}Most meta{t13} or {t14}Newest{t15}.",
+"カード一覧の上のボタンを使いましょう：{t0}ポケモン{t1}、{t2}サポート{t3}、{t4}グッズ{t5}、{t6}ポケモンのどうぐ{t7}、{t8}スタジアム{t9}。モンスターボールをタップすると、ポケモンのタイプや進化段階（たとえば炎と2進化）で絞り込めます。虫めがねのアイコンからは、カード名で検索できます。デッキ名を入れれば、そのデッキのカードだけを表示することもできます。並べ替えボタンでは、{t10}タイプ順{t11}・{t12}環境カードが多い順{t13}・{t14}新しい順{t15}を選べます。"
+],
+"6575f5c6ff": [
+"What are the deck rules?",
+"デッキのルールは？"
+],
+"9277f92cba": [
+"The same as in the game: 20 cards, at most 2 cards with the same name, and at least 1 Basic Pokémon. You also choose up to 3 Energy types with the {t0}Energy{t1} button. When a Stage 1 or Stage 2 Pokémon has no Pokémon to evolve from in your deck, the builder shows a warning. Rare Candy can take the place of a Stage 1 Pokémon.",
+"ゲームと同じです。カードは20枚、同じ名前のカードは2枚まで、たねポケモンは最低1枚必要です。{t0}エネルギー{t1}ボタンで、エネルギーのタイプを3つまで選ぶこともできます。1進化や2進化のポケモンの進化元がデッキに入っていないときは、注意が表示されます。なお、ふしぎなアメは1進化ポケモンの代わりになります。"
+],
+"38e1add5f5": [
+"What are the related cards?",
+"関連カードって何？"
+],
+"71848fca26": [
+"When you tap a Pokémon, the builder shows the cards linked to it: its evolutions and the cards with the same name, for example Charizard and Mega Charizard Y ex. Tap one to add it. On a phone, they show next to your deck. On a bigger screen, they show under the large card.",
+"ポケモンをタップすると、そのポケモンにつながるカードが表示されます。進化先や進化元、同じ名前のカードなどで、たとえばリザードンならメガリザードンYexも出てきます。タップすればそのままデッキに入ります。スマホではデッキの横に、大きな画面では大きなカードの下に表示されます。"
+],
+"a76310eda4": [
+"How do I get my deck into the game?",
+"作ったデッキをゲームに入れるには？"
+],
+"8b5f45417e": [
+"When your deck is ready, tap {t0}Show QR code{t1} (on a phone, the round QR button). Then save the image and scan it in the game, the same way as any list on the site. You can also share its link with a friend.",
+"デッキが完成したら、{t0}QRコードを表示{t1}をタップしましょう（スマホでは丸いQRボタン）。画像を保存してゲームで読み取れば、サイトのほかのレシピと同じようにデッキを作れます。リンクを友だちにシェアすることもできます。"
+],
+"3598226562": [
+"Is my deck saved?",
+"作ったデッキは保存される？"
+],
+"e4348cb673": [
+"Yes, on this device. Your browser keeps your last deck, so it is still there the next time you open the builder. To keep a deck for a long time, save its QR code or its link.",
+"はい、この端末に保存されます。ブラウザが最後のデッキを覚えているので、次にデッキ構築を開いたときもそのまま残っています。長く残しておきたいデッキは、QRコードかリンクを保存しておきましょう。"
 ],
 "f74b2b1388": [
 "Scan and play.{t0} Every list has a QR code. Copy it into the game in a few taps.",
@@ -2329,9 +2397,9 @@
 "Open your browser&rsquo;s {t0}Share{t1} {0} menu.",
 "ブラウザの{t0}共有{t1} {0}メニューを開きます。"
 ],
-"a5d998e59f": [
-"Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
-"Pocket Meta QRは、Limitlessの公開大会の結果をもとに、今週のポケポケのデッキをランキングにしたサイトです。実際の結果から作ったティア表のようなもので、使用率や勝率、上位プレイヤーのレシピがわかります。すべてのレシピにQRコードがあるので、ゲームで読み取ればそのままデッキを作れます。「引くべきパック」では、環境で使われるカードがどのパックから出るかもチェックできます。"
+"09ed733029": [
+"Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck. The Deck Builder lets you make your own deck from this week&rsquo;s meta cards, with a QR code too, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
+"Pocket Meta QRは、Limitlessの公開大会の結果をもとに、今週のポケポケのデッキをランキングにしたサイトです。実際の結果から作ったティア表のようなもので、使用率や勝率、上位プレイヤーのレシピがわかります。すべてのレシピにQRコードがあるので、ゲームで読み取ればそのままデッキを作れます。「デッキ構築」では今週の環境カードから自分だけのデッキを作れて、こちらもQRコード付きです。「引くべきパック」では、環境で使われるカードがどのパックから出るかもチェックできます。"
 ],
 "bf3d48422f": [
 "Pokémon TCG Pocket Meta Decks ({0}) with QR Codes | Pocket Meta QR",
@@ -2405,9 +2473,9 @@
 "7-day trend",
 "7日間の推移"
 ],
-"c95db6211f": [
-"Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Limited Battle",
-"最強デッキ{t0}{t1}最新の大会{t2}{t3}引くべきパック{t4}{t5}限定バトル"
+"9150f271f2": [
+"Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Deck Builder{t6}{t7}Limited Battle",
+"最強デッキ{t0}{t1}最新の大会{t2}{t3}引くべきパック{t4}{t5}デッキ構築{t6}{t7}限定バトル"
 ],
 "79ed59d1f7": [
 "players won more than they lost with this deck {0}, but none got to 3 wins ahead. This is the best of their lists.",

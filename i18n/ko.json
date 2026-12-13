@@ -1879,9 +1879,77 @@
 "See what wins.{t0} The top decks of the week, ranked by how many players use them. A Pok&eacute; Ball rank shows how well each list did.",
 "이기는 덱을 한눈에.{t0} 이번 주 상위 덱을 쓰는 플레이어가 많은 순서로 보여 줘요. 볼 랭크로 각 레시피가 얼마나 잘했는지도 알 수 있어요."
 ],
-"91a2e326a6": [
-"Make it your own.{t0} Swap a card or switch to another version. Every choice is a real list that a real player took to a tournament, so you never play a guess.",
-"나만의 덱으로.{t0} 카드 한 장을 바꾸거나 다른 버전으로 갈아탈 수 있어요. 어떤 선택이든 실제 플레이어가 대회에 가져간 진짜 레시피라서, 감으로 플레이할 일이 없어요."
+"a19778e72e": [
+"Make it your own.{t0} Swap a card or switch to another version: every choice is a real list from a real tournament. Or build your own deck from this week’s meta cards in the {t1}Deck Builder{t2}.",
+"나만의 덱으로.{t0} 카드 한 장을 바꾸거나 다른 버전으로 갈아탈 수 있어요. 어떤 선택이든 실제 대회에서 쓰인 진짜 레시피예요. 이번 주 메타 카드로 나만의 덱을 짜고 싶다면 {t1}덱 만들기{t2}를 써 보세요."
+],
+"47f2c668f3": [
+"Build your own deck",
+"나만의 덱 만들기"
+],
+"df58f0d538": [
+"What is the Deck Builder?",
+"덱 만들기는 뭔가요?"
+],
+"4fb13a48cb": [
+"It is where you make your own deck from this week’s meta cards. Open the {t0}Deck Builder{t1} tab, tap cards to add them, and get a QR code for the game. The card list shows only the cards that players use in this week’s decks.",
+"이번 주 메타 카드로 나만의 덱을 짜는 곳이에요. {t0}덱 만들기{t1} 탭을 열고 카드를 탭해서 넣으면, 게임용 QR 코드도 받을 수 있어요. 카드 목록에는 이번 주 덱에서 실제로 쓰이는 카드만 나와요."
+],
+"a987483ce2": [
+"How do I start a deck?",
+"덱은 어떻게 시작하나요?"
+],
+"e15d51fd5c": [
+"The fastest way: tap {t0}Edit a copy{t1} under the QR code of any list. That list opens in the builder, and you can change it. In the builder, you can also tap {t2}Start from a list{t3} and pick a meta deck, or start from an empty deck.",
+"가장 빠른 방법은 아무 레시피나 QR 코드 아래의 {t0}복사해서 편집{t1}을 탭하는 거예요. 그 레시피가 덱 만들기에서 열리고, 원하는 대로 바꿀 수 있어요. 덱 만들기 안에서 {t2}레시피로 시작{t3}을 탭해 메타 덱을 고르거나, 빈 덱에서 시작할 수도 있어요."
+],
+"7106fa7209": [
+"How do I add and remove cards?",
+"카드는 어떻게 넣고 빼나요?"
+],
+"5b1c6b3142": [
+"Tap a card in the card list to add it. Tap a card in your deck to remove it. A card that is in your deck shows {t0}1/2{t1} or {t2}2/2{t3}, with {t4}−{t5} and {t6}+{t7} to change the number of copies. Press and hold a card to see it up close.",
+"카드 목록에서 카드를 탭하면 넣고, 덱에 있는 카드를 탭하면 빠져요. 덱에 들어 있는 카드에는 {t0}1/2{t1}이나 {t2}2/2{t3}가 표시되고, {t4}−{t5}와 {t6}+{t7}로 장수를 바꿀 수 있어요. 카드를 길게 누르면 크게 볼 수 있어요."
+],
+"69004d2d9f": [
+"How do I find the cards I need?",
+"필요한 카드는 어떻게 찾나요?"
+],
+"658659e6b5": [
+"Use the buttons above the card list: {t0}Pokémon{t1}, {t2}Supporter{t3}, {t4}Item{t5}, {t6}Pokémon Tool{t7} and {t8}Stadium{t9}. Tap the Poké Ball to choose Pokémon types and stages, for example Fire and Stage 2. Tap the search icon to find a card by its name, or type a deck name to see only the cards of that deck. The sort button sorts the cards: {t10}By type{t11}, {t12}Most meta{t13} or {t14}Newest{t15}.",
+"카드 목록 위의 버튼을 쓰세요: {t0}포켓몬{t1}, {t2}서포트{t3}, {t4}아이템{t5}, {t6}포켓몬의 도구{t7}, {t8}스타디움{t9}. 몬스터볼을 탭하면 포켓몬 타입과 진화 단계를 고를 수 있어요(예: 불꽃, 2진화). 돋보기 아이콘을 탭하면 카드 이름으로 검색할 수 있고, 덱 이름을 입력하면 그 덱의 카드만 볼 수 있어요. 정렬 버튼으로 {t10}타입순{t11}, {t12}메타 카드 많은 순{t13}, {t14}최신순{t15} 중에서 고를 수 있어요."
+],
+"6575f5c6ff": [
+"What are the deck rules?",
+"덱 규칙은 어떻게 되나요?"
+],
+"9277f92cba": [
+"The same as in the game: 20 cards, at most 2 cards with the same name, and at least 1 Basic Pokémon. You also choose up to 3 Energy types with the {t0}Energy{t1} button. When a Stage 1 or Stage 2 Pokémon has no Pokémon to evolve from in your deck, the builder shows a warning. Rare Candy can take the place of a Stage 1 Pokémon.",
+"게임과 같아요. 카드는 20장, 같은 이름의 카드는 최대 2장, 기본 포켓몬은 최소 1장이 필요해요. {t0}에너지{t1} 버튼으로 에너지 타입도 3개까지 고를 수 있어요. 1진화나 2진화 포켓몬의 진화 전 포켓몬이 덱에 없으면 경고가 표시돼요. 이상한사탕은 1진화 포켓몬 대신 쓸 수 있어요."
+],
+"38e1add5f5": [
+"What are the related cards?",
+"관련 카드는 뭔가요?"
+],
+"71848fca26": [
+"When you tap a Pokémon, the builder shows the cards linked to it: its evolutions and the cards with the same name, for example Charizard and Mega Charizard Y ex. Tap one to add it. On a phone, they show next to your deck. On a bigger screen, they show under the large card.",
+"포켓몬을 탭하면 그 포켓몬과 이어진 카드가 나와요. 진화 카드와 같은 이름의 카드로, 예를 들어 리자몽과 메가리자몽Y ex 같은 카드예요. 탭하면 바로 덱에 넣을 수 있어요. 휴대폰에서는 덱 옆에, 큰 화면에서는 큰 카드 아래에 나와요."
+],
+"a76310eda4": [
+"How do I get my deck into the game?",
+"만든 덱을 게임에 넣으려면?"
+],
+"8b5f45417e": [
+"When your deck is ready, tap {t0}Show QR code{t1} (on a phone, the round QR button). Then save the image and scan it in the game, the same way as any list on the site. You can also share its link with a friend.",
+"덱이 완성되면 {t0}QR 코드 보기{t1}를 탭하세요(휴대폰에서는 둥근 QR 버튼). 그다음 이미지를 저장해서 게임에서 읽으면 돼요. 사이트의 다른 레시피와 똑같아요. 링크를 친구에게 공유할 수도 있어요."
+],
+"3598226562": [
+"Is my deck saved?",
+"만든 덱은 저장되나요?"
+],
+"e4348cb673": [
+"Yes, on this device. Your browser keeps your last deck, so it is still there the next time you open the builder. To keep a deck for a long time, save its QR code or its link.",
+"네, 이 기기에 저장돼요. 브라우저가 마지막 덱을 기억해서, 다음에 덱 만들기를 열어도 그대로 남아 있어요. 덱을 오래 남겨 두려면 QR 코드나 링크를 저장해 두세요."
 ],
 "f74b2b1388": [
 "Scan and play.{t0} Every list has a QR code. Copy it into the game in a few taps.",
@@ -2323,9 +2391,9 @@
 "Open your browser&rsquo;s {t0}Share{t1} {0} menu.",
 "브라우저의 {t0}공유{t1} {0} 메뉴를 여세요."
 ],
-"a5d998e59f": [
-"Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
-"Pocket Meta QR은 Limitless 공개 대회 결과를 바탕으로 이번 주 포켓몬 카드 게임 Pocket 덱 순위를 보여 주는 사이트예요. 실제 결과로 만든 티어표 같은 거라서, 사용률과 승률, 상위 플레이어의 레시피를 한눈에 볼 수 있어요. 모든 레시피에 QR 코드가 있어서 게임에서 읽기만 하면 바로 덱을 만들 수 있고, '뽑을 만한 팩'에서는 메타 카드가 어느 팩에서 나오는지도 확인할 수 있어요."
+"09ed733029": [
+"Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck. The Deck Builder lets you make your own deck from this week&rsquo;s meta cards, with a QR code too, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
+"Pocket Meta QR은 Limitless 공개 대회 결과를 바탕으로 이번 주 포켓몬 카드 게임 Pocket 덱 순위를 보여 주는 사이트예요. 실제 결과로 만든 티어표 같은 거라서, 사용률과 승률, 상위 플레이어의 레시피를 한눈에 볼 수 있어요. 모든 레시피에 QR 코드가 있어서 게임에서 읽기만 하면 바로 덱을 만들 수 있어요. '덱 만들기'에서는 이번 주 메타 카드로 나만의 덱을 짤 수 있고 QR 코드도 받을 수 있으며, '뽑을 만한 팩'에서는 메타 카드가 어느 팩에서 나오는지도 확인할 수 있어요."
 ],
 "bf3d48422f": [
 "Pokémon TCG Pocket Meta Decks ({0}) with QR Codes | Pocket Meta QR",
@@ -2399,9 +2467,9 @@
 "7-day trend",
 "7일간 추이"
 ],
-"c95db6211f": [
-"Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Limited Battle",
-"메타 덱{t0}{t1}최근 대회{t2}{t3}뽑을 만한 팩{t4}{t5}한정 배틀"
+"9150f271f2": [
+"Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Deck Builder{t6}{t7}Limited Battle",
+"메타 덱{t0}{t1}최근 대회{t2}{t3}뽑을 만한 팩{t4}{t5}덱 만들기{t6}{t7}한정 배틀"
 ],
 "79ed59d1f7": [
 "players won more than they lost with this deck {0}, but none got to 3 wins ahead. This is the best of their lists.",

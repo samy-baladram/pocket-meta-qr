@@ -1875,9 +1875,77 @@
 "See what wins.{t0} The top decks of the week, ranked by how many players use them. A Pok&eacute; Ball rank shows how well each list did.",
 "Voyez ce qui gagne.{t0} Les meilleurs decks de la semaine, classés selon le nombre de joueurs qui les jouent. Un rang de Poké Ball indique les résultats de chaque liste."
 ],
-"91a2e326a6": [
-"Make it your own.{t0} Swap a card or switch to another version. Every choice is a real list that a real player took to a tournament, so you never play a guess.",
-"Personnalisez votre deck.{t0} Changez une carte ou passez à une autre version. Chaque choix est une vraie liste qu’un vrai joueur a jouée en tournoi : vous ne jouez jamais au hasard."
+"a19778e72e": [
+"Make it your own.{t0} Swap a card or switch to another version: every choice is a real list from a real tournament. Or build your own deck from this week’s meta cards in the {t1}Deck Builder{t2}.",
+"Personnalisez votre deck.{t0} Changez une carte ou passez à une autre version : chaque choix est une vraie liste d’un vrai tournoi. Ou bien créez votre propre deck avec les cartes méta de la semaine dans {t1}Créer un deck{t2}."
+],
+"47f2c668f3": [
+"Build your own deck",
+"Créer votre propre deck"
+],
+"df58f0d538": [
+"What is the Deck Builder?",
+"Qu’est-ce que Créer un deck ?"
+],
+"4fb13a48cb": [
+"It is where you make your own deck from this week’s meta cards. Open the {t0}Deck Builder{t1} tab, tap cards to add them, and get a QR code for the game. The card list shows only the cards that players use in this week’s decks.",
+"C’est là que vous créez votre propre deck avec les cartes méta de la semaine. Ouvrez l’onglet {t0}Créer un deck{t1}, touchez des cartes pour les ajouter et obtenez un code QR pour le jeu. La liste ne montre que les cartes que les joueurs utilisent dans les decks de la semaine."
+],
+"a987483ce2": [
+"How do I start a deck?",
+"Comment commencer un deck ?"
+],
+"e15d51fd5c": [
+"The fastest way: tap {t0}Edit a copy{t1} under the QR code of any list. That list opens in the builder, and you can change it. In the builder, you can also tap {t2}Start from a list{t3} and pick a meta deck, or start from an empty deck.",
+"Le plus rapide : touchez {t0}Modifier une copie{t1} sous le code QR de n’importe quelle liste. Elle s’ouvre dans l’outil et vous pouvez la modifier. Dans l’outil, vous pouvez aussi toucher {t2}Partir d’une liste{t3} et choisir un deck méta, ou partir d’un deck vide."
+],
+"7106fa7209": [
+"How do I add and remove cards?",
+"Comment ajouter et retirer des cartes ?"
+],
+"5b1c6b3142": [
+"Tap a card in the card list to add it. Tap a card in your deck to remove it. A card that is in your deck shows {t0}1/2{t1} or {t2}2/2{t3}, with {t4}−{t5} and {t6}+{t7} to change the number of copies. Press and hold a card to see it up close.",
+"Touchez une carte de la liste pour l’ajouter. Touchez une carte de votre deck pour la retirer. Une carte déjà dans votre deck affiche {t0}1/2{t1} ou {t2}2/2{t3}, avec {t4}−{t5} et {t6}+{t7} pour changer le nombre d’exemplaires. Maintenez une carte pour la voir en grand."
+],
+"69004d2d9f": [
+"How do I find the cards I need?",
+"Comment trouver les cartes dont j’ai besoin ?"
+],
+"658659e6b5": [
+"Use the buttons above the card list: {t0}Pokémon{t1}, {t2}Supporter{t3}, {t4}Item{t5}, {t6}Pokémon Tool{t7} and {t8}Stadium{t9}. Tap the Poké Ball to choose Pokémon types and stages, for example Fire and Stage 2. Tap the search icon to find a card by its name, or type a deck name to see only the cards of that deck. The sort button sorts the cards: {t10}By type{t11}, {t12}Most meta{t13} or {t14}Newest{t15}.",
+"Utilisez les boutons au-dessus de la liste : {t0}Pokémon{t1}, {t2}Supporter{t3}, {t4}Objet{t5}, {t6}Outil Pokémon{t7} et {t8}Stade{t9}. Touchez la Poké Ball pour choisir des types et des niveaux de Pokémon, par exemple Feu et Niveau 2. Touchez la loupe pour chercher une carte par son nom, ou tapez le nom d’un deck pour ne voir que ses cartes. Le bouton de tri range les cartes {t10}Par type{t11}, par {t12}Plus de cartes méta{t13} ou par {t14}Plus récents{t15}."
+],
+"6575f5c6ff": [
+"What are the deck rules?",
+"Quelles sont les règles d’un deck ?"
+],
+"9277f92cba": [
+"The same as in the game: 20 cards, at most 2 cards with the same name, and at least 1 Basic Pokémon. You also choose up to 3 Energy types with the {t0}Energy{t1} button. When a Stage 1 or Stage 2 Pokémon has no Pokémon to evolve from in your deck, the builder shows a warning. Rare Candy can take the place of a Stage 1 Pokémon.",
+"Les mêmes que dans le jeu : 20 cartes, 2 cartes au plus avec le même nom et au moins 1 Pokémon de base. Vous choisissez aussi jusqu’à 3 types d’Énergie avec le bouton {t0}Énergie{t1}. Si un Pokémon Niveau 1 ou Niveau 2 n’a pas dans votre deck le Pokémon dont il évolue, l’outil affiche un avertissement. Super Bonbon peut remplacer un Pokémon Niveau 1."
+],
+"38e1add5f5": [
+"What are the related cards?",
+"Que sont les cartes liées ?"
+],
+"71848fca26": [
+"When you tap a Pokémon, the builder shows the cards linked to it: its evolutions and the cards with the same name, for example Charizard and Mega Charizard Y ex. Tap one to add it. On a phone, they show next to your deck. On a bigger screen, they show under the large card.",
+"Quand vous touchez un Pokémon, l’outil montre les cartes liées : ses évolutions et les cartes du même nom, par exemple Dracaufeu et Méga-Dracaufeu Y-ex. Touchez-en une pour l’ajouter. Sur téléphone, elles s’affichent à côté de votre deck ; sur un plus grand écran, sous la grande carte."
+],
+"a76310eda4": [
+"How do I get my deck into the game?",
+"Comment mettre mon deck dans le jeu ?"
+],
+"8b5f45417e": [
+"When your deck is ready, tap {t0}Show QR code{t1} (on a phone, the round QR button). Then save the image and scan it in the game, the same way as any list on the site. You can also share its link with a friend.",
+"Quand votre deck est prêt, touchez {t0}Voir le code QR{t1} (sur téléphone, le bouton QR rond). Enregistrez ensuite l’image et scannez-la dans le jeu, comme n’importe quelle liste du site. Vous pouvez aussi partager son lien avec un ami."
+],
+"3598226562": [
+"Is my deck saved?",
+"Mon deck est-il enregistré ?"
+],
+"e4348cb673": [
+"Yes, on this device. Your browser keeps your last deck, so it is still there the next time you open the builder. To keep a deck for a long time, save its QR code or its link.",
+"Oui, sur cet appareil. Votre navigateur garde votre dernier deck : il est toujours là la prochaine fois que vous ouvrez l’outil. Pour garder un deck longtemps, enregistrez son code QR ou son lien."
 ],
 "f74b2b1388": [
 "Scan and play.{t0} Every list has a QR code. Copy it into the game in a few taps.",
@@ -2319,9 +2387,9 @@
 "Open your browser&rsquo;s {t0}Share{t1} {0} menu.",
 "Ouvrez le menu {t0}Partager{t1} {0} de votre navigateur."
 ],
-"a5d998e59f": [
-"Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
-"Pocket Meta QR établit le classement des decks Pokémon TCG Pocket de la semaine à partir des tournois publics de Limitless. C’est un peu une tier list basée sur de vrais résultats : présence, % de victoires et listes des top joueurs. Chaque liste a son code QR à scanner dans le jeu pour importer le deck, et la page Boosters vous dit de quel booster viennent les cartes de la méta."
+"09ed733029": [
+"Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck. The Deck Builder lets you make your own deck from this week&rsquo;s meta cards, with a QR code too, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
+"Pocket Meta QR établit le classement des decks Pokémon TCG Pocket de la semaine à partir des tournois publics de Limitless. C’est un peu une tier list basée sur de vrais résultats : présence, % de victoires et listes des top joueurs. Chaque liste a son code QR à scanner dans le jeu pour importer le deck. Avec Créer un deck, vous montez votre propre deck à partir des cartes méta de la semaine, avec un code QR aussi, et la page Boosters vous dit de quel booster viennent les cartes de la méta."
 ],
 "bf3d48422f": [
 "Pokémon TCG Pocket Meta Decks ({0}) with QR Codes | Pocket Meta QR",
@@ -2395,9 +2463,9 @@
 "7-day trend",
 "Tendance sur 7 jours"
 ],
-"c95db6211f": [
-"Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Limited Battle",
-"Decks méta{t0}{t1}Derniers tournois{t2}{t3}Quel booster ouvrir{t4}{t5}Combats restreints"
+"9150f271f2": [
+"Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Deck Builder{t6}{t7}Limited Battle",
+"Decks méta{t0}{t1}Derniers tournois{t2}{t3}Quel booster ouvrir{t4}{t5}Créer un deck{t6}{t7}Combats restreints"
 ],
 "79ed59d1f7": [
 "players won more than they lost with this deck {0}, but none got to 3 wins ahead. This is the best of their lists.",

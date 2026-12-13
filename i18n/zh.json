@@ -1879,9 +1879,77 @@
 "See what wins.{t0} The top decks of the week, ranked by how many players use them. A Pok&eacute; Ball rank shows how well each list did.",
 "看清致勝牌組。{t0}本週的頂尖牌組，依使用的玩家人數排列。精靈球等級告訴你每份卡表的成績如何。"
 ],
-"91a2e326a6": [
-"Make it your own.{t0} Swap a card or switch to another version. Every choice is a real list that a real player took to a tournament, so you never play a guess.",
-"打造你的版本。{t0}換一張卡，或換成另一個版本。每個選擇都是真實玩家帶上比賽的真實卡表，絕不是憑空猜測。"
+"a19778e72e": [
+"Make it your own.{t0} Swap a card or switch to another version: every choice is a real list from a real tournament. Or build your own deck from this week’s meta cards in the {t1}Deck Builder{t2}.",
+"打造你的版本。{t0}換一張卡，或換成另一個版本：每個選擇都是真實比賽中的真實卡表。也可以在{t1}組牌工具{t2}裡，用本週的環境卡組出你自己的牌組。"
+],
+"47f2c668f3": [
+"Build your own deck",
+"組出你自己的牌組"
+],
+"df58f0d538": [
+"What is the Deck Builder?",
+"組牌工具是什麼？"
+],
+"4fb13a48cb": [
+"It is where you make your own deck from this week’s meta cards. Open the {t0}Deck Builder{t1} tab, tap cards to add them, and get a QR code for the game. The card list shows only the cards that players use in this week’s decks.",
+"在這裡可以用本週的環境卡組出你自己的牌組。打開{t0}組牌工具{t1}分頁，點選卡牌加入，就能拿到遊戲用的QR碼。卡牌列表只會顯示玩家在本週牌組中實際使用的卡。"
+],
+"a987483ce2": [
+"How do I start a deck?",
+"怎麼開始組一副牌？"
+],
+"e15d51fd5c": [
+"The fastest way: tap {t0}Edit a copy{t1} under the QR code of any list. That list opens in the builder, and you can change it. In the builder, you can also tap {t2}Start from a list{t3} and pick a meta deck, or start from an empty deck.",
+"最快的方法：點選任何卡表QR碼下方的{t0}編輯副本{t1}。那份卡表會在組牌工具中打開，你可以直接修改。在組牌工具裡，也可以點選{t2}從卡表開始{t3}挑一副環境牌組，或從空牌組開始。"
+],
+"7106fa7209": [
+"How do I add and remove cards?",
+"怎麼加入和移除卡牌？"
+],
+"5b1c6b3142": [
+"Tap a card in the card list to add it. Tap a card in your deck to remove it. A card that is in your deck shows {t0}1/2{t1} or {t2}2/2{t3}, with {t4}−{t5} and {t6}+{t7} to change the number of copies. Press and hold a card to see it up close.",
+"點選卡牌列表中的卡就能加入，點選牌組裡的卡就能移除。已在牌組中的卡會顯示{t0}1/2{t1}或{t2}2/2{t3}，用{t4}−{t5}和{t6}+{t7}可以改變張數。長按卡牌就能放大查看。"
+],
+"69004d2d9f": [
+"How do I find the cards I need?",
+"怎麼找到需要的卡？"
+],
+"658659e6b5": [
+"Use the buttons above the card list: {t0}Pokémon{t1}, {t2}Supporter{t3}, {t4}Item{t5}, {t6}Pokémon Tool{t7} and {t8}Stadium{t9}. Tap the Poké Ball to choose Pokémon types and stages, for example Fire and Stage 2. Tap the search icon to find a card by its name, or type a deck name to see only the cards of that deck. The sort button sorts the cards: {t10}By type{t11}, {t12}Most meta{t13} or {t14}Newest{t15}.",
+"使用卡牌列表上方的按鈕：{t0}寶可夢{t1}、{t2}支援者{t3}、{t4}物品{t5}、{t6}寶可夢道具{t7}和{t8}競技場{t9}。點選精靈球可以選擇寶可夢的屬性和進化階段，例如火和2階進化。點選放大鏡圖示可以用卡名搜尋，或輸入牌組名稱，只看那副牌組的卡。排序按鈕可以選擇{t10}依屬性{t11}、{t12}環境卡最多{t13}或{t14}最新{t15}。"
+],
+"6575f5c6ff": [
+"What are the deck rules?",
+"牌組規則是什麼？"
+],
+"9277f92cba": [
+"The same as in the game: 20 cards, at most 2 cards with the same name, and at least 1 Basic Pokémon. You also choose up to 3 Energy types with the {t0}Energy{t1} button. When a Stage 1 or Stage 2 Pokémon has no Pokémon to evolve from in your deck, the builder shows a warning. Rare Candy can take the place of a Stage 1 Pokémon.",
+"和遊戲一樣：20張卡，同名的卡最多2張，至少要有1張基礎寶可夢。也可以用{t0}能量{t1}按鈕選擇最多3種能量屬性。如果1階或2階進化寶可夢在牌組中沒有可以進化的來源，組牌工具會顯示提醒。神奇糖果可以代替1階進化寶可夢。"
+],
+"38e1add5f5": [
+"What are the related cards?",
+"相關卡牌是什麼？"
+],
+"71848fca26": [
+"When you tap a Pokémon, the builder shows the cards linked to it: its evolutions and the cards with the same name, for example Charizard and Mega Charizard Y ex. Tap one to add it. On a phone, they show next to your deck. On a bigger screen, they show under the large card.",
+"點選一隻寶可夢，組牌工具就會顯示和牠有關的卡：牠的進化型和同名的卡，例如噴火龍和超級噴火龍Yex。點選就能加入。在手機上會顯示在牌組旁邊，在較大的螢幕上則顯示在大張卡牌下方。"
+],
+"a76310eda4": [
+"How do I get my deck into the game?",
+"怎麼把牌組放進遊戲？"
+],
+"8b5f45417e": [
+"When your deck is ready, tap {t0}Show QR code{t1} (on a phone, the round QR button). Then save the image and scan it in the game, the same way as any list on the site. You can also share its link with a friend.",
+"牌組完成後，點選{t0}顯示QR碼{t1}（手機上是圓形的QR按鈕）。接著儲存圖片，在遊戲中讀取即可，和網站上的任何卡表一樣。也可以把連結分享給朋友。"
+],
+"3598226562": [
+"Is my deck saved?",
+"我的牌組會被儲存嗎？"
+],
+"e4348cb673": [
+"Yes, on this device. Your browser keeps your last deck, so it is still there the next time you open the builder. To keep a deck for a long time, save its QR code or its link.",
+"會，儲存在這台裝置上。瀏覽器會記住你最後一副牌組，下次打開組牌工具時還在。想長期保留牌組，請儲存它的QR碼或連結。"
 ],
 "f74b2b1388": [
 "Scan and play.{t0} Every list has a QR code. Copy it into the game in a few taps.",
@@ -2323,9 +2391,9 @@
 "Open your browser&rsquo;s {t0}Share{t1} {0} menu.",
 "開啟瀏覽器的{t0}分享{t1} {0}選單。"
 ],
-"a5d998e59f": [
-"Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
-"Pocket Meta QR根據Limitless公開比賽的結果，為本週的Pok&eacute;mon TCG Pocket牌組排名。就像用真實戰績做成的強度排行表：使用率、勝率，以及頂尖玩家使用的卡表。每份卡表都有QR碼，在遊戲中讀取即可匯入牌組；「該抽哪個包」頁面則告訴你環境卡出自哪個擴充包。"
+"09ed733029": [
+"Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck. The Deck Builder lets you make your own deck from this week&rsquo;s meta cards, with a QR code too, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
+"Pocket Meta QR根據Limitless公開比賽的結果，為本週的Pok&eacute;mon TCG Pocket牌組排名。就像用真實戰績做成的強度排行表：使用率、勝率，以及頂尖玩家使用的卡表。每份卡表都有QR碼，在遊戲中讀取即可匯入牌組。「組牌工具」讓你用本週的環境卡組出自己的牌組，同樣附QR碼；「該抽哪個包」頁面則告訴你環境卡出自哪個擴充包。"
 ],
 "bf3d48422f": [
 "Pokémon TCG Pocket Meta Decks ({0}) with QR Codes | Pocket Meta QR",
@@ -2399,9 +2467,9 @@
 "7-day trend",
 "7天趨勢"
 ],
-"c95db6211f": [
-"Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Limited Battle",
-"環境牌組{t0}{t1}最新比賽{t2}{t3}該抽哪個包{t4}{t5}限定對戰"
+"9150f271f2": [
+"Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Deck Builder{t6}{t7}Limited Battle",
+"環境牌組{t0}{t1}最新比賽{t2}{t3}該抽哪個包{t4}{t5}組牌工具{t6}{t7}限定對戰"
 ],
 "79ed59d1f7": [
 "players won more than they lost with this deck {0}, but none got to 3 wins ahead. This is the best of their lists.",

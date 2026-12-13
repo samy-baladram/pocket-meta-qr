@@ -1879,9 +1879,77 @@
 "See what wins.{t0} The top decks of the week, ranked by how many players use them. A Pok&eacute; Ball rank shows how well each list did.",
 "Scopri cosa vince.{t0} I mazzi top della settimana, in ordine di quanti giocatori li usano. Un grado Poké Ball ti dice com’è andata ogni lista."
 ],
-"91a2e326a6": [
-"Make it your own.{t0} Swap a card or switch to another version. Every choice is a real list that a real player took to a tournament, so you never play a guess.",
-"Rendilo tuo.{t0} Cambia una carta o passa a un’altra versione. Ogni scelta è una lista vera che un giocatore vero ha portato in torneo, quindi non giochi mai alla cieca."
+"a19778e72e": [
+"Make it your own.{t0} Swap a card or switch to another version: every choice is a real list from a real tournament. Or build your own deck from this week’s meta cards in the {t1}Deck Builder{t2}.",
+"Rendilo tuo.{t0} Cambia una carta o passa a un’altra versione: ogni scelta è una lista vera da un torneo vero. Oppure crea il tuo mazzo con le carte meta della settimana in {t1}Crea mazzo{t2}."
+],
+"47f2c668f3": [
+"Build your own deck",
+"Crea il tuo mazzo"
+],
+"df58f0d538": [
+"What is the Deck Builder?",
+"Cos’è Crea mazzo?"
+],
+"4fb13a48cb": [
+"It is where you make your own deck from this week’s meta cards. Open the {t0}Deck Builder{t1} tab, tap cards to add them, and get a QR code for the game. The card list shows only the cards that players use in this week’s decks.",
+"È dove crei il tuo mazzo con le carte meta di questa settimana. Apri la scheda {t0}Crea mazzo{t1}, tocca le carte per aggiungerle e ottieni un codice QR per il gioco. L’elenco mostra solo le carte che i giocatori usano nei mazzi di questa settimana."
+],
+"a987483ce2": [
+"How do I start a deck?",
+"Come inizio un mazzo?"
+],
+"e15d51fd5c": [
+"The fastest way: tap {t0}Edit a copy{t1} under the QR code of any list. That list opens in the builder, and you can change it. In the builder, you can also tap {t2}Start from a list{t3} and pick a meta deck, or start from an empty deck.",
+"Il modo più veloce: tocca {t0}Modifica una copia{t1} sotto il codice QR di una lista qualsiasi. La lista si apre nell’editor e puoi cambiarla. Nell’editor puoi anche toccare {t2}Parti da una lista{t3} e scegliere un mazzo meta, oppure partire da un mazzo vuoto."
+],
+"7106fa7209": [
+"How do I add and remove cards?",
+"Come aggiungo e tolgo le carte?"
+],
+"5b1c6b3142": [
+"Tap a card in the card list to add it. Tap a card in your deck to remove it. A card that is in your deck shows {t0}1/2{t1} or {t2}2/2{t3}, with {t4}−{t5} and {t6}+{t7} to change the number of copies. Press and hold a card to see it up close.",
+"Tocca una carta nell’elenco per aggiungerla. Tocca una carta nel tuo mazzo per toglierla. Una carta già nel mazzo mostra {t0}1/2{t1} o {t2}2/2{t3}, con {t4}−{t5} e {t6}+{t7} per cambiare il numero di copie. Tieni premuta una carta per vederla da vicino."
+],
+"69004d2d9f": [
+"How do I find the cards I need?",
+"Come trovo le carte che mi servono?"
+],
+"658659e6b5": [
+"Use the buttons above the card list: {t0}Pokémon{t1}, {t2}Supporter{t3}, {t4}Item{t5}, {t6}Pokémon Tool{t7} and {t8}Stadium{t9}. Tap the Poké Ball to choose Pokémon types and stages, for example Fire and Stage 2. Tap the search icon to find a card by its name, or type a deck name to see only the cards of that deck. The sort button sorts the cards: {t10}By type{t11}, {t12}Most meta{t13} or {t14}Newest{t15}.",
+"Usa i pulsanti sopra l’elenco: {t0}Pokémon{t1}, {t2}Aiuto{t3}, {t4}Strumento{t5}, {t6}Oggetto Pokémon{t7} e {t8}Stadio{t9}. Tocca la Poké Ball per scegliere tipi e fasi dei Pokémon, per esempio Fuoco e Fase 2. Tocca la lente per cercare una carta per nome, o scrivi il nome di un mazzo per vedere solo le sue carte. Il pulsante di ordinamento mette le carte {t10}Per tipo{t11}, per {t12}Più carte meta{t13} o per {t14}Più recenti{t15}."
+],
+"6575f5c6ff": [
+"What are the deck rules?",
+"Quali sono le regole del mazzo?"
+],
+"9277f92cba": [
+"The same as in the game: 20 cards, at most 2 cards with the same name, and at least 1 Basic Pokémon. You also choose up to 3 Energy types with the {t0}Energy{t1} button. When a Stage 1 or Stage 2 Pokémon has no Pokémon to evolve from in your deck, the builder shows a warning. Rare Candy can take the place of a Stage 1 Pokémon.",
+"Le stesse del gioco: 20 carte, al massimo 2 carte con lo stesso nome e almeno 1 Pokémon Base. Con il pulsante {t0}Energia{t1} scegli anche fino a 3 tipi di Energia. Se un Pokémon di Fase 1 o Fase 2 non ha nel mazzo il Pokémon da cui si evolve, l’editor ti avvisa. Caramella Rara può prendere il posto di un Pokémon di Fase 1."
+],
+"38e1add5f5": [
+"What are the related cards?",
+"Cosa sono le carte collegate?"
+],
+"71848fca26": [
+"When you tap a Pokémon, the builder shows the cards linked to it: its evolutions and the cards with the same name, for example Charizard and Mega Charizard Y ex. Tap one to add it. On a phone, they show next to your deck. On a bigger screen, they show under the large card.",
+"Quando tocchi un Pokémon, l’editor mostra le carte collegate: le sue evoluzioni e le carte con lo stesso nome, per esempio Charizard e Mega Charizard Y-ex. Toccane una per aggiungerla. Sul telefono compaiono accanto al mazzo; su uno schermo più grande, sotto la carta grande."
+],
+"a76310eda4": [
+"How do I get my deck into the game?",
+"Come porto il mio mazzo nel gioco?"
+],
+"8b5f45417e": [
+"When your deck is ready, tap {t0}Show QR code{t1} (on a phone, the round QR button). Then save the image and scan it in the game, the same way as any list on the site. You can also share its link with a friend.",
+"Quando il mazzo è pronto, tocca {t0}Mostra codice QR{t1} (sul telefono, il pulsante QR rotondo). Poi salva l’immagine e scansionala nel gioco, come qualsiasi lista del sito. Puoi anche condividere il link con un amico."
+],
+"3598226562": [
+"Is my deck saved?",
+"Il mio mazzo viene salvato?"
+],
+"e4348cb673": [
+"Yes, on this device. Your browser keeps your last deck, so it is still there the next time you open the builder. To keep a deck for a long time, save its QR code or its link.",
+"Sì, su questo dispositivo. Il browser tiene il tuo ultimo mazzo, quindi lo ritrovi la prossima volta che apri l’editor. Per tenere un mazzo a lungo, salva il suo codice QR o il suo link."
 ],
 "f74b2b1388": [
 "Scan and play.{t0} Every list has a QR code. Copy it into the game in a few taps.",
@@ -2323,9 +2391,9 @@
 "Open your browser&rsquo;s {t0}Share{t1} {0} menu.",
 "Apri il menu {t0}Condividi{t1} {0} del tuo browser."
 ],
-"a5d998e59f": [
-"Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
-"Pocket Meta QR classifica i mazzi del GCC Pokémon Pocket di questa settimana in base ai tornei pubblici su Limitless. È come una tier list fatta con risultati veri: utilizzo, % di vittorie e le liste usate dai giocatori top. Ogni lista ha un codice QR da scansionare nel gioco per importare il mazzo, e la pagina Buste mostra da quali buste vengono le carte del meta."
+"09ed733029": [
+"Pocket Meta QR ranks this week&rsquo;s Pok&eacute;mon TCG Pocket decks using public tournaments on Limitless. Think of it as a tier list built from real results: share, win rate and the lists top players use. Every list has a QR code you can scan in the game to import the deck. The Deck Builder lets you make your own deck from this week&rsquo;s meta cards, with a QR code too, and the Packs page shows which booster packs the meta&rsquo;s cards come from.",
+"Pocket Meta QR classifica i mazzi del GCC Pokémon Pocket di questa settimana in base ai tornei pubblici su Limitless. È come una tier list fatta con risultati veri: utilizzo, % di vittorie e le liste usate dai giocatori top. Ogni lista ha un codice QR da scansionare nel gioco per importare il mazzo. Con Crea mazzo crei il tuo mazzo con le carte meta della settimana, anche lui con codice QR, e la pagina Buste mostra da quali buste vengono le carte del meta."
 ],
 "bf3d48422f": [
 "Pokémon TCG Pocket Meta Decks ({0}) with QR Codes | Pocket Meta QR",
@@ -2399,9 +2467,9 @@
 "7-day trend",
 "Andamento a 7 giorni"
 ],
-"c95db6211f": [
-"Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Limited Battle",
-"Mazzi meta{t0}{t1}Ultimi tornei{t2}{t3}Quale busta aprire{t4}{t5}Lotte esclusive"
+"9150f271f2": [
+"Meta decks{t0}{t1}Latest tournaments{t2}{t3}Which pack to open{t4}{t5}Deck Builder{t6}{t7}Limited Battle",
+"Mazzi meta{t0}{t1}Ultimi tornei{t2}{t3}Quale busta aprire{t4}{t5}Crea mazzo{t6}{t7}Lotte esclusive"
 ],
 "79ed59d1f7": [
 "players won more than they lost with this deck {0}, but none got to 3 wins ahead. This is the best of their lists.",
