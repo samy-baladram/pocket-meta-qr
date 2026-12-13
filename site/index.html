@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797160829-c676 -->
+<!-- ui: artifact version 1797170291-3482 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -4839,7 +4839,8 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 /* Dec 11 (owner: "on mobile, instead of a sheet when the warning sign is tapped, a popup like on wider screens"): phones:
    the warning popup is the site's floating popup with its arrow (showTip's `tpM` path, as for Top players), not a sheet;
    it keeps the normal popup width (the `tpm` class makes it full width otherwise). */
-.ipop.tpm:has(.bdwtip) { width: min(300px, calc(100vw - 24px)); padding: 12px; }
+.ipop.tpm:has(.bdwtip) { width: max-content; max-width: min(300px, calc(100vw - 24px)); padding: 8px 11px; } /* Dec 13 (owner: "too spacious, center it"): as wide as its text, so placeTip centers it on the "!" badge (a fixed 300px hit the screen edge); 8 / 11px padding (was 12px) */
+.bdwtip { gap: 6px; } .bdwtip .mtwn { margin-top: 1px; }
 /* Dec 11 (owner, mockups A + B: "both, with the count, and a smaller A line"): phones. The deck area is a panel: 12px
    under the top of the screen, round top corners, --surface, a soft shadow on its top edge (the page shows above it).
    In it, a small line above the grid: the deck name (the list you started from, or the closest deck from 8 cards; else
@@ -5351,6 +5352,67 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 #bdG.bdwv > .bdbk { border-radius: 0; }
 /* Dec 13 (owner): wide screens: the type / set headers in the card list no longer stick to the top; they scroll with their cards */
 @media (min-width: 900px) { .bdv .bdsh, .bdv .bdpool.bdtk .bdsh, .bdv .bdpool.bdtk.bdtk2 .bdsh, .bdv .bdpool.bdtk.bdtk4 .bdsh { position: static; top: auto; background: none; } }
+/* Dec 13 (owner): phones: the QR moves from the floating button over the card list to the empty column next to the 20th
+   card (bottom right of the deck): a 19px QR icon with a bold "QR" under it. Grey until the deck is ready; then a deeper cyan
+   cyan ring pulses 3 times. It hides while the related-cards rail is in (as the tools column). The floating button and the
+   faint QR mark at the top left go. Tablets / computers keep their QR button. */
+.bdqr { display: none; }
+@media (max-width: 539px) {
+  .bdv .bdgw { position: relative; }
+  .bdv .bdqr { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; position: absolute; z-index: 4; bottom: 0;
+    left: calc(50% + min((100% - 18px) * 5 / 6 + 12px, 420px) / 2 + 5px); width: calc(var(--bdBH) * 0.78); height: 44px; padding: 0 0 1px; border: 0; background: none;
+    color: var(--line-strong); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity 0.25s ease, transform 0.25s ease, color 0.3s ease; }
+  .bdv .bdqr::before { content: ""; position: absolute; inset: -6px -8px -4px; } /* a bigger tap area */
+  .bdv .bdqr svg { width: 19px; height: 19px; display: block; flex: none; }
+  .bdv .bdqr b { font-size: 10.5px; line-height: 1; font-weight: 800; letter-spacing: 0.06em; margin-right: -0.06em; } /* the spacing after the last letter cancelled: "QR" centered under the icon */
+  .bdv .bdqr.ok { color: #0590b3; }
+  .bdv .bdqr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .bdv .bdgw:not(.bdrail-off) .bdqr { opacity: 0; transform: scale(0.8); pointer-events: none; }
+    border: 2.5px solid rgb(var(--sel-rip)); box-shadow: 0 0 8px rgba(var(--sel-viv), 0.8); pointer-events: none; opacity: 0; --bpx: 1.35; --bpy: 1.35; animation: bdgoPulse 1.3s ease-out 0.3s 3; } /* 1.35: the ring stays inside the screen edge */
+  .bdv .bdfoot { display: none !important; }
+  .bdv .bdwm { display: none; }
+}
+@media (max-width: 539px) { :root[data-theme="dark"] .bdv .bdqr.ok { color: rgb(var(--sel-viv)); } }
+@media (max-width: 539px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bdv .bdqr.ok { color: rgb(var(--sel-viv)); } }
+/* Dec 13 (owner: option d, "and put the QR text inside the square too"): phones: one small cyan tile (the column width, 42px
+   high, rounded 8px) with the white QR icon and "QR" in it. Not ready: the same tile, flat and faint (the empty-slot well,
+   grey icon). Same tile in light and dark mode; no glow. */
+@media (max-width: 539px) {
+  .bdv .bdqr { height: 42px; padding: 0; gap: 2px; justify-content: center; border-radius: 8px; color: var(--line-strong); background: var(--well);
+    box-shadow: inset 1px 1px 3px rgba(var(--sh), calc(0.12 * var(--shk))), inset -1px -1px 1px rgba(255, 255, 255, 0.7); transition: opacity 0.25s ease, transform 0.25s ease, color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease; }
+  .bdv .bdqr svg { width: 17px; height: 17px; }
+  .bdv .bdqr b { font-size: 9.5px; }
+  .bdv .bdqr.ok, :root[data-theme="dark"] .bdv .bdqr.ok { color: #fff; background: linear-gradient(180deg, #22d3f5, #0590b3); box-shadow: 0 2px 5px -1px rgba(0, 90, 120, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+  :root[data-theme="dark"] .bdv .bdqr { box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.6), inset -1px -1px 1px rgba(255, 255, 255, 0.06); }
+  :root[data-theme="dark"] .bdv .bdqr.ok { box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+}
+@media (max-width: 539px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bdv .bdqr { box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.6), inset -1px -1px 1px rgba(255, 255, 255, 0.06); }
+  :root:not([data-theme="light"]) .bdv .bdqr.ok { color: #fff; background: linear-gradient(180deg, #22d3f5, #0590b3); box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+}
+/* Dec 13 (owner: "easier to reach on the right side"): phones: the rail is a panel on the RIGHT screen edge (it covers the
+   tools column and the QR tile while it is in; both hide anyway). It slides in from the right, leaves to the right, and a
+   swipe to the right hides it; the deck moves left to make room and back to the middle after. */
+@media (max-width: 539px) {
+  .bdrail { order: 2; margin-left: 0; margin-right: calc(-1 * var(--bdre)); border-radius: 12px 0 0 12px;
+    box-shadow: -4px 3px 14px -3px rgba(var(--sh), calc(0.36 * var(--shk))), inset 1px 0 0 rgba(255, 255, 255, 0.7); }
+  .bdgw.bdrail-off .bdrail { transform: translateX(calc(100% + 14px)); }
+  .bdgw.bdrail-off .bdg { transform: translateX(calc(((100% - 12px) / 5 + 6px) / 2)); }
+  .bdgw.bdrail-drag .bdg { transform: translateX(calc(((100% - 12px) / 5 + 6px) / 2 * var(--bdrp, 0))); }
+  .bdv .bdtop:has(.bdgw:not(.bdrail-off)) .bdttl { transform: translateX(calc(((100% - 12px) / 5 + 6px) / -2)); }
+  :root[data-theme="dark"] .bdrail { box-shadow: -3px 2px 12px -2px rgba(0, 0, 0, 0.7), inset 1px 0 0 rgba(255, 255, 255, 0.05); }
+}
+@media (max-width: 539px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bdrail { box-shadow: -3px 2px 12px -2px rgba(0, 0, 0, 0.7), inset 1px 0 0 rgba(255, 255, 255, 0.05); } }
+/* Dec 13 (owner: mockup B + C): the rail's own card sits on a light cyan band across the top (the panel's round corner), with
+   the "+" / count like the cards under it; the link mark under it is cyan, and a thin cyan line runs from it down behind the
+   related cards (it scrolls with them and fades towards the end). */
+@media (max-width: 539px) {
+  .bdrail-s { margin: 0 -4px; padding: 8px 8px 9px; border-bottom: 0; border-radius: 12px 0 0 0; background: rgba(var(--sel-viv), 0.16); }
+  .bdrail-s .bdrl-s { display: block; width: 100%; }
+  .bdrail-s img { opacity: 1; }
+  .bdrail-s .bdrail-i { background: rgb(var(--sel-viv)); color: #fff; z-index: 2; }
+  .bdrail-l { background: linear-gradient(rgb(var(--sel-viv)), rgba(var(--sel-viv), 0.15)) 50% 0 / 2px 100% no-repeat local; }
+}
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -10341,7 +10403,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
        tablets with room (700px+ wide, 900px+ tall) and wide screens only (CSS); phones keep all their height */
     return `<header class="bdhd"><h2 class="bdhd-t">Deck Builder</h2><p class="bdhd-s">Build from this week's meta cards</p><p class="bdhd-r" id="bdHdR"></p></header><div class="bdw"><aside class="bdinfo" id="bdInfo" aria-label="Card details" aria-live="polite"></aside><div class="bdtop"><div class="bdside"><button type="button" class="bdtg" id="bdTg" aria-expanded="false" aria-controls="bdBar" aria-label="Deck tools"></button><button type="button" class="bdlk" id="bdLk" aria-label="Fit the builder to the screen" title="Fit the builder to the screen"></button></div><div class="bdbar" id="bdBar"><button type="button" class="bdb bdtr bdra" data-a="clear" aria-label="Remove all cards from the deck" title="Remove all cards from the deck"><i class="bdra-m" aria-hidden="true"></i><span>Remove all</span></button><button type="button" class="bdb bdpick" id="bdPick" data-a="pick" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop">Start from a list</button><button type="button" class="bden" id="bdEn" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop"></button></div>
       <p class="bdnear" id="bdNear" aria-live="polite"></p>
-      <span class="bdwm" aria-hidden="true"><svg viewBox="0 0 24 24" overflow="visible"><g transform="skewX(-12) translate(2.5 0)"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="13.45" y="2.95" width="7.6" height="7.6" rx="1.9"/><rect x="2.95" y="13.45" width="7.6" height="7.6" rx="1.9"/></g><g fill="currentColor"><path d="M2.009 6A4.8 4.8 0 0 1 11.491 6H9.448A2.8 2.8 0 0 0 4.052 6ZM2.009 7.5A4.8 4.8 0 0 0 11.491 7.5H9.448A2.8 2.8 0 0 1 4.052 7.5Z"/><circle cx="6.75" cy="6.75" r="1.785"/><rect x="15.4" y="4.9" width="3.4" height="3.4" rx="0.75"/><rect x="4.9" y="15.4" width="3.4" height="3.4" rx="0.75"/><circle cx="14.5" cy="14.5" r="1.5"/><circle cx="20" cy="14.5" r="1.5"/><circle cx="17.25" cy="17.25" r="1.5"/><circle cx="14.5" cy="20" r="1.5"/><circle cx="20" cy="20" r="1.5"/></g></g></svg></span><p class="bdttl" id="bdTtl"><b></b><span><i>0</i> / 20</span></p><div class="bdgw bdrail-off"><div class="bdrail" id="bdRail" aria-label="Related cards" aria-hidden="true" inert></div><div class="bdg" id="bdG" role="list" aria-label="Your deck: 20 slots"></div></div><p class="bdnote" id="bdNote" aria-live="polite" hidden></p>
+      <span class="bdwm" aria-hidden="true"><svg viewBox="0 0 24 24" overflow="visible"><g transform="skewX(-12) translate(2.5 0)"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="13.45" y="2.95" width="7.6" height="7.6" rx="1.9"/><rect x="2.95" y="13.45" width="7.6" height="7.6" rx="1.9"/></g><g fill="currentColor"><path d="M2.009 6A4.8 4.8 0 0 1 11.491 6H9.448A2.8 2.8 0 0 0 4.052 6ZM2.009 7.5A4.8 4.8 0 0 0 11.491 7.5H9.448A2.8 2.8 0 0 1 4.052 7.5Z"/><circle cx="6.75" cy="6.75" r="1.785"/><rect x="15.4" y="4.9" width="3.4" height="3.4" rx="0.75"/><rect x="4.9" y="15.4" width="3.4" height="3.4" rx="0.75"/><circle cx="14.5" cy="14.5" r="1.5"/><circle cx="20" cy="14.5" r="1.5"/><circle cx="17.25" cy="17.25" r="1.5"/><circle cx="14.5" cy="20" r="1.5"/><circle cx="20" cy="20" r="1.5"/></g></g></svg></span><p class="bdttl" id="bdTtl"><b></b><span><i>0</i> / 20</span></p><div class="bdgw bdrail-off"><div class="bdrail" id="bdRail" aria-label="Related cards" aria-hidden="true" inert></div><div class="bdg" id="bdG" role="list" aria-label="Your deck: 20 slots"></div><button type="button" class="bdqr" id="bdQr" aria-disabled="true"></button></div><p class="bdnote" id="bdNote" aria-live="polite" hidden></p>
       <div class="bdfoot"><button type="button" class="bdgo" id="bdGo"></button></div></div>
       <div class="bdpool">${BD_DEFS}<div class="bdflt"><div class="bdrow"><div class="bdch" role="group" aria-label="Show cards">${BD_TY.map(([k, l]) => `<button type="button" class="ech bdf bdf-${k}" data-f="${k}" aria-pressed="${k === BD.f}" aria-label="${l}" title="${l}"${k === "p" ? ' aria-controls="bdSub" aria-expanded="' + (BD.f === "p") + '"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${BD_ICO[k]}</svg>${k === "p" ? '<span class="bdpk-sum" id="bdPs" aria-hidden="true"></span>' + BD_CHEV + '<i class="bdpn" id="bdPn" aria-hidden="true"></i>' : ""}</button>`).join("")}</div><span class="bdtls"><button type="button" class="bdtl bdqb${BD.q.trim() ? " bdon" : ""}" id="bdQb" aria-label="Find a card" title="Find a card" aria-expanded="false" aria-controls="bdSq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.2 15.2 4.6 4.6"/></svg></button><span class="pksort bdsort" role="group" aria-label="Sort cards"><button type="button" class="pks-b bdtl${BD.sort !== "type" ? " bdon" : ""}" aria-haspopup="true" aria-expanded="false" aria-label="Sort cards" title="Sort cards"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v11M2.5 11 5 13.5 7.5 11M11 13.5v-11M8.5 5 11 2.5 13.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pks-m" hidden><button type="button" data-bs="type" aria-pressed="${BD.sort === "type"}">By type</button><button type="button" data-bs="meta" aria-pressed="${BD.sort === "meta"}">Most meta</button><button type="button" data-bs="new" aria-pressed="${BD.sort === "new"}">Newest</button></span></span></span></div><div class="bdpp" id="bdSub" role="dialog" aria-label="Pok\u00e9mon filters" hidden><div class="bdpp-t" role="group" aria-label="Type">${BD_PT.map((e) => `<button type="button" class="ech bdpt" data-pt="${e}" aria-pressed="${BD.pt.has(e)}" aria-label="${cap(e)}" title="${cap(e)}"><span class="bdpt-o" aria-hidden="true"><i style="--m:url(en-${e}-s.svg?v=3)"></i></span><img src="en-${e}.svg?v=3" alt="" width="30" height="30"></button>`).join("")}</div><div class="bdpp-r"><span class="bdpp-g" role="group" aria-label="Stage">${[[0, "Basic"], [1, "Stage 1"], [2, "Stage 2"]].map(([v, l]) => `<button type="button" class="bdsg bdps" data-ps="${v}" aria-pressed="${BD.ps.has(v)}">${l}</button>`).join("")}</span><span class="bdpp-g bdpp-g2" role="group" aria-label="ex">${[["ex", "ex"], ["no", "Not ex"]].map(([v, l]) => `<button type="button" class="bdsg bdpx" data-px="${v}" aria-pressed="${BD.px.has(v)}">${l}</button>`).join("")}</span></div></div></div>
         <div class="bdpg" id="bdP"></div><p class="bdhint"><span class="bdh-t">Tap a card to add it. Hold a card to see its details.</span><span class="bdh-w">Click a card to add it. Rest the pointer on a card to see it on the left.</span></p></div></div><div class="bdsq" id="bdSq" role="dialog" aria-label="Find a card" hidden><div class="bdsq-h"><div class="fsearch bdqs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.2 15.2 4.6 4.6"/></svg><input id="bdQ" type="search" name="pmq-find" placeholder=" " autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search by name"><span class="bdqph" aria-hidden="true">Find a card</span></div><button type="button" class="bdqx" aria-label="Clear the search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="bdqd">Done</button></div><div class="bdsq-b" id="bdSqB"></div></div>`;
@@ -10368,6 +10430,10 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const lab = left > 0 ? `${left} more card${left === 1 ? "" : "s"}` : !ck.basic ? "Add a Basic Pok\u00e9mon" : !ck.en ? "Choose Energy" : "Show QR code";
     b.innerHTML = `${QR_GLYPH.replace("<svg ", '<svg class="bdgo-i" ')}<span class="bdgo-t">${lab}</span>`; /* Dec 11 (owner): the site's upright QR glyph */ b.setAttribute("aria-label", lab);
     b.classList.toggle("ok", ok); b.setAttribute("aria-disabled", String(!ok)); $("bdv").classList.toggle("bdready", ok);
+    /* Dec 13 (owner): phones: the QR is a small icon + "QR" in the empty column next to the 20th card (style 2: grey until the
+       deck is ready, then a deeper cyan; bright cyan in dark mode). No glow or ring (Dec 13, owner: the cyan is clear enough). */
+    const q = $("bdQr"); if (q) { if (!q.firstChild) q.innerHTML = `${QR_GLYPH}<b>${"QR"}</b>`; /* "QR" in ${} = not a text for translation: the same in every language */ q.setAttribute("aria-label", lab); q.title = lab; q.classList.toggle("ok", ok); q.setAttribute("aria-disabled", String(!ok));
+    }
     bdMarks(); bdDeckDim(); bdStick(); bdLockApply(false); bdRail(undefined); if (bdInfoId) bdDetail(bdInfoId, true); else bdDetail(BD.c[0], true); }
   // Dec 10 (owner): the Energy button (deck bar) and its picker: up to 3 of the 8 types; the types of the deck's Pokémon have a dot
   // Dec 11 (owner): the deck button fills the bar: the deck the list is from / closest to (2 cut cards + its name), else
@@ -10454,12 +10520,12 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   document.addEventListener("pointerdown", (e) => { const el = e.target.closest && e.target.closest("#bdRail"); if (!el || e.button > 0 || el.parentElement.classList.contains("bdrail-off")) return;
     bdRS = { el, id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, on: false }; }, { passive: true });
   document.addEventListener("pointermove", (e) => { const s = bdRS; if (!s || e.pointerId !== s.id) return; const dx = e.clientX - s.x, dy = e.clientY - s.y;
-    if (!s.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { bdRS = null; return; } if (dx > -10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    if (!s.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { bdRS = null; return; } if (dx < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return; /* Dec 13: the rail is on the right: swipe right */
       s.on = true; try { s.el.setPointerCapture(e.pointerId); } catch (_) {} s.el.style.transition = "none"; s.el.parentElement.classList.add("bdrail-drag"); clearTimeout(bdRailT); }
-    s.dx = Math.min(0, dx); s.v = (dx - (s.px || 0)) / Math.max(1, e.timeStamp - (s.pt || s.t)); s.px = dx; s.pt = e.timeStamp;
-    s.el.style.transform = `translateX(${s.dx}px)`; s.el.parentElement.style.setProperty("--bdrp", Math.min(1, -s.dx / (s.el.offsetWidth + 14)).toFixed(3)); }, { passive: true }); /* the deck follows the sheet (--bdrp 0 -> 1) */
+    s.dx = Math.max(0, dx); s.v = (dx - (s.px || 0)) / Math.max(1, e.timeStamp - (s.pt || s.t)); s.px = dx; s.pt = e.timeStamp;
+    s.el.style.transform = `translateX(${s.dx}px)`; s.el.parentElement.style.setProperty("--bdrp", Math.min(1, s.dx / (s.el.offsetWidth + 14)).toFixed(3)); }, { passive: true }); /* the deck follows the sheet (--bdrp 0 -> 1) */
   const bdRSEnd = (e) => { const s = bdRS; if (!s || e.pointerId !== s.id) return; bdRS = null; if (!s.on) return; bdRSt = Date.now();
-    const go = s.dx < -s.el.offsetWidth / 3 || (s.v || 0) < -0.45; s.el.style.transition = ""; s.el.style.transform = ""; s.el.parentElement.classList.remove("bdrail-drag"); s.el.parentElement.style.removeProperty("--bdrp");
+    const go = s.dx > s.el.offsetWidth / 3 || (s.v || 0) > 0.45; s.el.style.transition = ""; s.el.style.transform = ""; s.el.parentElement.classList.remove("bdrail-drag"); s.el.parentElement.style.removeProperty("--bdrp");
     if (go) bdRailHide(); else bdRailIdle(); };
   document.addEventListener("pointerup", bdRSEnd); document.addEventListener("pointercancel", bdRSEnd);
   document.addEventListener("click", (e) => { if (Date.now() - bdRSt < 400 && e.target.closest && e.target.closest("#bdRail")) { e.stopPropagation(); e.preventDefault(); } }, true);
@@ -10474,7 +10540,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
        tap (the card lands in the deck first); its new cards are set now, while it is still out */
     clearTimeout(bdRailST); if (w.classList.contains("bdrail-off") && !bdNoMo()) { const nid0 = bdRailId; bdRailST = setTimeout(() => { if (bdRailId === nid0) { w.classList.remove("bdrail-off"); bdRailIdle(); } }, BD_RAIL_IN); } else
     w.classList.remove("bdrail-off"); el.removeAttribute("aria-hidden"); el.inert = false; el.classList.remove("bdrail-e"); el.setAttribute("aria-label", `Related to ${bdName(bdRailId)}: tap to add`);
-    el.innerHTML = `<div class="bdrail-s" title="Related to ${esc(bdName(bdRailId))}"><img class="tcard" src="c/${esc(bdRailId)}.webp" alt="${esc(bdName(bdRailId))}" data-n="${esc(bdName(bdRailId))}" width="150" height="209" draggable="false"><span class="bdrail-i">${BD_LINK}</span></div><div class="bdrail-l" role="list">${L.map((x) => `<button type="button" class="bdrl" role="listitem" data-id="${esc(x.id)}" aria-label="Add ${esc(x.n)}" title="${esc(x.n)}"><img src="c/${esc(x.id)}.webp" alt="" width="150" height="209" loading="lazy" draggable="false"><span class="bdrl-k"></span></button>`).join("")}</div>`;
+    el.innerHTML = `<div class="bdrail-s" title="Related to ${esc(bdName(bdRailId))}"><button type="button" class="bdrl bdrl-s" data-id="${esc(bdRailId)}" aria-label="Add ${esc(bdName(bdRailId))}"><img class="tcard" src="c/${esc(bdRailId)}.webp" alt="${esc(bdName(bdRailId))}" data-n="${esc(bdName(bdRailId))}" width="150" height="209" draggable="false"><span class="bdrl-k"></span></button><span class="bdrail-i">${BD_LINK}</span></div><div class="bdrail-l" role="list">${L.map((x) => `<button type="button" class="bdrl" role="listitem" data-id="${esc(x.id)}" aria-label="Add ${esc(x.n)}" title="${esc(x.n)}"><img src="c/${esc(x.id)}.webp" alt="" width="150" height="209" loading="lazy" draggable="false"><span class="bdrl-k"></span></button>`).join("")}</div>`;
     bdRelMarks(el); }
   function bdRelMarks(el) { el.querySelectorAll(".bdrl").forEach((b) => { const k = BD.c.filter((x) => x === b.dataset.id).length, t = k ? `${k}/2` : "+"; const s = b.lastElementChild; if (s.textContent !== t) s.textContent = t; b.classList.toggle("has", k > 0); }); }
   // Dec 11 (owner: "the big card needs a bit of animation"): a cross-fade. The old card stays on top as a copy and fades
@@ -10933,7 +10999,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (t.closest("#bdQb")) { if ($("bdSq").hidden) bdQOpen(); else bdQClose(); return; }
     { const L = $("bdSq"); if (L && !L.hidden && (!t.closest("#bdSq") || t === L)) { bdQClose(); return; } } // a click outside closes it (phones: the clear part of the layer)
     const sr = t.closest(".bdsr"); if (sr) { bdAdd(sr); bdSqList(); return; }
-    const rs = t.closest(".bdrail-s"); if (rs) { e.stopPropagation(); const im = rs.querySelector("img"); if (im) { track("build-rail-card"); cardClick(im); } bdRailIdle(); return; } /* Dec 12 (owner): a tap on the rail's linked card (the card the related cards are for) shows its details */
+    const rs = !t.closest(".bdrl") && t.closest(".bdrail-s"); /* Dec 13 (owner): the card itself now adds a copy, like the cards under it (the "+" / count); the band around it still shows its details */ if (rs) { e.stopPropagation(); const im = rs.querySelector("img"); if (im) { track("build-rail-card"); cardClick(im); } bdRailIdle(); return; } /* Dec 12 (owner): a tap on the rail's linked card (the card the related cards are for) shows its details */
     const rl = t.closest(".bdrl"); if (rl) { bdAdd(rl); if (rl.closest("#bdRail")) bdRailIdle(); track("build-add-related"); return; }
     const sk = t.closest(".bdsk"); if (sk) { BD.dk = BD.dk === sk.dataset.dk ? "" : sk.dataset.dk; if (BD.q.trim()) { BD.q = ""; $("bdQ").value = ""; } bdQClose(); bdPool(); bdTlOn(); $("bdP").scrollTop = 0; track("build-deck-filter"); return; }
     const ph = t.closest("[data-ph]"); if (ph) { if (ph.dataset.ph === "q") { BD.q = ""; $("bdQ").value = ""; } else BD.dk = ""; bdPool(); bdTlOn(); return; }
@@ -10960,7 +11026,8 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (a && a.dataset.a === "pick" && bdWbWas === a) { bdWbWas = null; return; } /* Dec 12 (owner): a 2nd tap on "Start from a list" closes its popup (the outside-tap rule already closed it at this click) */
     if (a && a.dataset.a === "pick") { showTip(a, bdPickHTML(), true); track("build-pick"); loadMore().then((j) => { if (j && tipBtn === a) { const l = ipop.querySelector(".bdpk-l"), y = l ? l.scrollTop : 0; $("iPopIn").innerHTML = bdPickHTML(); const l2 = ipop.querySelector(".bdpk-l"); if (l2) l2.scrollTop = y; placeTip(); } }).catch(() => {}); return; } /* Dec 12: the smaller decks join the list when more.json arrives */
     const pb = t.closest(".bdi-p"); if (pb) { track("build-to-packs"); pkGo(pb.dataset.pk.split(" "), pb.dataset.cn); return; }
-    if (t.closest("#bdGo")) { const ck = bdCheck(); if ($("bdGo").classList.contains("ok")) bdQR(); else if (ck.n === 20 && ck.basic && !ck.en) bdEnPick(); else bdNudge($("bdGo")); } });
+    if (t.closest("#bdGo")) { const ck = bdCheck(); if ($("bdGo").classList.contains("ok")) bdQR(); else if (ck.n === 20 && ck.basic && !ck.en) bdEnPick(); else bdNudge($("bdGo")); }
+    if (t.closest("#bdQr")) { const ck = bdCheck(), q = $("bdQr"); if (q.classList.contains("ok")) bdQR(); else if (ck.n === 20 && ck.basic && !ck.en) bdEnPick(); else { bdNudge(q); const nl = $("bdNear"); if (nl) bdNudge(nl); } } }); /* Dec 13: not ready = it and the line that says what is missing shake */
   // Dec 11 (owner): "it keeps changing whenever I move my mouse": the details change only when the mouse rests on a card for 700 ms (a pass over cards does nothing); a click / add still shows the card at once
   const BD_REST = 700; let bdRestT = 0, bdRestC = null;
   $("bdv").addEventListener("pointerover", (e) => { if (e.pointerType !== "mouse") return; const c = e.target.closest && e.target.closest(".bdc[data-id], .bds[data-id]"); if (c === bdRestC) return; clearTimeout(bdRestT); bdRestC = c;
