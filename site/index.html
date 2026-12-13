@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797127485-8274 -->
+<!-- ui: artifact version 1797132316-70e1 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -5287,6 +5287,45 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 #bdv:not(.bdppo) .bdpool.bdtk.bdtk3 > .bdflt > .bdrow { margin-bottom: calc(-1px - 6px * var(--btq, 0)); }
 /* Dec 13 (owner): energy button, 2 or 3 energies: the left icon lies on top (as in the deck Energy tile) */
 .bden img { position: relative; } .bden img:nth-child(1) { z-index: 3; } .bden img:nth-child(2) { z-index: 2; } .bden img:nth-child(3) { z-index: 1; }
+/* Dec 13 (owner: "the inset rail feels odd when it goes away; make it a panel that comes in from the side and leaves the
+   screen"): phones: the rail is a raised panel attached to the left screen edge (it reaches 16px further left, over the
+   deck panel's padding, with the same room for its cards; square on the screen side, round on the deck side). It slides in
+   from off screen (ease-out) and slides back off screen (ease-in), with no fade; when it is out, it is hidden (visibility,
+   after the slide). The deck grid moves as before. Transform only (ANIMATION_RULES). */
+@media (max-width: 539px) {
+  .bdrail { --bdre: 16px; width: calc((100% - 18px) / 6 + var(--bdre)); max-width: calc(82px + var(--bdre)); margin-left: calc(-1 * var(--bdre)); padding-left: var(--bdre);
+    border-radius: 0 12px 12px 0; background: var(--surface); box-shadow: 4px 3px 14px -3px rgba(var(--sh), calc(0.36 * var(--shk))), inset -1px 0 0 rgba(255, 255, 255, 0.7); position: relative; z-index: 3; /* over the faint QR mark in the deck corner */
+    opacity: 1; visibility: visible; transition: transform 0.42s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+  .bdgw.bdrail-off .bdrail { transform: translateX(calc(-100% - 14px)); opacity: 1; visibility: hidden; transition: transform 0.36s cubic-bezier(.45, 0, .8, .4), visibility 0s linear 0.36s; }
+  .bdrail-s { border-bottom-color: var(--line); }
+}
+@media (max-width: 539px) { :root[data-theme="dark"] .bdrail { box-shadow: 3px 2px 12px -2px rgba(0, 0, 0, 0.7), inset -1px 0 0 rgba(255, 255, 255, 0.05); } }
+@media (max-width: 539px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bdrail { box-shadow: 3px 2px 12px -2px rgba(0, 0, 0, 0.7), inset -1px 0 0 rgba(255, 255, 255, 0.05); } }
+@media (max-width: 539px) and (prefers-reduced-motion: reduce) { .bdrail, .bdgw.bdrail-off .bdrail { transition: none; } }
+@media (max-width: 539px) { :root[data-motion="off"] .bdrail, :root[data-motion="off"] .bdgw.bdrail-off .bdrail { transition: none; } }
+/* Dec 13 (owner: "rebalance the margins of the panel"): 8px from the panel edges to the cards on both sides and at the top
+   (was 20px on the screen side, 4px on the deck side), so the cards are a bit bigger (49 -> 57px on a 390px phone). The
+   list keeps 4px of its own side padding: its "+" badges stick out 4px and the scroll box would cut them. Swipe left to
+   hide: touch-action pan-y, the swipe itself is in bd.js. */
+@media (max-width: 539px) {
+  .bdrail { padding-left: 4px; padding-right: 4px; touch-action: pan-y; }
+  .bdrail-s { padding: 8px 4px 7px; }
+  .bdrail-l { padding: 11px 4px 8px; }
+}
+/* Dec 13 (owner: "like a sheet"): while the rail is dragged, the deck grid follows it to the middle (--bdrp, set by the
+   swipe), with no transition; on release both slide on from where they are (the normal 0.36-0.5s transitions) */
+@media (max-width: 539px) { .bdgw.bdrail-drag .bdg { transition: none; transform: translateX(calc(((100% - 12px) / 5 + 6px) / -2 * var(--bdrp, 0))); } }
+/* Dec 13 (owner: "slower, the movement is too abrupt"): the rail and the deck move together, slower and softer:
+   in 0.7 s (was 0.42 / 0.5 s), out 0.55 s with a soft start and end (was 0.36 s ease-in), the deck 0.6 s when it goes */
+@media (max-width: 539px) {
+  .bdrail { transition: transform 0.7s cubic-bezier(.25, .8, .3, 1), visibility 0s; }
+  .bdgw .bdg { transition: transform 0.7s cubic-bezier(.25, .8, .3, 1), opacity 0.42s ease-in-out; }
+  .bdgw.bdrail-off .bdrail { transition: transform 0.55s cubic-bezier(.45, 0, .55, 1), visibility 0s linear 0.55s; }
+  .bdgw.bdrail-off .bdg { transition: transform 0.6s cubic-bezier(.45, 0, .55, 1), opacity 0.42s ease-in-out; }
+  .bdgw.bdrail-drag .bdg { transition: none; }
+}
+@media (max-width: 539px) and (prefers-reduced-motion: reduce) { .bdrail, .bdgw .bdg, .bdgw.bdrail-off .bdrail, .bdgw.bdrail-off .bdg { transition: none; } }
+@media (max-width: 539px) { :root[data-motion="off"] .bdrail, :root[data-motion="off"] .bdgw .bdg, :root[data-motion="off"] .bdgw.bdrail-off .bdrail, :root[data-motion="off"] .bdgw.bdrail-off .bdg { transition: none; } }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -10370,19 +10409,40 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // the source card (the last card added from the card list or held) with a link icon, then its related cards (tap = add; the
   // source stays). No text label (nothing to translate). Empty = a faint link icon.
   const BD_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-  let bdRailId = "", bdRailT = 0;
+  let bdRailId = "", bdRailT = 0, bdRailST = 0; const BD_RAIL_IN = 500; /* Dec 13: the rail comes in this long after the tap */
   // Dec 11 (owner): the rail also goes away when it is not used for a while: 8 s after it shows or after the last touch,
   // tap or scroll in it. It comes back on the next card tapped (the same card too).
-  const BD_RAIL_IDLE = 7000; // Dec 11 (owner): 1 s shorter (was 8 s)
+  const BD_RAIL_IDLE = 5000; // Dec 13 (owner): 2 s shorter (was 7 s; Dec 11: 8 -> 7 s)
   function bdRailIdle() { clearTimeout(bdRailT); const el = $("bdRail"); if (!el || !bdRailId) return;
-    bdRailT = setTimeout(() => { const w = el.parentElement; if (!w || w.classList.contains("bdrail-off")) return; w.classList.add("bdrail-off"); el.setAttribute("aria-hidden", "true"); el.inert = true; bdRailId = ""; delete el.dataset.id; }, BD_RAIL_IDLE); }
+    bdRailT = setTimeout(bdRailHide, BD_RAIL_IDLE); }
+  function bdRailHide() { clearTimeout(bdRailT); clearTimeout(bdRailST); const el = $("bdRail"), w = el && el.parentElement; if (!w || w.classList.contains("bdrail-off")) return; w.classList.add("bdrail-off"); el.setAttribute("aria-hidden", "true"); el.inert = true; bdRailId = ""; delete el.dataset.id; }
+  /* Dec 13 (owner: "swipe to hide"): phones: swipe the rail to the left and it follows the finger; let go past a third of
+     its width (or with a quick flick) and it slides off the screen, as when it times out; else it springs back. A vertical
+     move scrolls its list as before (touch-action: pan-y). After a swipe the tap that ends it adds no card. It comes back on
+     the next card tapped. */
+  let bdRS = null, bdRSt = 0;
+  document.addEventListener("pointerdown", (e) => { const el = e.target.closest && e.target.closest("#bdRail"); if (!el || e.button > 0 || el.parentElement.classList.contains("bdrail-off")) return;
+    bdRS = { el, id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, on: false }; }, { passive: true });
+  document.addEventListener("pointermove", (e) => { const s = bdRS; if (!s || e.pointerId !== s.id) return; const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (!s.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { bdRS = null; return; } if (dx > -10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      s.on = true; try { s.el.setPointerCapture(e.pointerId); } catch (_) {} s.el.style.transition = "none"; s.el.parentElement.classList.add("bdrail-drag"); clearTimeout(bdRailT); }
+    s.dx = Math.min(0, dx); s.v = (dx - (s.px || 0)) / Math.max(1, e.timeStamp - (s.pt || s.t)); s.px = dx; s.pt = e.timeStamp;
+    s.el.style.transform = `translateX(${s.dx}px)`; s.el.parentElement.style.setProperty("--bdrp", Math.min(1, -s.dx / (s.el.offsetWidth + 14)).toFixed(3)); }, { passive: true }); /* the deck follows the sheet (--bdrp 0 -> 1) */
+  const bdRSEnd = (e) => { const s = bdRS; if (!s || e.pointerId !== s.id) return; bdRS = null; if (!s.on) return; bdRSt = Date.now();
+    const go = s.dx < -s.el.offsetWidth / 3 || (s.v || 0) < -0.45; s.el.style.transition = ""; s.el.style.transform = ""; s.el.parentElement.classList.remove("bdrail-drag"); s.el.parentElement.style.removeProperty("--bdrp");
+    if (go) bdRailHide(); else bdRailIdle(); };
+  document.addEventListener("pointerup", bdRSEnd); document.addEventListener("pointercancel", bdRSEnd);
+  document.addEventListener("click", (e) => { if (Date.now() - bdRSt < 400 && e.target.closest && e.target.closest("#bdRail")) { e.stopPropagation(); e.preventDefault(); } }, true);
   function bdRail(id) { const el = $("bdRail"); if (!el || !SJ) return; const nid = id === undefined ? bdRailId : (id || "");
     if (nid === el.dataset.id) { bdRelMarks(el); return; } // the same source: only the badges change (the rail keeps its scroll)
     bdRailId = nid; const L = bdRailId ? bdRel(bdRailId) : [], w = el.parentElement; el.dataset.id = bdRailId;
     // Dec 11 (owner): no related cards (a trainer, or nothing tapped yet) = the rail slides away and the deck moves to the middle;
     // related cards = it slides back in (transform + opacity only). The old cards stay in it while it slides away.
-    if (!bdRailId || !L.length) { clearTimeout(bdRailT); w.classList.add("bdrail-off"); el.setAttribute("aria-hidden", "true"); el.inert = true; return; }
+    if (!bdRailId || !L.length) { clearTimeout(bdRailT); clearTimeout(bdRailST); w.classList.add("bdrail-off"); el.setAttribute("aria-hidden", "true"); el.inert = true; return; }
     bdRailIdle();
+    /* Dec 13 (owner: "it feels jumpy when it shows right when I pick a card"): when it is out, it comes in 0.5 s after the
+       tap (the card lands in the deck first); its new cards are set now, while it is still out */
+    clearTimeout(bdRailST); if (w.classList.contains("bdrail-off") && !bdNoMo()) { const nid0 = bdRailId; bdRailST = setTimeout(() => { if (bdRailId === nid0) { w.classList.remove("bdrail-off"); bdRailIdle(); } }, BD_RAIL_IN); } else
     w.classList.remove("bdrail-off"); el.removeAttribute("aria-hidden"); el.inert = false; el.classList.remove("bdrail-e"); el.setAttribute("aria-label", `Related to ${bdName(bdRailId)}: tap to add`);
     el.innerHTML = `<div class="bdrail-s" title="Related to ${esc(bdName(bdRailId))}"><img class="tcard" src="c/${esc(bdRailId)}.webp" alt="${esc(bdName(bdRailId))}" data-n="${esc(bdName(bdRailId))}" width="150" height="209" draggable="false"><span class="bdrail-i">${BD_LINK}</span></div><div class="bdrail-l" role="list">${L.map((x) => `<button type="button" class="bdrl" role="listitem" data-id="${esc(x.id)}" aria-label="Add ${esc(x.n)}" title="${esc(x.n)}"><img src="c/${esc(x.id)}.webp" alt="" width="150" height="209" loading="lazy" draggable="false"><span class="bdrl-k"></span></button>`).join("")}</div>`;
     bdRelMarks(el); }
@@ -10418,9 +10478,10 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   // Dec 11 (owner): one test for the card list and the deck: type, Pokémon filters, search text, "Cards from a deck"
   const bdFits = (c, q) => (BD.f === "all" || c.k === BD.f) && (BD.f !== "p" || bdPkOk(c)) && (!q || bdHit(c, q)) && (!BD.dk || (c.decks || []).some((d) => d[0] === BD.dk));
   const bdFOn = () => BD.f !== "all" || !!BD.q.trim() || !!BD.dk;
+  const BD_DIM = false; /* Dec 13 (owner: "the fading of cards when filtering distracts more than it helps"): a filter no longer fades the deck cards that do not match; set true to bring it back */
   function bdDeckDim() { const g = $("bdG"); if (!g) return; const on = bdFOn(), q = bdFold(BD.q.trim()); let n = 0;
     const ss = [...g.querySelectorAll(".bds[data-id]")], hs = ss.map((s) => { const c = bdI(s.dataset.id); return on && !!c.k && bdFits(c, q); }); n = hs.filter(Boolean).length;
-    ss.forEach((s, i) => { s.classList.toggle("bdhit", hs[i]); s.classList.toggle("bdoff", on && n > 0 && BD.f !== "p" && !hs[i]); }); // Dec 12 (owner): no card in the deck fits the filter = no fade; never for the Pokémon filter
+    ss.forEach((s, i) => { s.classList.toggle("bdhit", hs[i]); s.classList.toggle("bdoff", BD_DIM && on && n > 0 && BD.f !== "p" && !hs[i]); }); // Dec 12 (owner): no card in the deck fits the filter = no fade; never for the Pokémon filter
     g.classList.toggle("bdfon", on); g.setAttribute("aria-label", on ? `Your deck: 20 slots, ${n} match the filter` : "Your deck: 20 slots");
     // Dec 12 (owner: "the fade is not that useful"): a new filter fades the deck for 2 s, then the deck slowly comes back (bdrest)
     const k = on ? [BD.f, [...BD.pt], [...BD.ps], [...BD.px], q, BD.dk || ""].join("|") : "";
@@ -10513,7 +10574,15 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
         const band = document.createElement("i"); sh.append(band); bks.push(sh);
         bdWv.push(band.animate([{ transform: "skewX(-18deg)translateX(0)" }, { transform: "skewX(-18deg)translateX(420%)" }], { duration: 1000, delay: land + 100, easing: "ease-in-out", fill: "none" }) /* Dec 13 (owner): 100ms after the last card, 1000ms */); } });
     if (G && bks.length) { G.append(...bks); const W = bdWv.slice(); Promise.all(W.map((a) => a.finished.catch(() => {}))).then(() => bks.forEach((x) => x.remove())); }
-    if (G && gh.length) { G.prepend(...gh); const W = bdWv.slice(); Promise.all(W.map((a) => a.finished.catch(() => {}))).then(() => { if (bdWv[0] === W[0]) gh.forEach((x) => x.remove()); }); } }); }
+    if (G && gh.length) { G.prepend(...gh); const W = bdWv.slice(); Promise.all(W.map((a) => a.finished.catch(() => {}))).then(() => { if (bdWv[0] === W[0]) gh.forEach((x) => x.remove()); }); }
+    /* Dec 13 (owner: "smooth on iPad, stutters towards the end on iPhone"): Safari decodes an image the first time it is drawn,
+       and each new face is first drawn near the end of its spin, so 20 decodes fell in the 2nd half of the wave. Now the
+       wave waits at its first frame (old faces shown, new ones hidden: the "backwards" fill) until every face and the card
+       back are decoded (at most 400ms; mostly a few ms, the images are loaded), then plays. */
+    const W0 = bdWv.slice(), ims = G ? [...G.querySelectorAll(".bds[data-k] img, img.bdbk")] : [];
+    if (W0.length && ims.length) { W0.forEach((a) => a.pause());
+      Promise.race([Promise.all(ims.map((i) => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))), new Promise((r) => setTimeout(r, 400))])
+        .then(() => { if (bdWv[0] === W0[0]) W0.forEach((a) => { if (a.playState === "paused") a.play(); }); }); } }); }
   // Dec 11 (owner): the pool's top line says what limits it (the search text, a deck) with a × each; nothing when no limit
   function bdPh() { const p = $("bdP"); if (!p) return; document.querySelectorAll("#bdv .bdflt > .bdph").forEach((x) => x.remove()); const sq = $("bdSq"), q = sq && !sq.hidden ? "" : BD.q.trim() /* Dec 11 (owner): the text chip comes after the search closes (no list jump while typing) */, d = BD.dk && bdDeck(BD.dk); if (!q && !d) return;
     // Dec 11 (owner: "the chips from the card search can go in the same panel as the filter icons, so they stay when scrolled"): phones: under the pill row in .bdflt
@@ -10658,9 +10727,22 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     /* Dec 12 (owner: "the scroll had to move a lot, so the flying card felt rushed"): the list jumps to the card at once (no smooth
        scroll) and fades in (50 % -> 100 %, 180 ms) if it moved; then the copy flies a fixed, calm path (420 ms, ease-out) to a card that
        no longer moves, and a soft ring marks where it landed */
+    /* Dec 13 (owner: "I still like the scroll when it is not far"): a card up to BD_NEAR list heights away = the list
+       scrolls to it (520 ms, soft start and end) while the copy flies along to the moving card (560 ms, so it lands just
+       after the list stops); farther = the Dec 12 jump + fixed flight below */
+    const to = () => $("bdP").querySelector(`.bdc[data-id="${CSS.escape(id)}"] img`), pd = bdPoolGap(id);
+    if (pd && !bdNoMo() && Math.abs(pd.d) <= pd.P.clientHeight * BD_NEAR) { const D = Math.round(520 + 280 * Math.min(1, Math.abs(pd.d) / (pd.P.clientHeight * BD_NEAR))); /* Dec 13 (owner): the time grows with the distance: 520 ms at 0 -> 800 ms at the limit; the copy lands 40 ms after the list stops */ bdScrollTo(pd.P, pd.top, D); if (to()) bdFly(from, to, im.getAttribute("src"), false, { d: D + 40, out: true }); return; }
     bdPoolTo(id, true);
-    const to = () => $("bdP").querySelector(`.bdc[data-id="${CSS.escape(id)}"] img`);
     if (to()) bdFly(from, to, im.getAttribute("src"), false, { d: 420, out: true, fixed: true } /* Dec 12 (owner): 420 ms with the softer (quadratic) ease-out: the "almost instant" feel came from the cubic curve, not the time */); }
+  const BD_NEAR = 2; /* Dec 13 (owner): up to 2 list heights (was 0.8) */
+  function bdPoolGap(id) { const P = $("bdP"); if (!P || !id) return null; const c = [...P.querySelectorAll(".bdc[data-id]")].find((x) => x.dataset.id === id); if (!c || !c.isConnected) return null;
+    const pr = P.getBoundingClientRect(), cr = c.getBoundingClientRect(); if (!pr.height || !cr.height) return null;
+    const top = Math.max(0, Math.min(P.scrollHeight - P.clientHeight, P.scrollTop + (cr.top - pr.top) - (P.clientHeight - cr.height) / 2)); return { P, top, d: top - P.scrollTop }; }
+  let bdScA = 0; /* a scroll of the list run here (rAF, so its time is known); a touch or wheel on the list stops it */
+  function bdScrollTo(P, top, D) { cancelAnimationFrame(bdScA); const s0 = P.scrollTop, dd = top - s0; if (Math.abs(dd) < 2) return; let t0 = 0, stop = false;
+    const off = () => { stop = true; P.removeEventListener("touchstart", off); P.removeEventListener("wheel", off); }; P.addEventListener("touchstart", off, { passive: true }); P.addEventListener("wheel", off, { passive: true });
+    const f = (now) => { if (stop) return; if (!t0) t0 = now; const t = Math.min(1, (now - t0) / D), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; P.scrollTop = s0 + dd * e; if (t < 1) bdScA = requestAnimationFrame(f); else off(); };
+    bdScA = requestAnimationFrame(f); }
   function bdNudge(el) { if (reduced) return; el.animate([{ transform: "none" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "none" }], { duration: 220, easing: "ease-out" }); }
   // Hold a card (450 ms) = the card popup; the tap that ends the hold does not add or remove the card
   (() => { let tm = 0, x0 = 0, y0 = 0, el = null;
