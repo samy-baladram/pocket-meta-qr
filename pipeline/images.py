@@ -131,7 +131,9 @@ for energy, cid in ENERGY_CARD.items():
 
 # Remove files of cards and packs that are not in images.json (their sources stay in cache/). Since R16c (Nov 13, 2026)
 # images.json lists every card of every stored decklist, so card images of old lists stay for old share links.
-keep = {"c": set(urls), "z": set(urls), "p": {pk["id"] for pk in spec.get("packs", [])}}
+# Dec 13 (UI chat): + "back" (the card back above is not a card id; without it this step removed c/back.webp and z/back.webp
+# right after they were made, so the live site had no card back for the Deck Builder flip)
+keep = {"c": set(urls) | {"back"}, "z": set(urls) | {"back"}, "p": {pk["id"] for pk in spec.get("packs", [])}}
 removed = 0
 for folder, ids in keep.items():
     for f in os.listdir(f"site/{folder}"):
