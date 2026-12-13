@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797132316-70e1 -->
+<!-- ui: artifact version 1797160829-c676 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -404,6 +404,10 @@ html.bgp *, html.bgp *::before, html.bgp *::after { animation-play-state: paused
 /* Flat in the band (Nov 13): no raised circle, a thin line before it; open = pressed in, like the selected tab */
 .fwrap { align-items: center; gap: 6px; }
 .fwrap::before { content: ""; width: 1px; height: 18px; border-radius: 1px; background: var(--line-strong); }
+/* Dec 13 (owner: "Builder has no filter; the tabs jump when the button goes"): on the Builder tab the filter button and the
+   divider before it fade out but keep their place, so the four tabs stay where they are on every tab */
+.tbar .fwrap { transition: opacity 0.2s ease, visibility 0s; }
+.tbar.fgone .fwrap { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
 .tbar .filt-btn { background: none; box-shadow: none; color: var(--muted); width: 36px; border-radius: 999px; }
 /* Nov 26: hover = a bit bigger (see "hover grow") */
 .tbar .filt-btn[aria-expanded="true"] { background: var(--tile); color: var(--ink); box-shadow: inset 2px 3px 4px rgba(var(--sh), calc(0.14 * var(--shk))), inset -2px -2px 3px rgba(255, 255, 255, 0.85); }
@@ -5326,6 +5330,27 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 }
 @media (max-width: 539px) and (prefers-reduced-motion: reduce) { .bdrail, .bdgw .bdg, .bdgw.bdrail-off .bdrail, .bdgw.bdrail-off .bdg { transition: none; } }
 @media (max-width: 539px) { :root[data-motion="off"] .bdrail, :root[data-motion="off"] .bdgw .bdg, :root[data-motion="off"] .bdgw.bdrail-off .bdrail, :root[data-motion="off"] .bdgw.bdrail-off .bdg { transition: none; } }
+/* Dec 13 (owner): "Start from a list" hint on an empty deck (bdPkHint): the lock hint's cyan ring, as a pill (a flatter scale) */
+.bdpick.bdpick-hint { position: relative; box-shadow: 0 0 10px 2px rgba(var(--sel-viv), 0.5), var(--raised); }
+.bdpick.bdpick-hint::after { content: ""; position: absolute; inset: -2px; border-radius: 999px; border: 2.5px solid rgb(var(--sel-rip)); box-shadow: 0 0 8px rgba(var(--sel-viv), 0.8);
+  pointer-events: none; opacity: 0; --bpx: 1.08; --bpy: 1.45; animation: bdgoPulse 1.3s ease-out 0.5s 3; }
+@media (prefers-reduced-motion: reduce) { .bdpick.bdpick-hint::after { animation: none; } .bdpick.bdpick-hint { box-shadow: var(--raised); } }
+:root[data-motion="off"] .bdpick.bdpick-hint::after { animation: none; } :root[data-motion="off"] .bdpick.bdpick-hint { box-shadow: var(--raised); }
+/* Dec 13 (owner): the fixed "+" layer under the deck (BD_BGP in bd.js): the same empty slots, in the same 5 x 4 grid and gaps */
+#bdG > .bdbgp { position: absolute; inset: 0; z-index: -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: inherit; pointer-events: none; }
+#bdG > .bdbgp > .bds { aspect-ratio: auto; cursor: default; }
+#bdG > .bds.e { background: none; box-shadow: none; } #bdG > .bds.e > svg { visibility: hidden; } /* the real empty slots: see-through */
+:root #bdG > .bds.bdland { background: none; box-shadow: none; } #bdG > .bds > .bdlp { display: none; } /* waiting for a flying card: see-through */
+/* Dec 13 (owner: "on iPhone the flipping cards seem to vibrate a bit; on iPad it is smooth"): while the wave runs (.bdwv),
+   every turning card (the slots and the old-face / back copies) is its own stable layer from the start (will-change), is not
+   clipped (the card pictures have their own see-through round corners, so no per-frame clip mask), and gets the usual
+   Safari edge smoothing (a 1px transparent outline). Small cards on a dense screen showed the per-frame redraw and pixel
+   snapping as a shake. */
+#bdG.bdwv > .bds[data-k], #bdG.bdwv > .bdbk { will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; outline: 1px solid transparent; }
+#bdG.bdwv > .bds[data-k] { overflow: visible; background: none; border-radius: 0; }
+#bdG.bdwv > .bdbk { border-radius: 0; }
+/* Dec 13 (owner): wide screens: the type / set headers in the card list no longer stick to the top; they scroll with their cards */
+@media (min-width: 900px) { .bdv .bdsh, .bdv .bdpool.bdtk .bdsh, .bdv .bdpool.bdtk.bdtk2 .bdsh, .bdv .bdpool.bdtk.bdtk4 .bdsh { position: static; top: auto; background: none; } }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -7077,7 +7102,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const f = typeof fstate !== "undefined" && fstate && (fstate.q.trim() || fstate.card || fstate.en.size || fstate.dk.size || fstate.without);
     const pv = MV === "packs" && curTab !== "events" && curTab !== "limited" && !PGV(curTab); // Nov 21: the Packs view
     el.hidden = !el.innerHTML || curTab === "events" || curTab === "limited" || PGV(curTab) || !!f || pv;
-    $("pkv").hidden = !pv; $("list").hidden = curTab === "events" || curTab === "limited" || PGV(curTab) || pv; $("filtBtn").hidden = !data || PGV(curTab); if (pv) pkApply();
+    $("pkv").hidden = !pv; $("list").hidden = curTab === "events" || curTab === "limited" || PGV(curTab) || pv; $("filtBtn").hidden = !data || (PGV(curTab) && curTab !== "build"); $("tbar").classList.toggle("fgone", curTab === "build"); /* Dec 13 (owner): Builder keeps the filter's place (it fades), so the tabs do not move */ if (pv) pkApply();
     if (pv && $("pkv")._vis) requestAnimationFrame($("pkv")._vis);
     lbBanShow(); $("tabM").setAttribute("aria-selected", String(curTab !== "events" && curTab !== "limited" && !PGV(curTab) && !pv)); $("tabP").setAttribute("aria-selected", String(pv));
     if (!el.hidden) requestAnimationFrame(t10Fit); // Nov 16: size the mover boxes when the card shows (also after a tab switch)
@@ -9769,8 +9794,8 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const tChg = !!curTab && curTab !== t; if (tChg) clearFilters(); curTab = t;
     $("tabM").setAttribute("aria-selected", String(!ev && !lb && MV !== "packs")); $("tabP").setAttribute("aria-selected", String(!ev && !lb && MV === "packs")); /* Nov 22: Limited = its own page (the header banner pressed), no tab selected */ $("tabE").setAttribute("aria-selected", String(ev)); $("tabL").setAttribute("aria-selected", String(lb)); $("tabB").setAttribute("aria-selected", String(bd));
     $("list").hidden = ev || lb || ab || nw || bd; $("bdv").hidden = !bd; $("evl").hidden = !ev; $("lbl").hidden = !lb; $("abv").hidden = !ab || lw; $("lwv").hidden = !lw; $("nwv").hidden = !nw; if (lw) lwLoad(); t10Show();
-    $("filtBtn").hidden = !data; $("filtBtn").disabled = false; setDrop(false); if (!ev && !lb && !ab && !nw && MV === "packs") { if (tChg) { pkF.q = ""; pkF.card = ""; } pkFiltUI(); if (PKV) pkApply(); } /* Nov 26: back to the Packs view (from Events, Limited or a 2nd tap): its own filter (card search only), not the Meta tab's energy and deck chips */ else { filtMode(ev, lb); if (ev || lb) { $("fnone").hidden = true; } else if (data) applyFilter(); }
-    if (bd) { if (openId) closeOpen(); evClose(); lbClose(); $("filtBtn").hidden = true; track("tab-build"); bdShow(); if (save) try { localStorage.setItem("pmq-tab", t); } catch (err) {} syncRoute(true); return; } // Dec 10: the Build tab
+    $("filtBtn").hidden = !data; $("filtBtn").disabled = false; $("tbar").classList.remove("fgone"); setDrop(false); if (!ev && !lb && !ab && !nw && MV === "packs") { if (tChg) { pkF.q = ""; pkF.card = ""; } pkFiltUI(); if (PKV) pkApply(); } /* Nov 26: back to the Packs view (from Events, Limited or a 2nd tap): its own filter (card search only), not the Meta tab's energy and deck chips */ else { filtMode(ev, lb); if (ev || lb) { $("fnone").hidden = true; } else if (data) applyFilter(); }
+    if (bd) { if (openId) closeOpen(); evClose(); lbClose(); $("filtBtn").hidden = !data; $("tbar").classList.add("fgone"); track("tab-build"); bdShow(); if (save) try { localStorage.setItem("pmq-tab", t); } catch (err) {} syncRoute(true); return; } // Dec 10: the Build tab
     if (ab || nw) { if (openId) closeOpen(); evClose(); lbClose(); $("filtBtn").hidden = true; track(nw ? "page-new" : lw ? "page-lists" : "page-about"); if (nw) nwSeen(); syncRoute(true); return; } // Nov 22: About & FAQ (not remembered as the last tab)
     if (lb) { if (openId) closeOpen(); evClose(); track("tab-limited"); renderLB(); lbApply(); if (save) try { localStorage.setItem("pmq-tab", t); } catch (err) {} syncRoute(true); return; }
     lbClose(); if (history.state && history.state.lb) history.replaceState(null, "", location.pathname + location.search); // a tab left Limited: drop its step and #limited
@@ -10321,9 +10346,14 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       <div class="bdpool">${BD_DEFS}<div class="bdflt"><div class="bdrow"><div class="bdch" role="group" aria-label="Show cards">${BD_TY.map(([k, l]) => `<button type="button" class="ech bdf bdf-${k}" data-f="${k}" aria-pressed="${k === BD.f}" aria-label="${l}" title="${l}"${k === "p" ? ' aria-controls="bdSub" aria-expanded="' + (BD.f === "p") + '"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${BD_ICO[k]}</svg>${k === "p" ? '<span class="bdpk-sum" id="bdPs" aria-hidden="true"></span>' + BD_CHEV + '<i class="bdpn" id="bdPn" aria-hidden="true"></i>' : ""}</button>`).join("")}</div><span class="bdtls"><button type="button" class="bdtl bdqb${BD.q.trim() ? " bdon" : ""}" id="bdQb" aria-label="Find a card" title="Find a card" aria-expanded="false" aria-controls="bdSq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.2 15.2 4.6 4.6"/></svg></button><span class="pksort bdsort" role="group" aria-label="Sort cards"><button type="button" class="pks-b bdtl${BD.sort !== "type" ? " bdon" : ""}" aria-haspopup="true" aria-expanded="false" aria-label="Sort cards" title="Sort cards"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v11M2.5 11 5 13.5 7.5 11M11 13.5v-11M8.5 5 11 2.5 13.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pks-m" hidden><button type="button" data-bs="type" aria-pressed="${BD.sort === "type"}">By type</button><button type="button" data-bs="meta" aria-pressed="${BD.sort === "meta"}">Most meta</button><button type="button" data-bs="new" aria-pressed="${BD.sort === "new"}">Newest</button></span></span></span></div><div class="bdpp" id="bdSub" role="dialog" aria-label="Pok\u00e9mon filters" hidden><div class="bdpp-t" role="group" aria-label="Type">${BD_PT.map((e) => `<button type="button" class="ech bdpt" data-pt="${e}" aria-pressed="${BD.pt.has(e)}" aria-label="${cap(e)}" title="${cap(e)}"><span class="bdpt-o" aria-hidden="true"><i style="--m:url(en-${e}-s.svg?v=3)"></i></span><img src="en-${e}.svg?v=3" alt="" width="30" height="30"></button>`).join("")}</div><div class="bdpp-r"><span class="bdpp-g" role="group" aria-label="Stage">${[[0, "Basic"], [1, "Stage 1"], [2, "Stage 2"]].map(([v, l]) => `<button type="button" class="bdsg bdps" data-ps="${v}" aria-pressed="${BD.ps.has(v)}">${l}</button>`).join("")}</span><span class="bdpp-g bdpp-g2" role="group" aria-label="ex">${[["ex", "ex"], ["no", "Not ex"]].map(([v, l]) => `<button type="button" class="bdsg bdpx" data-px="${v}" aria-pressed="${BD.px.has(v)}">${l}</button>`).join("")}</span></div></div></div>
         <div class="bdpg" id="bdP"></div><p class="bdhint"><span class="bdh-t">Tap a card to add it. Hold a card to see its details.</span><span class="bdh-w">Click a card to add it. Rest the pointer on a card to see it on the left.</span></p></div></div><div class="bdsq" id="bdSq" role="dialog" aria-label="Find a card" hidden><div class="bdsq-h"><div class="fsearch bdqs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.2 15.2 4.6 4.6"/></svg><input id="bdQ" type="search" name="pmq-find" placeholder=" " autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search by name"><span class="bdqph" aria-hidden="true">Find a card</span></div><button type="button" class="bdqx" aria-label="Clear the search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="bdqd">Done</button></div><div class="bdsq-b" id="bdSqB"></div></div>`;
   }
+  /* Dec 13 (owner: "the + background should always be there, whatever happens, unless the panel pushes it"): a fixed layer of
+     20 empty "+" slots under the deck cards (in #bdG, so it moves only with the grid, e.g. when the rail pushes it). The real
+     empty slots, a slot waiting for a flying card and the flip are see-through over it, so the "+" never blinks on and off;
+     the flip's own empty-slot copies (.bdgh) are no longer made. */
+  const BD_BGP = `<span class="bdbgp" aria-hidden="true">${`<span class="bds e">${BD_PLUS}</span>`.repeat(20)}</span>`;
   function bdGrid() { const g = $("bdG"); if (!g) return; const ck = bdCheck();
     g.innerHTML = Array.from({ length: 20 }, (_, k) => { const id = BD.c[k]; if (!id) return `<span class="bds e" role="listitem" aria-label="Empty slot">${BD_PLUS}</span>`;
-      const n = bdName(id), old = bdInfo.size && !bdInfo.has(id); return `<button type="button" class="bds${old ? " old" : ""}" role="listitem" data-k="${k}" data-id="${esc(id)}" aria-label="${esc(n)}${old ? " (not in this week\u2019s meta)" : ""}${ck.missBy.has(n) ? ". " + esc(ck.missBy.get(n).replace(/[\u0001\u0002]/g, "")) : ""}: tap to remove"${old ? ` title="Not in this week\u2019s meta"` : ""}><img class="tcard" src="c/${esc(id)}.webp" alt="${esc(n)}" data-n="${esc(n)}" width="150" height="209" draggable="false">${ck.missBy.has(n) ? `<span class="bdwb" data-wn="${esc(n)}" aria-hidden="true"><i></i></span>` : ""}</button>`; }).join(""); /* Dec 11 (owner): phones: the warning is a "!" badge on the card (a tap = a popup with the text); tablet / wide keep the warning line */
+      const n = bdName(id), old = bdInfo.size && !bdInfo.has(id); return `<button type="button" class="bds${old ? " old" : ""}" role="listitem" data-k="${k}" data-id="${esc(id)}" aria-label="${esc(n)}${old ? " (not in this week\u2019s meta)" : ""}${ck.missBy.has(n) ? ". " + esc(ck.missBy.get(n).replace(/[\u0001\u0002]/g, "")) : ""}: tap to remove"${old ? ` title="Not in this week\u2019s meta"` : ""}><img class="tcard" src="c/${esc(id)}.webp" alt="${esc(n)}" data-n="${esc(n)}" width="150" height="209" draggable="false">${ck.missBy.has(n) ? `<span class="bdwb" data-wn="${esc(n)}" aria-hidden="true"><i></i></span>` : ""}</button>`; }).join("") + BD_BGP; /* Dec 11 (owner): phones: the warning is a "!" badge on the card (a tap = a popup with the text); tablet / wide keep the warning line */
     const nr = bdNear(), en = bdEnergy(); bdEnBtn();
     const nearH = BD.c.length < 8 ? "Tap cards in the pool to fill your deck." + bdHoldH() : !nr ? "" : nr.off === 0 ? `Same list as <b>${esc(nr.d.name)}</b>` : `${20 - nr.off} of 20 cards match <b>${esc(nr.d.name)}</b>`; // Dec 11 (owner): "3 cards from X" read as "3 of my cards come from X"
     const wl = [...(ck.n === 20 && !ck.basic ? ["Add a Basic Pok\u00e9mon to get the QR code"] : ck.n === 20 && !ck.en ? ["Choose an Energy type to get the QR code"] : []), ...ck.miss]; // Dec 10 (owner): phones show no button until the deck is ready, so this line says why
@@ -10527,7 +10557,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
      Animations off. */
   let bdWv = [];
   const BD_WAVE = true; /* Dec 13 (owner): back on, as a real flip with the game's card back (c/back.webp) */ /* Dec 12 (owner): the diagonal turn-in reveal after "Start from a list" is off for now; set true to bring it back */
-  function bdDeckWave(old = {}) { bdWv.forEach((a) => a.cancel()); bdWv = []; document.querySelectorAll("#bdG .bdgh, #bdG .bdbk").forEach((x) => x.remove()); if (bdNoMo()) return; requestAnimationFrame(() => {
+  function bdDeckWave(old = {}) { bdWv.forEach((a) => a.cancel()); bdWv = []; document.querySelectorAll("#bdG .bdgh, #bdG .bdbk").forEach((x) => x.remove()); $("bdG")?.classList.remove("bdwv"); if (bdNoMo()) return; requestAnimationFrame(() => {
     /* Dec 12 (owner: "the empty card slot with + is still there, the cards come covering them"): an empty-slot copy (.bdgh, not in the
        a11y tree) sits under each card while it turns in, and goes when the last card is in */
     const G = $("bdG"), gh = [], bks = [];
@@ -10536,15 +10566,15 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     /* Dec 13 (owner, test page round 2): steady 130ms between diagonals, a card spins in 400ms, and the spin speed is a wide
        Gaussian bell (width 1.0): angle(u) = 360 * the bell's normalized running sum. UA / UB = the times where the card is
        edge-on (90 / 270deg): the old face hands over to the back at UA, the back to the new face at UB. */
-    const BD_WST = [0]; for (let g = 1; g < 8; g++) BD_WST[g] = BD_WST[g - 1] + 130;
-    const T = 400, N = 200, cum = [0]; for (let i = 1; i <= N; i++) cum[i] = cum[i - 1] + Math.exp(-0.5 * (((i - .5) / N - .5) / 1) ** 2);
+    const BD_WST = [0]; for (let g = 1; g < 8; g++) BD_WST[g] = BD_WST[g - 1] + 200; /* Dec 13 (owner): 130 -> 200ms */
+    const T = 300 /* Dec 13 (owner): 400 -> 300ms */, N = 200, cum = [0]; for (let i = 1; i <= N; i++) cum[i] = cum[i - 1] + Math.exp(-0.5 * (((i - .5) / N - .5) / 1) ** 2);
     const ang = (u) => { const x = Math.min(N, Math.max(0, u * N)), i = Math.floor(x); return 360 * (cum[i] + (i < N ? (cum[i + 1] - cum[i]) * (x - i) : 0)) / cum[N]; };
     const at = (deg) => { let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (ang(m) < deg) lo = m; else hi = m; } return lo; }, UA = at(90), UB = at(270);
     /* Dec 13 (owner): from an empty deck there is no card back: each card turns in from its edge (-90 -> 0deg, the 2nd half
        of the bell, 300ms), one diagonal after another, as the first reveal did. The light waits for the last card. */
     const anyOld = Object.keys(old).length > 0, TE = 180 /* Dec 13 (owner): 300 -> 180ms */, land = 100 + BD_WST[7] + (anyOld ? T : TE);
     document.querySelectorAll("#bdG .bds[data-k]").forEach((el) => { const k = +el.dataset.k, d = Math.floor(k / 5) + (k % 5);
-      if (G) { const x = document.createElement("span"); x.className = "bds e bdgh"; x.setAttribute("aria-hidden", "true"); x.innerHTML = old[el.dataset.k] ? "" : BD_PLUS; /* Dec 13: a slot that flips over from a card shows no "+" when its card is edge-on */ x.style.cssText = `left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px`; gh.push(x); }
+      if (G && !G.querySelector(".bdbgp")) { const x = document.createElement("span"); x.className = "bds e bdgh"; x.setAttribute("aria-hidden", "true"); x.innerHTML = old[el.dataset.k] ? "" : BD_PLUS; /* Dec 13: a slot that flips over from a card shows no "+" when its card is edge-on */ x.style.cssText = `left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px`; gh.push(x); }
       /* Dec 11 (owner): + "grows from the center, like a card flipping": each card turns in on its upright axis (rotateY 90° → 0,
          with perspective) (owner: "let's not do grow there": no scale, the turn only); it is see-through only for the first part of the turn */
       /* Dec 13 (owner: "like in game"): each slot flips over. A slot that had a card: the old face turns to its edge, the
@@ -10573,7 +10603,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
         sh.style.cssText = `left:${ir.left - gr.left + G.scrollLeft - G.clientLeft}px;top:${ir.top - gr.top + G.scrollTop - G.clientTop}px;width:${ir.width}px;height:${ir.height}px`;
         const band = document.createElement("i"); sh.append(band); bks.push(sh);
         bdWv.push(band.animate([{ transform: "skewX(-18deg)translateX(0)" }, { transform: "skewX(-18deg)translateX(420%)" }], { duration: 1000, delay: land + 100, easing: "ease-in-out", fill: "none" }) /* Dec 13 (owner): 100ms after the last card, 1000ms */); } });
-    if (G && bks.length) { G.append(...bks); const W = bdWv.slice(); Promise.all(W.map((a) => a.finished.catch(() => {}))).then(() => bks.forEach((x) => x.remove())); }
+    if (G && bks.length) { G.append(...bks); G.classList.add("bdwv"); const W = bdWv.slice(); Promise.all(W.map((a) => a.finished.catch(() => {}))).then(() => { bks.forEach((x) => x.remove()); if (bdWv[0] === W[0]) G.classList.remove("bdwv"); }); } /* Dec 13: .bdwv = the iPhone smoothing in bd.css while the wave runs */
     if (G && gh.length) { G.prepend(...gh); const W = bdWv.slice(); Promise.all(W.map((a) => a.finished.catch(() => {}))).then(() => { if (bdWv[0] === W[0]) gh.forEach((x) => x.remove()); }); }
     /* Dec 13 (owner: "smooth on iPad, stutters towards the end on iPhone"): Safari decodes an image the first time it is drawn,
        and each new face is first drawn near the end of its spin, so 20 decodes fell in the 2nd half of the wave. Now the
@@ -10647,8 +10677,14 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
   function bdLkHint() { const b = $("bdLk"); if (bdLkHinted || !b || !bdLocked || !b.offsetWidth) return; bdLkHinted = true; b.classList.add("bdlk-hint"); b.addEventListener("pointerdown", () => b.classList.remove("bdlk-hint"), { once: true }); setTimeout(() => b.classList.remove("bdlk-hint"), 5200); }
   const bdFit = (now) => { const v = $("bdv"); if (!bdWide()) { bdStick(); const hd = v.querySelector(".bdhd"), hdOn = hd && hd.offsetHeight > 0 && matchMedia("(min-width: 540px)").matches, t = hdOn ? hd : v.querySelector(".bdtop"), y = t.getBoundingClientRect().top + scrollY + (hdOn ? 0 : parseFloat(t.style.getPropertyValue("--bdo")) || 0) - (matchMedia("(min-width: 540px)").matches ? 8 : 12) - bdSafeTop(); /* Dec 12: the Home Screen app draws under the status bar (black-translucent): keep the gap under it */ /* Dec 11: phones: 12px above the deck panel (its round top shows) */ /* Dec 11: tablets with the header: the header 8px from the top */ /* tablet: 8px above the raised panels */ if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: reduced || now === true ? "auto" : "smooth" }); return; } // phones: the grid at the top of the screen
     if (v.getBoundingClientRect().bottom > innerHeight + 2) v.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" }); };
+  /* Dec 13 (owner): an empty deck when the Build tab opens = the cyan ring of the QR button (bdgoPulse, SELECT_GLOW_ANIMATION
+     colors) pulses out of "Start from a list" 3 times, with a soft cyan glow while it runs; every time the tab opens empty.
+     A tap on it ends the hint; none with reduced motion / Animations off (CSS). */
+  function bdPkHint() { const b = $("bdPick"); if (!b || BD.c.length || !b.offsetWidth) return; b.classList.remove("bdpick-hint"); void b.offsetWidth; b.classList.add("bdpick-hint");
+    clearTimeout(bdPkHT); b.addEventListener("pointerdown", () => b.classList.remove("bdpick-hint"), { once: true }); bdPkHT = setTimeout(() => b.classList.remove("bdpick-hint"), 5200); }
+  let bdPkHT = 0;
   function bdShow() { loadMore().then(() => { if (curTab === "build" && bdReady) bdGrid(); }).catch(() => {}); // Dec 10 (owner): the smaller decks are always in the pool (their names for the details and the closest deck)
-    if (data && SJ) { bdRender(); requestAnimationFrame(() => { bdFit(); bdLockApply(false); bdSideWake(); bdLkHint(); }); return; } bdRender(); const go = () => { if (curTab === "build") { bdRender(); requestAnimationFrame(() => { bdFit(); bdSideWake(); bdLkHint(); }); } };
+    if (data && SJ) { bdRender(); requestAnimationFrame(() => { bdFit(); bdLockApply(false); bdSideWake(); bdLkHint(); bdPkHint(); }); return; } bdRender(); const go = () => { if (curTab === "build") { bdRender(); requestAnimationFrame(() => { bdFit(); bdSideWake(); bdLkHint(); bdPkHint(); }); } };
     loadSearch().then(go); if (!data) { const t = setInterval(() => { if (data) { clearInterval(t); go(); } }, 300); setTimeout(() => clearInterval(t), 20000); } }
   // Load a list into the builder (Edit a copy, Start from a list). The old draft can come back once (a notice).
   function bdLoad(cards, energy, deckId, name, quiet) { const prev = { c: BD.c.slice(), e0: BD.e0.slice(), src: BD.src };
