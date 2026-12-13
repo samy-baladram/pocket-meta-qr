@@ -252,11 +252,13 @@ def main():
     # site (fetched_at: the raw files are written once, so no stored history is needed).
     # list_at(T) = the deck list as a build at time T would have made it: the tournaments (all sets) with
     # fetched_at <= T and a day in the 7 days that end on T's date (UTC); share as in build_db.py (every deck of an
-    # entry counts 1, also multi-deck); decks with share >= MORE_SHARE; rank = players high first, then archetype.
+    # entry counts 1; R106, Dec 13: single-deck tournaments only, 1 deck per entry); decks with share >= MORE_SHARE;
+    # rank = players high first, then archetype.
     trows = db.execute("SELECT id, day, fetched_at, players, multi_deck FROM tournaments WHERE fetched_at IS NOT NULL").fetchall()
     releases = [r[0] for r in db.execute("SELECT release FROM sets")]
     arch_rows = defaultdict(list)
-    for tid, arch in db.execute("SELECT tid, archetype FROM entry_decks"):
+    for tid, arch in db.execute("""SELECT d.tid, d.archetype FROM entry_decks d JOIN tournaments t ON t.id = d.tid
+                                   WHERE t.multi_deck = 0 AND d.idx = 0"""):
         arch_rows[tid].append(arch)
 
     def list_at(T):
@@ -389,15 +391,15 @@ def main():
                    # R88: day, then placed rows by place / players, then the dropped rows (place 0) of that day
                    "ra": sorted(x["ra"], key=lambda r: (r[0], r[1] == 0, r[1] / (r[2] or 1), -(r[3] - r[4]), r[6], r[7]))}
     # Dec 6, 2026 (owner): the share change over the window: this window vs the same number of days just before it
-    # (share as in build_db 4.2: every deck of an entry counts 1, all tournaments of those days). None when those days
+    # (share as in build_db 4.2; R106: single-deck tournaments of those days, 1 deck per entry). None when those days
     # start before the current set's release (a different meta) or the deck had no entry then.
     if wdays:
         def share_of(lo, hi):
-            ids = [r[0] for r in db.execute("SELECT id FROM tournaments WHERE day BETWEEN ? AND ?", (lo, hi))]
+            ids = [r[0] for r in db.execute("SELECT id FROM tournaments WHERE multi_deck = 0 AND day BETWEEN ? AND ?", (lo, hi))]
             if not ids:
                 return None
             cnt = Counter(a_ for (a_,) in db.execute(
-                f"SELECT archetype FROM entry_decks WHERE tid IN ({','.join('?' * len(ids))})", ids))
+                f"SELECT archetype FROM entry_decks WHERE idx = 0 AND tid IN ({','.join('?' * len(ids))})", ids))
             tot_ = sum(cnt.values())
             return {k: 100 * v / tot_ for k, v in cnt.items()} if tot_ else None
         n_ = len(wdays)

@@ -148,10 +148,12 @@ def compute(db, window, tids):
         return 0
     q = ",".join("?" * len(tids))
     tids = list(tids)
-    # 4.2 Share and players: every deck of an entry counts 1 (multi-deck entries count for each deck).
+    # 4.2 Share and players (R106, Dec 13, 2026, owner): single-deck tournaments only, 1 deck per entry (was: every deck
+    # of an entry, multi-deck events too). So players / share / events / top cut count the same entries as win rate, dy.
     players, events, top = defaultdict(int), defaultdict(set), defaultdict(int)
     for tid, arch, made_top in db.execute(
-            f"SELECT d.tid, d.archetype, e.made_top FROM entry_decks d JOIN entries e USING (tid, pid) WHERE d.tid IN ({q})", tids):
+            f"""SELECT d.tid, d.archetype, e.made_top FROM entry_decks d JOIN entries e USING (tid, pid)
+                JOIN tournaments t ON t.id = d.tid WHERE t.multi_deck = 0 AND d.idx = 0 AND d.tid IN ({q})""", tids):
         players[arch] += 1
         events[arch].add(tid)
         top[arch] += made_top

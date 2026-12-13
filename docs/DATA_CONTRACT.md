@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 39 (Dec 12, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 40 (Dec 13, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,11 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 40 (request R106 of the UI chat, owner Dec 13): **`count`, `share`, rank** (and everything made from them: the
+  0.5 % / 0.2 % deck lists, `rk0` / `nw`, `stats.json` `tr`, `dy.sd`) count **single-deck events only**, 1 deck per
+  entry (was: multi-deck events too, every deck of an entry). So a deck's `count` = the sum of its `stats.json` `dy.n`
+  (checked: 55 of 55 decks), and the same entries as `win`, matchups and the lists. `summary` is unchanged (its
+  `noMulti` part already had this rule). No field is new or removed.
 - Version 39 (request R100 of the UI chat, owner Dec 12): `stats.json` **`ca`** (card usage of all players) on
   **every** deck with lists, not only on decks with no top player. `cu` is unchanged (top players only). See "stats.json".
 - Version 38 (request R98 of the deck builder chat, owner Dec 12): decks with **no top player** (`bc: 1` and `bc: 2`)
@@ -238,8 +243,8 @@ Use the same word in new docs and UI notes.
 | `rk0` | int | **new in v16.** the deck's rank 24 h before this build (`updatedAt` − 24 h), same rules (see "Rank 24 h ago"); `0` = not in the list then (under 0.2 % share or no entries). Always written (v17 left it out across a set change; v18 does not) |
 | `nw` | 1 or absent | **new in v16.** new in the list: its first time in the list (0.2 % share or more) since the set release was less than 72 h before this build, and more than 72 h after the release. The page shows NEW and ignores `rk0` then |
 | `name` | string | display name, e.g. `Mega Charizard Y ex Entei ex` (same as Limitless) |
-| `count` | int | players with this deck in the window |
-| `share` | number | % of all decks in the window (2 decimals) |
+| `count` | int | players with this deck in the window (v40: single-deck events only) |
+| `share` | number | % of all decks in the window (2 decimals; v40: of the single-deck entries) |
 | `w`, `l`, `t` | int | match wins, losses, ties (no mirrors, no byes, no multi-deck events) |
 | `win` | number or null | win rate % = (w + 0.5·t) / (w + l + t); null when no matches |
 | `art` | [cardId] | the 1 or 2 named Pokémon (deck icon) |
@@ -591,4 +596,4 @@ and the card `pack` field.
   A deck without a top player gets 1 "below the cut" list (`bc`).
 - Lists that differ by 1 card or less count as the same list (`nu`); the shown lists are the groups with the most
   top players.
-- Multi-deck events count for `count` and `share`, not for `w`/`l`/`t`/`win` or the shown lists.
+- Multi-deck events count for no number of the deck table since v40 (until v39: for `count` and `share` only).

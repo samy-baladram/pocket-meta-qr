@@ -151,10 +151,12 @@ The `/metagame/<archetype>` slug from the standings, for example `magnezone-b1a-
 The display name comes from the deck table / archetype page (later).
 
 ### 4.2 Share and players
-- `players(A)` = entries that have archetype A, in the window.
-- `share(A)` = `players(A) / entries with an archetype`, in the window.
-- In multi-deck events, an entry with decks [A, B] counts 1 for A and 1 for B. The total for the share
-  is then the sum of decks, so the shares still add up to 100 %.
+- Since Dec 13, 2026 (R106, owner): **single-deck tournaments only**, 1 deck per entry (the same entries as the win
+  rate, the deck lists and the daily `dy`). Multi-deck events stay in the database (raw data, card images, energy votes)
+  but count for no number of the deck table.
+- `players(A)` = entries of single-deck tournaments that have archetype A, in the window.
+- `share(A)` = `players(A) / entries of single-deck tournaments with an archetype`, in the window (adds up to 100 %).
+- Until Dec 13, 2026: multi-deck events counted too (an entry with decks [A, B] counted 1 for A and 1 for B).
 
 ### 4.3 Win rate and matchups
 - Unit: matches (Swiss and top cut).
