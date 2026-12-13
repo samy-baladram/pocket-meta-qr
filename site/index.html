@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797097318-e21c -->
+<!-- ui: artifact version 1797127485-8274 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -3951,6 +3951,21 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
 /* Dec 7 (owner): Results popup: the "Dropped out" group (results without a final place) */
 .tpldr .tplh > svg, .tpldr .tplh > .shi { opacity: .45; filter: grayscale(1); }
 .tpldn { margin: 2px 0 6px; font-size: var(--fs-s); color: var(--muted); line-height: 1.4; }
+/* Dec 13 (owner: "with the new energy icons, the Energy tile in the decks feels a bit big; 2 or 3 energies can overlap as in
+   the Deck Builder"): 20 -> 17px (side panel 18 -> 15px, narrow columns 16 -> 14px), and each next icon overlaps the one
+   before by 37% of its width, as on the Deck Builder energy button on phones (17px icons, -8.8px margin + 2.6px gap)
+   (Dec 13, owner: half was too much). Each disc has its own edge, so both stay clear. The tile keeps its min width, so the boxes next to it do not move. */
+.energy img { width: 17px; height: 17px; } .energy img + img { margin-left: -6.3px; }
+.pdside .tile.t-en .energy img { width: 15px; height: 15px; } .pdside .tile.t-en .energy img + img { margin-left: -5.5px; }
+.slide.evs > .sfoot .t-en .energy img { width: 17px; height: 17px; }
+@container (max-width: 300px) { .energy img { width: 14px; height: 14px; } .energy img + img { margin-left: -5.2px; } }
+/* Dec 13 (owner): the left icon lies on top (first > second > third) */
+.energy img { position: relative; } .energy img:nth-child(1) { z-index: 3; } .energy img:nth-child(2) { z-index: 2; } .energy img:nth-child(3) { z-index: 1; }
+/* Dec 13 (owner: "in the Meta Decks filter, center the energy icon in its button and make the button a bit bigger"): 34 -> 38px
+   buttons with 26 -> 28px icons (small phones 32/24 -> 36/26px; even ring widths, so no half-pixel shift). The disc sat ~0.6px high (and the button shadow under it
+   made that show), so it moves 0.5px down. */
+.filt .ech { width: 38px; height: 38px; } .filt .ech img { width: 28px; height: 28px; translate: 0 0.5px; }
+@media (max-width: 380px) { .filt .ech { width: 36px; height: 36px; } .filt .ech img { width: 26px; height: 26px; } }
 </style>
 
 <div class="wrap"><div class="pbd" id="pbd" aria-hidden="true"><i><b></b></i></div>
@@ -5240,6 +5255,38 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 /* Dec 13 (owner): the landing light after "Start from a list" (bdDeckWave): a white band over each card, clipped to the card */
 #bdG .bdls { position: absolute; z-index: 7; overflow: hidden; border-radius: 4%/2.9%; pointer-events: none; }
 #bdG .bdls > i { position: absolute; top: -20%; bottom: -20%; left: -60%; width: 45%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent); transform: skewX(-18deg) translateX(0); }
+/* Dec 13 (owner): the off type symbols in the Poké Ball panel a bit smaller (70.6% / 24px -> 62% / 21px); the picked color
+   disc keeps its size (88.2% / 30px) */
+.bdv .bdpp .bdpt .bdpt-o i { width: 62%; max-width: 21px; }
+/* Dec 13 (owner): with a filter on, the icons that stay in the pushed shelf get smaller as it is pushed:
+   - Supporter / Item / Tool / Stadium on (.bdtk3): 28px -> 18px (was -> 22px)
+   - a type on (.bdtk2, the type row stays): the type buttons scale to 75% with the push (the CSS scale property, so the
+     picked disc's own grow-in transform and its transition are not touched; no layout change) */
+#bdv .bdpool.bdtk.bdtk3 .bdrow .bdf svg:not(.bdchev) { width: calc(28px - 10px * var(--btq, 0)); height: calc(28px - 10px * var(--btq, 0)); }
+#bdv .bdpool.bdtk #bdSub .bdpp-t .bdpt { scale: calc(1 - 0.25 * var(--btq, 0)); } /* Dec 13: also with a Stage / ex pick (was .bdtk2 only) */
+/* Dec 13 (owner): less space above and under the icons that stay in the pushed shelf (follows the push, --btq 0 -> 1):
+   - a trainer filter on: top padding 8px -> 5px, row bottom margin 2px -> -7px (was -> -4px)
+   - a type picked: see bdTuck in bd.js (--bdh1 / --bdh2) */
+#bdv .bdpool.bdtk.bdtk3 > .bdflt { padding-top: calc(8px - 3px * var(--btq, 0)); }
+@media (min-width: 900px) { #bdv .bdpool.bdtk.bdtk3 > .bdflt { padding-top: calc(12px - 3px * var(--btq, 0)); } }
+#bdv:not(.bdppo) .bdpool.bdtk.bdtk3 > .bdflt > .bdrow { margin-bottom: calc(2px - 9px * var(--btq, 0)); }
+/* Dec 13 (owner: "shrink similarly when two filters are on"): a type and a Stage / ex pill picked (.bdtk4): pushed, the type
+   buttons scale to 75% (rule above), the pills go 23 -> 18px high with 12 -> 10px text, and the gap over them 5 -> -1px.
+   bdTuck adds these 15px back to --bdfh, so the card list does not move; no re-measure while it squishes (as .bdtk3). */
+#bdv .bdpool.bdtk.bdtk4 #bdSub .bdpp-r { margin-top: calc(5px - 6px * var(--btq, 0)); margin-bottom: calc(-6px * var(--btq, 0)); } /* + 6px less under the pills (Dec 13, owner: -2px more) */
+#bdv .bdpool.bdtk.bdtk4 #bdSub .bdpp-r .bdsg { height: calc(23px - 5px * var(--btq, 0)); font-size: calc(12px - 2px * var(--btq, 0)); }
+/* Dec 13 (owner): with a Stage / ex pick (.bdtk4) the type row goes away with the push, as the icon row over it: it fades out
+   in the first two thirds of the push and is hidden from there (.bdtkh); the pills that are off fade in the last 16px (--bt2) */
+#bdv .bdpool.bdtk.bdtk4 #bdSub .bdpp-t { opacity: clamp(0, calc(1 - 1.5 * var(--btq, 0)), 1); }
+#bdv .bdpool.bdtk.bdtk4.bdtkh #bdSub .bdpp-t { visibility: hidden; }
+@media (min-width: 900px) { .bdv .bdpool.bdtk.bdtk4 .bdsh { top: calc(-10px - var(--bt1, 0) * 1px - 21px * var(--btq, 0)); } } /* Dec 13: wide, the set header follows the .bdtk4 squish (17px) and sits right under the block (4px) */
+/* Dec 13 (owner: "with nothing picked, the space under the filter icons feels big"): 3px less (row margin 2 -> -1px) */
+#bdv:not(.bdppo) .bdpool.bdtk.bdtk0 > .bdflt > .bdrow { margin-bottom: -1px; }
+/* Dec 13 (owner: "when a filter icon is on, it still has the extra margin"): Supporter / Item / Tool / Stadium on (.bdtk3)
+   at rest: 3px less under the icons too (2 -> -1px); pushed: -7px as before */
+#bdv:not(.bdppo) .bdpool.bdtk.bdtk3 > .bdflt > .bdrow { margin-bottom: calc(-1px - 6px * var(--btq, 0)); }
+/* Dec 13 (owner): energy button, 2 or 3 energies: the left icon lies on top (as in the deck Energy tile) */
+.bden img { position: relative; } .bden img:nth-child(1) { z-index: 3; } .bden img:nth-child(2) { z-index: 2; } .bden img:nth-child(3) { z-index: 1; }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -10425,7 +10472,16 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const G = $("bdG"), gh = [], bks = [];
     /* Dec 13 (owner, from the flip timing test page): the wave speeds up: diagonal d starts after a gap that goes 200 -> 40ms
        (the 7 gaps evenly from 200 to 40), and a card spins in 700ms */
-    const BD_WST = [0]; for (let g = 1; g < 8; g++) BD_WST[g] = BD_WST[g - 1] + 200 + (40 - 200) * (g - 1) / 6;
+    /* Dec 13 (owner, test page round 2): steady 130ms between diagonals, a card spins in 400ms, and the spin speed is a wide
+       Gaussian bell (width 1.0): angle(u) = 360 * the bell's normalized running sum. UA / UB = the times where the card is
+       edge-on (90 / 270deg): the old face hands over to the back at UA, the back to the new face at UB. */
+    const BD_WST = [0]; for (let g = 1; g < 8; g++) BD_WST[g] = BD_WST[g - 1] + 130;
+    const T = 400, N = 200, cum = [0]; for (let i = 1; i <= N; i++) cum[i] = cum[i - 1] + Math.exp(-0.5 * (((i - .5) / N - .5) / 1) ** 2);
+    const ang = (u) => { const x = Math.min(N, Math.max(0, u * N)), i = Math.floor(x); return 360 * (cum[i] + (i < N ? (cum[i + 1] - cum[i]) * (x - i) : 0)) / cum[N]; };
+    const at = (deg) => { let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (ang(m) < deg) lo = m; else hi = m; } return lo; }, UA = at(90), UB = at(270);
+    /* Dec 13 (owner): from an empty deck there is no card back: each card turns in from its edge (-90 -> 0deg, the 2nd half
+       of the bell, 300ms), one diagonal after another, as the first reveal did. The light waits for the last card. */
+    const anyOld = Object.keys(old).length > 0, TE = 180 /* Dec 13 (owner): 300 -> 180ms */, land = 100 + BD_WST[7] + (anyOld ? T : TE);
     document.querySelectorAll("#bdG .bds[data-k]").forEach((el) => { const k = +el.dataset.k, d = Math.floor(k / 5) + (k % 5);
       if (G) { const x = document.createElement("span"); x.className = "bds e bdgh"; x.setAttribute("aria-hidden", "true"); x.innerHTML = old[el.dataset.k] ? "" : BD_PLUS; /* Dec 13: a slot that flips over from a card shows no "+" when its card is edge-on */ x.style.cssText = `left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px`; gh.push(x); }
       /* Dec 11 (owner): + "grows from the center, like a card flipping": each card turns in on its upright axis (rotateY 90° → 0,
@@ -10439,23 +10495,23 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
          3 parts get a third each (u 0-1/3 old face 0 -> 90deg, 1/3-2/3 back -90 -> 90deg, 2/3-1 new face -90 -> 0), as
          sampled keyframes (8 steps a part), so the speed is the same across each hand-over. Empty slot: the back (faded in
          first) does the 2nd half of its part (0 -> 90deg, u 1/2-2/3). */
-      const im = el.querySelector("img"), gr = G && G.getBoundingClientRect(), ir = im && im.getBoundingClientRect(), t0 = 100 + BD_WST[d], T = 700, P = "perspective(700px)rotateY(";
-      const ang = (u) => 180 * (1 - Math.cos(Math.PI * u));
-      const seg = (x, u0, u1, off, fill) => { const kf = []; for (let i = 0; i <= 8; i++) { const u = u0 + (u1 - u0) * i / 8; kf.push({ offset: i / 8, transform: P + (ang(u) - off).toFixed(2) + "deg)" }); }
+      const im = el.querySelector("img"), gr = G && G.getBoundingClientRect(), ir = im && im.getBoundingClientRect(), t0 = 100 + BD_WST[d], P = "perspective(700px)rotateY(";
+      const seg = (x, u0, u1, off, fill) => { const kf = []; for (let i = 0; i <= 16; i++) { const u = u0 + (u1 - u0) * i / 16; kf.push({ offset: i / 16, transform: P + (ang(u) - off).toFixed(2) + "deg)" }); }
         bdWv.push(x.animate(kf, { duration: T * (u1 - u0), delay: t0 + T * u0, easing: "linear", fill })); };
       if (G && ir && ir.width) { const pos = `left:${ir.left - gr.left + G.scrollLeft - G.clientLeft}px;top:${ir.top - gr.top + G.scrollTop - G.clientTop}px;width:${ir.width}px;height:${ir.height}px`;
         const mk = (src) => { const x = document.createElement("img"); x.className = "bdbk"; x.src = src; x.alt = ""; x.setAttribute("aria-hidden", "true"); x.style.cssText = pos; bks.push(x); return x; };
-        const bk = mk("c/back.webp"), was = old[el.dataset.k];
-        if (was) { seg(mk(was), 0, 1 / 3, 0, "both"); seg(bk, 1 / 3, 2 / 3, 180, "both"); }
-        else { bdWv.push(bk.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: d * 25, easing: "ease-out", fill: "backwards" })); seg(bk, 1 / 2, 2 / 3, 180, "both"); } }
-      seg(el, 2 / 3, 1, 360, "backwards");
+        const was = old[el.dataset.k];
+        if (was) { seg(mk(was), 0, UA, 0, "both"); seg(mk("c/back.webp"), UA, UB, 180, "both"); } }
+      if (old[el.dataset.k] || !G || !ir || !ir.width) seg(el, UB, 1, 360, "backwards");
+      else { const kf = []; for (let i = 0; i <= 16; i++) kf.push({ offset: i / 16, transform: P + ((ang(.5 + i / 32) - 360) / 2).toFixed(2) + "deg)" });
+        bdWv.push(el.animate(kf, { duration: TE, delay: t0, easing: "linear", fill: "backwards" })); }
       /* Dec 13 (owner, from the test page): the landing light (the site's white band, slanted 18deg) passes over every card at
          once, right when the last card has landed (no pause, no gap), in 1200ms. ANIMATION_RULES: the deck-landing light is the
          one allowed light; transform only. */
       if (G && ir && ir.width) { const sh = document.createElement("span"); sh.className = "bdls"; sh.setAttribute("aria-hidden", "true");
         sh.style.cssText = `left:${ir.left - gr.left + G.scrollLeft - G.clientLeft}px;top:${ir.top - gr.top + G.scrollTop - G.clientTop}px;width:${ir.width}px;height:${ir.height}px`;
         const band = document.createElement("i"); sh.append(band); bks.push(sh);
-        bdWv.push(band.animate([{ transform: "skewX(-18deg)translateX(0)" }, { transform: "skewX(-18deg)translateX(420%)" }], { duration: 1200, delay: 100 + BD_WST[7] + T, easing: "ease-in-out", fill: "none" })); } });
+        bdWv.push(band.animate([{ transform: "skewX(-18deg)translateX(0)" }, { transform: "skewX(-18deg)translateX(420%)" }], { duration: 1000, delay: land + 100, easing: "ease-in-out", fill: "none" }) /* Dec 13 (owner): 100ms after the last card, 1000ms */); } });
     if (G && bks.length) { G.append(...bks); const W = bdWv.slice(); Promise.all(W.map((a) => a.finished.catch(() => {}))).then(() => bks.forEach((x) => x.remove())); }
     if (G && gh.length) { G.prepend(...gh); const W = bdWv.slice(); Promise.all(W.map((a) => a.finished.catch(() => {}))).then(() => { if (bdWv[0] === W[0]) gh.forEach((x) => x.remove()); }); } }); }
   // Dec 11 (owner): the pool's top line says what limits it (the search text, a deck) with a × each; nothing when no limit
@@ -10698,6 +10754,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
      see bd.css), --bdh1 / --bdh2 on the filter block (+ the sticky set headers for --bdh2); a value is written only when it changes. */
   const bdTkV = (pl, k, v) => { const f = pl.querySelector(".bdflt"), P = $("bdP"); (k === "--bdfh" ? [P] : k === "--bdh1" ? [f] : [f, ...(P ? P.querySelectorAll(":scope > .bdsh") : [])]).forEach((x) => { if (x && x.style.getPropertyValue(k) !== v) x.style.setProperty(k, v); }); };
   const bdTkG = (pl, k) => { const x = k === "--bdfh" ? $("bdP") : pl.querySelector(".bdflt"); return x ? parseFloat(x.style.getPropertyValue(k)) || 0 : 0; };
+  const BD_TK4 = 11; /* Dec 13 (owner): +2px top (9 -> 11) */ /* Dec 13: pushed with a Stage / ex pick, the pill row stops this far under the pool top */
   function bdTkSet() { bdTkF = 0; const pl = document.querySelector("#bdv .bdpool.bdtk"), P = $("bdP"); if (!pl || !P) return;
     const st = Math.max(0, Math.min(P.scrollTop, P.scrollHeight - P.clientHeight)), h1 = bdTkG(pl, "--bdh1"), h2 = pl.classList.contains("bdtk0") ? 0 : bdTkG(pl, "--bdh2");
     bdTkO = Math.min(st, Math.max(0, Math.min(h1 + h2, bdTkO + (st - bdTkY)))); bdTkY = st;
@@ -10706,24 +10763,29 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
        wide), not on .bdpool: there every scroll frame re-styled all ~3,800 card-list elements (4–5 ms a frame on a desktop CPU) */
     const f = pl.querySelector(".bdflt"), a = t1.toFixed(1), b = t2.toFixed(3), q = h1 ? (t1 / h1).toFixed(3) : "0";
     if (f && (f.style.getPropertyValue("--bt1") !== a || f.style.getPropertyValue("--bt2") !== b)) { f.style.setProperty("--bt1", a); f.style.setProperty("--bt2", b); f.style.setProperty("--btq", q); }
-    if (bdWide()) { const h2v = f ? f.style.getPropertyValue("--bdh2") : ""; P.querySelectorAll(":scope > .bdsh").forEach((h) => { if (h.style.getPropertyValue("--bt1") !== a || h.style.getPropertyValue("--bt2") !== b) { h.style.setProperty("--bt1", a); h.style.setProperty("--bt2", b); } if (h.style.getPropertyValue("--bdh2") !== h2v) h.style.setProperty("--bdh2", h2v); }); } /* new headers after a re-render too */
+    if (bdWide()) { const h2v = f ? f.style.getPropertyValue("--bdh2") : ""; P.querySelectorAll(":scope > .bdsh").forEach((h) => { if (h.style.getPropertyValue("--bt1") !== a || h.style.getPropertyValue("--bt2") !== b) { h.style.setProperty("--bt1", a); h.style.setProperty("--bt2", b); h.style.setProperty("--btq", q); } /* Dec 13: + --btq for the .bdtk4 squish */ if (h.style.getPropertyValue("--bdh2") !== h2v) h.style.setProperty("--bdh2", h2v); }); } /* new headers after a re-render too */
     pl.classList.toggle("bdtkz", t2 >= 1); pl.classList.toggle("bdtkh", h1 > 0 && t1 > h1 * 0.7 && !pl.classList.contains("bdtk3")); }
   function bdTuck() { const v = $("bdv"), pl = v && v.querySelector(".bdpool"), f = pl && pl.querySelector(".bdflt"), pp = $("bdSub"); if (!pl || !f) return;
     const ph = matchMedia("(max-width: 539px)").matches, open = !!pp && !pp.hidden, none = !open && BD.f === "all" && !BD.q.trim() && !BD.dk, sq = !open && !none; // Dec 12 (owner): sq = a type (or search / deck) picked, panel closed: the row gets shorter
     const on = ph || bdWide(); // Dec 12 (owner): the 3-panel layout too (1-line filter row, scroll to hide and fade)
     v.classList.toggle("bdtkv", on);
-    if (!on) { if (pl.classList.contains("bdtk")) { pl.classList.remove("bdtk", "bdtk0", "bdtk2", "bdtk3", "bdtkz", "bdtkh"); [f, $("bdP"), ...pl.querySelectorAll("#bdP > .bdsh")].forEach((x) => x && ["--bdfh", "--bdh1", "--bdh2", "--bt1", "--bt2", "--btq"].forEach((k) => x.style.removeProperty(k))); } return; }
-    const was = pl.classList.contains("bdtk"); if (!was) { bdTkO = 0; bdTkY = Math.max(0, ($("bdP") || {}).scrollTop || 0); } pl.classList.add("bdtk"); pl.classList.toggle("bdtk0", none); pl.classList.toggle("bdtk3", sq); pl.classList.toggle("bdtk2", open && !BD.ps.size && !BD.px.size);
-    const m = () => { const fr = f.getBoundingClientRect(), q = sq ? parseFloat(f.style.getPropertyValue("--btq")) || 0 : 0; bdTkV(pl, "--bdfh", Math.round(f.offsetHeight + 24 * q) + "px"); /* the full height (not the squished one) */
+    if (!on) { if (pl.classList.contains("bdtk")) { pl.classList.remove("bdtk", "bdtk0", "bdtk2", "bdtk3", "bdtk4", "bdtkz", "bdtkh"); [f, $("bdP"), ...pl.querySelectorAll("#bdP > .bdsh")].forEach((x) => x && ["--bdfh", "--bdh1", "--bdh2", "--bt1", "--bt2", "--btq"].forEach((k) => x.style.removeProperty(k))); } return; }
+    const was = pl.classList.contains("bdtk"); if (!was) { bdTkO = 0; bdTkY = Math.max(0, ($("bdP") || {}).scrollTop || 0); } pl.classList.add("bdtk"); pl.classList.toggle("bdtk0", none); pl.classList.toggle("bdtk3", sq); pl.classList.toggle("bdtk2", open && !BD.ps.size && !BD.px.size); pl.classList.toggle("bdtk4", open && !!(BD.ps.size || BD.px.size)); /* Dec 13 (owner): Stage / ex picked: the pushed rows shrink (bd.css) */
+    const m = () => { const fr = f.getBoundingClientRect(), s4 = pl.classList.contains("bdtk4"), q = sq || s4 ? parseFloat(f.style.getPropertyValue("--btq")) || 0 : 0; bdTkV(pl, "--bdfh", Math.round(f.offsetHeight + (sq ? 24 : 17) * q) + "px"); /* Dec 13: bdtk4 squishes 17px (pill 5 + gap 6 + 6 under) */ /* the full height (not the squished one) */
       if (sq) { bdTkV(pl, "--bdh1", "24px"); bdTkV(pl, "--bdh2", "0px"); bdTkSet(); return; } /* 40 -> 26px buttons + 10px of margins */
       if (!open) { bdTkV(pl, "--bdh1", Math.max(0, Math.round(f.offsetHeight + f.offsetTop - 18)) + "px"); bdTkV(pl, "--bdh2", "0px"); bdTkSet(); return; } /* the last 18px stay (with a small handle) */
       const et = pp.querySelector(".bdpp-t"), sr = pp.querySelector(".bdpp-r"); if (!et || !sr) return; const er = et.getBoundingClientRect(), rr = sr.getBoundingClientRect();
-      bdTkV(pl, "--bdh1", Math.max(0, Math.round(er.top - fr.top + f.offsetTop - (bdWide() ? 6 : 10))) + "px"); /* Dec 12 (owner: "the top margin of the energy row is still too wide"): pushed, the energy row stops 6px under the panel top on wide (was 14px), 10px on phones (4px under the band; was 14 / 8) */ /* Dec 12 (owner): the energy row stops 14px under the pool top (8px under the band) */
-      bdTkV(pl, "--bdh2", Math.max(0, Math.round(rr.bottom - er.bottom + 2)) + "px"); bdTkSet(); }; /* Dec 12 (owner): the new bottom edge ~6px under the energy row (was ~12px) */
+      /* Dec 13 (owner: "when a Stage filter is on, hide the energy icons too, like the filter icons over them"): .bdtk4 pushes
+         up to the Stage / ex row (the type row goes under the deck with the icon row and fades, bd.css); its pills come 6px
+         up by themselves while pushed (bd.css), so the push is 6px shorter (q: the part already done when measured mid-push). The 2nd part (16px of scroll) only fades the
+         pills that are off. */
+      if (s4) { bdTkV(pl, "--bdh1", Math.max(0, Math.round(rr.top - fr.top + f.offsetTop - BD_TK4 - 6 * (1 - q))) + "px"); bdTkV(pl, "--bdh2", "16px"); bdTkSet(); return; }
+      bdTkV(pl, "--bdh1", Math.max(0, Math.round(er.top - fr.top + f.offsetTop - (bdWide() ? 4 : 5))) + "px"); /* Dec 13 (owner): +2px top (2 -> 4, 3 -> 5) */ /* Dec 13 (owner: less space around the pushed icons): closer to the top (6 -> 2, 10 -> 3): the picked disc 9px under the pool top on phones (was 16) */ /* Dec 12 (owner: "the top margin of the energy row is still too wide"): pushed, the energy row stops 6px under the panel top on wide (was 14px), 10px on phones (4px under the band; was 14 / 8) */ /* Dec 12 (owner): the energy row stops 14px under the pool top (8px under the band) */
+      bdTkV(pl, "--bdh2", Math.max(0, Math.round(rr.bottom - er.bottom + 12)) + "px"); /* Dec 13 (owner): -2px bottom (+10 -> +12) */ /* Dec 13 (owner: "the lower margin is too much"): the bottom edge 6px under the picked disc (+2 -> +10; was 14px) */ bdTkSet(); }; /* Dec 12 (owner): the new bottom edge ~6px under the energy row (was ~12px) */
     /* Dec 12 (diagnostic): measure once a frame, not now + next frame (each now-measure forced a layout of the whole card list:
        14–31 ms a panel open / close / filter). The first time it measures now (first paint right); then the last call of the frame
        measures in requestAnimationFrame, which runs before that frame is painted, so no frame shows old values. */
-    bdTkM = m; if (!was) m(); if (!bdTkMF) bdTkMF = requestAnimationFrame(() => { bdTkMF = 0; const g = bdTkM; bdTkM = null; if (g) g(); }); if (!was) { if (!bdTkRO) bdTkRO = new ResizeObserver(() => { if (document.querySelector("#bdv .bdpool.bdtk:not(.bdtk3)")) bdTuck(); }); /* squished buttons change the height every frame: not a reason to measure */ bdTkRO.disconnect(); bdTkRO.observe(f); } }
+    bdTkM = m; if (!was) m(); if (!bdTkMF) bdTkMF = requestAnimationFrame(() => { bdTkMF = 0; const g = bdTkM; bdTkM = null; if (g) g(); }); if (!was) { if (!bdTkRO) bdTkRO = new ResizeObserver(() => { if (document.querySelector("#bdv .bdpool.bdtk:not(.bdtk3):not(.bdtk4)")) bdTuck(); }); /* squished buttons change the height every frame: not a reason to measure */ bdTkRO.disconnect(); bdTkRO.observe(f); } }
   $("bdv").addEventListener("scroll", (e) => { if (e.target.id === "bdP" && !bdTkF && document.querySelector("#bdv .bdpool.bdtk")) bdTkF = requestAnimationFrame(bdTkSet); }, { capture: true, passive: true });
   addEventListener("resize", () => { if (curTab === "build") bdTuck(); }, { passive: true });
   let bdPkMem = null; // Dec 12 (owner): the Pokémon filters at the last close by the Poké Ball (they clear, and come back on the next tap)
