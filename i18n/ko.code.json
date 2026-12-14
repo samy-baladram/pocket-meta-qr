@@ -1270,6 +1270,43 @@
    "find": "aria-label=\"Remove all cards from the deck\" title=\"Remove all cards from the deck\"",
    "replace": "aria-label=\"덱에서 카드를 모두 빼기\" title=\"덱에서 카드를 모두 빼기\"",
    "group": "builder"
+  },
+  {
+   "note": "R108: deck slot tooltip / aria (Deck 2 of 3)",
+   "find": "`Deck ${bdSi + 1} of ${BD_NS}`",
+   "replace": "`덱 ${bdSi + 1}/${BD_NS}`",
+   "all": true,
+   "group": "builder"
+  },
+  {
+   "note": "R108: deck folder tab label + aria",
+   "find": "aria-label=\"Deck ${k + 1}, ${n}/20\"><span class=\"bdtab-n\">Deck ${k + 1}</span>",
+   "replace": "aria-label=\"덱 ${k + 1}, ${n}/20\"><span class=\"bdtab-n\">덱 ${k + 1}</span>",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Your decks",
+   "find": "role=\"tablist\" aria-label=\"Your decks\"",
+   "replace": "role=\"tablist\" aria-label=\"내 덱\"",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Previous deck",
+   "find": "aria-label=\"Previous deck\"",
+   "replace": "aria-label=\"이전 덱\"",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Next deck",
+   "find": "aria-label=\"Next deck\"",
+   "replace": "aria-label=\"다음 덱\"",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Close related cards",
+   "find": "aria-label=\"Close related cards\" title=\"Close\"",
+   "replace": "aria-label=\"관련 카드 닫기\" title=\"닫기\"",
+   "group": "builder"
   }
  ]
 }

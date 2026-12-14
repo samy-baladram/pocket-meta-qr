@@ -1119,6 +1119,43 @@
    "find": "aria-label=\"Remove all cards from the deck\" title=\"Remove all cards from the deck\"",
    "replace": "aria-label=\"Retirer toutes les cartes du deck\" title=\"Retirer toutes les cartes du deck\"",
    "group": "builder"
+  },
+  {
+   "note": "R108: deck slot tooltip / aria (Deck 2 of 3)",
+   "find": "`Deck ${bdSi + 1} of ${BD_NS}`",
+   "replace": "`Deck ${bdSi + 1} sur ${BD_NS}`",
+   "all": true,
+   "group": "builder"
+  },
+  {
+   "note": "R108: deck folder tab label + aria",
+   "find": "aria-label=\"Deck ${k + 1}, ${n}/20\"><span class=\"bdtab-n\">Deck ${k + 1}</span>",
+   "replace": "aria-label=\"Deck ${k + 1}, ${n}/20\"><span class=\"bdtab-n\">Deck ${k + 1}</span>",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Your decks",
+   "find": "role=\"tablist\" aria-label=\"Your decks\"",
+   "replace": "role=\"tablist\" aria-label=\"Vos decks\"",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Previous deck",
+   "find": "aria-label=\"Previous deck\"",
+   "replace": "aria-label=\"Deck précédent\"",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Next deck",
+   "find": "aria-label=\"Next deck\"",
+   "replace": "aria-label=\"Deck suivant\"",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Close related cards",
+   "find": "aria-label=\"Close related cards\" title=\"Close\"",
+   "replace": "aria-label=\"Fermer les cartes liées\" title=\"Fermer\"",
+   "group": "builder"
   }
  ]
 }

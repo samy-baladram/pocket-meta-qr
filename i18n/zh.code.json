@@ -1210,6 +1210,43 @@
    "find": "aria-label=\"Remove all cards from the deck\" title=\"Remove all cards from the deck\"",
    "replace": "aria-label=\"從牌組移除所有卡牌\" title=\"從牌組移除所有卡牌\"",
    "group": "builder"
+  },
+  {
+   "note": "R108: deck slot tooltip / aria (Deck 2 of 3)",
+   "find": "`Deck ${bdSi + 1} of ${BD_NS}`",
+   "replace": "`牌組${bdSi + 1}/${BD_NS}`",
+   "all": true,
+   "group": "builder"
+  },
+  {
+   "note": "R108: deck folder tab label + aria",
+   "find": "aria-label=\"Deck ${k + 1}, ${n}/20\"><span class=\"bdtab-n\">Deck ${k + 1}</span>",
+   "replace": "aria-label=\"牌組${k + 1}，${n}/20\"><span class=\"bdtab-n\">牌組${k + 1}</span>",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Your decks",
+   "find": "role=\"tablist\" aria-label=\"Your decks\"",
+   "replace": "role=\"tablist\" aria-label=\"我的牌組\"",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Previous deck",
+   "find": "aria-label=\"Previous deck\"",
+   "replace": "aria-label=\"上一副牌組\"",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Next deck",
+   "find": "aria-label=\"Next deck\"",
+   "replace": "aria-label=\"下一副牌組\"",
+   "group": "builder"
+  },
+  {
+   "note": "R108: label: Close related cards",
+   "find": "aria-label=\"Close related cards\" title=\"Close\"",
+   "replace": "aria-label=\"關閉相關卡牌\" title=\"關閉\"",
+   "group": "builder"
   }
  ]
 }
