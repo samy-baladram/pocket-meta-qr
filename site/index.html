@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797232268-11d8 -->
+<!-- ui: artifact version 1797244730-bc20 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -4194,7 +4194,7 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
   .bdv { scroll-margin-top: 12px; --bdW: min(1320px, calc(100vw - 48px)); --bdH: min(820px, calc(100vh - 86px)); width: var(--bdW); margin-left: calc((100% - var(--bdW)) / 2); padding-bottom: 32px; }
   /* Dec 11 (owner: "on wider screens the Start from a list, Energy and trash buttons can be bigger, dynamically"): the deck bar
      height follows the panel height: 5.2 % of --bdH, 36–46px (was 32px); the grid gives up the same extra height */
-  .bdv { --bdBH: clamp(36px, calc(var(--bdH) * 0.052), 46px); --bdGW: calc((var(--bdH) - 140px - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px); } /* the deck grid's width: 4 rows fit the panel's height */
+  .bdv { --bdBH: clamp(36px, calc(var(--bdH) * 0.052), 46px); --bdGW: calc((var(--bdH) - 140px - var(--bdTabH, 0px) - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px); } /* the deck grid's width: 4 rows fit the panel's height */
   .bdv .bdbar { gap: calc(var(--bdBH) * 0.25); }
   .bdv .bdbar .bdb, .bdv .bdbar .bden { height: var(--bdBH); font-size: calc(var(--bdBH) * 0.36); }
   .bdv .bdtr { width: var(--bdBH); } .bdv .bdtr svg { width: calc(var(--bdBH) * 0.52); height: calc(var(--bdBH) * 0.52); }
@@ -4807,7 +4807,7 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
    From 900 to 1099px: the deck grid is also limited by the width (the room left after a 200px details column, a 220px
    card list and the gaps), the details column is 200px, the card list at least 220px. */
 @media (min-width: 900px) and (max-width: 1099px) {
-  .bdv { --bdGW: min(calc((var(--bdH) - 140px - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - 484px)); }
+  .bdv { --bdGW: min(calc((var(--bdH) - 140px - var(--bdTabH, 0px) - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - 484px)); }
   .bdw { grid-template-columns: 200px minmax(0, calc(var(--bdGW) + 32px)) minmax(220px, 1fr); }
   .bdinfo .bdi-c img { max-width: 176px; }
   .bdi-r .bdrl { width: 64px; }
@@ -4966,7 +4966,7 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
   .bdv .bdinfo, .bdv .bdpool { height: auto; min-height: 0; contain: size; }
 }
 @media (min-width: 900px) and (max-width: 1099px) {
-  .bdv { --bdIW: calc(var(--bdW) * 0.26); --bdGW: min(calc((var(--bdH) - 140px - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - var(--bdIW) - 284px)); }
+  .bdv { --bdIW: calc(var(--bdW) * 0.26); --bdGW: min(calc((var(--bdH) - 140px - var(--bdTabH, 0px) - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - var(--bdIW) - 284px)); }
   .bdv .bdw { grid-template-columns: var(--bdIW) minmax(0, calc(var(--bdGW) + 32px)) minmax(220px, 1fr); }
   .bdv .bdinfo .bdi-c img { max-width: 100%; }
 }
@@ -4980,7 +4980,7 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
   .bdrow { display: flex; } .bdrow .bdch { display: flex; flex: 1 1 auto; min-width: 0; }
   .bdch .bdf-p { grid-row: auto; grid-column: auto; flex: 1.6 1 0; } .bdrow .bdtls { grid-row: auto; grid-column: auto; }
   .bdv .bdw { gap: 10px; grid-template-columns: 250px minmax(0, calc(var(--bdGW) + 32px)) minmax(300px, 1fr); }
-  .bdv { --bdGW: min(calc((var(--bdH) - 140px - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - 250px - 300px - 52px)); }
+  .bdv { --bdGW: min(calc((var(--bdH) - 140px - var(--bdTabH, 0px) - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - 250px - 300px - 52px)); }
   .bdv .bdpool { overflow: hidden; }
   .bdv .bdpool.bdtk { padding-top: 0; }
   .bdv .bdpool.bdtk > .bdflt { margin: 0; padding: 12px 12px 6px; background: var(--surface); border-radius: var(--r-card) var(--r-card) 0 0;
@@ -4993,7 +4993,7 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 }
 @media (min-width: 900px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bdv .bdpool.bdtk > .bdflt { box-shadow: 0 9px 12px -6px rgba(0, 0, 0, 0.7); } }
 @media (min-width: 900px) and (max-width: 1099px) {
-  .bdv { --bdGW: min(calc((var(--bdH) - 140px - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - var(--bdIW) - 300px - 52px)); }
+  .bdv { --bdGW: min(calc((var(--bdH) - 140px - var(--bdTabH, 0px) - var(--bdBH)) / 4 * 150 / 209 * 5 + 20px), calc(var(--bdW) - var(--bdIW) - 300px - 52px)); }
   .bdv .bdw { grid-template-columns: var(--bdIW) minmax(0, calc(var(--bdGW) + 32px)) minmax(300px, 1fr); }
 }
 /* Dec 12 (owner: "all the chips the same size; the Poké Ball a bit wider (a fixed number of px) for its chevron"): wide:
@@ -5514,6 +5514,31 @@ html.bdsqo, html.bdsqo body { overflow: hidden; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .bdv .bdgo.ok, :root:not([data-theme="light"]) .bdv.bdready .bdgo.ok, :root:not([data-theme="light"]) .bdv .bdqr.ok { background: var(--surface); color: rgb(var(--sel-viv)); box-shadow: var(--raised); }
 }
+/* Dec 14 (owner: "more subtle … like a physical file in a folder, with the label"): tablets and computers: the 3 decks are
+   folder tabs on the top edge of the deck panel. The deck panel starts 24px lower, so the tabs end level with the other
+   panels' tops. The shown deck's tab has the panel's own surface and shadow (no shadow at its foot, so it joins the panel);
+   the other two are lower, a little darker and sit behind it. */
+.bdtabs { display: none; }
+@media (min-width: 540px) {
+  .bdv { --bdTabH: 24px; } /* the 4-row grid fit leaves room for the tabs */
+  .bdv .bdtop { margin-top: 24px; }
+  .bdv .bdtabs { display: flex; align-items: flex-end; gap: 3px; position: absolute; left: 14px; bottom: 100%; z-index: 5; height: 26px; }
+  .bdv .bdtab { position: relative; display: flex; align-items: center; gap: 6px; height: 21px; padding: 0 12px; border: 0; border-radius: 9px 9px 0 0;
+    background: color-mix(in srgb, var(--surface) 86%, rgb(var(--sh))); color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 600; line-height: 1; cursor: pointer;
+    box-shadow: inset 0 -3px 4px -3px rgba(var(--sh), 0.9); transition: height 0.22s cubic-bezier(.4, 0, .2, 1), color 0.2s, background-color 0.2s; }
+  .bdv .bdtab:hover:not(.on) { height: 23px; color: var(--ink); }
+  .bdv .bdtab.on { height: 26px; background: var(--surface); color: var(--ink); cursor: default; z-index: 1;
+    box-shadow: var(--raised); clip-path: inset(-12px -12px 0 -12px); }
+  .bdv .bdtab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .bdv .bdtn0 .bdtab-n { opacity: 0.7; }
+  .bdv .bdtab-c { font-size: 10.5px; font-weight: 700; opacity: 0.65; font-variant-numeric: tabular-nums; }
+  .bdv .bdtab-c.bdtc1 { color: rgb(var(--sel-viv)); opacity: 1; display: flex; }
+  .bdv .bdtab-c svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+}
+:root[data-theme="dark"] .bdv .bdtab:not(.on) { background: color-mix(in srgb, var(--surface) 80%, #000); box-shadow: inset 0 -3px 4px -3px rgba(0, 0, 0, 0.8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bdv .bdtab:not(.on) { background: color-mix(in srgb, var(--surface) 80%, #000); box-shadow: inset 0 -3px 4px -3px rgba(0, 0, 0, 0.8); } }
+@media (min-width: 540px) and (prefers-reduced-motion: reduce) { .bdv .bdtab { transition: none; } }
+[data-motion="off"] .bdv .bdtab { transition: none; }
   </style>
   <section class="bdv" id="bdv" aria-label="Deck builder" hidden></section>
   <main class="list" id="list"><div class="empty">Loading decks&hellip;<p class="seoi" id="seoi"></p></div></main>
@@ -10436,7 +10461,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
      shown slot, d = 3 x { c, e, s }); "pmq-build" keeps the shown deck as before (old drafts become deck 1). */
   const BD_SK = "pmq-build-slots", BD_NS = 3; let bdSi = 0, bdSl = Array.from({ length: BD_NS }, () => ({ c: [], e: [], s: "" }));
   const bdSlotsSave = () => { bdSl[bdSi] = { c: BD.c.slice(), e: BD.e0.slice(), s: BD.src }; try { localStorage.setItem(BD_SK, JSON.stringify({ i: bdSi, d: bdSl })); } catch (err) {} };
-  const bdSave = () => { if (!BD.c.length) BD.src = ""; /* Dec 11 (owner): an empty deck forgets the list it came from (its name does not come back with the next card; the trash undo keeps its own copy) */ try { localStorage.setItem(BD_KEY, JSON.stringify({ c: BD.c, e: BD.e0, s: BD.src, at: Date.now() })); } catch (err) {} bdSlotsSave(); };
+  const bdSave = () => { if (!BD.c.length) BD.src = ""; /* Dec 11 (owner): an empty deck forgets the list it came from (its name does not come back with the next card; the trash undo keeps its own copy) */ try { localStorage.setItem(BD_KEY, JSON.stringify({ c: BD.c, e: BD.e0, s: BD.src, at: Date.now() })); } catch (err) {} bdSlotsSave(); if (typeof bdTabsUI === "function") bdTabsUI(); };
   (() => { try { const v = JSON.parse(localStorage.getItem(BD_KEY) || "null"); if (!v || !Array.isArray(v.c)) return;
     BD.c = v.c.filter((x) => typeof x === "string" && /^[a-z0-9]+-\d{3}$/.test(x)).slice(0, 20);
     BD.e0 = (Array.isArray(v.e) ? v.e : []).filter((x) => EN_IDS.includes(x)).slice(0, 3); BD.src = typeof v.s === "string" ? v.s : ""; } catch (err) {} })();
@@ -10521,7 +10546,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     /* Dec 11 (owner: "the builder starts too suddenly"; option A of the header mockups): a slim title strip above the panels,
        tablets with room (700px+ wide, 900px+ tall) and wide screens only (CSS); phones keep all their height */
     return `<header class="bdhd"><h2 class="bdhd-t">Deck Builder</h2><p class="bdhd-s">Build from this week's meta cards</p><p class="bdhd-r" id="bdHdR"></p></header><div class="bdw"><aside class="bdinfo" id="bdInfo" aria-label="Card details" aria-live="polite"></aside><div class="bdtop"><div class="bdslots" id="bdSlots"><button type="button" class="bdsl" data-sl="-1" aria-label="Previous deck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><span class="bdsl-n" id="bdSlN">1</span><span class="bdsl-t" aria-hidden="true">/3</span><button type="button" class="bdsl" data-sl="1" aria-label="Next deck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div><div class="bdside"><button type="button" class="bdtg" id="bdTg" aria-expanded="false" aria-controls="bdBar" aria-label="Deck tools"></button><button type="button" class="bdlk" id="bdLk" aria-label="Fit the builder to the screen" title="Fit the builder to the screen"></button></div><div class="bdbar" id="bdBar"><button type="button" class="bdb bdtr bdra" data-a="clear" aria-label="Remove all cards from the deck" title="Remove all cards from the deck"><i class="bdra-m" aria-hidden="true"></i><span>Remove all</span></button><button type="button" class="bdb bdpick" id="bdPick" data-a="pick" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop">Start from a list</button><button type="button" class="bden" id="bdEn" aria-haspopup="dialog" aria-expanded="false" aria-controls="iPop"></button></div>
-      <p class="bdnear" id="bdNear" aria-live="polite"></p>
+      <div class="bdtabs" id="bdTabs" role="tablist" aria-label="Your decks"></div><p class="bdnear" id="bdNear" aria-live="polite"></p>
       <span class="bdwm" aria-hidden="true"><svg viewBox="0 0 24 24" overflow="visible"><g transform="skewX(-12) translate(2.5 0)"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="13.45" y="2.95" width="7.6" height="7.6" rx="1.9"/><rect x="2.95" y="13.45" width="7.6" height="7.6" rx="1.9"/></g><g fill="currentColor"><path d="M2.009 6A4.8 4.8 0 0 1 11.491 6H9.448A2.8 2.8 0 0 0 4.052 6ZM2.009 7.5A4.8 4.8 0 0 0 11.491 7.5H9.448A2.8 2.8 0 0 1 4.052 7.5Z"/><circle cx="6.75" cy="6.75" r="1.785"/><rect x="15.4" y="4.9" width="3.4" height="3.4" rx="0.75"/><rect x="4.9" y="15.4" width="3.4" height="3.4" rx="0.75"/><circle cx="14.5" cy="14.5" r="1.5"/><circle cx="20" cy="14.5" r="1.5"/><circle cx="17.25" cy="17.25" r="1.5"/><circle cx="14.5" cy="20" r="1.5"/><circle cx="20" cy="20" r="1.5"/></g></g></svg></span><p class="bdttl" id="bdTtl"><b></b><span><i>0</i> / 20</span></p><div class="bdgw bdrail-off"><div class="bdrail" id="bdRail" aria-label="Related cards" aria-hidden="true" inert></div><div class="bdg" id="bdG" role="list" aria-label="Your deck: 20 slots"></div><button type="button" class="bdqr" id="bdQr" aria-disabled="true"></button><div class="bdmsg" id="bdMsg" aria-live="polite"><p class="bdmsg-t"></p></div></div><p class="bdnote" id="bdNote" aria-live="polite" hidden></p>
       <div class="bdfoot"><button type="button" class="bdgo" id="bdGo"></button></div></div>
       <div class="bdpool">${BD_DEFS}<div class="bdflt"><div class="bdrow"><div class="bdch" role="group" aria-label="Show cards">${BD_TY.map(([k, l]) => `<button type="button" class="ech bdf bdf-${k}" data-f="${k}" aria-pressed="${k === BD.f}" aria-label="${l}" title="${l}"${k === "p" ? ' aria-controls="bdSub" aria-expanded="' + (BD.f === "p") + '"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${BD_ICO[k]}</svg>${k === "p" ? '<span class="bdpk-sum" id="bdPs" aria-hidden="true"></span>' + BD_CHEV + '<i class="bdpn" id="bdPn" aria-hidden="true"></i>' : ""}</button>`).join("")}</div><span class="bdtls"><button type="button" class="bdtl bdqb${BD.q.trim() ? " bdon" : ""}" id="bdQb" aria-label="Find a card" title="Find a card" aria-expanded="false" aria-controls="bdSq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.2 15.2 4.6 4.6"/></svg></button><span class="pksort bdsort" role="group" aria-label="Sort cards"><button type="button" class="pks-b bdtl${BD.sort !== "type" ? " bdon" : ""}" aria-haspopup="true" aria-expanded="false" aria-label="Sort cards" title="Sort cards"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v11M2.5 11 5 13.5 7.5 11M11 13.5v-11M8.5 5 11 2.5 13.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pks-m" hidden><button type="button" data-bs="type" aria-pressed="${BD.sort === "type"}">By type</button><button type="button" data-bs="meta" aria-pressed="${BD.sort === "meta"}">Most meta</button><button type="button" data-bs="new" aria-pressed="${BD.sort === "new"}">Newest</button></span></span></span></div><div class="bdpp" id="bdSub" role="dialog" aria-label="Pok\u00e9mon filters" hidden><div class="bdpp-t" role="group" aria-label="Type">${BD_PT.map((e) => `<button type="button" class="ech bdpt" data-pt="${e}" aria-pressed="${BD.pt.has(e)}" aria-label="${cap(e)}" title="${cap(e)}"><span class="bdpt-o" aria-hidden="true"><i style="--m:url(en-${e}-s.svg?v=3)"></i></span><img src="en-${e}.svg?v=3" alt="" width="30" height="30"></button>`).join("")}</div><div class="bdpp-r"><span class="bdpp-g" role="group" aria-label="Stage">${[[0, "Basic"], [1, "Stage 1"], [2, "Stage 2"]].map(([v, l]) => `<button type="button" class="bdsg bdps" data-ps="${v}" aria-pressed="${BD.ps.has(v)}">${l}</button>`).join("")}</span><span class="bdpp-g bdpp-g2" role="group" aria-label="ex">${[["ex", "ex"], ["no", "Not ex"]].map(([v, l]) => `<button type="button" class="bdsg bdpx" data-px="${v}" aria-pressed="${BD.px.has(v)}">${l}</button>`).join("")}</span></div></div></div>
@@ -10892,13 +10917,24 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
      the shown deck, loads the other one and slides: the old deck leaves up (or down) and fades, the next comes in from the
      other side (transform + opacity, added to the grid's own place, so the rail position is kept). The rail goes away. */
   function bdSlotUI() { const n = $("bdSlN"); if (n) { n.textContent = `${bdSi + 1}/${BD_NS}`; /* Dec 14: one line "1/3" */ n.setAttribute("aria-label", `Deck ${bdSi + 1} of ${BD_NS}`); }
-    const w = $("bdSlots"); if (w) w.title = `Deck ${bdSi + 1} of ${BD_NS}`; }
+    const w = $("bdSlots"); if (w) w.title = `Deck ${bdSi + 1} of ${BD_NS}`; bdTabsUI(); }
+  /* Dec 14 later (owner: "more subtle … like a physical file in a folder, with the label"): the tabs are now folder tabs on
+     the top edge of the deck panel: "Deck N" + the card count (a cyan check when ready); no picture. Earlier (option B): Each tab: a small crop of the
+     deck's first Pokémon (or a dashed "+" for an empty deck), "Deck N" and "12/20" (a cyan check when the deck can show its
+     QR code). The shown deck is the raised tab; the others are flat. A tap switches to that deck (same slide as phones, but
+     sideways). Phones keep the arrow column. */
+  function bdSlOk(d) { const keep = [BD.c, BD.e0]; BD.c = d.c; BD.e0 = d.e; let ok = false; try { const ck = bdCheck(); ok = ck.n === 20 && ck.basic && ck.en; } catch (err) {} BD.c = keep[0]; BD.e0 = keep[1]; return ok; }
+  function bdTabsUI() { const w = $("bdTabs"); if (!w) return; bdSl[bdSi] = { c: BD.c.slice(), e: BD.e0.slice(), s: BD.src };
+    const h = bdSl.map((d, k) => { const n = d.c.length, cur = k === bdSi, ok = n === 20 && bdSlOk(d);
+      const ct = n ? `<span class="bdtab-c bdtc${ok ? 1 : 0}">${ok ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : n}</span>` : "";
+      return `<button type="button" class="bdtab${cur ? " on" : ""} bdtn${n ? 1 : 0}" role="tab" data-tab="${k}" aria-selected="${cur}" aria-label="Deck ${k + 1}, ${n}/20"><span class="bdtab-n">Deck ${k + 1}</span>${ct}</button>`; }).join("");
+    if (w.dataset.h !== h) { w.dataset.h = h; w.innerHTML = h; } }
   let bdSlA = [];
   /* Dec 14 (owner: "a smoother animation"): the old deck and the new one now move at the same time (was: out, then in). A copy
      of the old cards (no ids, no "+" layer) lies over the deck and slides 28px up (or down) while it fades; the new cards come
      from 28px the other way and fade in, 40 ms later; 380 / 420 ms, soft start and end. Only the cards move: the fixed "+"
      layer stays where it is. */
-  function bdSlotGo(dir) { const to = (bdSi + dir + BD_NS) % BD_NS; bdSlotsSave(); bdRailHide(); hideTip();
+  function bdSlotGo(dir, at) { const to = at != null ? at : (bdSi + dir + BD_NS) % BD_NS, ax = at != null, tr = (v) => ax ? `translateX(${v}px)` : `translateY(${v}px)`; if (to === bdSi) return; bdSlotsSave(); bdRailHide(); hideTip();
     const G = $("bdG"), W = G && G.parentElement; bdSlA.forEach((a) => a.cancel()); bdSlA = []; document.querySelectorAll(".bdg-old").forEach((x) => x.remove());
     let old = null;
     if (G && W && !bdNoMo()) { old = G.cloneNode(true); old.removeAttribute("id"); old.classList.add("bdg-old"); old.setAttribute("aria-hidden", "true"); old.querySelectorAll(".bdbgp, .bdbk, .bdls").forEach((x) => x.remove());
@@ -10907,9 +10943,9 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       W.append(old); }
     bdSi = to; const d = bdSl[to]; BD.c = d.c.slice(); BD.e0 = d.e.slice(); BD.src = d.s; bdSave(); bdRender(); bdSlotUI();
     if (old) { const up = dir > 0 ? -1 : 1, ease = "cubic-bezier(.4, 0, .2, 1)";
-      const a = old.animate([{ transform: old.style.transform === "none" ? "translateY(0)" : old.style.transform, opacity: 1 }, { transform: (old.style.transform === "none" ? "" : old.style.transform + " ") + `translateY(${up * 28}px)`, opacity: 0 }], { duration: 380, easing: ease, fill: "forwards" });
+      const a = old.animate([{ transform: old.style.transform === "none" ? "translate(0)" : old.style.transform, opacity: 1 }, { transform: (old.style.transform === "none" ? "" : old.style.transform + " ") + tr(up * 28), opacity: 0 }], { duration: 380, easing: ease, fill: "forwards" });
       a.onfinish = () => old.remove(); bdSlA.push(a);
-      G.querySelectorAll(":scope > .bds[data-k]").forEach((x) => bdSlA.push(x.animate([{ transform: `translateY(${-up * 28}px)`, opacity: 0 }, { transform: "translateY(0)", opacity: 1 }], { duration: 420, delay: 40, easing: ease, fill: "backwards" }))); }
+      G.querySelectorAll(":scope > .bds[data-k]").forEach((x) => bdSlA.push(x.animate([{ transform: tr(-up * 28), opacity: 0 }, { transform: "translate(0)", opacity: 1 }], { duration: 420, delay: 40, easing: ease, fill: "backwards" }))); }
     track("build-slot"); }
   function bdRender() { const v = $("bdv"); if (!v) return;
     if (!data || !SJ) { v.innerHTML = `<p class="bdload">Loading the meta cards…</p>`; bdReady = false; return; }
@@ -11219,7 +11255,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     if (a && a.dataset.a === "pick") { showTip(a, bdPickHTML(), true); track("build-pick"); loadMore().then((j) => { if (j && tipBtn === a) { const l = ipop.querySelector(".bdpk-l"), y = l ? l.scrollTop : 0; $("iPopIn").innerHTML = bdPickHTML(); const l2 = ipop.querySelector(".bdpk-l"); if (l2) l2.scrollTop = y; placeTip(); } }).catch(() => {}); return; } /* Dec 12: the smaller decks join the list when more.json arrives */
     const pb = t.closest(".bdi-p"); if (pb) { track("build-to-packs"); pkGo(pb.dataset.pk.split(" "), pb.dataset.cn); return; }
     if (t.closest("#bdGo")) { const ck = bdCheck(); if ($("bdGo").classList.contains("ok")) bdQR(); else if (ck.n === 20 && ck.basic && !ck.en) bdEnPick(); else bdNudge($("bdGo")); }
-    { const sl = t.closest(".bdsl"); if (sl) { bdSlotGo(+sl.dataset.sl); return; } }
+    { const sl = t.closest(".bdsl"); if (sl) { bdSlotGo(+sl.dataset.sl); return; } const tb = t.closest(".bdtab"); if (tb) { const k = +tb.dataset.tab; if (k !== bdSi) bdSlotGo(k > bdSi ? 1 : -1, k); return; } }
     if (t.closest(".bdrail-x")) { bdRailHide(); track("build-rail-close"); return; }
     if (t.closest("#bdQr")) { const ck = bdCheck(), q = $("bdQr"); if (q.classList.contains("ok")) bdQR(); else if (ck.n === 20 && ck.basic && !ck.en) bdEnPick(); else { bdNudge(q); const nl = $("bdNear"); if (nl) bdNudge(nl); } } }); /* Dec 13: not ready = it and the line that says what is missing shake */
   // Dec 11 (owner): "it keeps changing whenever I move my mouse": the details change only when the mouse rests on a card for 700 ms (a pass over cards does nothing); a click / add still shows the card at once
