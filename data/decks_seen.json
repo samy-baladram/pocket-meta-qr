@@ -816,18 +816,18 @@
  },
  "milotic-ex-b3b-eevee-ex-a3b": {
   "name": "Milotic ex Eevee ex",
-  "seen": "2026-12-12",
-  "rank": 55,
-  "share": 0.23,
-  "win": 16.67,
-  "count": 4,
-  "games": 12,
-  "more": 1,
-  "dates": "Nov 29 – Dec 11",
+  "seen": "2026-12-15",
+  "rank": 30,
+  "share": 0.68,
+  "win": 46.1,
+  "count": 14,
+  "games": 77,
+  "more": 0,
+  "dates": "Nov 25 – Dec 12",
   "best": [
-   "28th of 65",
-   "Underground Pocket Pop Up | $5",
-   "2026-11-30"
+   "7th of 70",
+   "TBC Pre Thanksgiving Night Spec-FA+",
+   "2026-11-26"
   ],
   "cards": [
    [
@@ -847,11 +847,11 @@
     1
    ],
    [
-    "Vaporeon ex",
+    "Chien-Pao ex",
     1
    ],
    [
-    "Chien-Pao ex",
+    "Vaporeon ex",
     1
    ],
    [
@@ -859,7 +859,7 @@
     2
    ],
    [
-    "Wallace",
+    "Copycat",
     1
    ],
    [
@@ -867,7 +867,7 @@
     1
    ],
    [
-    "Copycat",
+    "Wallace",
     1
    ],
    [
@@ -883,15 +883,17 @@
     1
    ],
    [
-    "Training Area",
+    "Soothing Shore",
     1
    ],
    [
-    "Soothing Shore",
+    "Training Area",
     1
    ]
   ],
-  "xs": []
+  "xs": [
+   "Best matchups: Hoopa ex Mega Absol ex (60% in 10 games)."
+  ]
  },
  "giratina-ex-c1-dragonair-b4": {
   "name": "Giratina ex Dragonair",
@@ -2272,34 +2274,34 @@
  },
  "giratina-ex-a2b-darkrai-ex-a2": {
   "name": "Giratina ex Darkrai ex",
-  "seen": "2026-12-11",
-  "rank": 58,
-  "share": 0.21,
-  "win": 25,
-  "count": 5,
-  "games": 4,
-  "more": 1,
-  "dates": "Nov 28 – Dec 9",
-  "best": null,
+  "seen": "2026-12-15",
+  "rank": 35,
+  "share": 0.58,
+  "win": 43.18,
+  "count": 12,
+  "games": 66,
+  "more": 0,
+  "dates": "Nov 25 – Dec 12",
+  "best": [
+   "49th of 232",
+   "Umbreon99's Aura Sphere #14: $100 USD + Top 8",
+   "2026-11-27"
+  ],
   "cards": [
-   [
-    "Darkrai ex",
-    2
-   ],
    [
     "Giratina ex",
     2
    ],
    [
-    "Professor's Research",
+    "Darkrai ex",
     2
    ],
    [
-    "Serena's Choice",
-    2
+    "Indeedee ex",
+    1
    ],
    [
-    "Sabrina",
+    "Copycat",
     1
    ],
    [
@@ -2307,7 +2309,19 @@
     1
    ],
    [
-    "Pokémon Center Lady",
+    "Sabrina",
+    1
+   ],
+   [
+    "Red",
+    1
+   ],
+   [
+    "Serena's Choice",
+    1
+   ],
+   [
+    "Professor's Research",
     1
    ],
    [
@@ -2315,20 +2329,20 @@
     2
    ],
    [
-    "Field Blower",
-    1
-   ],
-   [
     "Lucky Ice Pop",
     1
    ],
    [
-    "Repel",
+    "Field Blower",
     1
    ],
    [
     "Eviolite",
     2
+   ],
+   [
+    "Rocky Helmet",
+    1
    ],
    [
     "Starting Plains",
@@ -2339,22 +2353,24 @@
     1
    ]
   ],
-  "xs": []
+  "xs": [
+   "Decks that beat it: Mega Charizard Y ex Entei ex (Giratina ex Darkrai ex wins 38% in 13 games)."
+  ]
  },
  "mega-tyranitar-ex-c1": {
   "name": "Mega Tyranitar ex",
-  "seen": "2026-12-14",
-  "rank": 64,
-  "share": 0.28,
-  "win": 28.57,
-  "count": 2,
-  "games": 7,
+  "seen": "2026-12-15",
+  "rank": 41,
+  "share": 0.44,
+  "win": 56.6,
+  "count": 9,
+  "games": 53,
   "more": 1,
-  "dates": "Dec 1 – 12",
+  "dates": "Nov 25 – Dec 12",
   "best": [
-   "27th of 70",
-   "Icetea hometown pocket 20$",
-   "2026-12-01"
+   "1st of 74",
+   "Underground Pocket Tournament | $5",
+   "2026-11-26"
   ],
   "cards": [
    [
@@ -2370,11 +2386,11 @@
     2
    ],
    [
-    "Morpeko",
+    "Minior",
     1
    ],
    [
-    "Minior",
+    "Morpeko",
     1
    ],
    [
@@ -2382,15 +2398,15 @@
     2
    ],
    [
+    "Copycat",
+    1
+   ],
+   [
     "Pokémon Center Lady",
     1
    ],
    [
     "Serena's Choice",
-    1
-   ],
-   [
-    "Copycat",
     1
    ],
    [
@@ -2422,18 +2438,18 @@
  },
  "azumarill-lopunny-c1": {
   "name": "Azumarill Lopunny",
-  "seen": "2026-12-13",
-  "rank": 54,
-  "share": 0.21,
-  "win": 28.57,
-  "count": 3,
-  "games": 14,
+  "seen": "2026-12-15",
+  "rank": 44,
+  "share": 0.29,
+  "win": 39.71,
+  "count": 6,
+  "games": 34,
   "more": 1,
-  "dates": "Nov 30 – Dec 11",
+  "dates": "Nov 25 – Dec 12",
   "best": [
-   "74th of 233",
-   "The TCGP Arena X The Underground #11 | Prizing $100",
-   "2026-11-30"
+   "51st of 232",
+   "Umbreon99's Aura Sphere #14: $100 USD + Top 8",
+   "2026-11-27"
   ],
   "cards": [
    [
@@ -3503,14 +3519,14 @@
  },
  "suicune-ex-a4a-blastoise-c1": {
   "name": "Suicune ex Blastoise",
-  "seen": "2026-12-13",
-  "rank": 61,
-  "share": 0.21,
-  "win": 25,
-  "count": 3,
-  "games": 8,
+  "seen": "2026-12-15",
+  "rank": 58,
+  "share": 0.24,
+  "win": 38.46,
+  "count": 5,
+  "games": 26,
   "more": 1,
-  "dates": "Nov 30 – Dec 11",
+  "dates": "Nov 25 – Dec 12",
   "best": null,
   "cards": [
    [
@@ -3566,18 +3582,18 @@
  },
  "umbreon-c1-mega-absol-ex-b1": {
   "name": "Umbreon Mega Absol ex",
-  "seen": "2026-12-13",
-  "rank": 52,
-  "share": 0.28,
-  "win": 47.06,
-  "count": 4,
-  "games": 17,
+  "seen": "2026-12-15",
+  "rank": 53,
+  "share": 0.29,
+  "win": 50,
+  "count": 6,
+  "games": 30,
   "more": 1,
-  "dates": "Nov 30 – Dec 11",
+  "dates": "Nov 25 – Dec 12",
   "best": [
-   "28th of 89",
-   "BEC'S WEEKLY CLASH!! $20 + FULL ART",
-   "2026-12-04"
+   "44th of 197",
+   "The Dark League Tournament | $50 PRIZE POOL!!!!!",
+   "2026-11-27"
   ],
   "cards": [
    [
@@ -3593,16 +3609,16 @@
     1
    ],
    [
-    "Bombirdier",
-    1
-   ],
-   [
     "Professor's Research",
     2
    ],
    [
-    "Serena's Choice",
+    "Copycat",
     2
+   ],
+   [
+    "Serena's Choice",
+    1
    ],
    [
     "Sabrina",
@@ -3613,28 +3629,24 @@
     1
    ],
    [
-    "Copycat",
-    1
-   ],
-   [
-    "Pokémon Center Lady",
-    1
+    "X Speed",
+    2
    ],
    [
     "Poké Ball",
     2
    ],
    [
-    "Field Blower",
+    "Repel",
+    1
+   ],
+   [
+    "Pokémon Communication",
     1
    ],
    [
     "Deceptive Needle",
     2
-   ],
-   [
-    "Dark Pendant",
-    1
    ]
   ],
   "xs": []
@@ -3720,18 +3732,18 @@
  },
  "mega-greninja-ex-c1-greninja-a1": {
   "name": "Mega Greninja ex Greninja",
-  "seen": "2026-12-13",
-  "rank": 29,
-  "share": 0.49,
-  "win": 41.94,
-  "count": 7,
-  "games": 31,
-  "more": 1,
-  "dates": "Nov 30 – Dec 11",
+  "seen": "2026-12-15",
+  "rank": 22,
+  "share": 1.02,
+  "win": 47.54,
+  "count": 21,
+  "games": 122,
+  "more": 0,
+  "dates": "Nov 25 – Dec 12",
   "best": [
-   "7th of 126",
-   "Umbreon99's Aura Sphere #16: $20 USD + Top 4 FA",
-   "2026-12-11"
+   "2nd of 71",
+   "The Breakfast Club Late Night-FA +TBA",
+   "2026-11-29"
   ],
   "cards": [
    [
@@ -3751,7 +3763,7 @@
     1
    ],
    [
-    "Chingling",
+    "Zangoose",
     2
    ],
    [
@@ -3759,11 +3771,15 @@
     2
    ],
    [
-    "Copycat",
-    2
+    "Serena's Choice",
+    1
    ],
    [
     "Cyrus",
+    1
+   ],
+   [
+    "Copycat",
     1
    ],
    [
@@ -3779,15 +3795,16 @@
     1
    ],
    [
-    "Inflatable Boat",
-    1
-   ],
-   [
-    "Hiking Trail",
-    1
+    "Soothing Shore",
+    2
    ]
   ],
-  "xs": []
+  "xs": [
+   "Best matchups: Mega Charizard Y ex Entei ex (58% in 12 games).",
+   "Decks that beat it: Suicune ex Baxcalibur (Mega Greninja ex Greninja wins 45% in 11 games).",
+   "Core cards (in 90%+ of the 4 top players' lists): 2 Greninja, 2 Froakie, 2 Frogadier, 2 Poké Ball, 2 Professor's Research, 1 Cyrus, 1 Rare Candy, 1 Mega Greninja ex.",
+   "Flex picks: Soothing Shore (75%), Serena's Choice (75%), Copycat (75%)."
+  ]
  },
  "mega-sharpedo-ex-b4-dewgong-c1": {
   "name": "Mega Sharpedo ex Dewgong",
@@ -4010,18 +4027,18 @@
  },
  "mega-blaziken-ex-b1": {
   "name": "Mega Blaziken ex",
-  "seen": "2026-12-12",
-  "rank": 52,
-  "share": 0.23,
-  "win": 33.33,
-  "count": 4,
-  "games": 6,
+  "seen": "2026-12-15",
+  "rank": 47,
+  "share": 0.29,
+  "win": 50,
+  "count": 6,
+  "games": 29,
   "more": 1,
-  "dates": "Nov 29 – Dec 11",
+  "dates": "Nov 25 – Dec 12",
   "best": [
-   "27th of 65",
+   "9th of 75",
    "Underground Pocket Pop Up | $5",
-   "2026-11-30"
+   "2026-11-27"
   ],
   "cards": [
    [
@@ -4033,19 +4050,15 @@
     2
    ],
    [
-    "Castform Sunny Form",
-    1
-   ],
-   [
     "Heatmor",
     1
    ],
    [
-    "Copycat",
-    2
+    "Castform Sunny Form",
+    1
    ],
    [
-    "Serena's Choice",
+    "Professor's Research",
     2
    ],
    [
@@ -4053,11 +4066,19 @@
     1
    ],
    [
+    "Copycat",
+    1
+   ],
+   [
+    "Serena's Choice",
+    1
+   ],
+   [
     "Sabrina",
     1
    ],
    [
-    "Poké Ball",
+    "Flame Patch",
     2
    ],
    [
@@ -4065,15 +4086,11 @@
     2
    ],
    [
-    "Flame Patch",
-    1
+    "Poké Ball",
+    2
    ],
    [
     "Field Blower",
-    1
-   ],
-   [
-    "Lucky Ice Pop",
     1
    ],
    [
@@ -4598,14 +4615,14 @@
  },
  "mega-gardevoir-ex-b2-mega-mewtwo-y-ex-p-c": {
   "name": "Mega Gardevoir ex Mega Mewtwo Y ex",
-  "seen": "2026-12-09",
-  "rank": 53,
-  "share": 0.22,
-  "win": 42.86,
-  "count": 8,
-  "games": 21,
+  "seen": "2026-12-15",
+  "rank": 48,
+  "share": 0.29,
+  "win": 39.13,
+  "count": 6,
+  "games": 23,
   "more": 1,
-  "dates": "Nov 26 – Dec 8",
+  "dates": "Nov 25 – Dec 12",
   "best": [
    "22nd of 74",
    "Underground Pocket Tournament | $5",
@@ -4744,15 +4761,19 @@
  },
  "magnezone-ex-b3-magnezone-b1a": {
   "name": "Magnezone ex Magnezone",
-  "seen": "2026-12-12",
-  "rank": 51,
-  "share": 0.23,
-  "win": 40,
-  "count": 4,
-  "games": 5,
+  "seen": "2026-12-15",
+  "rank": 46,
+  "share": 0.29,
+  "win": 52.94,
+  "count": 6,
+  "games": 34,
   "more": 1,
-  "dates": "Nov 29 – Dec 11",
-  "best": null,
+  "dates": "Nov 25 – Dec 12",
+  "best": [
+   "7th of 104",
+   "The Breakfast Club Daily #12-FAs",
+   "2026-11-25"
+  ],
   "cards": [
    [
     "Magnemite",
@@ -4771,12 +4792,8 @@
     1
    ],
    [
-    "Zeraora",
-    2
-   ],
-   [
     "Oricorio",
-    1
+    2
    ],
    [
     "Miraidon ex",
@@ -4787,8 +4804,12 @@
     2
    ],
    [
-    "Copycat",
-    2
+    "Serena's Choice",
+    1
+   ],
+   [
+    "Pokémon Center Lady",
+    1
    ],
    [
     "Lisia",
@@ -4799,11 +4820,15 @@
     1
    ],
    [
-    "Sabrina",
+    "Professor Turo",
     1
    ],
    [
     "Cyrus",
+    1
+   ],
+   [
+    "Copycat",
     1
    ],
    [
@@ -5182,18 +5207,18 @@
  },
  "pidgeot-umbreon-c1": {
   "name": "Pidgeot Umbreon",
-  "seen": "2026-12-14",
-  "rank": 70,
-  "share": 0.28,
-  "win": 37.5,
-  "count": 2,
-  "games": 8,
+  "seen": "2026-12-15",
+  "rank": 52,
+  "share": 0.29,
+  "win": 30.77,
+  "count": 6,
+  "games": 26,
   "more": 1,
-  "dates": "Dec 1 – 12",
+  "dates": "Nov 25 – Dec 12",
   "best": [
-   "28th of 70",
-   "Icetea hometown pocket 20$",
-   "2026-12-01"
+   "47th of 92",
+   "Underground Pocket Pop Up | $20",
+   "2026-11-28"
   ],
   "cards": [
    [
@@ -5213,11 +5238,11 @@
     2
    ],
    [
-    "Mega Sableye ex",
+    "Ditto",
     1
    ],
    [
-    "Professor's Research",
+    "Copycat",
     2
    ],
    [
@@ -5225,19 +5250,11 @@
     2
    ],
    [
-    "May",
-    1
-   ],
-   [
-    "Copycat",
-    1
-   ],
-   [
-    "Lisia",
-    1
-   ],
-   [
     "Serena's Choice",
+    2
+   ],
+   [
+    "Professor's Research",
     1
    ],
    [
@@ -5245,8 +5262,8 @@
     2
    ],
    [
-    "Giant Cape",
-    1
+    "Poké Ball",
+    2
    ]
   ],
   "xs": []
@@ -5478,14 +5495,14 @@
  },
  "mega-venusaur-ex-b1a-venusaur-c1": {
   "name": "Mega Venusaur ex Venusaur",
-  "seen": "2026-12-14",
-  "rank": 67,
-  "share": 0.28,
-  "win": 44.44,
-  "count": 2,
-  "games": 9,
+  "seen": "2026-12-15",
+  "rank": 57,
+  "share": 0.24,
+  "win": 40,
+  "count": 5,
+  "games": 25,
   "more": 1,
-  "dates": "Dec 1 – 12",
+  "dates": "Nov 25 – Dec 12",
   "best": [
    "16th of 70",
    "Icetea hometown pocket 20$",
@@ -5628,14 +5645,14 @@
  },
  "team-rockets-raticate-ex-b4a-alolan-ninetales-ex-b2": {
   "name": "Team Rocket's Raticate ex Alolan Ninetales ex",
-  "seen": "2026-12-13",
-  "rank": 62,
-  "share": 0.21,
-  "win": 47.37,
-  "count": 3,
-  "games": 19,
+  "seen": "2026-12-15",
+  "rank": 59,
+  "share": 0.24,
+  "win": 41.38,
+  "count": 5,
+  "games": 29,
   "more": 1,
-  "dates": "Nov 30 – Dec 11",
+  "dates": "Nov 25 – Dec 12",
   "best": [
    "45th of 233",
    "The TCGP Arena X The Underground #11 | Prizing $100",
@@ -5699,15 +5716,19 @@
  },
  "giratina-ex-a2b-indeedee-ex-b1": {
   "name": "Giratina ex Indeedee ex",
-  "seen": "2026-12-13",
+  "seen": "2026-12-15",
   "rank": 55,
-  "share": 0.21,
-  "win": 66.67,
-  "count": 3,
-  "games": 12,
+  "share": 0.24,
+  "win": 59.68,
+  "count": 5,
+  "games": 31,
   "more": 1,
-  "dates": "Nov 30 – Dec 11",
-  "best": null,
+  "dates": "Nov 25 – Dec 12",
+  "best": [
+   "26th of 232",
+   "Umbreon99's Aura Sphere #14: $100 USD + Top 8",
+   "2026-11-27"
+  ],
   "cards": [
    [
     "Giratina ex",
@@ -5738,11 +5759,11 @@
     1
    ],
    [
-    "Dawn",
+    "Serena's Choice",
     1
    ],
    [
-    "Copycat",
+    "Dawn",
     1
    ],
    [
@@ -5751,7 +5772,7 @@
    ],
    [
     "Lucky Ice Pop",
-    1
+    2
    ],
    [
     "Eviolite",
@@ -5759,21 +5780,21 @@
    ],
    [
     "Peculiar Plaza",
-    2
+    1
    ]
   ],
   "xs": []
  },
  "greninja-a1-giratina-ex-a2b": {
   "name": "Greninja Giratina ex",
-  "seen": "2026-12-10",
-  "rank": 54,
-  "share": 0.21,
+  "seen": "2026-12-15",
+  "rank": 56,
+  "share": 0.24,
   "win": 67.78,
-  "count": 6,
+  "count": 5,
   "games": 45,
   "more": 1,
-  "dates": "Nov 27 – Dec 8",
+  "dates": "Nov 25 – Dec 12",
   "best": [
    "9th of 232",
    "Umbreon99's Aura Sphere #14: $100 USD + Top 8",
