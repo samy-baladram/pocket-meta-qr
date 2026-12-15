@@ -124,6 +124,12 @@ async function variation(name, list, problems, id, scraped, vote) {
     // Fallback: the named Pokémon need only colorless energy -> use the colored costs of the other Pokémon in the list.
     if (!letters.length) letters = [...new Set(list.flatMap((c) => colored(c)))];
     energy = letters.slice(0, 3).map((l) => LETTER[l]);
+    // Dec 15, 2026: a deck with only colorless costs (Puppy Pile: Growlithe Magby) -> the first named Pokémon's own
+    // type (subtype "Fire" -> fire; not Colorless or Dragon, which have no energy).
+    if (!energy.length) {
+      const t = at.map((a) => PD.get(pdId(a.set, a.num))?.subtype?.toLowerCase()).find((s) => Object.values(LETTER).includes(s));
+      if (t) energy = [t];
+    }
   }
 
   const q = makeQR(list, energy, problems, id);

@@ -2,7 +2,7 @@
 
   python pipeline/export.py [--data DIR] [--out FILE] [--window 7d] [--rows 0]
 
-Window: "adaptive" by default (request R25, Nov 15, 2026; pipeline/window.py): 7, 10 or 14 days up to the build day,
+Window: "adaptive" by default (request R25, Nov 15, 2026; pipeline/window.py): 7, 14 or 21 days (R109; was 7, 10 or 14) up to the build day,
         the first with MIN_PLAYERS players (R87: one way, from day 8 of a set), never before the current set's release (the
         release counts once the new set has 1 finished single-deck event). Was: the last 7 days (Nov 9; all sets
         since Nov 13). The other windows ("7d", "3d", "set") still work for tests.

@@ -1,4 +1,4 @@
-"""Adaptive data window (request R25, Nov 15, 2026; R87, Dec 8, 2026). Used by build_db.py, export.py, scrape.py.
+"""Adaptive data window (request R25, Nov 15, 2026; R87, Dec 8, 2026; R109, Dec 15, 2026). Used by build_db.py, export.py, scrape.py.
 
 For a build day D (UTC):
 1. FLOOR = the release day R of the newest set that (a) has R < D (R87 launch hold: the release day itself still shows
@@ -7,9 +7,9 @@ For a build day D (UTC):
    Hold (R87): while a set with release <= D is newer than FLOOR, the window ENDS on its release day - 1 (no event of the
    new set counts for the old one) and window_for returns "hold" = {release, at} (data.json `nx`).
 2. Days 1-7 of the set (D < FLOOR + 7): the window = FLOOR .. D ("early").
-3. From day 8 (R87, one way): the length can only grow in a set: 7 -> 10 -> 14. On day x, if the current length has fewer
+3. From day 8 (R87, one way): the length can only grow in a set: 7 -> 14 -> 21 (R109: whole weeks; was 7 -> 10 -> 14). On day x, if the current length has fewer
    than MIN_PLAYERS players, take the next longer step that has MIN_PLAYERS (else the last step); a longer step that
-   does not have its full days since FLOOR yet is taken without a count (day 8 of a quiet set: 10, not 14). The length
+   does not have its full days since FLOOR yet is taken without a count (day 8 of a quiet set: 14, not 21). The length
    comes from a chain from FLOOR (no stored state). R25 hysteresis (SHORTER_FACTOR) is removed.
    Stable day (pipeline chat, Nov 15): the players of a length are counted on the same length of COMPLETE days, ending
    the day before x (x itself is still filling up). So the length is fixed for the whole day and changes only at
@@ -17,7 +17,7 @@ For a build day D (UTC):
 """
 from datetime import date, timedelta
 
-WINDOW_STEPS = [7, 10, 14]
+WINDOW_STEPS = [7, 14, 21]   # R109 (owner, Dec 15, 2026; was [7, 10, 14]): whole weeks, so each weekday counts equally
 MIN_PLAYERS = 1750        # R87 (owner, Dec 8; was 1,500 in R25)
 EARLY_DAYS = 7            # R87: the step rule starts on day EARLY_DAYS + 1 of a set (R + 7)
 HOLD_DAYS = 1             # R87: a new set shows from release + HOLD_DAYS (00:00 UTC)
@@ -57,7 +57,7 @@ def window_for(day, tourns, releases):
     floor = floor or end - timedelta(days=WINDOW_STEPS[-1] - 1)
     step, x = WINDOW_STEPS[0], floor
     while x <= end + timedelta(days=1) and x <= day:   # chain from FLOOR; the step of day x uses the days before x
-        if (x - floor).days >= EARLY_DAYS:   # R87: from day 8, one way (7 -> 10 -> 14)
+        if (x - floor).days >= EARLY_DAYS:   # R87: from day 8, one way (R109: 7 -> 14 -> 21)
             steps = [s for s in WINDOW_STEPS if s >= step]
             step = steps[-1]
             for s in steps:   # a step that does not have s complete days since FLOOR yet is taken (it still fills)

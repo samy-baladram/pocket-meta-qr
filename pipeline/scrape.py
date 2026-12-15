@@ -41,7 +41,7 @@ DECKLIST_RULE = "all2"     # index["done"][tid]["rule"]: the rule already queued
 # "Below the cut" (R11b): for a deck with BELOW_CUT_SHARE % or more of the 7-day window and no top player there, the
 # list of its best-placed player (single-deck events). The page shows decks from 0.2 %; 0.1 % gives a margin.
 BELOW_CUT_SHARE, WINDOW_DAYS = 0.1, 7
-BELOW_CUT_DAYS = 14   # R25: the longest adaptive window (pipeline/window.py WINDOW_STEPS[-1])
+BELOW_CUT_DAYS = 21   # R25: the longest adaptive window (pipeline/window.py WINDOW_STEPS[-1]; R109, Dec 15, 2026: was 14)
 
 
 def decklist_count(players):

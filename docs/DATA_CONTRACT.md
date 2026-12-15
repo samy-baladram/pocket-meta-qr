@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 40 (Dec 13, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 41 (Dec 15, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,9 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 41 (request R109 of the UI chat, owner Dec 15): window steps **`[7, 14, 21]`** (was `[7, 10, 14]`): whole
+  weeks, so every weekday counts the same number of times. `wd` can now be 21 (`wr` "late" when `wd` > 7, as before);
+  `tr.wd`, `rk0` / `nw` use the same steps. No field changes. The rest of the rule is the same (see "Window").
 - Version 40 (request R106 of the UI chat, owner Dec 13): **`count`, `share`, rank** (and everything made from them: the
   0.5 % / 0.2 % deck lists, `rk0` / `nw`, `stats.json` `tr`, `dy.sd`) count **single-deck events only**, 1 deck per
   entry (was: multi-deck events too, every deck of an entry). So a deck's `count` = the sum of its `stats.json` `dy.n`
@@ -218,7 +221,7 @@ Use the same word in new docs and UI notes.
 | `setRelease` | date | **new in v17.** release day of `set` (`YYYY-MM-DD`) |
 | `next` | — | **v17 only, not written since v18** (the page can keep reading it; it is always absent) |
 | `window` | string | **new in v4.** v28: `"adaptive"` = the adaptive window (see "Window"); until v27 `"7d"` (last 7 days) |
-| `wd` | int | **new in v28.** the window length in days, 1 to 14 (under 7 only in the first days of a set) |
+| `wd` | int | **new in v28.** the window length in days: 1-7 in the first days of a set, then 7, 14 or 21 (v41; was 7, 10, 14). Shorter only in a hold or right after FLOOR |
 | `wr` | string or absent | **new in v28.** why `wd` is not 7: `"late"` (widened: too few players), `"early"` (cut at the set release) |
 | `wch` | 1 or absent | **new in v28.** the window start moved by more than 1 day since yesterday (the length changed, or a new set day): days came in or went out at once, so the page hides the 24 h rank arrows. Absent when the window only grew by today (first days of a set) or moved by 1 day |
 | `nx` | object or absent | **new in v34.** a new set is out but not shown yet (launch hold, release day R in UTC): `{"set": "C2", "name": "<set name>", "release": "YYYY-MM-DD", "at": "<R+1>T00:00:00Z"}`. The data is still the old set's (`set`, `setName`, `setRelease`, window ending on R − 1). `at` = the earliest switch time; with no finished single-deck event of the new set by then, the hold lasts until the first one (`nx` stays, `at` is then in the past). Absent = no hold. (Not the list field `nx`: this one is top level) |
@@ -335,15 +338,17 @@ Code: `pipeline/window.py`. For the build day D (UTC); R = a set's release day (
    single-deck event), the old set is shown, its window **ends on R − 1**, and `data.json` has `nx`.
 3. **Days 1-7 of the set** (D < FLOOR + 7): window = FLOOR .. D (`wr` "early" while `wd` < 7). Day 2 has `wd` 2 (the
    release day + today).
-4. **From day 8 (v34, one way):** lengths **`WINDOW_STEPS = [7, 10, 14]`**, **`MIN_PLAYERS = 1750`** (players of
+4. **From day 8 (v34, one way):** lengths **`WINDOW_STEPS = [7, 14, 21]`** (v41, R109; was `[7, 10, 14]`), **`MIN_PLAYERS = 1750`** (players of
    single-deck events). The length only grows in a set: if the current length has fewer than 1,750 players, the next
-   longer step with 1,750 (else 14). A longer step that does not have its full days since FLOOR yet is taken without a
-   count (a quiet set's day 8: 10). **Stable day:** a length's players are counted on the same number of complete days,
+   longer step with 1,750 (else 21). A longer step that does not have its full days since FLOOR yet is taken without a
+   count (a quiet set's day 8: 14). **Stable day:** a length's players are counted on the same number of complete days,
    ending the day before D, so the length is fixed for the whole day and can change only at midnight UTC. The length
    comes from a chain from FLOOR (no stored state). R25's hysteresis (1,800 to get shorter) is removed.
 5. Window = the `wd` days that end on D (or R − 1 in a hold), not before FLOOR.
-- C1 with this rule: hold Oct 29; early Oct 30 – Nov 3; 7 days Nov 4 – Nov 20; 10 days from Nov 21; 14 days from Dec 4;
-  the lowest count of the chosen length (complete days) 1,754 players (Nov 20).
+- C1 with this rule (v41, simulated Dec 15 with data up to Dec 15): hold Oct 29; early Oct 30 – Nov 3; 7 days Nov 4 –
+  Nov 20; 14 days from Nov 21 (day 24); 21 days from Dec 11 (day 44). The rule's count (complete days) is never under
+  1,750 (lowest 1,754, Nov 20); the shown window's players from day 8: lowest 1,611 (Dec 10), Dec 15: 2,053.
+  The old steps `[7, 10, 14]` gave 10 days from Nov 21, 14 from Dec 4, and 5 days under 1,750 (Dec 15: 639 players).
 - Set of an event (v34): the newest non-promo set with a release on or before the event's day (build_db.py, from
   data/sets.json at build time), not the set the scraper wrote at fetch time.
 - `rk0`/`nw`: "the list at time T" uses the window a build at T would have used (the rule with the tournaments known
@@ -588,7 +593,7 @@ and the card `pack` field.
 
 ## Definitions (from docs/DATA.md in the repo)
 
-- Window (v28): 7, 10 or 14 days up to the build day, not before the current set's release (see "Window"; Standard; not events with "special rules" or "suspended cards";
+- Window (v28; v41 steps): 7, 14 or 21 days up to the build day, not before the current set's release (see "Window"; Standard; not events with "special rules" or "suspended cards";
   8 players or more).
 - Lists come from single-deck events only. Best finish = smallest place / players (then place, then newer).
   Top player (v25) = **W − L >= 2, or a place in the top 25 %** of a single-deck event (ties do not count; until v24:

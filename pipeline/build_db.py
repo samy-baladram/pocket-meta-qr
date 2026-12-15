@@ -9,7 +9,7 @@ Base tables : sets, tournaments, entries, entry_decks, matches, decklists, deckl
 Computed    : archetype_stats (window, archetype, ...), matchups (window, deck, opp, ...)
 Windows     : "set" (tournaments of the current set), "7d" and "3d" (last N days up to --ref, all sets: on a new set
               day the old set's events leave the window day by day; decision Nov 13, 2026)
-              R25 (Nov 15, 2026): "adaptive" = the page's window (pipeline/window.py: 7, 10 or 14 days, not before the
+              R25 (Nov 15, 2026): "adaptive" = the page's window (pipeline/window.py: 7, 14 or 21 days (R109; was 7, 10 or 14), not before the
               current set's release); "ad@YYYY-MM-DD" = the adaptive window of that day, for the TREND_DAYS - 1 days
               before --ref (the stats.json trend; R24 had fixed 7-day windows "7d@<day>"). meta "win:<window>" = the
               window as JSON (start, end, wd, step, wr, players, floor; "adaptive" also wch, bige).
