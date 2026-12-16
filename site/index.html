@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797433671-c188 -->
+<!-- ui: artifact version 1797435823-b6f1 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -3334,8 +3334,9 @@ a.t1s-c, a.t1s-r { text-decoration: none; -webkit-touch-callout: none; } /* R30:
 .cards.fxg > .fxs.fxout { z-index: 5; pointer-events: none; animation: fxOut .45s cubic-bezier(.5, 0, .75, 0) both; } @keyframes fxOut { to { opacity: 0; transform: scale(.6); } } /* Dec 4 (owner): the soft way out */ /* Dec 4 (owner): the switch badges come in together, softly, after the last light pass ends (--fxl = the last delay) */ /* Dec 2 (owner): the switch badge comes after the card lands */
 .cards.fxg > .fxs { z-index: 4; }
 .cards.fxg > img.fxf, .cards.fxg.fxnl > .fxs.late { animation: none; }
-.sfoot .fxtxh, .fxc .fxkh { opacity: 0; } /* Dec 16: the changed text under the grid, hidden until its reveal */
-.cards.fxg > .fxnr { position: absolute; inset: -2px; z-index: 3; border-radius: 6px; box-shadow: 0 0 0 2px var(--accent), 0 0 12px rgba(var(--sel-core), .9), 0 0 6px var(--accent); pointer-events: none; will-change: transform, opacity; animation: fxRing .55s cubic-bezier(.2, .6, .35, 1) calc(80ms + var(--fxd, 0ms)) both; } /* Dec 16 (owner): a quick cyan wave as the card lands from the switch, before the sort (was a 2 s ring) */
+.sfoot .fxtxh, :root:not(#_):not(#_) .fxc .fxkh { opacity: 0; }
+:root:not(#_):not(#_) .tile.tprk.fxrkh { background: var(--surface); } :root:not(#_):not(#_) .tile.tprk > .fxrkbg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(90deg, var(--r1), var(--r2)), var(--surface); pointer-events: none; } /* Dec 17: the Results tile color, faded in with the reveal */ /* Dec 17: strong enough to hide the ×2 count too (its own rule sets opacity 1) */ /* Dec 16: the changed text under the grid, hidden until its reveal */
+.cards.fxg > .fxnr { position: absolute; inset: -2px; z-index: 3; border-radius: 6px; box-shadow: 0 0 0 2px var(--accent), 0 0 12px rgba(var(--sel-core), .9), 0 0 6px var(--accent); pointer-events: none; will-change: transform, opacity; animation: fxRing .46s cubic-bezier(.2, .6, .35, 1) calc(80ms + var(--fxd, 0ms)) both; } /* Dec 16 (owner): a quick cyan wave as the card lands from the switch, before the sort (was a 2 s ring) */
 @keyframes fxRing { 0% { opacity: 0; transform: scale(.98); } 15% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.14); } }
 @media (prefers-reduced-motion: reduce) { .cards.fxg > .fxnr { animation: none; } } :root[data-motion="off"] .cards.fxg > .fxnr { animation: none; } /* Dec 16 (owner): no flash on the changed cards, only the passing light */ .cards.fxg.fxnl > .fxsh:not(.fxend) { display: none; } /* Dec 16: the end light shows also on a grid that needed no sort (it was hidden there) */ /* Dec 16: the light waits for the sort */
 @keyframes fxFlip { 0% { transform: rotateY(90deg) scale(.9); opacity: .2; } 100% { transform: none; opacity: 1; } }
@@ -7860,6 +7861,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
         end = Math.max(end, t0 + DL); } });
     if (q) g.style.setProperty("--fxl", Math.max(parseFloat(g.style.getPropertyValue("--fxl")) || 0, end - 120) + "ms"); /* the switch badges come after the last card is in */
     return end; }
+  const FX_TILT = () => (FX_AUTO && FX_LAND === "tilt" ? "translate(7px, -6px) rotate(4deg)" : "none"); /* the end of a card's flight, before it settles */
   function fxFly(sl, from, old, wait = 0) { if (reduced || !from.length) return 0;
     const G = [...sl.querySelectorAll(".cards.fxg > img.fxf")], S = [...sl.querySelectorAll(".cards.fxg > .fxsh")], vh = innerHeight, D = 520;
     const vis = G.map((im, q) => ({ im, sh: S[q], f: from.find((x) => x.src === im.getAttribute("src")), t: im.getBoundingClientRect() })).filter((o) => o.t.bottom > 0 && o.t.top < vh);
@@ -7878,7 +7880,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       const nw = im.getAttribute("src"); im.style.visibility = "hidden"; /* Dec 14 (owner): the old card is dealt out (fxSwap), the slot waits empty for the new one (was: the old card stayed until the new one landed) */
       im.style.setProperty("--fxd", dl + D - 120 + "ms"); if (o.sh) o.sh.style.setProperty("--fxd", dl + D - 120 + "ms");
       // Dec 6 (owner): the flying copy keeps its large dark shadow (the jump at the landing was the light pass layer, fixed in CSS)
-      const an = c.animate([{ transform: `translate(${dx}px, ${dy}px) rotate(${ag}deg) scale(${sc})`, offset: 0 }, { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 18}px) rotate(${ag * 0.4}deg) scale(${(sc + 1) / 2 * 1.06})`, offset: 0.55 }, { transform: "none", offset: 1 }],
+      const an = c.animate([{ transform: `translate(${dx}px, ${dy}px) rotate(${ag}deg) scale(${sc})`, offset: 0 }, { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 18}px) rotate(${ag * 0.4}deg) scale(${(sc + 1) / 2 * 1.06})`, offset: 0.55 }, { transform: FX_TILT(), offset: 1 }],
         { duration: D, delay: dl, easing: "cubic-bezier(.35,.1,.25,1)", fill: "backwards" });
       // Dec 9 (owner): a card that the chip cuts starts cut the same way and grows out of the chip (it was full at once: a jump).
       // The chip's corners are mapped into the copy's own (untransformed) box: P = O + T + R*S*(L - O), so L = O + (R*S)^-1 (P - O - T)
@@ -7886,7 +7888,8 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
         const loc = (px, py) => { const vx = px / kz - ox - dx, vy = py / kz - oy - dy, lx = (vx * cs - vy * sn) / sc, ly = (vx * sn + vy * cs) / sc; return `${(lx + W / 2).toFixed(1)}px ${(ly + H / 2).toFixed(1)}px`; };
         const k0 = `polygon(${loc(f.cl.left, f.cl.top)}, ${loc(f.cl.right, f.cl.top)}, ${loc(f.cl.right, f.cl.bottom)}, ${loc(f.cl.left, f.cl.bottom)})`, k1 = `polygon(${-m}px ${-m}px, ${W + m}px ${-m}px, ${W + m}px ${H + m}px, ${-m}px ${H + m}px)`;
         c.animate([{ clipPath: k0 }, { clipPath: k1, offset: 0.3 }, { clipPath: k1 }], { duration: D, delay: dl, easing: "ease-out", fill: "backwards" }); }
-      const done = () => { if (im.getAttribute("src") !== nw) im.setAttribute("src", nw); im.style.visibility = ""; c.remove(); }; an.onfinish = done; an.oncancel = done; setTimeout(done, dl + D + 400); });
+      const done = (land) => { if (c.isConnected && land === true && FX_TILT() !== "none" && im.isConnected) im.animate([{ transform: FX_TILT() }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2, .7, .3, 1)" }); /* Dec 17 (owner): the card settles from the small tilt into place */
+        if (im.getAttribute("src") !== nw) im.setAttribute("src", nw); im.style.visibility = ""; c.remove(); }; an.onfinish = () => done(true); an.oncancel = done; setTimeout(done, dl + D + 400); });
     return go.length ? wait + (go.length - 1) * step + D : 0; }
   function fxTpGo(e) { const ctx = tpCtx; if (!ctx || !ctx.v || !ctx.v._fx) return;
     const li = e.target.closest(".fxl[data-fk]"), dot = !li && e.target.closest(".fxtp .sdots i[data-k]"); if (!li && !dot) return;
@@ -8074,7 +8077,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     g.querySelectorAll(":scope > img").forEach((im) => { if (!keys.has(fxKey(im))) return; const dl = wait + n++ * 60;
       const s = document.createElement("span"); s.className = "fxsh fxend"; s.setAttribute("aria-hidden", "true"); s.style.gridArea = area(+im.dataset.j); s.style.setProperty("--fxd", dl + "ms"); s.innerHTML = "<i></i>"; g.appendChild(s);
       setTimeout(() => s.remove(), dl + 1100); });
-    const rel = wait + Math.max(0, n - 1) * 60 + 680; fxTxRelease(sl, rel); fxChRelease(sl, rel); rkShim(sl, rel + 700); } /* the text sweeps up as the last light passes; then the ball shines */
+    const rel = wait + 80; fxTxRelease(sl, rel); fxChRelease(sl, rel); rkShim(sl, wait + Math.max(0, n - 1) * 60 + 1400); } /* Dec 17 (owner): the text, the QR code and the chip's cards come back as the light starts to pass (was: after it); the ball shines at the end */
   /* Dec 16 (owner: "sorting not working, the light shows twice"): a tap no longer cancels the sort. While a card's options,
      its popup or the versions list is open, the sort waits and runs once it is closed. The marks are cleared at once, so a
      redraw in between (a card tapped) does not play the light again; the light plays once, at the end. */
@@ -8086,12 +8089,12 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const before = new Map([...g2.querySelectorAll(":scope > img")].map((im) => [fxKey(im), im.getBoundingClientRect()]));
     s.order = fxSort(F, s.order); s.marks = null; fxNoBo = true; fxRedraw(sl, d, i, x);
     const end = fxSortMove(sl, before, fxKey, null); fxLight(sl, keys, end + 80); }
-  let fxSwN = 0;
+  let fxSwN = 0; const FX_LAND = "wave"; /* Dec 17 (owner): back to the wave (the tilt did not look smooth) */ /* Dec 17 (owner): "tilt" = a flying card ends a little up-right and tilted, then settles into place; "pop" = a lift-and-settle pop; "wave" = the cyan wave */
   /* Dec 16 (owner): the text under the grid sweeps up when it changes after a switch, once the light has passed (slower):
      the old text stays (held, also through the sort's redraw) until then; then it is replaced and the new text
      comes up from below, 60 ms apart. Only the parts that changed; the Poké Ball goes with the top results line.
      Transform and opacity only; none with reduced motion (the text changes at once). */
-  const FX_TX = [[".qcol .qr > img"], [".t-en .energy"], [".t-wr .sc > span:first-child"], [".t-wr .sc > .pill"], [".tprc > svg", ".tprh"], [".tprd"]]; /* Dec 17 (owner): the QR code too: hidden at the tap, it fades in with the text reveal */
+  const FX_TX_RK = 4; /* the group of the Poké Ball and the top results line */ const FX_TX = [[".qcol .qr > img"], [".t-en .energy"], [".t-wr .sc > span:first-child"], [".t-wr .sc > .pill"], [".tprc > svg", ".tprh"], [".tprd"]]; /* Dec 17 (owner): the QR code too: hidden at the tap, it fades in with the text reveal */
   const fxTxGet = (sl) => FX_TX.map((grp) => grp.map((sel) => { const e = sl.querySelector(`.sfoot ${sel}`); if (!e) return null; const c = e.cloneNode(true); c.classList.remove("fxtxh"); if (!c.classList.length) c.removeAttribute("class"); return c.outerHTML; }));
   /* Dec 17 (owner): the cards of the tapped version chip (they flew to the grid) stay hidden on the chip, also through the
      sort's redraw, and rise back (from below the chip, then fan out) at the same time as the text reveal */
@@ -8102,25 +8105,29 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     ims.forEach((m, q) => { const kd = m.closest(".fxkd") || m; m.classList.remove("fxkh"); { const n = fxChKn(m); if (n) n.classList.remove("fxkh"); } if (reduced) return; const to = getComputedStyle(kd).transform;
       const one = kd.parentElement && kd.parentElement.children.length < 2, end = to === "none" ? "none" : to;
       kd.animate(one ? [{ opacity: 0, transform: `translateY(18px) scale(.92) ${end === "none" ? "" : end}`, filter: "brightness(.6)" }, { opacity: 1, transform: end, filter: "brightness(1)" }] : [{ opacity: 0, transform: "translateY(18px) scale(.92)", filter: "brightness(.6)", offset: 0 }, { opacity: 1, transform: "translateY(0) scale(1)", filter: "brightness(1)", offset: .6 }, { opacity: 1, transform: end, filter: "brightness(1)", offset: 1 }], { duration: one ? 1100 : 1000, delay: q * 90, easing: one ? "cubic-bezier(.3,.6,.35,1)" : "cubic-bezier(.25,.7,.3,1)", fill: "backwards" }); }); }, wait); }
-  function fxTxHold(sl) { fxChHold(sl); const H = sl._txHold; if (H) H.items.forEach((o) => { const e = sl.querySelector(`.sfoot ${o.sel}`); if (e) e.classList.add("fxtxh"); }); } /* Dec 16 (owner): the changed text is hidden from the tap (the new text, kept in its place) until its reveal */
+  function fxTxHold(sl) { fxChHold(sl); const H = sl._txHold; if (H && H.items.some((o) => o.g === FX_TX_RK)) sl.querySelector(".sfoot .tile.tprk")?.classList.add("fxrkh"); /* Dec 17 (owner): the Results tile keeps the plain tile color until its reveal */ if (H) H.items.forEach((o) => { const e = sl.querySelector(`.sfoot ${o.sel}`); if (e) e.classList.add("fxtxh"); }); } /* Dec 16 (owner): the changed text is hidden from the tap (the new text, kept in its place) until its reveal */
   function fxTxStart(sl) { sl._txHold = null; if (reduced || !sl._tx || !sl._txNew) return; const items = [];
     FX_TX.forEach((grp, gi) => { if (!grp.some((sel, k) => sl._tx[gi][k] !== sl._txNew[gi][k])) return; grp.forEach((sel, k) => items.push({ sel, g: gi, old: sl._tx[gi][k], neu: sl._txNew[gi][k] })); });
     if (!items.length) return; sl._txHold = { items }; fxTxHold(sl); }
   function fxTxRelease(sl, wait) { const H = sl._txHold; if (!H) return; setTimeout(() => { if (sl._txHold !== H || !sl.isConnected) return; sl._txHold = null; const kz = zoomK(), gs = [...new Set(H.items.map((o) => o.g))];
     H.items.forEach((o) => { const e = sl.querySelector(`.sfoot ${o.sel}`); if (!e) return; const dl = gs.indexOf(o.g) * 90; /* Dec 16 (owner: "slower, so it does not look glitchy"): 90 ms apart */
-      if (reduced) { e.classList.remove("fxtxh"); return; }
+      if (reduced) { e.classList.remove("fxtxh"); e.closest(".tile.tprk")?.classList.remove("fxrkh"); return; }
       /* the hidden new text is revealed from the bottom up (a clip on 2-6 small text parts only: a tiny repaint) */
       if (o.sel === ".qcol .qr > img") { e.classList.remove("fxtxh"); e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: "ease-out", fill: "backwards" }); return; } /* the QR: a plain fade, with the first text part */
+      if (o.g === FX_TX_RK && o.sel === ".tprc > svg") { const tl = e.closest(".tile.tprk"); if (tl && tl.classList.contains("fxrkh")) { /* the rank color fades in over the plain tile, behind the text */
+        const bg = document.createElement("span"); bg.className = "fxrkbg"; bg.setAttribute("aria-hidden", "true"); tl.style.isolation = "isolate"; tl.prepend(bg);
+        bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 650, delay: dl, easing: "ease-out", fill: "both" }).onfinish = () => { tl.classList.remove("fxrkh"); bg.remove(); }; setTimeout(() => { tl.classList.remove("fxrkh"); bg.remove(); }, dl + 1200); } }
       e.classList.remove("fxtxh"); e.animate([{ clipPath: "inset(100% -4px -4px -4px)" }, { clipPath: "inset(-4px -4px -4px -4px)" }], { duration: 650, delay: dl, easing: "cubic-bezier(.45, 0, .35, 1)", fill: "backwards" }); }); }, wait); }
   function fxAuto(sl, d, i, x) { if (!FX_AUTO) return; const sw = ++fxSwN, g0 = sl.querySelector(".cards.fxg"), s = d._fx && d._fx.st[x]; if (!g0) return;
     const keys = new Set([...g0.querySelectorAll(":scope > img.fxf")].map(fxKey)); /* Dec 16 (owner, Altaria Espeon): the grid shows above the open versions list, so a pick there sorts at once too (it waited for the list to close) */
     if (s) s.marks = null;
     fxTxStart(sl); /* the changed text waits for the light (fxLight releases it) */
-    if (reduced) { g0.querySelectorAll(":scope > img").forEach((im) => { if (keys.has(fxKey(im))) fxRingAt(g0, im, "0ms"); }); return; } /* already sorted by fxSortNow; no light, a still ring for 2 s */
+    if (reduced) { if (FX_LAND === "wave") g0.querySelectorAll(":scope > img").forEach((im) => { if (keys.has(fxKey(im))) fxRingAt(g0, im, "0ms"); }); return; } /* already sorted by fxSortNow; no light, a still ring for 2 s */
     /* Dec 16 (owner): the quick cyan wave plays as each changed card lands from the switch, before any sort (with the
        switch's own light timing); the light after a sort stays without a wave */
     g0.querySelectorAll(":scope > img").forEach((im) => { if (!keys.has(fxKey(im))) return; const j = +im.dataset.j, sh = [...g0.querySelectorAll(":scope > .fxsh")].find((x) => x.style.gridArea && x.style.gridArea.startsWith(`${Math.floor(j / 5) + 1} / ${(j % 5) + 1} /`));
-      fxRingAt(g0, im, (sh && sh.style.getPropertyValue("--fxd")) || im.style.getPropertyValue("--fxd") || "0ms"); });
+      const fd = parseFloat((sh && sh.style.getPropertyValue("--fxd")) || im.style.getPropertyValue("--fxd")) || 0; if (FX_LAND === "wave") fxRingAt(g0, im, Math.max(0, fd - 70) + "ms");
+      else if (FX_LAND === "pop") im.animate([{ transform: "none" }, { offset: .4, transform: "translateY(-4px) scale(1.06)", easing: "cubic-bezier(.3, 0, .3, 1)" }, { transform: "none" }], { duration: 420, delay: fd + 80, easing: "cubic-bezier(.3, .6, .35, 1)" }); /* Dec 17 (owner): try a "come in" pop instead of the cyan wave: each changed card, as it lands (staggered by the landings), lifts a little and settles (ANIMATION_RULES 5: a landing = a short transform pop) */ });
     /* Dec 16 (owner): no sort needed: the light comes after the wave, as after a sort (it played as the card landed) */
     if (keys.size) g0.classList.add("fxnl"); /* no light during the switch: it comes after the sort */
     requestAnimationFrame(() => requestAnimationFrame(() => { const g = sl.querySelector(".cards.fxg"); if (!g) return;
