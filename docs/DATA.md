@@ -50,6 +50,12 @@ The round links come from the pairings page itself. The last link is the top cut
   standings have no deck column (the organizer did not track decks: no archetypes, no lists); index reason "no deck
   data", and the run shows a warning with the tournament id. A standings table without name or record still stops
   the run (a layout change).
+- **Fetch again (R110, Dec 17, 2026; `RECHECK_*` in scrape.py):** an event where fewer than 50 % of the entries have a
+  deck (the lists are not public yet, or only a few players gave one), and a "no deck data" event, are fetched again
+  every 6 h for 48 h after the first fetch (`index.json` `recheck`). The new raw file is kept when it has more entries
+  with a deck (`fetched_at` stays the first fetch, `refetched_at` = the new one); new decklists are added to the stored
+  ones. A "no deck data" event that gets decks becomes a normal event. After 48 h a done event still under 50 % gets
+  `index.json` `done[tid].lowcov = [with a deck, entries]`.
 - Keep multi-deck tournaments, with the flag `multi_deck: true` (see 4.4).
 - Top player (decision Nov 14, 2026, request R23): **W − L >= 2** (`TOP_MIN_NET` in export.py; R22 also had "or a
   place in the top 25 %", now `TOP_PCT = 0`). Decks without a top player: "close" (`bc: 2`, its best finish with
@@ -99,7 +105,8 @@ The round links come from the pairings page itself. The last link is the top cut
 ## 3. Storage
 
 ```text
-data/raw/YYYY/MM/<tid>.json     # 1 file per tournament. Written once, when the tournament is complete.
+data/raw/YYYY/MM/<tid>.json     # 1 file per tournament. Written when the tournament is complete (R110: again in
+                                # the first 48 h when it had decks for fewer than 50 % of the entries).
                                 # Source of truth. Never edited by hand.
 data/decklists/<tid>.json       # {pid: [{"i": code, "e": ["lightning"] | null}, ...]} 1 object per deck.
                                 # Cached forever. Old format (code strings, no energy) is fetched again.
@@ -279,7 +286,8 @@ The pairings do not say which deck a player used in a match. Thus:
   Nov 27: top 4 (was top 8). Nov 29: also in the top 3 % of the field (place <= players / 32, `BRK_FIELD`) at 64+ players
   (`BRK_PLAYERS`, was 128): 1st or 2nd at 64+, 3rd-4th at 128+.
 - Times (decision Nov 12, request R13): an event's `ts` = its Limitless start time; `at` = the raw file's
-  `fetched_at` (when the scraper stored the finished tournament; raw files are written once, so it does not change).
+  `fetched_at` (when the scraper stored the finished tournament; raw files are written once, so it does not change; R110: a
+  file fetched again keeps the first `fetched_at` and adds `refetched_at`).
   `changedAt` = the largest `at` of the window's tournaments; `latest` = the single-deck event with the largest `at`.
 - Rank change (decision Nov 13, request R14): `rk0` = rank 24 h before the build, `nw` = first time in the list less than
   72 h ago (not in the first 72 h of a set). Both are computed from the tournaments' `fetched_at` ("the list as a build

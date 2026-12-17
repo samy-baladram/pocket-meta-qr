@@ -58,6 +58,11 @@ def decklist_pids(raw):
     return [e["pid"] for e in ranked] + [e["pid"] for e in raw["entries"] if e["has_list"] and e["place"] is None]
 SKIP_PHRASES = ("special rules", "special rule", "suspended cards", "suspended card")
 RAW_VERSION = 1
+# R110 (Dec 17, 2026): an event where fewer than RECHECK_SHARE of the entries have a deck (lists not public yet, or
+# only a few players gave one), or with no deck at all ("no deck data"), is fetched again every RECHECK_EVERY_H hours
+# for RECHECK_FOR_H hours after its first fetch. The newer file is kept when it has more decks. After RECHECK_FOR_H
+# hours, a done event that is still under RECHECK_SHARE gets index["done"][tid]["lowcov"] = [with a deck, entries].
+RECHECK_SHARE, RECHECK_EVERY_H, RECHECK_FOR_H = 0.5, 6, 48
 
 
 class ParseError(Exception):
@@ -461,6 +466,93 @@ def save(path, obj, indent=None):
     os.replace(tmp, path)
 
 
+def coverage(raw):
+    """[entries with a deck, entries]."""
+    return [sum(1 for e in raw["entries"] if e["decks"]), len(raw["entries"])]
+
+
+def low(cov):
+    return cov[1] and cov[0] < RECHECK_SHARE * cov[1]
+
+
+def _hours(a, b):
+    return (datetime.fromisoformat(b.replace("Z", "+00:00")) - datetime.fromisoformat(a.replace("Z", "+00:00"))).total_seconds() / 3600
+
+
+def store(data, index, ipath, raw, lists, api, stats):
+    """Write a fetched event: raw file, index["done"], decklists of the decklist rule (merged with the stored ones)."""
+    path = os.path.join(data, "raw", raw["date"][:4], raw["date"][5:7], f"{raw['id']}.json")
+    save(path, raw)
+    old = index["done"].get(raw["id"], {})
+    index["done"][raw["id"]] = {"date": raw["date"], "path": os.path.relpath(path, data),
+                                "players": raw["players"], "rule": DECKLIST_RULE}
+    if api != raw["id"]:
+        index["done"][raw["id"]]["api"] = api
+    if old.get("lowcov"):
+        index["done"][raw["id"]]["lowcov"] = old["lowcov"]
+    # The API standings hold every list: keep those of the decklist rule (no extra calls).
+    keep = {pid: lists[pid] for pid in decklist_pids(raw) if pid in lists}
+    if keep:
+        dpath = os.path.join(data, "decklists", f"{raw['id']}.json")
+        save(dpath, {**load(dpath, {}), **keep}, indent=0)
+        stats["decklists"] += len(keep)
+        stats["decks"] += sum(len(v) for v in keep.values())
+        stats["with_energy"] += sum(1 for v in keep.values() for d in v if d["e"])
+    save(ipath, index, indent=1)
+
+
+def recheck(data, index, ipath, f, sets, stats):
+    """R110: fetch low-coverage and "no deck data" events again (see RECHECK_SHARE)."""
+    rc, t = index.setdefault("recheck", {}), now()
+    # Done events fetched in the last RECHECK_FOR_H hours with low coverage (also events fetched before R110).
+    for tid, info in index["done"].items():
+        if tid in rc or info.get("lowcov") or info["date"][:10] < (date.fromisoformat(t[:10]) - timedelta(days=4)).isoformat():
+            continue
+        raw = load(os.path.join(data, info["path"]), None)
+        if raw and _hours(raw["fetched_at"], t) < RECHECK_FOR_H and low(coverage(raw)):
+            rc[tid] = {"first": raw["fetched_at"], "last": raw["fetched_at"], "cov": coverage(raw)}
+    for tid in sorted(rc, key=lambda k: rc[k]["first"]):
+        r = rc[tid]
+        if _hours(r["last"], t) < RECHECK_EVERY_H and _hours(r["first"], t) < RECHECK_FOR_H:
+            continue
+        info = index["done"].get(tid)
+        raw0 = load(os.path.join(data, info["path"]), None) if info else None
+        item = r.get("item") or ({"id": tid, "name": raw0["name"], "organizer": raw0["organizer"], "date": raw0["date"]}
+                                 if raw0 else None)
+        if not item:
+            del rc[tid]
+            continue
+        if _hours(r["first"], t) >= RECHECK_FOR_H:
+            if info and low(r["cov"]):
+                info["lowcov"] = r["cov"]
+            print(f"  recheck end {tid}: {r['cov'][0]} of {r['cov'][1]} entries with a deck after {RECHECK_FOR_H} h"
+                  f"{' (still low)' if low(r['cov']) else ''}: {item['name']}")
+            del rc[tid]
+            save(ipath, index, indent=1)
+            continue
+        api = (info or {}).get("api") or (raw0 or {}).get("api_id") or r.get("api") or tid
+        ev_set = (raw0 or {}).get("set") or current_set(sets, item["date"][:10])["code"]
+        raw, lists, reason = fetch_tournament(f, item, ev_set, api)
+        r["last"] = t
+        if raw is None:
+            print(f"  recheck {tid}: still {reason}")
+        else:
+            cov = coverage(raw)
+            if not raw0 or cov[0] > r["cov"][0]:
+                if raw0:
+                    raw["fetched_at"], raw["refetched_at"] = raw0["fetched_at"], t   # keep the first fetch time
+                store(data, index, ipath, raw, lists, api, stats)
+                index["skipped"].pop(tid, None)
+                if not raw0:
+                    stats["new"] += 1
+            print(f"  recheck {tid}: {cov[0]} of {cov[1]} entries with a deck (before {r['cov'][0]} of {r['cov'][1]})"
+                  f"{'; kept the new file' if not raw0 or cov[0] > r['cov'][0] else ''}: {item['name']}")
+            r["cov"] = max(cov, r["cov"]) if raw0 else cov
+            if not low(r["cov"]):
+                del rc[tid]
+        save(ipath, index, indent=1)
+
+
 def run(args):
     data = args.data
     ipath = os.path.join(data, "index.json")
@@ -506,28 +598,24 @@ def run(args):
                 index["skipped"][it["id"]] = reason
                 stats["skipped"] += 1
                 print(f"  skip {it['id']} ({reason}): {it['name']}")
+                if reason == "no deck data":   # R110: the lists can come later
+                    index.setdefault("recheck", {})[it["id"]] = {
+                        "first": now(), "last": now(), "cov": [0, it["players"]], "api": api,
+                        "item": {k: it[k] for k in ("id", "name", "organizer", "date")}}
                 continue
             diff = check(raw)
             if diff:
                 stats["warnings"] += 1
                 print(f"  warning {it['id']}: {len(diff)} records differ from pairings, e.g. {diff[:3]}")
-            path = os.path.join(data, "raw", raw["date"][:4], raw["date"][5:7], f"{raw['id']}.json")
-            save(path, raw)
-            index["done"][raw["id"]] = {"date": raw["date"], "path": os.path.relpath(path, data),
-                                        "players": raw["players"], "rule": DECKLIST_RULE}
-            if api != raw["id"]:
-                index["done"][raw["id"]]["api"] = api
-            # The API standings hold every list: keep those of the decklist rule (no extra calls).
-            keep = {pid: lists[pid] for pid in decklist_pids(raw) if pid in lists}
-            if keep:
-                save(os.path.join(data, "decklists", f"{raw['id']}.json"), keep, indent=0)
-                stats["decklists"] += len(keep)
-                stats["decks"] += sum(len(v) for v in keep.values())
-                stats["with_energy"] += sum(1 for v in keep.values() for d in v if d["e"])
-            save(ipath, index, indent=1)
+            store(data, index, ipath, raw, lists, api, stats)
             stats["new"] += 1
+            cov = coverage(raw)
+            if low(cov):   # R110
+                index.setdefault("recheck", {})[raw["id"]] = {"first": raw["fetched_at"], "last": raw["fetched_at"], "cov": cov}
+                save(ipath, index, indent=1)
             print(f"  ok {raw['id']} {raw['date'][:10]} {raw['players']}p {len(raw['rounds'])} rounds"
-                  f"{' multi-deck' if raw['multi_deck'] else ''}: {raw['name']}")
+                  f"{' multi-deck' if raw['multi_deck'] else ''}{f' (decks for {cov[0]} of {cov[1]}: fetched again later)' if low(cov) else ''}: {raw['name']}")
+        recheck(data, index, ipath, f, sets, stats)   # R110
         # Decklists. Old-format lists (no energy) are fetched again.
         n_more = queue_more_places(data, index, cur["release"])
         if n_more:
