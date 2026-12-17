@@ -203,7 +203,8 @@ The pairings do not say which deck a player used in a match. Thus:
   (window up to the day before; data.json `nx`); the new set shows from the next day 00:00 UTC once it has 1 finished
   single-deck event. An event's set = the newest set released on or before its day (build_db.py, at build time). Deck table, share, win rate, the shown
   lists, events and stats all use it. Before: the last 7 days (Nov 9 decision; all sets since Nov 13).
-  `ad@<day>` = the adaptive window of an earlier day (stats.json trend). The scraper's below-the-cut queue looks 21
+  R110 (owner, Dec 17, 2026): the rule counts the players with a known deck
+  (`tournaments.known`), so an event with decks for 3 of 91 players adds 3. `ad@<day>` = the adaptive window of an earlier day (stats.json trend). The scraper's below-the-cut queue looks 21
   days back (the longest window).
 - A deck is shown when its share in the window is 0.5 % or more (max 40).
 - "Show more decks" (decision Nov 11, request R9): the decks with 0.2 % <= share < 0.5 % that have at least 1 list

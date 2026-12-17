@@ -667,7 +667,7 @@ const eventLog = { events: 0, lists: 0, qr: 0, none: 0 };
       win = { deck: ev.win.deck, name: d.name, art: w1 && w1.deck === ev.win.deck ? attackersArt(d.name, w1.cards) || d.art : d.art,
         energy: w1 ? w1.energy : d.energy, sc: ev.win.sc };
     }
-    out.push({ tid: ev.tid, name: ev.name, dt: ev.dt, ts: ev.ts, at: ev.at, players: ev.players, url: ev.url, nl: lists.length, win, top: ev.top });
+    out.push({ tid: ev.tid, name: ev.name, dt: ev.dt, ts: ev.ts, at: ev.at, players: ev.players, ...(ev.kn != null ? { kn: ev.kn } : {}), url: ev.url, nl: lists.length, win, top: ev.top });   // R110: kn = players with a known deck (only when < players)
     eventLog.events++; eventLog.lists += lists.length;
   }
   const deckMap = Object.fromEntries([...info].sort(([a], [b]) => a.localeCompare(b)));

@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 41 (Dec 15, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 42 (Dec 17, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,10 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 42 (request R110 of the UI chat, owner Dec 17): **`events.json` `kn`** (new, optional): the players with a
+  known deck, only when it is less than `players` (Limitless had decks for only some players; example: 3 of 91). The
+  window rule (`MIN_PLAYERS`, `wd`, `bige`) counts **players with a known deck** only. `summary` is unchanged (all
+  entries). The scraper fetches such events again for 48 h (DATA.md).
 - Version 41 (request R109 of the UI chat, owner Dec 15): window steps **`[7, 14, 21]`** (was `[7, 10, 14]`): whole
   weeks, so every weekday counts the same number of times. `wd` can now be 21 (`wr` "late" when `wd` > 7, as before);
   `tr.wd`, `rk0` / `nw` use the same steps. No field changes. The rest of the rule is the same (see "Window").
@@ -339,7 +343,7 @@ Code: `pipeline/window.py`. For the build day D (UTC); R = a set's release day (
 3. **Days 1-7 of the set** (D < FLOOR + 7): window = FLOOR .. D (`wr` "early" while `wd` < 7). Day 2 has `wd` 2 (the
    release day + today).
 4. **From day 8 (v34, one way):** lengths **`WINDOW_STEPS = [7, 14, 21]`** (v41, R109; was `[7, 10, 14]`), **`MIN_PLAYERS = 1750`** (players of
-   single-deck events). The length only grows in a set: if the current length has fewer than 1,750 players, the next
+   single-deck events; v42: players with a known deck). The length only grows in a set: if the current length has fewer than 1,750 players, the next
    longer step with 1,750 (else 21). A longer step that does not have its full days since FLOOR yet is taken without a
    count (a quiet set's day 8: 14). **Stable day:** a length's players are counted on the same number of complete days,
    ending the day before D, so the length is fixed for the whole day and can change only at midnight UTC. The length
@@ -461,6 +465,7 @@ The lists 2..`nv` of the deck, in order (`nu` high first). Same fields as "list"
 | `events` | every **single-deck** Standard event of the window (multi-deck events are left out: no single list per player), newest first (start time) |
 | `tid` | Limitless tournament id; the event's lists are in `t/<tid>.json` |
 | `name`, `dt`, `players`, `url` | event name, day `YYYY-MM-DD`, entries, Limitless standings link |
+| `kn` | **new in v42 (R110), optional.** players with a known deck, only when less than `players` (for a note such as "Decks known for 3 of 91 players"). Absent = every player has a deck |
 | `ts` | **new in v15.** start time, ISO UTC (`"2026-11-11T22:00:00Z"`; Limitless start time) |
 | `at` | **new in v15.** when the event reached the site, ISO UTC: the time the scraper stored the finished tournament (raw `fetched_at`; the raw file is written once, so `at` does not change later). Usually 1-5 h after `ts` (the event must end, then the next hourly run finds it) |
 | `nl` | number of lists in `t/<tid>.json` (the public decklists: top 25 % of the players, 8 to 32; events fetched before Nov 9: 16). Not changed by the v13 top-player rule |

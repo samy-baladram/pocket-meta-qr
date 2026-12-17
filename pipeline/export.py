@@ -254,7 +254,7 @@ def main():
     # fetched_at <= T and a day in the 7 days that end on T's date (UTC); share as in build_db.py (every deck of an
     # entry counts 1; R106, Dec 13: single-deck tournaments only, 1 deck per entry); decks with share >= MORE_SHARE;
     # rank = players high first, then archetype.
-    trows = db.execute("SELECT id, day, fetched_at, players, multi_deck FROM tournaments WHERE fetched_at IS NOT NULL").fetchall()
+    trows = db.execute("SELECT id, day, fetched_at, known, multi_deck FROM tournaments WHERE fetched_at IS NOT NULL").fetchall()   # R110: known decks
     releases = [r[0] for r in db.execute("SELECT release FROM sets")]
     arch_rows = defaultdict(list)
     for tid, arch in db.execute("""SELECT d.tid, d.archetype FROM entry_decks d JOIN tournaments t ON t.id = d.tid
@@ -425,8 +425,8 @@ def main():
 
     events, used = [], set()
     dl = {t: i.get("dl", 0) for t, i in json.load(open(os.path.join(a.data, "index.json"))).get("done", {}).items()}
-    for tid, name, date, day, players, fetched in db.execute(
-            f"SELECT id, name, date, day, players, fetched_at FROM tournaments WHERE multi_deck = 0 AND id IN ({q}) "
+    for tid, name, date, day, players, fetched, known in db.execute(
+            f"SELECT id, name, date, day, players, fetched_at, known FROM tournaments WHERE multi_deck = 0 AND id IN ({q}) "
             "ORDER BY date DESC, id", tids).fetchall():
         rows = db.execute("""SELECT e.pid, e.name, e.place, e.w, e.l, e.t,
                                     (SELECT archetype FROM entry_decks d WHERE d.tid = e.tid AND d.pid = e.pid AND d.idx = 0)
@@ -448,7 +448,8 @@ def main():
         # R13 (Nov 12, 2026): ts = start time, at = when the event reached the site (raw fetched_at; written once).
         events.append({"tid": tid, "name": name, "dt": day, "date": date, "ts": date, "at": fetched, "players": players,
                        "url": f"https://play.limitlesstcg.com/tournament/{tid}/standings",
-                       "win": first, "top": top, "entries": entries})
+                       "win": first, "top": top, "entries": entries,
+                       **({"kn": known} if known < players else {})})   # R110: decks known for kn of players
     # Decks of the events that are not in the deck table: 1 recent list of the current set (for name, art, energy)
     # and the energy votes. Decks in the table use their list 1.
     shown = {d["id"] for d in decks}

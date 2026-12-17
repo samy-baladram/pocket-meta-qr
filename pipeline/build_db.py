@@ -26,7 +26,8 @@ CREATE TABLE sets (code TEXT PRIMARY KEY, name TEXT, release TEXT, cards INTEGER
 CREATE TABLE tournaments (
   id TEXT PRIMARY KEY, name TEXT, organizer TEXT, date TEXT, day TEXT, set_code TEXT,
   multi_deck INTEGER, players INTEGER, swiss_rounds INTEGER, top_cut INTEGER, record_diffs INTEGER,
-  fetched_at TEXT);  -- when the scraper stored the raw file (raw files are written once), ISO UTC
+  fetched_at TEXT,   -- when the scraper stored the raw file (the first fetch; R110: kept when fetched again), ISO UTC
+  known INTEGER);    -- R110 (Dec 17, 2026): entries with a deck (= players, except events where Limitless lacks decks)
 CREATE TABLE entries (
   tid TEXT, pid TEXT, name TEXT, country TEXT, place INTEGER, points INTEGER,
   w INTEGER, l INTEGER, t INTEGER, drop_ INTEGER, has_list INTEGER, n_decks INTEGER, made_top INTEGER,
@@ -107,12 +108,12 @@ def load_raw(db, data, sets=()):
         tid = raw["id"]
         top_players = {p for r in raw["rounds"] if r["kind"] == "top" for m in r["matches"] for p in (m["a"], m["b"]) if p}
         diffs = record_check(raw)
-        db.execute("INSERT INTO tournaments VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+        db.execute("INSERT INTO tournaments VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", (
             tid, raw["name"], raw["organizer"], raw["date"], raw["date"][:10],
             set_of_day(sets, raw["date"][:10]) or raw.get("set"),
             int(raw["multi_deck"]), raw["players"],
             sum(r["kind"] == "swiss" for r in raw["rounds"]), int(any(r["kind"] == "top" for r in raw["rounds"])), diffs,
-            raw.get("fetched_at")))
+            raw.get("fetched_at"), sum(1 for e in raw["entries"] if e["decks"])))
         for e in raw["entries"]:
             db.execute("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                 tid, e["pid"], e["name"], e["country"], e["place"], e["points"], e["w"], e["l"], e["t"],
@@ -207,7 +208,9 @@ def build(data, ref, top):
     n = load_raw(db, data, sets["sets"])
     # R87: the shown set = the set whose release is the adaptive window's floor (on a new set's release day the old
     # set is still shown: "hold"); sets.json "current" (the newest released set) stays the scraper's set.
-    tourns = db.execute("SELECT id, day, players, multi_deck FROM tournaments").fetchall()
+    # R110 (owner, Dec 17, 2026): the window rule counts the players with a known deck (an event where Limitless has
+    # decks for 3 of 91 players adds 3, not 91).
+    tourns = db.execute("SELECT id, day, known, multi_deck FROM tournaments").fetchall()
     releases = [r[0] for r in db.execute("SELECT release FROM sets")]
     w0 = window_for(ref, tourns, releases)
     shown = db.execute("SELECT code FROM sets WHERE release = ? AND code NOT LIKE 'P-%'", (w0["floor"],)).fetchone()
