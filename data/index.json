@@ -847,7 +847,8 @@
   "6b0cf627e0b5cca158bc0951": "rules: suspended cards",
   "6b0a0165ada8eea1c94d42d4": "players: 4",
   "6b043018e0b5cca158bbba3b": "no deck data",
-  "6b22e094d3a8bbad6366b3ef": "no deck data"
+  "6b22e094d3a8bbad6366b3ef": "no deck data",
+  "6b22c3ded3a8bbad6366b1f5": "no deck data"
  },
  "decklists": {},
  "recheck": {
@@ -872,6 +873,21 @@
     "name": "Block Dragon Standard (Any 2 ⭐️card prize)",
     "organizer": "Bolt Revolt",
     "date": "2026-12-16T23:30:00.000Z"
+   }
+  },
+  "6b22c3ded3a8bbad6366b1f5": {
+   "first": "2026-12-17T07:01:19Z",
+   "last": "2026-12-17T07:01:19Z",
+   "cov": [
+    0,
+    27
+   ],
+   "api": "6b22c3ded3a8bbad6366b1f5",
+   "item": {
+    "id": "6b22c3ded3a8bbad6366b1f5",
+    "name": "OTS Pokemon TCG Pocket Arena Pop Up | $5",
+    "organizer": "The Underground",
+    "date": "2026-12-17T04:30:00.000Z"
    }
   }
  }
