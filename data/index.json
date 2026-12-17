@@ -825,6 +825,12 @@
    "path": "raw/2026/12/6b1d9d990b0fde77631dc7ea.json",
    "players": 17,
    "rule": "all2"
+  },
+  "6b1428b87af758ea4ced0ea2": {
+   "date": "2026-12-12T00:00:00Z",
+   "path": "raw/2026/12/6b1428b87af758ea4ced0ea2.json",
+   "players": 13,
+   "rule": "all2"
   }
  },
  "skipped": {
@@ -854,7 +860,7 @@
  "recheck": {
   "6b220f85d3a8bbad6366aed7": {
    "first": "2026-12-16T20:01:14Z",
-   "last": "2026-12-17T10:00:55Z",
+   "last": "2026-12-17T16:01:12Z",
    "cov": [
     3,
     91
