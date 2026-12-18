@@ -1,15 +1,30 @@
 {
  "Professor's Research": {
   "id": "pa-007",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
-  "u": 1,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 11,
+  "u": 4,
   "pack": null,
-  "nd": 1,
+  "nd": 4,
   "L": [
    [
     "Dedenne ex Indeedee ex",
+    2,
+    1
+   ],
+   [
+    "Blastoise Lugia ex",
+    2,
+    1
+   ],
+   [
+    "Entei ex Charizard",
+    2,
+    1
+   ],
+   [
+    "Mega Altaria ex Espeon",
     2,
     1
    ]
@@ -17,15 +32,35 @@
  },
  "Poké Ball": {
   "id": "pa-005",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
-  "u": 1,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 14,
+  "u": 5,
   "pack": null,
-  "nd": 1,
+  "nd": 5,
   "L": [
    [
     "Dedenne ex Indeedee ex",
+    2,
+    1
+   ],
+   [
+    "Hydreigon Mega Absol ex",
+    2,
+    1
+   ],
+   [
+    "Blastoise Lugia ex",
+    2,
+    1
+   ],
+   [
+    "Entei ex Charizard",
+    2,
+    1
+   ],
+   [
+    "Mega Altaria ex Espeon",
     2,
     1
    ]
@@ -33,18 +68,33 @@
  },
  "Copycat": {
   "id": "b1-225",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
-  "u": 1,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 11,
+  "u": 4,
   "pack": [
    "Mega Rising Mega Gyarados pack",
    "Mega Rising pack"
   ],
-  "nd": 1,
+  "nd": 4,
   "L": [
    [
     "Dedenne ex Indeedee ex",
+    2,
+    1
+   ],
+   [
+    "Hydreigon Mega Absol ex",
+    2,
+    1
+   ],
+   [
+    "Blastoise Lugia ex",
+    1,
+    1
+   ],
+   [
+    "Mega Altaria ex Espeon",
     2,
     1
    ]
@@ -52,18 +102,23 @@
  },
  "Cyrus": {
   "id": "a2-150",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
-  "u": 1,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 6,
+  "u": 2,
   "pack": [
    "Space-Time Smackdown Palkia pack",
    "Space-Time Smackdown pack"
   ],
-  "nd": 1,
+  "nd": 2,
   "L": [
    [
     "Dedenne ex Indeedee ex",
+    1,
+    1
+   ],
+   [
+    "Hydreigon Mega Absol ex",
     1,
     1
    ]
@@ -71,7 +126,7 @@
  },
  "Serena's Choice": {
   "id": "c1-127",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 6,
   "u": 2,
@@ -95,7 +150,7 @@
  },
  "Field Blower": {
   "id": "b3-147",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 6,
   "u": 2,
@@ -193,7 +248,7 @@
  },
  "Rare Candy": {
   "id": "a3-144",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 6,
   "u": 2,
@@ -217,7 +272,7 @@
  },
  "Sabrina": {
   "id": "a1-225",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 6,
   "u": 2,
@@ -430,7 +485,7 @@
  },
  "Repel": {
   "id": "a3a-064",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -449,7 +504,7 @@
  },
  "Deceptive Needle": {
   "id": "b4-148",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -468,26 +523,31 @@
  },
  "Eviolite": {
   "id": "c1-123",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
-  "u": 1,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 6,
+  "u": 2,
   "pack": [
    "Dual Fusion Mega Mewtwo X or Pikachu pack",
    "Dual Fusion pack"
   ],
-  "nd": 1,
+  "nd": 2,
   "L": [
    [
     "Dedenne ex Indeedee ex",
     2,
+    1
+   ],
+   [
+    "Blastoise Lugia ex",
+    1,
     1
    ]
   ]
  },
  "Mega Altaria ex": {
   "id": "b1-102",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -506,7 +566,7 @@
  },
  "Mega Absol ex": {
   "id": "b1-151",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -525,7 +585,7 @@
  },
  "Swablu": {
   "id": "b1-196",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -656,26 +716,31 @@
  },
  "Small Balloon": {
   "id": "b3b-064",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
-  "u": 1,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 6,
+  "u": 2,
   "pack": [
    "Everyday Wonders pack",
    "Everyday Wonders pack"
   ],
-  "nd": 1,
+  "nd": 2,
   "L": [
    [
     "Dedenne ex Indeedee ex",
     2,
+    1
+   ],
+   [
+    "Mega Altaria ex Espeon",
+    1,
     1
    ]
   ]
  },
  "Flame Patch": {
   "id": "b1-217",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -694,7 +759,7 @@
  },
  "Eevee": {
   "id": "b1-184",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -713,7 +778,7 @@
  },
  "Entei ex": {
   "id": "a4a-010",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -776,7 +841,7 @@
  },
  "Charizard": {
   "id": "c1-018",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -795,7 +860,7 @@
  },
  "Charmeleon": {
   "id": "b2b-008",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -814,7 +879,7 @@
  },
  "Blue's Provocation": {
   "id": "c1-126",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 6,
   "u": 2,
@@ -857,9 +922,9 @@
  },
  "Giant Cape": {
   "id": "a2-147",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 3,
   "u": 1,
   "pack": [
    "Space-Time Smackdown Dialga pack",
@@ -935,7 +1000,7 @@
  },
  "Training Area": {
   "id": "b2-153",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -954,7 +1019,7 @@
  },
  "Charmander": {
   "id": "b2b-007",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -1012,9 +1077,9 @@
  },
  "Oricorio": {
   "id": "a3-066",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 3,
   "u": 1,
   "pack": [
    "Celestial Guardians Solgaleo pack",
@@ -1031,7 +1096,7 @@
  },
  "Igglybuff": {
   "id": "a4a-059",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -1079,7 +1144,7 @@
  },
  "Darkrai": {
   "id": "b2b-040",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -1098,7 +1163,7 @@
  },
  "Espeon": {
   "id": "b3a-020",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -1204,7 +1269,7 @@
  },
  "Rainbow Cave": {
   "id": "b4-155",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -1410,7 +1475,7 @@
  },
  "Hiking Trail": {
   "id": "b2b-069",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -1507,7 +1572,7 @@
  },
  "Deino": {
   "id": "b1-155",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -1526,7 +1591,7 @@
  },
  "Hydreigon": {
   "id": "b1-157",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -1733,9 +1798,9 @@
  },
  "Indeedee ex": {
   "id": "b1-121",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 3,
   "u": 1,
   "pack": [
    "Mega Rising Mega Altaria pack",
@@ -1752,7 +1817,7 @@
  },
  "Bombirdier": {
   "id": "b3-115",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -1790,9 +1855,9 @@
  },
  "Starting Plains": {
   "id": "b2-154",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 3,
   "u": 1,
   "pack": [
    "Fantastical Parade pack",
@@ -2043,9 +2108,9 @@
  },
  "Dedenne ex": {
   "id": "b3b-024",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 3,
   "u": 1,
   "pack": [
    "Everyday Wonders pack",
@@ -2149,9 +2214,9 @@
  },
  "Clear Veil": {
   "id": "b4-149",
-  "seen": "2026-12-17",
-  "dates": "Dec 16",
-  "pct": 33,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 17",
+  "pct": 3,
   "u": 1,
   "pack": [
    "Ruler of the Skies pack",
@@ -2235,7 +2300,7 @@
  },
  "Mantyke": {
   "id": "a4a-023",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -3145,7 +3210,7 @@
  },
  "Elemental Switch": {
   "id": "a4-151",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -3909,7 +3974,7 @@
  },
  "Squirtle": {
   "id": "a1-053",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -3928,7 +3993,7 @@
  },
  "Blastoise": {
   "id": "c1-031",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -4042,7 +4107,7 @@
  },
  "Ilima": {
   "id": "a3-149",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -5052,7 +5117,7 @@
  },
  "Team Rocket's Lapras": {
   "id": "b4a-013",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 3,
   "u": 1,
@@ -5071,7 +5136,7 @@
  },
  "?": {
   "id": "c2-079",
-  "seen": "2026-12-17",
+  "seen": "2026-12-18",
   "dates": "Dec 16 – 17",
   "pct": 6,
   "u": 2,
