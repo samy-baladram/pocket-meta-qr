@@ -46,6 +46,18 @@ const fbCount = { cards: 0, sets: new Set() };
       image: null, fb: 1 });
     fbCount.cards++; fbCount.sets.add(code);
   }
+  // Dec 18, 2026 (owner): + the Limitless card page of a backup card (pipeline/limitless_cards.py, cache/): types,
+  // attacks with costs, ability, trainer kind and text, stage, HP. Then the energy guess, card kinds and the same-text
+  // merge work for it too. Only for backup cards: PocketDecks stays first.
+  let lt = {};
+  try { lt = JSON.parse(readFileSync("cache/limitless-cards.json", "utf8")); } catch {}
+  for (const [id, x] of Object.entries(lt)) {
+    const c = PD.get(id);
+    if (!c?.fb) continue;
+    const { at, name, ...rest } = x;
+    Object.assign(c, Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined)), { lt: 1 });
+    fbCount.lt = (fbCount.lt || 0) + 1;
+  }
 }
 // R16b (Nov 13, 2026): tid + pid of a finish (row.key = "<tid>/<pid>") for the page's link to the Limitless decklist.
 const src = (row) => {
@@ -851,6 +863,6 @@ if (allLog.under.length) problems.push(`R46: ${allLog.under.length} lists with n
 console.log(`R86 rows: ${finLog.lists} lists, fin + fo = na: ${finLog.lists - finLog.diff.length}, dropped rows ${finLog.dropped}` +
   (finLog.diff.length ? `; differ: ${finLog.diff.join("; ")}` : ""));
 if (dropped.length) console.log("decks with more groups than kept:\n  " + dropped.join("\n  "));
-if (fbCount.cards) console.log(`backup card data (flibustier, not in PocketDecks yet): ${fbCount.cards} cards of ${[...fbCount.sets].sort().join(", ")}; used on the site: ${[...keepImg].filter((id) => PD.get(id)?.fb).length}`);
+if (fbCount.cards) console.log(`backup card data (flibustier, not in PocketDecks yet): ${fbCount.cards} cards of ${[...fbCount.sets].sort().join(", ")}; with Limitless card text: ${fbCount.lt || 0}; used on the site: ${[...keepImg].filter((id) => PD.get(id)?.fb).length} (with text: ${[...keepImg].filter((id) => PD.get(id)?.lt).length})`);
 console.log("problems:", problems.join("; ") || "none");
 for (const d of decks) console.log(d.rank, d.name, `(${d.nv} lists)`, "->", d.energy.join("+"));
