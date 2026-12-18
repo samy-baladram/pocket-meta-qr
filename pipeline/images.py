@@ -104,7 +104,12 @@ for pk in spec.get("packs", []):
     if done(f"p/{pk['id']}.webp"):
         continue
     try:
-        im = raw("pack-" + pk["id"], pk["url"])
+        try:
+            im = raw("pack-" + pk["id"], pk["url"])
+        except Exception:
+            if not pk.get("alt"):   # Dec 19: a promo volume with no art yet -> the promo set logo
+                raise
+            im = raw("pack-alt-" + pk["id"], pk["alt"])
         w = min(PACK_W, im.width)
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(out, "WEBP", quality=82, method=6)
     except Exception as e:

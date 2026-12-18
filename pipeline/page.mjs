@@ -327,7 +327,7 @@ function cardPages(full, dataDir, outDir, seenFile) {
   // the main print's packs: [long, short]: "Dual Fusion Mega Mewtwo X or Pikachu pack", "Dual Fusion pack"; null = promo
   const orJoin = (L) => (L.length > 1 ? L.slice(0, -1).join(", ") + " or " + L.at(-1) : L[0]);
   const packText = (id) => {
-    const ps = ((P && P.cards[id]) || []).filter((k) => !/^p[ab]-/.test(k) && P.packs[k]);
+    const ps = ((P && P.cards[id]) || []).filter((k) => !/^p[a-z]-/.test(k) && P.packs[k]);
     if (!ps.length) return null;
     const bySet = new Map();
     for (const k of ps) {
@@ -357,7 +357,7 @@ function cardPages(full, dataDir, outDir, seenFile) {
   for (const n of Object.keys(rec)) if (daysAgo(today, rec[n].seen) > NOINDEX_DAYS) delete rec[n];
   if (seenFile && !LR) writeFileSync(seenFile, JSON.stringify(rec, null, 1) + "\n");   // Step 4c: a language page only reads it
   const datesL = LR ? spanText(LANG, D.span[0], D.span[1]) : null;
-  const packsOf = (id) => ((P && P.cards[id]) || []).filter((k) => !/^p[ab]-/.test(k) && P.packs[k]).map((k) => {   // Step 4c
+  const packsOf = (id) => ((P && P.cards[id]) || []).filter((k) => !/^p[a-z]-/.test(k) && P.packs[k]).map((k) => {   // Step 4c
     const pk = P.packs[k], st = P.sets?.[pk.set], setName = st?.name || pk.set.toUpperCase();
     return { set: pk.set, setName, pack: pk.name, solo: Object.values(P.packs).filter((x) => x.set === pk.set).length === 1 || pk.name === setName }; });
   const out = [], plural = (k, w, ws) => `${k} ${k === 1 ? w : ws || w + "s"}`;
@@ -422,7 +422,7 @@ function packBuild(dataDir) {
       if (n / np < 0.5) continue;
       const name = nm(cid) || cid;
       for (const p of PK.cards[cid] || []) {
-        if (/^p[ab]-/.test(p) || !PK.packs[p]) continue;
+        if (/^p[a-z]-/.test(p) || !PK.packs[p]) continue;
         const P = by[p] || (by[p] = new Map());
         if (!P.has(name)) P.set(name, { n: name, ids: new Map(), decks: new Map() });
         const c = P.get(name);
@@ -431,7 +431,7 @@ function packBuild(dataDir) {
       }
     }
   }
-  return Object.keys(PK.packs).filter((p) => !/^p[ab]-/.test(p) && (PK.sets[PK.packs[p].set] || {}).release).map((p) => {
+  return Object.keys(PK.packs).filter((p) => !/^p[a-z]-/.test(p) && (PK.sets[PK.packs[p].set] || {}).release).map((p) => {
     const k = PK.packs[p], st = PK.sets[k.set];
     const cards = [...(by[p] || new Map()).values()].map((c) => {
       const ds = [...c.decks].map(([id, cp]) => ({ d: dk.get(id), c: cp })).sort((a, z) => z.d.share - a.d.share);

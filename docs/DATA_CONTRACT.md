@@ -1,6 +1,6 @@
 # Pocket Meta QR — data contract (what the page reads)
 
-Version: 42 (Dec 17, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
+Version: 43 (Dec 19, 2026). Written by the GitHub pipeline (`pipeline/build.mjs`) in the repo
 `samy-baladram/pocket-meta-qr`. The page (`index.html`) loads these files by relative paths.
 The pipeline never edits `index.html`: the UI is made in the Claude artifact, then copied to the repo.
 
@@ -10,6 +10,13 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   Thus our numbers differ a little from the Limitless deck table (see "Definitions").
 - `rank` can skip numbers in `decks`: a deck without a list in the window is not in `decks`. Since v12 it is in
   `nolist` (same file), so `decks` + `nolist` of `data.json` and `more.json` together have no gap.
+- Version 43 (owner, Dec 19): **promo pack volumes in `packs.json`.** A Promo-B / Promo-C card now points to its promo
+  pack volume (from flibustier), not to one "Promo-B" pack: `"pb-024": ["pb-promov3"]`, pack
+  `{ "set": "pb", "name": "B Series Vol. 3", "img": "pb-promov3" }` (the volume art; the Promo-B logo when PocketDecks
+  has no art for the volume yet; Promo-C: `img` null for now). A promo card with no known volume keeps its set pack
+  (`pb-booster`, `pc-booster`, `pa-shop`, ...). Promo packs (`set` pa, pb, pc) are not booster packs: the pack pages and
+  the "packs that give the most cards" skip them (page.mjs: now all `p?-`, before only pa / pb, so `pc-booster` had a
+  pack page by mistake).
 - Version 42 (request R110 of the UI chat, owner Dec 17): **`events.json` `kn`** (new, optional): the players with a
   known deck, only when it is less than `players` (Limitless had decks for only some players; example: 3 of 91). The
   window rule (`MIN_PLAYERS`, `wd`, `bige`) counts **players with a known deck** only. `summary` is unchanged (all
@@ -582,7 +589,8 @@ but no shown list or `alt` of it has the card. On Nov 9 this happens 0 times (no
 {
   "sets":  { "c1": { "name": "Dual Fusion", "release": "2026-10-29" } },
   "packs": { "c1-pikachu": { "set": "c1", "name": "Pikachu", "img": "c1-pikachu" },
-             "pa-shop":    { "set": "pa", "name": "Shop", "img": "promo-a" } },
+             "pa-shop":    { "set": "pa", "name": "Shop", "img": "promo-a" },
+             "pb-promov3": { "set": "pb", "name": "B Series Vol. 3", "img": "pb-promov3" } },
   "cards": { "c1-127": ["c1-pikachu"], "a1-110": ["a1-charizard", "a1-mewtwo", "a1-pikachu"] }
 }
 ```
