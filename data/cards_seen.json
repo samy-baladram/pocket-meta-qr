@@ -296,53 +296,23 @@
  },
  "Mars": {
   "id": "a2-155",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 8,
-  "u": 39,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 2,
   "pack": [
    "Space-Time Smackdown Palkia pack",
    "Space-Time Smackdown pack"
   ],
-  "nd": 8,
+  "nd": 2,
   "L": [
    [
-    "Suicune ex Baxcalibur",
-    1,
-    9
-   ],
-   [
-    "Hoopa ex Mega Absol ex",
-    1,
-    13
-   ],
-   [
-    "Entei ex Charizard",
+    "Mega Diancie ex Carbink",
     1,
     1
    ],
    [
-    "Vespiquen ex Shuckle ex",
-    1,
-    3
-   ],
-   [
     "Hoopa ex Mega Sableye ex",
-    1,
-    5
-   ],
-   [
-    "Mega Greninja ex Greninja ex",
-    1,
-    3
-   ],
-   [
-    "Greninja ex Mega Greninja ex",
-    1,
-    4
-   ],
-   [
-    "Mega Diancie ex Carbink",
     1,
     1
    ]
@@ -507,28 +477,18 @@
  },
  "Hoopa ex": {
   "id": "b4-103",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 4,
-  "u": 19,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
   ],
-  "nd": 3,
+  "nd": 1,
   "L": [
    [
-    "Hoopa ex Mega Absol ex",
-    2,
-    13
-   ],
-   [
     "Hoopa ex Mega Sableye ex",
-    2,
-    5
-   ],
-   [
-    "Hoopa ex Greninja",
     2,
     1
    ]
@@ -1011,21 +971,26 @@
   ]
  },
  "Magnemite": {
-  "id": "a1-097",
+  "id": "b1a-024",
   "seen": "2026-12-18",
-  "dates": "Dec 16 – 17",
-  "pct": 5,
-  "u": 4,
+  "dates": "Dec 16 – 18",
+  "pct": 4,
+  "u": 7,
   "pack": [
-   "Genetic Apex Pikachu pack",
-   "Genetic Apex pack"
+   "Crimson Blaze pack",
+   "Crimson Blaze pack"
   ],
-  "nd": 1,
+  "nd": 2,
   "L": [
    [
     "Miraidon ex Magnezone",
     4,
     3
+   ],
+   [
+    "Magnezone ex Magnezone",
+    2,
+    1
    ]
   ]
  },
@@ -1635,30 +1600,20 @@
  },
  "Arena of Antiquity": {
   "id": "b3-154",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 4,
-  "u": 18,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
   ],
-  "nd": 3,
+  "nd": 1,
   "L": [
    [
-    "Mega Lucario ex Lucario",
+    "Mega Lucario ex Hitmontop",
     1,
-    11
-   ],
-   [
-    "Mega Lucario ex Greninja",
-    1,
-    4
-   ],
-   [
-    "Mega Mewtwo X ex Mantyke",
-    1,
-    3
+    1
    ]
   ]
  },
@@ -1702,59 +1657,39 @@
  },
  "Mega Diancie ex": {
   "id": "b3b-032",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 2,
-  "u": 9,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 2,
   "pack": [
    "Everyday Wonders pack",
    "Everyday Wonders pack"
   ],
-  "nd": 3,
+  "nd": 1,
   "L": [
-   [
-    "Mega Mewtwo X ex Mega Diancie ex",
-    1,
-    5
-   ],
    [
     "Mega Diancie ex Carbink",
     2,
-    3
-   ],
-   [
-    "Giratina ex Indeedee ex",
-    1,
-    1
+    2
    ]
   ]
  },
  "Flutter Mane": {
   "id": "b3b-035",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 2,
-  "u": 11,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 2,
   "pack": [
    "Everyday Wonders pack",
    "Everyday Wonders pack"
   ],
-  "nd": 3,
+  "nd": 1,
   "L": [
-   [
-    "Mega Mewtwo X ex Mega Diancie ex",
-    1,
-    5
-   ],
    [
     "Mega Diancie ex Carbink",
     1,
-    3
-   ],
-   [
-    "Mega Mewtwo X ex Mantyke",
-    1,
-    3
+    2
    ]
   ]
  },
@@ -1832,9 +1767,9 @@
  },
  "Rocky Helmet": {
   "id": "a2-148",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 0,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
   "u": 2,
   "pack": [
    "Space-Time Smackdown Palkia pack",
@@ -1843,12 +1778,12 @@
   "nd": 2,
   "L": [
    [
-    "Dedenne ex Indeedee ex",
+    "Magnezone ex Magnezone",
     1,
     1
    ],
    [
-    "Mega Lucario ex Lucario",
+    "Mega Lucario ex Hitmontop",
     2,
     1
    ]
@@ -1926,25 +1861,20 @@
  },
  "Carbink": {
   "id": "b3b-031",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 2,
-  "u": 8,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 2,
   "pack": [
    "Everyday Wonders pack",
    "Everyday Wonders pack"
   ],
-  "nd": 2,
+  "nd": 1,
   "L": [
-   [
-    "Mega Mewtwo X ex Mega Diancie ex",
-    2,
-    5
-   ],
    [
     "Mega Diancie ex Carbink",
     2,
-    3
+    2
    ]
   ]
  },
@@ -2103,49 +2033,39 @@
  },
  "Mega Lucario ex": {
   "id": "b3-081",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 3,
-  "u": 16,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
   ],
-  "nd": 2,
+  "nd": 1,
   "L": [
    [
-    "Mega Lucario ex Lucario",
+    "Mega Lucario ex Hitmontop",
     2,
-    11
-   ],
-   [
-    "Mega Lucario ex Greninja",
-    1,
-    5
+    1
    ]
   ]
  },
  "Korrina": {
   "id": "b3-149",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 3,
-  "u": 14,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
   ],
-  "nd": 2,
+  "nd": 1,
   "L": [
    [
-    "Mega Lucario ex Lucario",
+    "Mega Lucario ex Hitmontop",
     1,
-    11
-   ],
-   [
-    "Mega Mewtwo X ex Mantyke",
-    2,
-    3
+    1
    ]
   ]
  },
@@ -2376,25 +2296,20 @@
  },
  "Riolu": {
   "id": "a2-091",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 5,
-  "u": 27,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Space-Time Smackdown Dialga pack",
    "Space-Time Smackdown pack"
   ],
-  "nd": 2,
+  "nd": 1,
   "L": [
    [
-    "Mega Lucario ex Lucario",
-    5,
-    7
-   ],
-   [
-    "Mega Lucario ex Greninja",
+    "Mega Lucario ex Hitmontop",
     2,
-    5
+    1
    ]
   ]
  },
@@ -2438,25 +2353,20 @@
  },
  "Protective Poncho": {
   "id": "b2-147",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 4,
-  "u": 20,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Fantastical Parade pack",
    "Fantastical Parade pack"
   ],
-  "nd": 2,
+  "nd": 1,
   "L": [
    [
     "Dedenne ex Indeedee ex",
-    1,
-    17
-   ],
-   [
-    "Mega Lucario ex Lucario",
-    1,
-    3
+    2,
+    1
    ]
   ]
  },
@@ -3926,9 +3836,9 @@
  },
  "Magnezone ex": {
   "id": "b3-054",
-  "seen": "2026-12-16",
-  "dates": "Nov 25 – Dec 15",
-  "pct": 0,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
   "u": 1,
   "pack": [
    "Pulsing Aura pack",
@@ -4216,9 +4126,9 @@
  },
  "Hitmontop": {
   "id": "a4-102",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 0,
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
   "u": 1,
   "pack": [
    "Wisdom of Sea and Sky Ho-Oh or Lugia pack",
@@ -4227,8 +4137,8 @@
   "nd": 1,
   "L": [
    [
-    "Mega Lucario ex Lucario",
-    1,
+    "Mega Lucario ex Hitmontop",
+    2,
     1
    ]
   ]
@@ -5064,6 +4974,22 @@
     "Zoroark ex Mega Absol ex",
     1,
     1
+   ]
+  ]
+ },
+ "Hoopa": {
+  "id": "c2-047",
+  "seen": "2026-12-18",
+  "dates": "Dec 16 – 18",
+  "pct": 1,
+  "u": 2,
+  "pack": null,
+  "nd": 1,
+  "L": [
+   [
+    "Mega Diancie ex Carbink",
+    1,
+    2
    ]
   ]
  }
