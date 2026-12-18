@@ -34,7 +34,13 @@ def width_changed(folder, w):
 REMAKE = {"c": width_changed("c", THUMB_W), "p": width_changed("p", PACK_W)}
 def done(rel):
     return os.path.exists("site/" + rel) and not REMAKE.get(rel.split("/")[0])
-urls = {c["id"]: c["url"] for c in spec["cards"]}
+# Dec 18, 2026: a card that the PocketDecks data does not have yet (a new set, for example C2 on its first days) has
+# no "url". Skip it (it gets its images when the data has it); before, this line stopped the whole step (KeyError).
+urls = {c["id"]: c["url"] for c in spec["cards"] if c.get("url")}
+no_url = sorted(c["id"] for c in spec["cards"] if not c.get("url"))
+if no_url:
+    print(f"no image source yet (not in the PocketDecks card data): {len(no_url)} cards: {', '.join(no_url[:30])}"
+          f"{' ...' if len(no_url) > 30 else ''}")
 failed = []
 RAW = "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images"
 
