@@ -23,7 +23,7 @@ jobs:
               if ref: h["Referer"] = ref
               r = op.open(urllib.request.Request(url, data=data, headers=h), timeout=60)
               b = r.read(); time.sleep(3); return r.headers.get("Content-Type"), b
-          for tid, pid in [("6b232577d3a8bbad6366b88f", "luckyex888"), ("6b23a5c2d3a8bbad6366bbd6", "nuggie_d")]:
+          for tid, pid in [("6b232577d3a8bbad6366b88f", "luckyex888"), ("6b23a5c2d3a8bbad6366bbd6", "nuggie_d"), ("6b232577d3a8bbad6366b88f", "red_d_beer")]:
               url = f"https://play.limitlesstcg.com/tournament/{tid}/player/{pid}/decklist"
               ct, b = get(url)
               s = BeautifulSoup(b, "html.parser")
@@ -33,7 +33,7 @@ jobs:
                   print("energy element:", str(el)[:200])
               for f in s.find_all("form", action=re.compile("imggen")):
                   fields = {i.get("name"): i.get("value") for i in f.find_all("input")}
-                  print("form fields:", {k: (v[:600] if v else v) for k, v in fields.items()})
+                  print("form fields:", {k: (v[-400:] if v else v) for k, v in fields.items()})
               f = s.find("form", action=re.compile("imggen"))
               if not f: continue
               fields = {i.get("name"): i.get("value") or "" for i in f.find_all("input") if i.get("name")}
@@ -44,9 +44,10 @@ jobs:
                   for im in o.find_all("img"):
                       src = im.get("src") or ""
                       print("img:", src[:150], im.get("alt"))
-                  for t in o.find_all(string=re.compile("nergy|QR|code", re.I))[:10]: print("text:", t.strip()[:200])
+                  for t in o.find_all(string=re.compile("nergy", re.I))[:10]: print("text:", t.strip()[:200])
+                  for el in o.select("[class*=energy], img[src*=nergy]"): print("energy el:", str(el)[:200])
                   imgs = [im.get("src") for im in o.find_all("img") if im.get("src")]
-                  cand = [x for x in imgs if x.startswith("data:image") or "imggen" in x or "deck" in x.lower()]
+                  cand = [im.get("src") for im in o.find_all("img") if (im.get("alt") or "").lower().startswith("qr")]
                   for x in cand[:3]:
                       if x.startswith("data:image"):
                           import base64; data = base64.b64decode(x.split(",", 1)[1])
@@ -55,7 +56,7 @@ jobs:
                       im = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
                       print("image:", None if im is None else im.shape)
                       if im is not None:
-                          for sc in (1, 2):
+                          for sc in (1, 2, 4):
                               ok, txt, *_ = cv2.QRCodeDetector().detectAndDecodeMulti(cv2.resize(im, None, fx=sc, fy=sc))
                               print("QR:", ok, txt)
                   scripts = [sc.get_text()[:3000] for sc in o.find_all("script") if "qr" in sc.get_text().lower() or "energy" in sc.get_text().lower()]
