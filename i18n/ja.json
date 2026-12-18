@@ -434,9 +434,9 @@
 "A new set came out today. For one day, the page keeps the results of {t0}{0}{t1}, up to the day before.",
 "今日、新しい拡張パックが発売されました。1日だけ、前日までの{t0}{0}{t1}の成績を表示します。"
 ],
-"329b054fec": [
-"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
-"基本は直近7日間です。拡張パックの発売8日目以降、その7日間のプレイヤーが1,750人未満のとき（拡張パックの終盤によくあります）は、数値に十分な人数が集まるように10日または14日まで広げます。一度広げた期間は、同じ拡張パックの間は7日間に戻しません。拡張パックの発売前の大会は数えません。"
+"0c4d786c56": [
+"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 14 or 21 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
+"基本は直近7日間です。拡張パックの発売8日目以降、その7日間のプレイヤーが1,750人未満のとき（拡張パックの終盤によくあります）は、数値に十分な人数が集まるように14日または21日まで広げます。一度広げた期間は、同じ拡張パックの間は7日間に戻しません。拡張パックの発売前の大会は数えません。"
 ],
 "fc94d8f520": [
 "View card &rsaquo;",
@@ -2189,9 +2189,9 @@
 "Public Standard events with 8 or more players, where each player uses one deck.",
 "参加者が8人以上いる公開のスタンダード大会のうち、1人1デッキで戦う大会です。"
 ],
-"db5ea426b3": [
-"Usually the last 7 days. When those days have too few players (often late in a set), the site uses the last 10 or 14 days. You can see the exact dates under the page title. Events from before the current set came out never count.",
-"基本的には直近7日間です。ただし、その期間のプレイヤーが少ないとき（拡張パックの終盤によくあります）は、直近10日間や14日間まで広げて集計します。正確な期間は、ページのタイトルの下で確認できます。なお、今の拡張パックが発売される前の大会は数えません。"
+"b82943c2a6": [
+"Usually the last 7 days. When those days have too few players (often late in a set), the site uses the last 14 or 21 days. You can see the exact dates under the page title. Events from before the current set came out never count.",
+"基本的には直近7日間です。ただし、その期間のプレイヤーが少ないとき（拡張パックの終盤によくあります）は、直近14日間や21日間まで広げて集計します。正確な期間は、ページのタイトルの下で確認できます。なお、今の拡張パックが発売される前の大会は数えません。"
 ],
 "7f8dba0031": [
 "What is a top result?",

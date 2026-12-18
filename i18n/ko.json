@@ -431,9 +431,9 @@
 "A new set came out today. For one day, the page keeps the results of {t0}{0}{t1}, up to the day before.",
 "오늘 새 확장팩이 나왔어요. 하루 동안은 전날까지의 {t0}{0}{t1} 성적을 보여 줘요."
 ],
-"329b054fec": [
-"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
-"기본은 최근 7일간이에요. 확장팩 출시 8일째부터, 그 7일간의 플레이어가 1,750명 미만이면(확장팩 후반에 자주 있어요) 수치마다 인원이 충분히 모이도록 10일이나 14일로 늘려요. 한 번 늘린 기간은 같은 확장팩 동안 7일로 돌아가지 않아요. 확장팩 출시 전 대회는 세지 않아요."
+"0c4d786c56": [
+"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 14 or 21 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
+"기본은 최근 7일간이에요. 확장팩 출시 8일째부터, 그 7일간의 플레이어가 1,750명 미만이면(확장팩 후반에 자주 있어요) 수치마다 인원이 충분히 모이도록 14일이나 21일로 늘려요. 한 번 늘린 기간은 같은 확장팩 동안 7일로 돌아가지 않아요. 확장팩 출시 전 대회는 세지 않아요."
 ],
 "fc94d8f520": [
 "View card &rsaquo;",
@@ -2183,9 +2183,9 @@
 "Public Standard events with 8 or more players, where each player uses one deck.",
 "참가자 8명 이상의 공개 스탠다드 대회 중, 플레이어 한 명이 덱 하나로 참가하는 대회예요."
 ],
-"db5ea426b3": [
-"Usually the last 7 days. When those days have too few players (often late in a set), the site uses the last 10 or 14 days. You can see the exact dates under the page title. Events from before the current set came out never count.",
-"보통은 최근 7일이에요. 그 기간에 플레이어가 너무 적으면(확장팩 후반에 자주 있어요) 최근 10일이나 14일로 늘려요. 정확한 날짜는 페이지 제목 아래에서 볼 수 있어요. 지금 확장팩이 나오기 전의 대회는 반영하지 않아요."
+"b82943c2a6": [
+"Usually the last 7 days. When those days have too few players (often late in a set), the site uses the last 14 or 21 days. You can see the exact dates under the page title. Events from before the current set came out never count.",
+"보통은 최근 7일이에요. 그 기간에 플레이어가 너무 적으면(확장팩 후반에 자주 있어요) 최근 14일이나 21일로 늘려요. 정확한 날짜는 페이지 제목 아래에서 볼 수 있어요. 지금 확장팩이 나오기 전의 대회는 반영하지 않아요."
 ],
 "7f8dba0031": [
 "What is a top result?",

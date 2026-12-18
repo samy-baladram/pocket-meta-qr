@@ -431,9 +431,9 @@
 "A new set came out today. For one day, the page keeps the results of {t0}{0}{t1}, up to the day before.",
 "今天推出了新擴充包。這一天內，頁面會保留{t0}{0}{t1}到前一天為止的成績。"
 ],
-"329b054fec": [
-"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
-"通常是最近7天。擴充包推出第8天起，若這7天的玩家少於1,750人（常見於擴充包後期），頁面會把期間拉長到最近10天或14天，讓每個數值都有足夠的玩家數支撐。期間一旦拉長，同一個擴充包內就不會再改回7天。擴充包推出前的比賽一律不計。"
+"0c4d786c56": [
+"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 14 or 21 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
+"通常是最近7天。擴充包推出第8天起，若這7天的玩家少於1,750人（常見於擴充包後期），頁面會把期間拉長到最近14天或21天，讓每個數值都有足夠的玩家數支撐。期間一旦拉長，同一個擴充包內就不會再改回7天。擴充包推出前的比賽一律不計。"
 ],
 "fc94d8f520": [
 "View card &rsaquo;",
@@ -2183,9 +2183,9 @@
 "Public Standard events with 8 or more players, where each player uses one deck.",
 "8人以上、每位玩家只用一副牌組的公開標準賽。"
 ],
-"db5ea426b3": [
-"Usually the last 7 days. When those days have too few players (often late in a set), the site uses the last 10 or 14 days. You can see the exact dates under the page title. Events from before the current set came out never count.",
-"通常是最近7天。如果這幾天的玩家太少（常見於擴充包後期），網站會改用最近10天或14天。確切日期就在頁面標題下方。目前擴充包推出前的比賽一律不計。"
+"b82943c2a6": [
+"Usually the last 7 days. When those days have too few players (often late in a set), the site uses the last 14 or 21 days. You can see the exact dates under the page title. Events from before the current set came out never count.",
+"通常是最近7天。如果這幾天的玩家太少（常見於擴充包後期），網站會改用最近14天或21天。確切日期就在頁面標題下方。目前擴充包推出前的比賽一律不計。"
 ],
 "7f8dba0031": [
 "What is a top result?",

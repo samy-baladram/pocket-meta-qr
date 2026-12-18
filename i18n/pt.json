@@ -431,9 +431,9 @@
 "A new set came out today. For one day, the page keeps the results of {t0}{0}{t1}, up to the day before.",
 "Uma nova coleção saiu hoje. Por um dia, a página mantém os resultados de {t0}{0}{t1}, até o dia anterior."
 ],
-"329b054fec": [
-"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 10 or 14 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
-"Normalmente, os últimos 7 dias. A partir do 8º dia de uma coleção, quando esses 7 dias têm menos de 1.750 jogadores (o que costuma acontecer no fim de uma coleção), a página aumenta o período para 10 ou 14 dias, para que todo número tenha jogadores suficientes por trás. Depois de aumentado, o período não volta a 7 dias na mesma coleção. Torneios de antes do lançamento da coleção nunca entram."
+"0c4d786c56": [
+"Usually the last 7 days. From day 8 of a set, when those 7 days have fewer than 1,750 players (often late in a set), the page goes back 14 or 21 days, so every number has enough players behind it. Once the period is longer, it does not go back to 7 days in the same set. Events from before the set came out never count.",
+"Normalmente, os últimos 7 dias. A partir do 8º dia de uma coleção, quando esses 7 dias têm menos de 1.750 jogadores (o que costuma acontecer no fim de uma coleção), a página aumenta o período para 14 ou 21 dias, para que todo número tenha jogadores suficientes por trás. Depois de aumentado, o período não volta a 7 dias na mesma coleção. Torneios de antes do lançamento da coleção nunca entram."
 ],
 "fc94d8f520": [
 "View card &rsaquo;",
@@ -2179,9 +2179,9 @@
 "Public Standard events with 8 or more players, where each player uses one deck.",
 "Torneios públicos do formato Padrão com 8 ou mais jogadores, em que cada jogador usa um só baralho."
 ],
-"db5ea426b3": [
-"Usually the last 7 days. When those days have too few players (often late in a set), the site uses the last 10 or 14 days. You can see the exact dates under the page title. Events from before the current set came out never count.",
-"Normalmente os últimos 7 dias. Quando esses dias têm poucos jogadores (o que costuma acontecer no fim de uma coleção), o site usa os últimos 10 ou 14 dias. As datas exatas ficam embaixo do título da página. Torneios de antes do lançamento da coleção atual nunca contam."
+"b82943c2a6": [
+"Usually the last 7 days. When those days have too few players (often late in a set), the site uses the last 14 or 21 days. You can see the exact dates under the page title. Events from before the current set came out never count.",
+"Normalmente os últimos 7 dias. Quando esses dias têm poucos jogadores (o que costuma acontecer no fim de uma coleção), o site usa os últimos 14 ou 21 dias. As datas exatas ficam embaixo do título da página. Torneios de antes do lançamento da coleção atual nunca contam."
 ],
 "7f8dba0031": [
 "What is a top result?",
