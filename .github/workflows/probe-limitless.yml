@@ -1,5 +1,4 @@
-# Temporary (Dec 18, 2026): look at Limitless's decklist page, "Open as Image" and imggen for energy / QR data.
-# Runs only on pushes to the probe branch. Delete the branch after the check.
+# Temporary (Dec 18, 2026): look at Limitless Pocket card pages (types, attack costs, image). Probe branch only.
 name: probe-limitless
 on:
   push:
@@ -12,58 +11,21 @@ jobs:
     steps:
       - name: Probe
         run: |
-          pip install -q opencv-python-headless beautifulsoup4 >/dev/null 2>&1
-          cat > p.py <<'PY'
-          import re, time, json, urllib.parse, http.cookiejar, urllib.request, cv2, numpy as np
-          from bs4 import BeautifulSoup
-          UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          cj = http.cookiejar.CookieJar(); op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
-          def get(url, data=None, ref=None):
-              h = {"User-Agent": UA}
-              if ref: h["Referer"] = ref
-              r = op.open(urllib.request.Request(url, data=data, headers=h), timeout=60)
-              b = r.read(); time.sleep(3); return r.headers.get("Content-Type"), b
-          for tid, pid in [("6b232577d3a8bbad6366b88f", "luckyex888"), ("6b23a5c2d3a8bbad6366bbd6", "nuggie_d"), ("6b232577d3a8bbad6366b88f", "red_d_beer")]:
-              url = f"https://play.limitlesstcg.com/tournament/{tid}/player/{pid}/decklist"
-              ct, b = get(url)
-              s = BeautifulSoup(b, "html.parser")
-              print("=====", pid)
-              # visible energy on the page
-              for el in s.select("[class*=energy], img[src*=energy], img[alt*=nergy]"):
-                  print("energy element:", str(el)[:200])
-              for f in s.find_all("form", action=re.compile("imggen")):
-                  fields = {i.get("name"): i.get("value") for i in f.find_all("input")}
-                  print("form fields:", {k: (v[-400:] if v else v) for k, v in fields.items()})
-              f = s.find("form", action=re.compile("imggen"))
-              if not f: continue
-              fields = {i.get("name"): i.get("value") or "" for i in f.find_all("input") if i.get("name")}
-              ct, out = get(f["action"], urllib.parse.urlencode(fields).encode(), ref=url)
-              print("imggen response:", ct, len(out))
-              if ct and "html" in ct:
-                  o = BeautifulSoup(out, "html.parser")
-                  for im in o.find_all("img"):
-                      src = im.get("src") or ""
-                      print("img:", src[:150], im.get("alt"))
-                  for t in o.find_all(string=re.compile("nergy", re.I))[:10]: print("text:", t.strip()[:200])
-                  for el in o.select("[class*=energy], img[src*=nergy]"): print("energy el:", str(el)[:200])
-                  imgs = [im.get("src") for im in o.find_all("img") if im.get("src")]
-                  cand = [im.get("src") for im in o.find_all("img") if (im.get("alt") or "").lower().startswith("qr")]
-                  for x in cand[:3]:
-                      if x.startswith("data:image"):
-                          import base64; data = base64.b64decode(x.split(",", 1)[1])
-                      else:
-                          _, data = get(urllib.parse.urljoin(f["action"], x))
-                      im = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
-                      print("image:", None if im is None else im.shape)
-                      if im is not None:
-                          for sc in (1, 2, 4):
-                              ok, txt, *_ = cv2.QRCodeDetector().detectAndDecodeMulti(cv2.resize(im, None, fx=sc, fy=sc))
-                              print("QR:", ok, txt)
-                  scripts = [sc.get_text()[:3000] for sc in o.find_all("script") if "qr" in sc.get_text().lower() or "energy" in sc.get_text().lower()]
-                  for sc in scripts[:3]: print("script:", sc)
-              elif ct and "image" in ct:
-                  im = cv2.imdecode(np.frombuffer(out, np.uint8), cv2.IMREAD_COLOR)
-                  print("image:", None if im is None else im.shape)
-                  ok, txt, *_ = cv2.QRCodeDetector().detectAndDecodeMulti(im); print("QR:", ok, txt)
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for c in C2/14 C2/25 C2/79 C2/85 A1/89; do
+            f=$(echo $c | tr / _).html
+            curl -sSL -A "$UA" -o $f -w "$c %{http_code} %{size_download}\n" "https://pocket.limitlesstcg.com/cards/$c"; sleep 3
+            echo "----- $c"
+            python3 - "$f" <<'PY'
+          import sys, re, html
+          s = open(sys.argv[1], encoding="utf8").read()
+          m = re.search(r'<div class="card-details.*?(?=<div class="card-prints|<footer)', s, re.S)
+          t = m.group(0) if m else s[:6000]
+          t = re.sub(r"\s+", " ", t)
+          print(t[:3500])
           PY
-          python3 p.py
+          done
+          echo "----- image"
+          curl -sS -A "$UA" -o /dev/null -w "img %{http_code} %{size_download} %{content_type}\n" https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/C2/C2_014_EN.webp
+          curl -sS -A "$UA" -o /dev/null -w "img SM %{http_code} %{size_download} %{content_type}\n" https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/C2/C2_014_EN_SM.webp
+          curl -sS -A "$UA" -o /dev/null -w "img LG %{http_code} %{size_download} %{content_type}\n" https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/C2/C2_014_EN_LG.webp
