@@ -36,6 +36,7 @@ OUT = "site/i18n"
 LANGS = {"de_DE": "de", "es_ES": "es", "fr_FR": "fr", "it_IT": "it", "ja_JP": "ja",
          "ko_KR": "ko", "pt_BR": "pt", "zh_TW": "zh"}
 SIZES = {"c": 150, "z": 367}
+EN = "en_US"   # Dec 18: the Drive's English folder name (backup images for cards that PocketDecks does not have yet)
 KEY = re.compile(r"^c?((?:PK|TR)_\d+_\d{6}_\d+)")
 
 
@@ -165,7 +166,7 @@ def drive_index(key, refresh=False):
         j = json.load(open(LIST, encoding="utf8"))
         if time.time() - j.get("at", 0) < 7 * 86400:
             return j, False
-    idx = {l: {} for l in LANGS}
+    idx = {l: {} for l in [*LANGS, EN]}   # Dec 18: + the English folder (backup images, see sync)
     for sf in drive_list(ROOT_FOLDER, key):
         if not sf["mimeType"].endswith("folder"):
             continue
@@ -183,26 +184,37 @@ def drive_index(key, refresh=False):
 
 def save_webp(data, code, cid):
     im = Image.open(io.BytesIO(data)).convert("RGBA")
+    base = "site" if code == "en" else f"{OUT}/{code}"   # Dec 18: English backup images go to site/c and site/z
     for d, w in SIZES.items():
-        os.makedirs(f"{OUT}/{code}/{d}", exist_ok=True)
+        os.makedirs(f"{base}/{d}", exist_ok=True)
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(
-            f"{OUT}/{code}/{d}/{cid}.webp", "WEBP", quality=80 if d == "c" else 85, method=6)
+            f"{base}/{d}/{cid}.webp", "WEBP", quality=80 if d == "c" else 85, method=6)
 
 
 def sync(args):
     t0 = time.time()
+    spec = json.load(open(args.ids, encoding="utf8"))["cards"] if args.ids else []
+    ids = [c["id"] for c in spec] if args.ids else None
     db = load_db(args.refresh)
-    ids = [c["id"] for c in json.load(open(args.ids, encoding="utf8"))["cards"]] if args.ids else sorted(db)
+    if ids and any(i not in db for i in ids) and (args.refresh or time.time() - os.path.getmtime(FLIB) > 3600):
+        db = load_db(True)   # Dec 18: a new set: the cached flibustier list is too old
+    ids = ids if ids is not None else sorted(db)
     order = args.langs.split(",") if args.langs else list(LANGS.values())   # --langs order = the order they are made
     want = sorted((l for l in LANGS if LANGS[l] in order), key=lambda l: order.index(LANGS[l]))
-    todo = [(l, cid) for l in want for cid in ids
-            if cid in db and not all(os.path.exists(f"{OUT}/{LANGS[l]}/{d}/{cid}.webp") for d in SIZES)]
+    # Dec 18, 2026 (owner): English backup images. A card with no PocketDecks image yet ("url" missing in images.json,
+    # a new set) gets its English image from the Drive's English folder, into site/c and site/z. First in the queue.
+    en = [(EN, c["id"]) for c in spec if not c.get("url") and c["id"] in db
+          and not all(os.path.exists(f"site/{d}/{c['id']}.webp") for d in SIZES)]
+    todo = en + [(l, cid) for l in want for cid in ids
+                 if cid in db and not all(os.path.exists(f"{OUT}/{LANGS[l]}/{d}/{cid}.webp") for d in SIZES)]
+    if en:
+        print(f"i18n: {len(en)} English backup images to make (no PocketDecks image yet)")
     if not todo:
         print("i18n: all localized images are there"); return
     j, fresh = drive_index(args.key)
     print(f"i18n: {len(todo)} files to make; Drive list {'made' if fresh else 'from cache'} ({time.time() - t0:.0f} s)")
     miss = [t for t in todo if db[t[1]] not in j["files"].get(t[0], {})]
-    if miss and not fresh and time.time() - j["at"] > 86400:   # a new set: list the Drive folder again
+    if miss and not fresh and (time.time() - j["at"] > 86400 or EN not in j["files"]):   # a new set: list the Drive folder again (Dec 18: or a list made before the English folder was read)
         j, fresh = drive_index(args.key, refresh=True)
         print(f"i18n: Drive list made again for a new set ({time.time() - t0:.0f} s)")
     files = j["files"]
@@ -224,7 +236,7 @@ def sync(args):
                 with urllib.request.urlopen(url, timeout=60) as r:
                     data = r.read()
                 for cid in cids:
-                    save_webp(data, LANGS[l], cid)
+                    save_webp(data, "en" if l == EN else LANGS[l], cid)
                 return True
             except Exception as e:
                 err = e
@@ -239,6 +251,10 @@ def sync(args):
             if r is True: done += 1
             elif r is False: failed += 1
     left = len(jobs) - done - failed
+    en_done = [k for (l, k), v in jobs.items() if l == EN]
+    if en:
+        print(f"i18n: English backup: {len(en_done)} of {len(en)} cards have a Drive file"
+              f"{'' if en_done else ' (Drive folders: ' + ', '.join(sorted(files)) + ')'}")
     print(f"i18n: {done} files made, {failed} failed, {left} left for the next run, "
           f"{nofile} cards have no Drive file (English is used); {time.time() - t0:.0f} s")
     if failed:

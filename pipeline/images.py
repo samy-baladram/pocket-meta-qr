@@ -139,7 +139,9 @@ for energy, cid in ENERGY_CARD.items():
 # images.json lists every card of every stored decklist, so card images of old lists stay for old share links.
 # Dec 13 (UI chat): + "back" (the card back above is not a card id; without it this step removed c/back.webp and z/back.webp
 # right after they were made, so the live site had no card back for the Deck Builder flip)
-keep = {"c": set(urls) | {"back"}, "z": set(urls) | {"back"}, "p": {pk["id"] for pk in spec.get("packs", [])}}
+# Dec 18: every card id of images.json, also those with no url (their English backup image is made by images_i18n.py)
+all_ids = {c["id"] for c in spec["cards"]}
+keep = {"c": all_ids | {"back"}, "z": all_ids | {"back"}, "p": {pk["id"] for pk in spec.get("packs", [])}}
 removed = 0
 for folder, ids in keep.items():
     for f in os.listdir(f"site/{folder}"):

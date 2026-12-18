@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createDeckCode, parseDeckCode, getCardDeckBuilderNr } from "ptcgp-deckcode";
-import { findCard, attackers } from "./common.mjs";
+import { findCard, attackers, CARDS } from "./common.mjs";
 const require = createRequire(import.meta.url);
 const QRCode = require("qrcode"); // the QR library that ptcgp-deckcode uses (deckCodeToSVG = QRCode.toString)
 
@@ -19,6 +19,34 @@ const NEAR = 4;             // R18: lists that differ by this many cards or fewe
 // whose finish is in the top SHOW_TOP of an event with SHOW_MIN_EVENT+ players. MAX_VARIATIONS stays the hard limit.
 const SHOW_MIN_PLAYERS = 2, SHOW_TOP = 8, SHOW_MIN_EVENT = 32;
 const PD = new Map(require("pokemon-tcg-pocket-cards/data/v5/cards.min.json").map((c) => [c.id, c]));
+// Dec 18, 2026 (owner): backup card data. A card that PocketDecks does not have yet (a new set on its first days: C2 came
+// out Dec 16, PocketDecks had none of it on Dec 18) is taken from the flibustier database (pokemon-tcg-pocket-database,
+// also the source of the game ids for the QR codes): name, rarity, Pokémon or Trainer (from the game asset name), and
+// type / stage / HP when it has them. No attacks, ability or card text, so no text features for it (energy guess from
+// costs, same-text merge, card kinds) until PocketDecks has it; then PocketDecks is used again by itself. fb: 1 marks it.
+const FB_RARITY = { C: "◊", U: "◊◊", R: "◊◊◊", RR: "◊◊◊◊", AR: "☆", S: "☆", SR: "☆☆", SAR: "☆☆", SSR: "☆☆", IM: "☆☆☆", UR: "Crown Rare" };
+const FB_SETS = new Map((() => { try { return JSON.parse(readFileSync("data/sets.json", "utf8")).sets; } catch { return []; } })()
+  .map((x) => [x.code.toLowerCase(), x.release]));
+const fbCount = { cards: 0, sets: new Set() };
+{
+  const extra = new Map(require("pokemon-tcg-pocket-database/dist/cards.extra.json").map((c) => [`${c.set}|${c.number}`, c]));
+  const cap = (s) => typeof s === "string" && s ? s[0].toUpperCase() + s.slice(1) : null;
+  for (const f of CARDS) {
+    const code = f.set.toLowerCase().replace(/^promo-([a-z])$/, "p$1");
+    const id = `${code}-${String(f.number).padStart(3, "0")}`;
+    if (PD.has(id)) continue;
+    const x = extra.get(`${f.set}|${f.number}`) || {}, poke = /^cPK/.test(f.image || "");
+    PD.set(id, { id, name: f.name, set_code: code, set_name: null, pack: (f.packs || [])[0] || null,
+      release_date: FB_SETS.get(code) || "9999-12-31", type: poke ? "Pokémon" : "Trainer",
+      subtype: poke ? cap(x.element) : null, stage: cap(x.stage) || null, evolves_from: x.evolvesFrom || null,
+      rarity: /^p[a-z]$/.test(code) ? "Promo" : FB_RARITY[f.rarity] || f.rarity, ex: / ex$/.test(f.name), mega: /^Mega /.test(f.name),
+      health: x.health ?? null, retreat: x.retreatCost ?? null, weakness: cap(x.weakness),
+      ability: { exists: false, name: null, effect: null }, card_text: null,
+      attacks: { 1: { cost: null, name: null, damage: null, effect: null }, 2: { cost: null, name: null, damage: null, effect: null } },
+      image: null, fb: 1 });
+    fbCount.cards++; fbCount.sets.add(code);
+  }
+}
 // R16b (Nov 13, 2026): tid + pid of a finish (row.key = "<tid>/<pid>") for the page's link to the Limitless decklist.
 const src = (row) => {
   const [tid, pid] = String(row?.key || "").split("/");
@@ -607,7 +635,10 @@ function cardKind(cid) {
   const noImg = cards.filter((c) => !images.has(c.id)).map((c) => c.id);
   if (noImg.length) problems.push(`search: cards without an image: ${noImg.join(", ")}`);
   const noKind = cards.filter((c) => !c.k || (c.k === "p" && !c.ty)).map((c) => c.id);
-  if (noKind.length) problems.push(`search: cards without a kind (R94): ${noKind.join(", ")}`);
+  // Dec 18: a backup card (fb) has no type or trainer kind until PocketDecks has it: a note, not a problem
+  const fbNoKind = noKind.filter((id) => PD.get(id)?.fb), realNoKind = noKind.filter((id) => !PD.get(id)?.fb);
+  if (fbNoKind.length) console.log(`search: backup cards without a kind yet (no PocketDecks data): ${fbNoKind.length}`);
+  if (realNoKind.length) problems.push(`search: cards without a kind (R94): ${realNoKind.join(", ")}`);
   console.log(`search.json: ${cards.length} cards, ${cards.reduce((t, c) => t + c.decks.length, 0)} card-deck pairs`);
 }
 // R8 (Nov 10, 2026): "Latest Events" tab -> site/events.json (event list) + site/t/<tid>.json (lists of 1 event).
@@ -764,6 +795,7 @@ const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
 const packsOut = { sets: {}, packs: {}, cards: {} }, packImg = new Map();
 for (const id of [...images].sort()) {
   const c = PD.get(id), e = c && EXP.get(c.set_code);
+  if (!e && c?.fb) continue;   // Dec 18: a backup card (no PocketDecks set data yet): no pack until PocketDecks has it
   if (!e) { problems.push(`packs: no set data for ${id}`); continue; }
   const P = e.packs || [];
   let ids;
@@ -819,5 +851,6 @@ if (allLog.under.length) problems.push(`R46: ${allLog.under.length} lists with n
 console.log(`R86 rows: ${finLog.lists} lists, fin + fo = na: ${finLog.lists - finLog.diff.length}, dropped rows ${finLog.dropped}` +
   (finLog.diff.length ? `; differ: ${finLog.diff.join("; ")}` : ""));
 if (dropped.length) console.log("decks with more groups than kept:\n  " + dropped.join("\n  "));
+if (fbCount.cards) console.log(`backup card data (flibustier, not in PocketDecks yet): ${fbCount.cards} cards of ${[...fbCount.sets].sort().join(", ")}; used on the site: ${[...keepImg].filter((id) => PD.get(id)?.fb).length}`);
 console.log("problems:", problems.join("; ") || "none");
 for (const d of decks) console.log(d.rank, d.name, `(${d.nv} lists)`, "->", d.energy.join("+"));
