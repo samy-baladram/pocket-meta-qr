@@ -802,16 +802,11 @@ for (const [set, num] of input.allCards || []) { const id = pdId(set, num); if (
 // Promo "packs" without an image (shop, missions, ...) use the promo set logo (promo-a, promo-b) when it exists.
 const PACK_IMG = "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs";
 const PROMO_LOGO = { pa: "promo-a", pb: "promo-b" };
-// Dec 19, 2026 (owner): a Promo-B / Promo-C card gets its promo pack volume ("B Series Vol. 3" -> pb-promov3) from
-// flibustier (PocketDecks gives only "Promo-B" for all of them). Image: PocketDecks' volume art (pb-promov1 ...),
-// else the promo set logo (images.py "alt"). A card with no volume in flibustier keeps the set pack (pb-booster).
-const PROMO_VOL = new Map(CARDS.filter((f) => /^promo-[bc]$/i.test(f.set)).map((f) => {
-  const v = (f.packs || []).map((p) => /^([A-Z]) Series Vol\. (\d+)$/.exec(p)).find(Boolean);
-  return [`p${f.set.slice(-1).toLowerCase()}-${String(f.number).padStart(3, "0")}`, v && { n: +v[2], name: v[0] }];
-}).filter(([, v]) => v));
+// Dec 19, 2026 (owner): a promo card shows its promo set ("Promo-B"), not the promo pack volume (5 cards each; players
+// do not look for the volume). Promo packs are not booster packs: page.mjs skips every p?- pack.
 const EXP = new Map(require("pokemon-tcg-pocket-cards/data/v5/expansions.min.json").map((e) => [e.id, e]));
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
-const packsOut = { sets: {}, packs: {}, cards: {} }, packImg = new Map(), packAlt = new Map();
+const packsOut = { sets: {}, packs: {}, cards: {} }, packImg = new Map();
 for (const id of [...images].sort()) {
   const c = PD.get(id), e = c && EXP.get(c.set_code);
   if (!e && c?.fb) continue;   // Dec 18: a backup card (no PocketDecks set data yet): no pack until PocketDecks has it
@@ -819,7 +814,6 @@ for (const id of [...images].sort()) {
   const P = e.packs || [];
   let ids;
   if (/^Shared\(/.test(c.pack)) ids = P.map((p) => p.id);
-  else if (PROMO_VOL.has(id)) ids = [`${e.id}-promov${PROMO_VOL.get(id).n}`];
   else {
     const hit = P.find((p) => norm(p.name) === norm(c.pack));
     ids = hit ? [hit.id] : P.length === 1 ? [P[0].id] : [`${e.id}-${norm(c.pack)}`];
@@ -831,12 +825,9 @@ for (const id of [...images].sort()) {
     const p = P.find((x) => x.id === pid);
     // Image: the data link; else the file named like the pack id (promo volumes); else the promo set logo.
     const url = p?.image || (/^pa-promov\d+$/.test(pid) && pid !== "pa-promov14" ? `${PACK_IMG}/${pid}.webp` : null);
-    const vol = !p && /-promov\d+$/.test(pid) && e.id !== "pa";   // Dec 19: a Promo-B / Promo-C volume (not in PocketDecks' pack list)
-    const vurl = vol && PROMO_LOGO[e.id] ? `${PACK_IMG}/${pid}.webp` : null;   // Promo-C: no art, no logo yet
-    const file = url || vurl ? pid : PROMO_LOGO[e.id] || null;
-    if (file) packImg.set(file, url || vurl || `${PACK_IMG}/${file}.webp`);
-    if (vurl && PROMO_LOGO[e.id]) packAlt.set(pid, `${PACK_IMG}/${PROMO_LOGO[e.id]}.webp`);
-    const name = vol ? PROMO_VOL.get(id).name : p?.name === "Booster" || !p ? (P.length === 1 && p ? e.name : c.pack) : p.name;
+    const file = url ? pid : PROMO_LOGO[e.id] || null;
+    if (file) packImg.set(file, url || `${PACK_IMG}/${file}.webp`);
+    const name = p?.name === "Booster" || !p ? (P.length === 1 && p ? e.name : c.pack) : p.name;
     packsOut.packs[pid] = { set: e.id, name, img: file };
   }
 }
@@ -844,7 +835,7 @@ writeFileSync("site/packs.json", JSON.stringify(packsOut));
 writeFileSync("images.json", JSON.stringify({
   cards: [...keepImg].map((id) => ({ id, url: PD.get(id)?.image })),
   art: [...new Set(decks.flatMap((d) => d.art))],
-  packs: [...packImg].map(([id, url]) => ({ id, url, ...(packAlt.has(id) ? { alt: packAlt.get(id) } : {}) })),
+  packs: [...packImg].map(([id, url]) => ({ id, url })),
 }));
 const nvars = decks.reduce((a, d) => a + d.nv, 0);
 { // R14 summary: rank changes against 24 h ago
