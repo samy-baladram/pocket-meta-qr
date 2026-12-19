@@ -1,4 +1,4 @@
-<!-- ui: artifact version 1797643756-e63f -->
+<!-- ui: artifact version 1797649152-98a3 -->
 <title>Pocket Meta QR – Pokémon TCG Pocket meta decks and tournaments with QR codes</title>
 <meta name="claude:search" content="Pocket Meta QR shows this week’s winning Pokémon TCG Pocket tournament decks, the lists top players use, the latest events and which booster packs to open, with a QR code for every list to import it into the game. A Build tab lets players make their own 20-card deck from the meta cards and get its QR code. It looks like the game’s own pale blue menus, with card grids and deck rows. Also known as a meta tier list, deck list site or deck builder for PTCGP.">
 <meta name="description" content="This week's winning Pokémon TCG Pocket decks and latest tournaments, the lists that top players use, and a QR code for every list to import it into the game.">
@@ -1693,6 +1693,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .evclr { border: 0; padding: 0; background: none; font: inherit; color: var(--acc-ink, #04768b); text-decoration: underline; cursor: pointer; }
 .evsub .evwn { color: var(--ink); }
 .evsub .evhit { color: var(--ink); } .evsub .evhit b { font-weight: 800; }
+#filt[hidden], #fScrim[hidden], .bnav[hidden] { display: none !important; } /* Dec 19: the phone sheet sets display; the GitHub page has no global [hidden] rule */
 #filt [hidden] { display: none !important; } /* the events / decks parts of the filter panel */
 .filt-btn.fon::after { content: ""; position: absolute; top: 6px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--acc-mark); } /* a filter is on */
 .dkev { display: flex; align-items: center; gap: 6px; width: 100%; margin: 8px 0 6px; padding: 10px 12px; border: 1.5px solid var(--pill-line); border-radius: 10px; background: var(--surface); font: inherit; font-size: var(--fs-s, 13px); color: var(--ink); text-align: left; cursor: pointer; }
@@ -3885,7 +3886,7 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
 :root:not(#_):not(#_):not(#_) .pkx > .cpop.pkcx.pkfx { display: flex; gap: 12px; max-width: 560px; padding: 10px; } :root:not(#_):not(#_) .pkx > .pkcx.pkfx[hidden] { display: none; }
 :root:not(#_) .pkfx .fxcpi { width: 58%; height: auto; } @media (max-width: 899px) { :root:not(#_):not(#_):not(#_) .pkx > .cpop.pkcx.pkfx { max-width: none; } :root:not(#_) .pkfx .fxcpi { width: 61%; } } :root:not(#_) .pkfx .fxcpt > b { font-size: 17px; } :root:not(#_) .pkfx .fxcpt .pk { height: 110px; } @media (min-width: 900px) { :root:not(#_) .pkfx .fxcpt .pack { flex: 0 0 auto; padding: 14px 8px; } :root:not(#_) .pkfx .fxcpt .pk { height: 130px; } }
 /* Dec 9 (owner): fewer scroll traps: phones show every card of the pack (no scroll box). The boxes keep their swipe at the end again (owner: the page has enough room to scroll now) */
-@media (max-width: 899px) { :root:not(#_):not(#_):not(#_) .pkx .pkg { max-height: none; overflow: visible; } }
+/* Dec 19 (owner): back to the scroll box on phones too: 2 rows and a bit of row 3 (the rule above with --rows 2.24) */
 :root:not(#_):not(#_) .pkx > .pkg-w { margin-top: 10px; }
 @media (min-width: 900px) {
   .pkx { grid-template-areas: "p g"; grid-template-rows: minmax(0, 1fr); }
@@ -4031,6 +4032,7 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
   .bnav > button[aria-current] svg { color: var(--accent); }
   .bnav > button[aria-current]::after { content: ""; position: absolute; left: 26%; right: 26%; bottom: -5px; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
   .bnav > button:active svg { transform: scale(.92); }
+  .tbar .fwrap::before { display: none; } /* Dec 19 (owner: "a faint grey bar next to the filter button"): the old divider of the tab band */
   .tbar .fwrap { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(66px + 14px + env(safe-area-inset-bottom, 0px)); margin: 0; }
   .tbar .fwrap.fabhide #filtBtn, .tbar .fwrap.fabpanel #filtBtn { transform: translateY(16px) scale(.85); opacity: 0; pointer-events: none; }
   .tbar .filt-btn { width: 52px; height: 52px; border-radius: 26px; background: var(--surface); color: var(--ink); border: 1px solid var(--line);
@@ -4061,10 +4063,11 @@ button.tile.tpl .tpb2 { display: flex; align-items: baseline; gap: 6px; min-widt
   .tbar .fshd .fsx2 svg { width: 20px; height: 20px; }
   .tbar .filt > .frow { display: flex; align-items: center; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px 14px 10px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
   .tbar .filt > .frow::-webkit-scrollbar { display: none; }
+  .tbar .filt > .frow:not(:has(> div:not([hidden]) > *)) { display: none; } /* Dec 19: Packs has no filter buttons: no empty row under the title */
   .tbar .frow > div { display: flex; flex: none; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 0; border: 0; }
   .tbar .frow > div[hidden] { display: none; }
   .tbar .frow > div > * { flex: none; }
-  .tbar .filt > .fsug { max-height: 268px; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 4px; border-top: 1px solid var(--line); flex-shrink: 1; min-height: 0; }
+  .tbar .filt > .fsug { max-height: min(440px, 54vh); overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 4px; border-top: 1px solid var(--line); flex-shrink: 1; min-height: 0; }
   .tbar .filt > .fsug:not(:empty) { padding-top: 8px; }
   .tbar .filt .fsug .sgs:not(.end) { -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
   .tbar .filt > .fsug > .sg:last-child { margin-bottom: 2px; }
@@ -5771,6 +5774,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const TBS = false; // Nov 25: the tab band is not sticky (off for now); true = sticky again (also set the .tbar CSS back)
   const padTop = () => { const b = document.getElementById("tbar"); barHold = Date.now() + 900; if (b) b.classList.remove("bhid"); // the page is about to scroll by itself: keep the band
     return ((parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0) + (TBS ? b?.offsetHeight || 0 : 0)) * ZK().k; }; // + the sticky tab bar; in rect/scroll px (Nov 15: zoom)
+  // Dec 19 (owner: "the panel is no longer centered"): phones: the bottom bar covers the end of the screen; in rect/scroll px
+  const padBot = () => { const n = document.getElementById("bnav"); return n && n.getClientRects().length ? n.getBoundingClientRect().height : 0; };
   // Extra space under the footer, only while needed, so a deck near the end of the list can also reach the top
   const tail = document.createElement("div");
   tail.setAttribute("aria-hidden", "true");
@@ -7614,7 +7619,15 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
     const sh = $("pkv").querySelector(".t1s-sh"), shh = $("pkv").querySelector(".t1s > .t1s-h"); if (sh) sh.hidden = act; if (shh) shh.hidden = act; } // the shelf hides while the filter is on; Nov 29: its label too (since Nov 26 it is absolute, inside the frame: it stayed over the pack list)
   function pkSug() { const q = pkF.card ? "" : norm(pkF.q.trim()), all = pkCards(); if (pkF.card) { $("fsug").innerHTML = ""; return; }
     if (!q) { const L = all.filter((c) => c.st).sort((a, b) => b.sh - a.sh).slice(0, 20);
-      $("fsug").innerHTML = `<span class="sgh">Meta cards in packs<span class="sgo"> &middot; most played first</span></span><div class="sgg sgs">${L.map((c) => `<button class="sgc" type="button" role="option" data-pkc="${esc(c.n)}"><span class="sgcw"><img class="tcard s" src="c/${esc(c.img)}.webp" alt="" width="150" height="209" loading="lazy"></span><span>${esc(c.n)}</span></button>`).join("")}</div>`; return; }
+      $("fsug").innerHTML = `<span class="sgh">Meta cards in packs<span class="sgo"> &middot; most played first</span></span><div class="sgg sgs">${L.map((c) => `<button class="sgc" type="button" role="option" data-pkc="${esc(c.n)}"><span class="sgcw"><img class="tcard s" src="c/${esc(c.img)}.webp" alt="" width="150" height="209" loading="lazy"></span><span>${esc(c.n)}</span></button>`).join("")}</div>`;
+      /* Dec 19 (owner): phones (the sheet): 2 rows of cards and a quarter of row 3; it scrolls. The cut is at the top of row 3 (names on 2 lines make a row taller) */
+      const g = $("fsug").querySelector(".sgs"); if (g && matchMedia("(max-width: 539px)").matches) { const fit = () => { if (!g.offsetParent) return; const T = [...g.querySelectorAll(".sgc")], g0 = g.getBoundingClientRect().top + g.scrollTop;
+          const tops = [...new Set(T.map((t) => Math.round(t.getBoundingClientRect().top + g.scrollTop - g0)))].sort((x, y) => x - y), im = T[0] && T[0].querySelector("img");
+          if (tops.length < 3 || !im || !im.offsetHeight) { g.style.maxHeight = ""; g.classList.add("end"); return; }
+          g.style.maxHeight = Math.round(tops[2] + im.offsetHeight * 0.25) + "px"; g.classList.toggle("end", g.scrollTop + g.clientHeight >= g.scrollHeight - 2); };
+        requestAnimationFrame(fit); g.querySelectorAll("img").forEach((im) => im.addEventListener("load", fit, { once: true }));
+        g.addEventListener("scroll", () => g.classList.toggle("end", g.scrollTop + g.clientHeight >= g.scrollHeight - 2), { passive: true }); }
+      return; }
     const rank = (s) => (norm(s).startsWith(q) ? 0 : 1), L = all.filter((c) => norm(c.n).includes(q)).sort((a, b) => rank(a.n) - rank(b.n) || b.st - a.st || b.sh - a.sh).slice(0, 6);
     $("fsug").innerHTML = L.length ? `<span class="sgh">Cards</span>` + L.map((c) => `<div class="sgrow"><button class="sg" type="button" role="option" data-pkc="${esc(c.n)}"><span class="sgi one"><img class="tcard s" src="c/${esc(c.img)}.webp" alt="" width="150" height="209" loading="lazy"></span><span class="sgt"><b>${hl(c.n, q)}</b><small>in ${c.packs.size} pack${c.packs.size > 1 ? "s" : ""}</small></span></button></div>`).join("") : `<span class="sgh">No card found</span>`; }
   $("fq").addEventListener("input", (e) => { if (!isPkTab()) return; e.stopImmediatePropagation(); pkF.q = e.target.value; pkF.card = ""; $("fqx").hidden = !pkF.q; pkSug(); pkApply(); }, true);
@@ -8556,7 +8569,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
 
   // Nov 22: put an opened block in the middle of the space under the tab band (any screen); a taller one starts at the top
   function centerEl(el, gap = 8) { if (!el || !el.isConnected) return;
-    const r = el.getBoundingClientRect(), avail = innerHeight - padTop(), h = r.height + gap;
+    const r = el.getBoundingClientRect(), avail = innerHeight - padTop() - padBot(), h = r.height + gap;
     let top = r.top + scrollY - padTop() - gap; if (h < avail) top -= Math.floor((avail - h) / 2) - Math.floor(gap / 2);
     tail.style.height = "0px"; const max = document.documentElement.scrollHeight - innerHeight;
     if (top > max) tail.style.height = Math.ceil((top - max) / ZK().k) + "px";
@@ -8623,10 +8636,10 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       const { box, gap } = anchorOf(sec);
       let top = box.getBoundingClientRect().top + scrollY - padTop() - gap;
       // Nov 22: center the open deck in the space under the tab band when it fits (any screen); a taller one starts at the top
-      const avail = innerHeight - padTop(), h = sec.getBoundingClientRect().bottom - box.getBoundingClientRect().top + gap;
+      const avail = innerHeight - padTop() - padBot(), h = sec.getBoundingClientRect().bottom - box.getBoundingClientRect().top + gap;
       if (h < avail) top -= Math.floor((avail - h) / 2) - Math.floor(gap / 2);
       // Dec 9 (owner: the page jumped a 2nd time near the end of the list): drawn again and the row and its panel are still on the screen: stay
-      if (again && box.getBoundingClientRect().top >= padTop() - 1 && sec.getBoundingClientRect().bottom <= innerHeight + 1) {
+      if (again && box.getBoundingClientRect().top >= padTop() - 1 && sec.getBoundingClientRect().bottom <= innerHeight - padBot() + 1) {
         const zk = ZK().k, body = document.documentElement.scrollHeight - (parseFloat(tail.style.height) || 0) * zk;
         tail.style.height = Math.max(0, Math.ceil((scrollY + innerHeight - body) / zk)) + "px"; return; }
       tail.style.height = "0px";
@@ -9511,7 +9524,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       $("fsug").innerHTML = nw.length ? `<span class="sgh">New in ${esc(data.setName || data.set)}<span class="sgo"> &middot; most played first</span></span><div class="sgg sgs">${nw.map((c) =>
         `<button class="sgc" type="button" role="option" data-card="${c.id}" title="${esc(c.n)}${c.u ? ` \u00b7 ${c.u} top player${c.u > 1 ? "s" : ""}` : ""} \u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? "s" : ""}"><span class="sgcw"><img class="tcard s" src="c/${c.id}.webp" alt="" width="150" height="209" loading="lazy"><i class="sgu" aria-label="${c.u} top players">${PPL_I}${c.u}</i></span><span>${esc(c.n)}</span></button>`).join("")}</div>` : "";
       const g = $("fsug").querySelector(".sgs"); if (g) { const fit = () => { const t = g.querySelector(".sgc"); if (!t || !t.offsetHeight || !g.offsetParent) return; const gap = parseFloat(getComputedStyle(g).rowGap) || 0;
-        const im = t.querySelector("img"); g.style.maxHeight = Math.round((t.offsetHeight + gap) * (matchMedia("(max-width: 539px)").matches ? 2 : 1) + (im ? im.offsetHeight : 0) * 0.2 + 4) + "px"; /* Dec 19 (owner): phones (the panel at the bottom): 2 rows + 20 % of the next */ /* row 1 + 20 % of a card of row 2 (a straight cut) */ g.classList.toggle("end", g.scrollTop + g.clientHeight >= g.scrollHeight - 2); };
+        const im = t.querySelector("img"); { const ph = matchMedia("(max-width: 539px)").matches; g.style.maxHeight = Math.round((t.offsetHeight + gap) * (ph ? 2 : 1) + (im ? im.offsetHeight : 0) * (ph ? 0.25 : 0.2) + 4) + "px"; } /* Dec 19 (owner): phones (the panel at the bottom): 2 rows + 20 % of the next */ /* row 1 + 20 % of a card of row 2 (a straight cut) */ g.classList.toggle("end", g.scrollTop + g.clientHeight >= g.scrollHeight - 2); };
         requestAnimationFrame(fit); g.querySelectorAll("img").forEach((im) => im.addEventListener("load", fit, { once: true }));
         g.addEventListener("scroll", () => g.classList.toggle("end", g.scrollTop + g.clientHeight >= g.scrollHeight - 2), { passive: true }); }
       return;
@@ -9989,7 +10002,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       s.cur = wide ? pl : (s.cur === pl ? null : pl); track("event-pick"); evStandDraw(e, p, wide); if (wide) evFitH(p); else { keep(); if (s.cur != null) requestAnimationFrame(() => evCenterRow(p, pl)); } } });
   // Dec 4 (owner): phones: the picked row + its list come to the middle of the screen, as an opened deck (the end of the page gets room, so the last rows center too)
   function evCenterRow(p, pl) { const r = p.querySelector(`.esr[data-pl="${pl}"]`), o = r && r.nextElementSibling; if (!r || !o || !o.classList.contains("esop")) return;
-    const t = r.getBoundingClientRect().top, bt = o.getBoundingClientRect().bottom, gap = 8, avail = innerHeight - padTop(), hh = bt - t + gap;
+    const t = r.getBoundingClientRect().top, bt = o.getBoundingClientRect().bottom, gap = 8, avail = innerHeight - padTop() - padBot(), hh = bt - t + gap;
     let top = t + scrollY - padTop() - gap; if (hh < avail) top -= Math.floor((avail - hh) / 2) - Math.floor(gap / 2);
     tail.style.height = "0px"; const max = document.documentElement.scrollHeight - innerHeight; if (top > max) tail.style.height = Math.ceil((top - max) / ZK().k) + "px";
     scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" }); }
@@ -10112,7 +10125,7 @@ const rkV = (v, R) => { R = R || rkR(v); /* Dec 5: fin, or the one finish in pl 
       $("fsug").innerHTML = `<span class="sgh">Cards in these decks<span class="sgo"> &middot; most used first</span></span><div class="sgg sgs">${L.map((c) =>
         `<button class="sgc" type="button" role="option" data-lbc="${c.id}" title="${esc(c.n)} \u00b7 in ${c.decks.size} deck${c.decks.size > 1 ? "s" : ""}"><span class="sgcw"><img class="tcard s" src="c/${c.id}.webp" alt="" width="150" height="209" loading="lazy"></span><span>${esc(c.n)}</span></button>`).join("")}</div>`;
       const g = $("fsug").querySelector(".sgs"); if (g) { const fit = () => { const t = g.querySelector(".sgc"); if (!t || !t.offsetHeight || !g.offsetParent) return; const gap = parseFloat(getComputedStyle(g).rowGap) || 0;
-        const im = t.querySelector("img"); g.style.maxHeight = Math.round((t.offsetHeight + gap) * (matchMedia("(max-width: 539px)").matches ? 2 : 1) + (im ? im.offsetHeight : 0) * 0.2 + 4) + "px"; /* Dec 19 (owner): phones (the panel at the bottom): 2 rows + 20 % of the next */ g.classList.toggle("end", g.scrollTop + g.clientHeight >= g.scrollHeight - 2); };
+        const im = t.querySelector("img"); { const ph = matchMedia("(max-width: 539px)").matches; g.style.maxHeight = Math.round((t.offsetHeight + gap) * (ph ? 2 : 1) + (im ? im.offsetHeight : 0) * (ph ? 0.25 : 0.2) + 4) + "px"; } /* Dec 19 (owner): phones (the panel at the bottom): 2 rows + 20 % of the next */ g.classList.toggle("end", g.scrollTop + g.clientHeight >= g.scrollHeight - 2); };
         requestAnimationFrame(fit); g.querySelectorAll("img").forEach((im) => im.addEventListener("load", fit, { once: true }));
         g.addEventListener("scroll", () => g.classList.toggle("end", g.scrollTop + g.clientHeight >= g.scrollHeight - 2), { passive: true }); }
       return;
