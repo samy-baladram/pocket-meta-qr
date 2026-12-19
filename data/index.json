@@ -892,21 +892,5 @@
   "6afb150eb2fccaf0272d3ec1": "rules: suspended cards"
  },
  "decklists": {},
- "recheck": {
-  "6b22c3ded3a8bbad6366b1f5": {
-   "first": "2026-12-17T07:01:19Z",
-   "last": "2026-12-19T07:00:52Z",
-   "cov": [
-    0,
-    27
-   ],
-   "api": "6b22c3ded3a8bbad6366b1f5",
-   "item": {
-    "id": "6b22c3ded3a8bbad6366b1f5",
-    "name": "OTS Pokemon TCG Pocket Arena Pop Up | $5",
-    "organizer": "The Underground",
-    "date": "2026-12-17T04:30:00.000Z"
-   }
-  }
- }
+ "recheck": {}
 }
