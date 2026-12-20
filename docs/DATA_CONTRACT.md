@@ -15,6 +15,8 @@ Changes from version 1 (the artifact data of Nov 3, 2026):
   "Missions", "Promo V3" ...; Promo-C: `pc-booster` "Promo-C", `img` null: no logo yet). The volume ("B Series Vol. 3")
   is not used: players look for the promo set, not the volume. The pack pages and the "packs that give the most cards"
   skip every promo set (page.mjs: `p?-`, before only pa / pb, so `pc-booster` had a pack page by mistake).
+  Dec 20: promo sets (`pa`, `pb`, `pc`) always have `"release": null` in `packs.json` `sets` (PocketDecks 5.7.0 gave them
+  dates; the page reads "no release" as "promo set").
 - Version 42 (request R110 of the UI chat, owner Dec 17): **`events.json` `kn`** (new, optional): the players with a
   known deck, only when it is less than `players` (Limitless had decks for only some players; example: 3 of 91). The
   window rule (`MIN_PLAYERS`, `wd`, `bige`) counts **players with a known deck** only. `summary` is unchanged (all

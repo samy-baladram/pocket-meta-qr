@@ -819,7 +819,10 @@ for (const id of [...images].sort()) {
     ids = hit ? [hit.id] : P.length === 1 ? [P[0].id] : [`${e.id}-${norm(c.pack)}`];
   }
   packsOut.cards[id] = ids;
-  packsOut.sets[e.id] ??= { name: e.name, release: e.release_date };
+  // Dec 20, 2026: PocketDecks 5.7.0 gives promo sets a date (pa 2024-10-30, pb 2025-10-30, pc 2026-11-01; was null).
+  // The page reads "no release" as "promo set" (the card view: "Obtained from", the small logo; sort order), so promo
+  // sets keep release null (contract). Without this, the card view showed the promo logo as a big booster pack.
+  packsOut.sets[e.id] ??= { name: e.name, release: /^p[a-z]$/.test(e.id) ? null : e.release_date };
   for (const pid of ids) {
     if (packsOut.packs[pid]) continue;
     const p = P.find((x) => x.id === pid);
