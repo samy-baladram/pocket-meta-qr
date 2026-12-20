@@ -320,7 +320,12 @@ owner's in-game screenshots (all 27 set names, Limited Battle name, deck code st
 - Times: 24 h (`hourCycle: "h23"`, ko-KR), as the game. Dates: 11월 18일, ranges 11월 18일~23일. Ranks: 1위.
 - Terms: 덱, 레시피 (list), 상위 플레이어, 사용률, 승률, 대회, 팩, 확장팩, 메타 카드, 전적, TOP 8, 급부상, 검증 전,
   고정/자유, 상성, 한정 배틀 (듀얼 퓨전(C1) 한정 배틀), 교체 (swap). Series: A시리즈 (no space, as the game).
-  Promo pack: PROMO-C (game name). Tabs: 메타 덱, 최근 대회, 뽑을 만한 팩.
+  Promo pack: PROMO-C (game name). Tabs: 메타 덱, 최근 대회, 추천 팩, 덱 빌더.
+- Native review (Jaewon Choi, Dec 13, 2026; applied Dec 20): 추천 팩 (not 뽑을 만한 팩), 덱 빌더 (tool name), 덱 비우기
+  (Remove all), "덱 레시피 집계 방식 (영문)" (English page link), core/flex "덱 레시피의 90% 이상에 포함" / "일부 덱
+  레시피에만 포함", "미러전은 승률 계산에서 제외". Counts: label before the number (상위 성적 13회 · TOP 8 진입 9회,
+  대회 기록 54건 · 최고 성적 116명 중 2위): code rules "Korean review: …" in ko.code.json.
+  Keep: 홈 화면에 추가, 기본 · 1진화 · 2진화, 덱 레시피.
 - Names: card and set names from the game data (names.ko.json); A3, A4a, B1a and B2 confirmed by screenshots.
 
 ## Traditional Chinese (zh, Nov 25, 2026): live as beta at /zh/ (noindex; not yet in I18N_ROUTES, I18N_INDEX, I18N_DECKS)

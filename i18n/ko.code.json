@@ -443,7 +443,7 @@
   {
    "note": "R37 (Nov 25): pack box: pack picture aria-label",
    "find": ": open in Packs to Open\">",
-   "replace": ": ‘뽑을 만한 팩’에서 열기\">",
+   "replace": ": ‘추천 팩’에서 열기\">",
    "group": "packs"
   },
   {
@@ -1202,7 +1202,7 @@
   {
    "note": "R70 Stats top results line: the time window first",
    "find": "${tt ? `${tt === 1 ? \"1 top result\" : `${tt} top results`} ${winWk()} \\u00b7 ${tm} in a top 8` : `No top result ${winWk()}`}",
-   "replace": "${tt ? `${winWk()} ${tt === 1 ? \"1 top result\" : `${tt} top results`} \\u00b7 ${tm} in a top 8` : `${winWk()} No top result`}",
+   "replace": "${tt ? `${winWk()} ${tt === 1 ? \"상위 성적 1회\" : `상위 성적 ${tt}회`} \\u00b7 TOP 8 진입 ${tm}회` : `${winWk()} No top result`}",
    "group": "decks"
   },
   {
@@ -1220,13 +1220,13 @@
   {
    "note": "R81 Results tile: style the local word for 'best' (the code looks for English 'best ')",
    "find": "b.replace(/^best /, '<span class=\"tprbw\">best </span>')",
-   "replace": "b.replace(/^(최고 )/, '<span class=\"tprbw\">$1</span>')",
+   "replace": "b.replace(/^(최고 성적 )/, '<span class=\"tprbw\">$1</span>')",
    "group": "decks"
   },
   {
    "note": "meta map: rank by win rate in the head (R91)",
    "find": "myQ = `${ordF(wRk)} best win rate of ${all.length}`",
-   "replace": "myQ = `승률 ${all.length}개 덱 중 ${ordF(wRk)}`",
+   "replace": "myQ = `${all.length}개 덱 중 승률 ${ordF(wRk)}`",
    "group": "decks"
   },
   {
@@ -1307,6 +1307,48 @@
    "find": "aria-label=\"Close related cards\" title=\"Close\"",
    "replace": "aria-label=\"관련 카드 닫기\" title=\"닫기\"",
    "group": "builder"
+  },
+  {
+   "note": "Korean review (Dec 20): QR line Master: label before count",
+   "find": "n === 1 ? \"1 top result \\u00b7 1 in a top 8\" : `${n} top results \\u00b7 ${t8} in a top 8`",
+   "replace": "n === 1 ? \"상위 성적 1회 \\u00b7 TOP 8 진입 1회\" : `상위 성적 ${n}회 \\u00b7 TOP 8 진입 ${t8}회`",
+   "group": "decks"
+  },
+  {
+   "note": "Korean review: QR line Ultra: label before count",
+   "find": "u: [n === 1 ? \"1 top result\" : `${n} top results`",
+   "replace": "u: [n === 1 ? \"상위 성적 1회\" : `상위 성적 ${n}회`",
+   "group": "decks"
+  },
+  {
+   "note": "Korean review: Results tile headline: label before count",
+   "find": "const hd = top ? (tn === 1 ? \"1 top result\" : `${tn} top results`)",
+   "replace": "const hd = top ? (tn === 1 ? \"상위 성적 1회\" : `상위 성적 ${tn}회`)",
+   "group": "decks"
+  },
+  {
+   "note": "Korean review: Results tile: 대회 기록 N건",
+   "find": "const nr = n ? (n === 1 ? \"<b>1</b> result\" : `<b>${n}</b> results`)",
+   "replace": "const nr = n ? (n === 1 ? \"대회 기록 <b>1</b>건\" : `대회 기록 <b>${n}</b>건`)",
+   "group": "decks"
+  },
+  {
+   "note": "Korean review: Results tile best: 최고 성적 116명 중 2위",
+   "find": "b = f ? `best ${ordF(f[0])}/${f[1]}`",
+   "replace": "b = f ? `최고 성적 ${f[1]}명 중 ${ordF(f[0])}`",
+   "group": "decks"
+  },
+  {
+   "note": "Korean review: Results tile best (no place list): 최고 성적 N명 중 X위 (after R53)",
+   "find": "`best ${esc(String(v.pl).replace(/^(\\d+)\\D+(\\d+)$/, (m, a, b) => ordN(+a) + \"/\" + b))}`",
+   "replace": "`최고 성적 ${esc(String(v.pl).replace(/^(\\d+)\\D+(\\d+)$/, (m, a, b) => b + \"명 중 \" + ordN(+a)))}`",
+   "group": "decks"
+  },
+  {
+   "note": "Korean review: Results popup heading: 대회 기록 N건",
+   "find": "<h3>${N === 1 ? \"1 result\" : `${N} results`}",
+   "replace": "<h3>${N === 1 ? \"대회 기록 1건\" : `대회 기록 ${N}건`}",
+   "group": "decks"
   }
  ]
 }
