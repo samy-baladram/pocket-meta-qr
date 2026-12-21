@@ -1791,25 +1791,25 @@
   ]
  },
  "Magnemite": {
-  "id": "b1a-024",
+  "id": "a1-097",
   "seen": "2026-12-21",
-  "dates": "Dec 16 – 19",
-  "pct": 8,
-  "u": 15,
+  "dates": "Dec 16 – 21",
+  "pct": 7,
+  "u": 17,
   "pack": [
-   "Crimson Blaze pack",
-   "Crimson Blaze pack"
+   "Genetic Apex Pikachu pack",
+   "Genetic Apex pack"
   ],
   "nd": 3,
   "L": [
    [
     "Miraidon ex Magnezone",
     4,
-    7
+    8
    ],
    [
     "Magnezone Miraidon ex",
-    2,
+    4,
     2
    ],
    [
@@ -1951,23 +1951,18 @@
  },
  "Inflatable Boat": {
   "id": "a4a-067",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 5,
-  "u": 26,
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 1,
+  "u": 2,
   "pack": [
    "Secluded Springs pack",
    "Secluded Springs pack"
   ],
-  "nd": 2,
+  "nd": 1,
   "L": [
    [
-    "Suicune ex Baxcalibur",
-    1,
-    24
-   ],
-   [
-    "Mega Greninja ex Greninja",
+    "Piplup ex Greninja ex",
     1,
     2
    ]
@@ -2168,10 +2163,10 @@
  },
  "Greninja ex": {
   "id": "b1-073",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
   "pct": 1,
-  "u": 7,
+  "u": 3,
   "pack": [
    "Mega Rising Mega Gyarados pack",
    "Mega Rising pack"
@@ -2179,14 +2174,14 @@
   "nd": 2,
   "L": [
    [
-    "Mega Greninja ex Greninja ex",
-    1,
-    3
-   ],
-   [
     "Greninja ex Mega Greninja ex",
     1,
-    4
+    1
+   ],
+   [
+    "Piplup ex Greninja ex",
+    1,
+    2
    ]
   ]
  },
@@ -4697,8 +4692,8 @@
  },
  "Torchic": {
   "id": "b1-033",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
   "pct": 0,
   "u": 1,
   "pack": [
@@ -4708,7 +4703,7 @@
   "nd": 1,
   "L": [
    [
-    "Mega Blaziken ex",
+    "Mega Blaziken ex Greninja",
     2,
     1
    ]
@@ -4716,8 +4711,8 @@
  },
  "Mega Blaziken ex": {
   "id": "b1-036",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
   "pct": 0,
   "u": 1,
   "pack": [
@@ -4727,8 +4722,8 @@
   "nd": 1,
   "L": [
    [
-    "Mega Blaziken ex",
-    2,
+    "Mega Blaziken ex Greninja",
+    1,
     1
    ]
   ]
@@ -6195,6 +6190,234 @@
   "L": [
    [
     "Raikou ex Pawmot",
+    2,
+    1
+   ]
+  ]
+ },
+ "Venonat": {
+  "id": "a1-016",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Genetic Apex Mewtwo pack",
+   "Genetic Apex pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Flygon ex Venomoth",
+    2,
+    1
+   ]
+  ]
+ },
+ "Pidgeotto": {
+  "id": "a1-187",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Genetic Apex Mewtwo pack",
+   "Genetic Apex pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Pidgeot Rampardos",
+    1,
+    1
+   ]
+  ]
+ },
+ "Cranidos": {
+  "id": "a2-088",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Space-Time Smackdown Dialga pack",
+   "Space-Time Smackdown pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Pidgeot Rampardos",
+    1,
+    1
+   ]
+  ]
+ },
+ "Rampardos": {
+  "id": "a2-089",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Space-Time Smackdown Dialga pack",
+   "Space-Time Smackdown pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Pidgeot Rampardos",
+    2,
+    1
+   ]
+  ]
+ },
+ "Skull Fossil": {
+  "id": "a2-144",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Space-Time Smackdown Dialga pack",
+   "Space-Time Smackdown pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Pidgeot Rampardos",
+    2,
+    1
+   ]
+  ]
+ },
+ "Trapinch": {
+  "id": "b3-076",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Pulsing Aura pack",
+   "Pulsing Aura pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Flygon ex Venomoth",
+    2,
+    1
+   ]
+  ]
+ },
+ "Flygon ex": {
+  "id": "b3-126",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Pulsing Aura pack",
+   "Pulsing Aura pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Flygon ex Venomoth",
+    2,
+    1
+   ]
+  ]
+ },
+ "Pidgey": {
+  "id": "c1-102",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Dual Fusion Pikachu pack",
+   "Dual Fusion pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Pidgeot Rampardos",
+    2,
+    1
+   ]
+  ]
+ },
+ "Venomoth": {
+  "id": "c2-005",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Legend of the Silver Ocean pack",
+   "Legend of the Silver Ocean pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Flygon ex Venomoth",
+    2,
+    1
+   ]
+  ]
+ },
+ "Togepi": {
+  "id": "c2-039",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Legend of the Silver Ocean pack",
+   "Legend of the Silver Ocean pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Hoopa ex Togekiss",
+    2,
+    1
+   ]
+  ]
+ },
+ "Togekiss": {
+  "id": "c2-041",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Legend of the Silver Ocean pack",
+   "Legend of the Silver Ocean pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Hoopa ex Togekiss",
+    2,
+    1
+   ]
+  ]
+ },
+ "Pidgeot": {
+  "id": "c2-078",
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Legend of the Silver Ocean pack",
+   "Legend of the Silver Ocean pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Pidgeot Rampardos",
     2,
     1
    ]
