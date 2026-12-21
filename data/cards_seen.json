@@ -1,27 +1,47 @@
 {
  "Professor's Research": {
   "id": "pa-007",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 36,
-  "u": 66,
+  "pct": 50,
+  "u": 100,
   "pack": null,
-  "nd": 33,
+  "nd": 35,
   "L": [
    [
     "Miraidon ex Magnezone",
     1,
-    8
+    10
    ],
    [
     "Suicune ex Blastoise",
     2,
-    1
+    2
    ],
    [
     "Hydreigon Mega Absol ex",
     2,
+    12
+   ],
+   [
+    "Mega Charizard Y ex Entei ex",
+    2,
+    10
+   ],
+   [
+    "Mega Diancie ex Carbink",
+    2,
+    4
+   ],
+   [
+    "Mega Altaria ex Espeon",
+    2,
     7
+   ],
+   [
+    "Entei ex Charizard",
+    2,
+    6
    ],
    [
     "Lugia ex Piplup ex",
@@ -29,70 +49,70 @@
     3
    ],
    [
-    "Entei ex Charizard",
+    "Mega Altaria ex Polteageist",
     2,
-    5
-   ],
-   [
-    "Mega Altaria ex Espeon",
-    2,
-    5
-   ],
-   [
-    "Mega Diancie ex Carbink",
-    2,
-    2
+    3
    ],
    [
     "Dedenne ex Indeedee ex",
     2,
-    2
+    4
    ],
    [
     "Magnezone Miraidon ex",
     2,
-    1
+    2
    ],
    [
     "Mega Lucario ex Lucario",
     2,
     1
-   ],
-   [
-    "Mega Charizard Y ex Entei ex",
-    2,
-    3
-   ],
-   [
-    "Mega Altaria ex Polteageist",
-    2,
-    2
    ]
   ]
  },
  "Poké Ball": {
   "id": "pa-005",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 36,
-  "u": 66,
+  "pct": 50,
+  "u": 99,
   "pack": null,
-  "nd": 32,
+  "nd": 34,
   "L": [
    [
     "Miraidon ex Magnezone",
     2,
-    8
+    10
    ],
    [
     "Suicune ex Blastoise",
     2,
-    1
+    2
    ],
    [
     "Hydreigon Mega Absol ex",
     2,
-    8
+    13
+   ],
+   [
+    "Mega Charizard Y ex Entei ex",
+    2,
+    10
+   ],
+   [
+    "Mega Diancie ex Carbink",
+    2,
+    4
+   ],
+   [
+    "Mega Altaria ex Espeon",
+    2,
+    7
+   ],
+   [
+    "Entei ex Charizard",
+    2,
+    6
    ],
    [
     "Lugia ex Piplup ex",
@@ -100,68 +120,68 @@
     3
    ],
    [
-    "Entei ex Charizard",
+    "Mega Altaria ex Polteageist",
     2,
-    5
-   ],
-   [
-    "Mega Altaria ex Espeon",
-    2,
-    5
-   ],
-   [
-    "Mega Diancie ex Carbink",
-    2,
-    2
+    3
    ],
    [
     "Dedenne ex Indeedee ex",
     2,
-    2
+    4
    ],
    [
     "Magnezone Miraidon ex",
     2,
-    1
+    2
    ],
    [
     "Mega Lucario ex Lucario",
     2,
     1
-   ],
-   [
-    "Mega Charizard Y ex Entei ex",
-    2,
-    3
-   ],
-   [
-    "Mega Altaria ex Polteageist",
-    2,
-    2
    ]
   ]
  },
  "Copycat": {
   "id": "b1-225",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 30,
-  "u": 55,
+  "pct": 39,
+  "u": 78,
   "pack": [
    "Mega Rising Mega Gyarados pack",
    "Mega Rising pack"
   ],
-  "nd": 28,
+  "nd": 30,
   "L": [
    [
     "Miraidon ex Magnezone",
     1,
-    7
+    8
    ],
    [
     "Hydreigon Mega Absol ex",
     1,
-    8
+    13
+   ],
+   [
+    "Mega Charizard Y ex Entei ex",
+    1,
+    1
+   ],
+   [
+    "Mega Diancie ex Carbink",
+    2,
+    4
+   ],
+   [
+    "Mega Altaria ex Espeon",
+    2,
+    7
+   ],
+   [
+    "Entei ex Charizard",
+    1,
+    3
    ],
    [
     "Lugia ex Piplup ex",
@@ -169,24 +189,14 @@
     3
    ],
    [
-    "Mega Altaria ex Espeon",
-    2,
-    5
-   ],
-   [
-    "Entei ex Charizard",
+    "Mega Altaria ex Polteageist",
     1,
-    2
-   ],
-   [
-    "Mega Diancie ex Carbink",
-    2,
-    2
+    3
    ],
    [
     "Dedenne ex Indeedee ex",
     2,
-    2
+    4
    ],
    [
     "Mega Lucario ex Lucario",
@@ -194,48 +204,43 @@
     1
    ],
    [
-    "Mega Altaria ex Polteageist",
-    1,
-    2
+    "Pikachu ex Pawmot",
+    2,
+    4
    ],
    [
     "Mega Delphox ex Greninja",
-    1,
-    2
-   ],
-   [
-    "Pikachu ex Pawmot",
     2,
     3
-   ],
-   [
-    "Vespiquen ex Shuckle ex",
-    1,
-    1
    ]
   ]
  },
  "Cyrus": {
   "id": "a2-150",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 24,
-  "u": 43,
+  "pct": 31,
+  "u": 62,
   "pack": [
    "Space-Time Smackdown Palkia pack",
    "Space-Time Smackdown pack"
   ],
-  "nd": 22,
+  "nd": 24,
   "L": [
    [
     "Miraidon ex Magnezone",
     1,
-    8
+    10
    ],
    [
     "Hydreigon Mega Absol ex",
     1,
-    8
+    13
+   ],
+   [
+    "Mega Diancie ex Carbink",
+    1,
+    4
    ],
    [
     "Lugia ex Piplup ex",
@@ -243,73 +248,83 @@
     3
    ],
    [
-    "Mega Diancie ex Carbink",
+    "Mega Altaria ex Polteageist",
     1,
     2
    ],
    [
     "Dedenne ex Indeedee ex",
     1,
-    1
+    3
    ],
    [
     "Magnezone Miraidon ex",
     1,
-    1
+    2
    ],
    [
     "Mega Lucario ex Lucario",
-    1,
-    1
-   ],
-   [
-    "Mega Altaria ex Polteageist",
-    1,
-    2
-   ],
-   [
-    "Mega Delphox ex Greninja",
-    1,
-    2
-   ],
-   [
-    "Vespiquen ex Shuckle ex",
     1,
     1
    ],
    [
     "Magnezone ex Magnezone",
     1,
+    3
+   ],
+   [
+    "Mega Delphox ex Greninja",
+    1,
+    3
+   ],
+   [
+    "Mega Mewtwo X ex Mega Diancie ex",
+    1,
     2
    ],
    [
-    "Zoroark ex Mega Absol ex",
+    "Mega Altaria ex Greninja",
     1,
-    2
+    1
    ]
   ]
  },
  "Serena's Choice": {
   "id": "c1-127",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 22,
-  "u": 40,
+  "pct": 32,
+  "u": 64,
   "pack": [
    "Dual Fusion Pikachu pack",
    "Dual Fusion pack"
   ],
-  "nd": 22,
+  "nd": 24,
   "L": [
    [
     "Suicune ex Blastoise",
     2,
-    1
+    2
    ],
    [
     "Hydreigon Mega Absol ex",
     1,
-    8
+    13
+   ],
+   [
+    "Mega Charizard Y ex Entei ex",
+    2,
+    10
+   ],
+   [
+    "Mega Diancie ex Carbink",
+    1,
+    2
+   ],
+   [
+    "Entei ex Charizard",
+    1,
+    6
    ],
    [
     "Lugia ex Piplup ex",
@@ -317,19 +332,14 @@
     3
    ],
    [
-    "Entei ex Charizard",
-    1,
-    5
-   ],
-   [
-    "Mega Diancie ex Carbink",
+    "Mega Altaria ex Polteageist",
     1,
     1
    ],
    [
     "Magnezone Miraidon ex",
     2,
-    1
+    2
    ],
    [
     "Mega Lucario ex Lucario",
@@ -337,38 +347,28 @@
     1
    ],
    [
-    "Mega Charizard Y ex Entei ex",
-    2,
-    3
+    "Pikachu ex Pawmot",
+    1,
+    4
    ],
    [
     "Mega Delphox ex Greninja",
     1,
-    2
-   ],
-   [
-    "Pikachu ex Pawmot",
-    1,
     3
    ],
    [
-    "Vespiquen ex Shuckle ex",
+    "Mega Mewtwo X ex Mega Diancie ex",
     1,
-    1
-   ],
-   [
-    "Mega Eelektross ex Eelektross",
-    1,
-    1
+    2
    ]
   ]
  },
  "Field Blower": {
   "id": "b3-147",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 8,
-  "u": 15,
+  "pct": 10,
+  "u": 20,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
@@ -378,15 +378,25 @@
    [
     "Hydreigon Mega Absol ex",
     1,
-    3
+    5
+   ],
+   [
+    "Mega Charizard Y ex Entei ex",
+    1,
+    1
    ],
    [
     "Mega Altaria ex Espeon",
     1,
-    5
+    7
    ],
    [
     "Mega Delphox ex Greninja",
+    1,
+    1
+   ],
+   [
+    "Mega Mewtwo X ex Mantyke",
     1,
     1
    ],
@@ -398,20 +408,10 @@
    [
     "Hoopa ex Mega Absol ex",
     1,
-    1
-   ],
-   [
-    "Mega Mewtwo X ex Mantyke",
-    1,
-    1
+    2
    ],
    [
     "Hoopa ex Mega Sableye ex",
-    1,
-    1
-   ],
-   [
-    "Milotic ex Eevee ex",
     1,
     1
    ],
@@ -424,25 +424,30 @@
  },
  "Pokémon Center Lady": {
   "id": "a2b-070",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 10,
-  "u": 18,
+  "pct": 14,
+  "u": 28,
   "pack": [
    "Shining Revelry pack",
    "Shining Revelry pack"
   ],
-  "nd": 12,
+  "nd": 13,
   "L": [
    [
     "Hydreigon Mega Absol ex",
     1,
-    4
+    7
+   ],
+   [
+    "Mega Charizard Y ex Entei ex",
+    1,
+    3
    ],
    [
     "Mega Diancie ex Carbink",
     1,
-    2
+    4
    ],
    [
     "Mega Lucario ex Lucario",
@@ -450,7 +455,17 @@
     1
    ],
    [
-    "Mega Charizard Y ex Entei ex",
+    "Mega Mewtwo X ex Mega Diancie ex",
+    1,
+    2
+   ],
+   [
+    "Mega Mewtwo X ex Mantyke",
+    1,
+    1
+   ],
+   [
+    "Hoopa ex Mega Absol ex",
     1,
     2
    ],
@@ -460,32 +475,17 @@
     2
    ],
    [
-    "Hoopa ex Mega Absol ex",
-    1,
-    1
-   ],
-   [
-    "Mega Mewtwo X ex Mantyke",
-    1,
-    1
-   ],
-   [
-    "Hoopa ex Mega Sableye ex",
-    1,
-    1
-   ],
-   [
-    "Raikou ex Pawmot",
+    "Suicune ex Baxcalibur",
     1,
     1
    ],
    [
     "Dragonair Mega Rayquaza ex",
     1,
-    1
+    2
    ],
    [
-    "Mega Mewtwo X ex Mega Diancie ex",
+    "Hoopa ex Mega Sableye ex",
     1,
     1
    ],
@@ -498,40 +498,45 @@
  },
  "Rare Candy": {
   "id": "a3-144",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 14,
-  "u": 25,
+  "pct": 19,
+  "u": 37,
   "pack": [
    "Celestial Guardians Lunala or Solgaleo pack",
    "Celestial Guardians pack"
   ],
-  "nd": 13,
+  "nd": 16,
   "L": [
    [
     "Suicune ex Blastoise",
     2,
-    1
+    2
    ],
    [
     "Hydreigon Mega Absol ex",
     2,
-    8
+    13
    ],
    [
     "Entei ex Charizard",
     1,
-    3
-   ],
-   [
-    "Mega Delphox ex Greninja",
-    2,
-    2
+    4
    ],
    [
     "Pikachu ex Pawmot",
     2,
+    4
+   ],
+   [
+    "Mega Delphox ex Greninja",
+    2,
     3
+   ],
+   [
+    "Mega Altaria ex Greninja",
+    2,
+    1
    ],
    [
     "Mega Eelektross ex Eelektross",
@@ -544,27 +549,22 @@
     1
    ],
    [
-    "Blastoise Lugia ex",
-    2,
-    1
-   ],
-   [
     "Mega Greninja ex Greninja",
     1,
     1
    ],
    [
-    "Hydreigon Mega Sableye ex",
+    "Suicune ex Baxcalibur",
     2,
     1
    ],
    [
-    "Mega Greninja ex Piplup ex",
-    1,
+    "Blastoise Lugia ex",
+    2,
     1
    ],
    [
-    "Raikou ex Pawmot",
+    "Hydreigon Mega Sableye ex",
     2,
     1
    ]
@@ -572,10 +572,10 @@
  },
  "Sabrina": {
   "id": "a1-225",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 19,
-  "u": 35,
+  "pct": 22,
+  "u": 44,
   "pack": [
    "Genetic Apex Charizard pack",
    "Genetic Apex pack"
@@ -585,7 +585,7 @@
    [
     "Miraidon ex Magnezone",
     1,
-    7
+    8
    ],
    [
     "Hydreigon Mega Absol ex",
@@ -593,14 +593,19 @@
     3
    ],
    [
+    "Mega Altaria ex Espeon",
+    1,
+    7
+   ],
+   [
     "Lugia ex Piplup ex",
     1,
     3
    ],
    [
-    "Mega Altaria ex Espeon",
+    "Mega Altaria ex Polteageist",
     1,
-    5
+    3
    ],
    [
     "Dedenne ex Indeedee ex",
@@ -613,27 +618,17 @@
     1
    ],
    [
-    "Mega Altaria ex Polteageist",
-    1,
-    2
-   ],
-   [
-    "Pikachu ex Pawmot",
+    "Magnezone ex Magnezone",
     1,
     3
    ],
    [
+    "Pikachu ex Pawmot",
+    1,
+    4
+   ],
+   [
     "Vespiquen ex Shuckle ex",
-    1,
-    1
-   ],
-   [
-    "Magnezone ex Magnezone",
-    1,
-    2
-   ],
-   [
-    "Zoroark ex Mega Absol ex",
     1,
     2
    ],
@@ -641,25 +636,35 @@
     "Mega Mewtwo X ex Mantyke",
     1,
     1
+   ],
+   [
+    "Zoroark ex Mega Absol ex",
+    1,
+    2
    ]
   ]
  },
  "X Speed": {
   "id": "pa-002",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 4,
+  "u": 7,
   "pack": null,
-  "nd": 4,
+  "nd": 5,
   "L": [
    [
     "Vespiquen ex Shuckle ex",
     2,
-    1
+    2
    ],
    [
     "Hoopa ex Mega Absol ex",
+    1,
+    2
+   ],
+   [
+    "Suicune ex Baxcalibur",
     1,
     1
    ],
@@ -677,10 +682,10 @@
  },
  "Lucky Ice Pop": {
   "id": "b2-145",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 9,
-  "u": 17,
+  "pct": 14,
+  "u": 27,
   "pack": [
    "Fantastical Parade pack",
    "Fantastical Parade pack"
@@ -690,11 +695,21 @@
    [
     "Hydreigon Mega Absol ex",
     1,
-    6
+    11
    ],
    [
     "Mega Diancie ex Carbink",
     1,
+    4
+   ],
+   [
+    "Mega Mewtwo X ex Mega Diancie ex",
+    1,
+    2
+   ],
+   [
+    "Hoopa ex Mega Absol ex",
+    2,
     2
    ],
    [
@@ -703,8 +718,8 @@
     2
    ],
    [
-    "Hoopa ex Mega Absol ex",
-    2,
+    "Hydreigon Mega Sableye ex",
+    1,
     1
    ],
    [
@@ -713,19 +728,9 @@
     1
    ],
    [
-    "Hydreigon Mega Sableye ex",
+    "Umbreon Mega Sableye ex",
     1,
-    1
-   ],
-   [
-    "Mega Lucario ex Hitmontop",
-    1,
-    1
-   ],
-   [
-    "Mega Mewtwo X ex Mega Diancie ex",
-    1,
-    1
+    2
    ],
    [
     "Suicune ex Lugia ex",
@@ -733,7 +738,7 @@
     1
    ],
    [
-    "Umbreon Mega Sableye ex",
+    "Mega Lucario ex Hitmontop",
     1,
     1
    ]
@@ -741,10 +746,10 @@
  },
  "Mars": {
   "id": "a2-155",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 3,
+  "u": 6,
   "pack": [
    "Space-Time Smackdown Palkia pack",
    "Space-Time Smackdown pack"
@@ -754,12 +759,12 @@
    [
     "Mega Diancie ex Carbink",
     1,
-    1
+    2
    ],
    [
     "Hoopa ex Mega Absol ex",
     1,
-    1
+    2
    ],
    [
     "Hoopa ex Mega Sableye ex",
@@ -775,16 +780,21 @@
  },
  "Repel": {
   "id": "a3a-064",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 8,
+  "pct": 6,
+  "u": 11,
   "pack": [
    "Extradimensional Crisis pack",
    "Extradimensional Crisis pack"
   ],
-  "nd": 5,
+  "nd": 6,
   "L": [
+   [
+    "Mega Charizard Y ex Entei ex",
+    1,
+    1
+   ],
    [
     "Lugia ex Piplup ex",
     1,
@@ -796,28 +806,28 @@
     2
    ],
    [
-    "Hoopa ex Mega Absol ex",
-    1,
-    1
-   ],
-   [
     "Mega Mewtwo X ex Mantyke",
     1,
     1
    ],
    [
+    "Hoopa ex Mega Absol ex",
+    1,
+    2
+   ],
+   [
     "Umbreon Mega Sableye ex",
     1,
-    1
+    2
    ]
   ]
  },
  "Deceptive Needle": {
   "id": "b4-148",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 8,
-  "u": 15,
+  "pct": 11,
+  "u": 22,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
@@ -827,12 +837,7 @@
    [
     "Hydreigon Mega Absol ex",
     2,
-    8
-   ],
-   [
-    "Zoroark ex Mega Absol ex",
-    2,
-    2
+    13
    ],
    [
     "Umbreon Hydreigon",
@@ -842,12 +847,12 @@
    [
     "Hoopa ex Mega Absol ex",
     2,
-    1
+    2
    ],
    [
-    "Hoopa ex Mega Sableye ex",
+    "Zoroark ex Mega Absol ex",
     2,
-    1
+    2
    ],
    [
     "Hydreigon Mega Sableye ex",
@@ -855,46 +860,66 @@
     1
    ],
    [
-    "Umbreon Mega Sableye ex",
+    "Hoopa ex Mega Sableye ex",
     2,
     1
+   ],
+   [
+    "Umbreon Mega Sableye ex",
+    2,
+    2
    ]
   ]
  },
  "Eviolite": {
   "id": "c1-123",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 7,
-  "u": 13,
+  "pct": 10,
+  "u": 20,
   "pack": [
    "Dual Fusion Mega Mewtwo X or Pikachu pack",
    "Dual Fusion pack"
   ],
-  "nd": 9,
+  "nd": 11,
   "L": [
+   [
+    "Mega Charizard Y ex Entei ex",
+    1,
+    1
+   ],
+   [
+    "Mega Diancie ex Carbink",
+    2,
+    4
+   ],
    [
     "Lugia ex Piplup ex",
     2,
     3
    ],
    [
-    "Mega Diancie ex Carbink",
-    2,
-    2
-   ],
-   [
     "Dedenne ex Indeedee ex",
     2,
+    4
+   ],
+   [
+    "Mega Mewtwo X ex Mega Diancie ex",
+    2,
     2
    ],
    [
-    "Blastoise Lugia ex",
+    "Mega Mewtwo X ex Mantyke",
     1,
     1
    ],
    [
-    "Mega Mewtwo X ex Mantyke",
+    "Suicune ex Baxcalibur",
+    2,
+    1
+   ],
+   [
+    "Blastoise Lugia ex",
     1,
     1
    ],
@@ -904,17 +929,12 @@
     1
    ],
    [
-    "Raikou ex Pawmot",
-    2,
-    1
-   ],
-   [
-    "Mega Mewtwo X ex Mega Diancie ex",
-    2,
-    1
-   ],
-   [
     "Suicune ex Lugia ex",
+    2,
+    1
+   ],
+   [
+    "Raikou ex Pawmot",
     2,
     1
    ]
@@ -922,34 +942,39 @@
  },
  "Mega Altaria ex": {
   "id": "b1-102",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 7,
+  "pct": 6,
+  "u": 11,
   "pack": [
    "Mega Rising Mega Altaria pack",
    "Mega Rising pack"
   ],
-  "nd": 2,
+  "nd": 3,
   "L": [
    [
     "Mega Altaria ex Espeon",
     1,
-    5
+    7
    ],
    [
     "Mega Altaria ex Polteageist",
     1,
-    2
+    3
+   ],
+   [
+    "Mega Altaria ex Greninja",
+    1,
+    1
    ]
   ]
  },
  "Mega Absol ex": {
   "id": "b1-151",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 7,
-  "u": 12,
+  "pct": 9,
+  "u": 18,
   "pack": [
    "Mega Rising Mega Gyarados pack",
    "Mega Rising pack"
@@ -959,12 +984,7 @@
    [
     "Hydreigon Mega Absol ex",
     1,
-    8
-   ],
-   [
-    "Zoroark ex Mega Absol ex",
-    1,
-    2
+    13
    ],
    [
     "Umbreon Hydreigon",
@@ -974,40 +994,50 @@
    [
     "Hoopa ex Mega Absol ex",
     1,
-    1
+    2
+   ],
+   [
+    "Zoroark ex Mega Absol ex",
+    1,
+    2
    ]
   ]
  },
  "Swablu": {
   "id": "b1-196",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 7,
+  "pct": 6,
+  "u": 11,
   "pack": [
    "Mega Rising Mega Altaria pack",
    "Mega Rising pack"
   ],
-  "nd": 2,
+  "nd": 3,
   "L": [
    [
     "Mega Altaria ex Espeon",
     2,
-    5
+    7
    ],
    [
     "Mega Altaria ex Polteageist",
     2,
-    2
+    3
+   ],
+   [
+    "Mega Altaria ex Greninja",
+    2,
+    1
    ]
   ]
  },
  "Darkrai ex": {
   "id": "a2-110",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 3,
+  "u": 5,
   "pack": [
    "Space-Time Smackdown Dialga pack",
    "Space-Time Smackdown pack"
@@ -1015,14 +1045,14 @@
   "nd": 3,
   "L": [
    [
-    "Zoroark ex Mega Absol ex",
+    "Hoopa ex Mega Absol ex",
     1,
     2
    ],
    [
-    "Hoopa ex Mega Absol ex",
+    "Zoroark ex Mega Absol ex",
     1,
-    1
+    2
    ],
    [
     "Hoopa ex Mega Sableye ex",
@@ -1033,20 +1063,25 @@
  },
  "Greninja": {
   "id": "a1-089",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 4,
+  "u": 7,
   "pack": [
    "Genetic Apex Charizard pack",
    "Genetic Apex pack"
   ],
-  "nd": 3,
+  "nd": 5,
   "L": [
    [
     "Mega Delphox ex Greninja",
     1,
-    2
+    3
+   ],
+   [
+    "Mega Altaria ex Greninja",
+    2,
+    1
    ],
    [
     "Mega Greninja ex Greninja",
@@ -1057,15 +1092,20 @@
     "Mega Greninja ex Piplup ex",
     2,
     1
+   ],
+   [
+    "Mega Sceptile ex Greninja",
+    1,
+    1
    ]
   ]
  },
  "Hoopa ex": {
   "id": "b4-103",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
@@ -1075,7 +1115,7 @@
    [
     "Hoopa ex Mega Absol ex",
     2,
-    1
+    2
    ],
    [
     "Hoopa ex Mega Sableye ex",
@@ -1086,28 +1126,33 @@
  },
  "Small Balloon": {
   "id": "b3b-064",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 8,
+  "pct": 7,
+  "u": 13,
   "pack": [
    "Everyday Wonders pack",
    "Everyday Wonders pack"
   ],
-  "nd": 3,
+  "nd": 4,
   "L": [
    [
     "Mega Altaria ex Espeon",
     1,
-    5
+    7
    ],
    [
     "Dedenne ex Indeedee ex",
     2,
-    2
+    4
    ],
    [
     "Mega Lucario ex Lucario",
+    1,
+    1
+   ],
+   [
+    "Mega Sceptile ex Greninja",
     1,
     1
    ]
@@ -1115,10 +1160,10 @@
  },
  "Flame Patch": {
   "id": "b1-217",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 5,
-  "u": 10,
+  "pct": 10,
+  "u": 19,
   "pack": [
    "Mega Rising Mega Blaziken pack",
    "Mega Rising pack"
@@ -1126,28 +1171,28 @@
   "nd": 3,
   "L": [
    [
-    "Entei ex Charizard",
-    2,
-    5
-   ],
-   [
     "Mega Charizard Y ex Entei ex",
     2,
-    3
+    10
+   ],
+   [
+    "Entei ex Charizard",
+    2,
+    6
    ],
    [
     "Mega Delphox ex Greninja",
     1,
-    2
+    3
    ]
   ]
  },
  "Eevee": {
   "id": "b1-184",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 7,
+  "pct": 5,
+  "u": 10,
   "pack": [
    "Mega Rising Mega Gyarados pack",
    "Mega Rising pack"
@@ -1157,7 +1202,7 @@
    [
     "Mega Altaria ex Espeon",
     2,
-    5
+    7
    ],
    [
     "Umbreon Hydreigon",
@@ -1167,16 +1212,16 @@
    [
     "Umbreon Mega Sableye ex",
     2,
-    1
+    2
    ]
   ]
  },
  "Entei ex": {
   "id": "a4a-010",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 8,
+  "pct": 8,
+  "u": 16,
   "pack": [
    "Secluded Springs pack",
    "Secluded Springs pack"
@@ -1184,20 +1229,20 @@
   "nd": 2,
   "L": [
    [
-    "Entei ex Charizard",
-    2,
-    5
-   ],
-   [
     "Mega Charizard Y ex Entei ex",
     2,
-    3
+    10
+   ],
+   [
+    "Entei ex Charizard",
+    2,
+    6
    ]
   ]
  },
  "May": {
   "id": "b1-223",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 2,
   "u": 3,
@@ -1226,10 +1271,10 @@
  },
  "Charizard": {
   "id": "c1-018",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 8,
+  "pct": 8,
+  "u": 16,
   "pack": [
    "Dual Fusion Mega Mewtwo X pack",
    "Dual Fusion pack"
@@ -1237,23 +1282,23 @@
   "nd": 2,
   "L": [
    [
-    "Entei ex Charizard",
+    "Mega Charizard Y ex Entei ex",
     2,
-    5
+    10
    ],
    [
-    "Mega Charizard Y ex Entei ex",
-    1,
-    3
+    "Entei ex Charizard",
+    2,
+    6
    ]
   ]
  },
  "Charmeleon": {
   "id": "b2b-008",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 8,
+  "pct": 8,
+  "u": 16,
   "pack": [
    "Mega Shine pack",
    "Mega Shine pack"
@@ -1261,23 +1306,23 @@
   "nd": 2,
   "L": [
    [
-    "Entei ex Charizard",
-    2,
-    5
-   ],
-   [
     "Mega Charizard Y ex Entei ex",
     2,
-    3
+    10
+   ],
+   [
+    "Entei ex Charizard",
+    2,
+    6
    ]
   ]
  },
  "Blue's Provocation": {
   "id": "c1-126",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 6,
-  "u": 11,
+  "pct": 10,
+  "u": 20,
   "pack": [
    "Dual Fusion Mega Mewtwo X pack",
    "Dual Fusion pack"
@@ -1286,18 +1331,18 @@
   "L": [
    [
     "Suicune ex Blastoise",
+    1,
+    2
+   ],
+   [
+    "Mega Charizard Y ex Entei ex",
     2,
-    1
+    10
    ],
    [
     "Entei ex Charizard",
     2,
-    5
-   ],
-   [
-    "Mega Charizard Y ex Entei ex",
-    1,
-    3
+    6
    ],
    [
     "Blastoise Lugia ex",
@@ -1313,10 +1358,10 @@
  },
  "Mega Charizard Y ex": {
   "id": "b1a-014",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 3,
+  "pct": 5,
+  "u": 10,
   "pack": [
    "Crimson Blaze pack",
    "Crimson Blaze pack"
@@ -1326,21 +1371,21 @@
    [
     "Mega Charizard Y ex Entei ex",
     1,
-    3
+    10
    ]
   ]
  },
  "Giant Cape": {
   "id": "a2-147",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 7,
+  "pct": 5,
+  "u": 9,
   "pack": [
    "Space-Time Smackdown Dialga pack",
    "Space-Time Smackdown pack"
   ],
-  "nd": 7,
+  "nd": 8,
   "L": [
    [
     "Miraidon ex Magnezone",
@@ -1348,7 +1393,17 @@
     1
    ],
    [
+    "Mega Charizard Y ex Entei ex",
+    1,
+    1
+   ],
+   [
     "Dedenne ex Indeedee ex",
+    1,
+    2
+   ],
+   [
+    "Magnezone Miraidon ex",
     1,
     1
    ],
@@ -1358,7 +1413,7 @@
     1
    ],
    [
-    "Mega Charizard Y ex Entei ex",
+    "Magnezone ex Magnezone",
     1,
     1
    ],
@@ -1371,34 +1426,39 @@
     "Mega Greninja ex Piplup ex",
     2,
     1
-   ],
-   [
-    "Milotic ex Eevee ex",
-    1,
-    1
    ]
   ]
  },
  "Froakie": {
   "id": "a1-087",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 4,
+  "u": 7,
   "pack": [
    "Genetic Apex Charizard pack",
    "Genetic Apex pack"
   ],
-  "nd": 3,
+  "nd": 5,
   "L": [
    [
     "Mega Delphox ex Greninja",
     1,
-    2
+    3
+   ],
+   [
+    "Mega Altaria ex Greninja",
+    2,
+    1
    ],
    [
     "Mega Greninja ex Greninja",
     2,
+    1
+   ],
+   [
+    "Mega Sceptile ex Greninja",
+    1,
     1
    ],
    [
@@ -1410,10 +1470,10 @@
  },
  "Training Area": {
   "id": "b2-153",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 3,
-  "u": 6,
+  "pct": 4,
+  "u": 8,
   "pack": [
    "Fantastical Parade pack",
    "Fantastical Parade pack"
@@ -1423,10 +1483,10 @@
    [
     "Mega Altaria ex Espeon",
     1,
-    5
+    7
    ],
    [
-    "Milotic ex Eevee ex",
+    "Vespiquen ex Shuckle ex",
     1,
     1
    ]
@@ -1434,10 +1494,10 @@
  },
  "Charmander": {
   "id": "b2b-007",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 8,
+  "pct": 8,
+  "u": 16,
   "pack": [
    "Mega Shine pack",
    "Mega Shine pack"
@@ -1445,29 +1505,34 @@
   "nd": 2,
   "L": [
    [
-    "Entei ex Charizard",
-    2,
-    5
-   ],
-   [
     "Mega Charizard Y ex Entei ex",
     2,
-    3
+    10
+   ],
+   [
+    "Entei ex Charizard",
+    2,
+    6
    ]
   ]
  },
  "Lisia": {
   "id": "b1-226",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Mega Rising Mega Altaria pack",
    "Mega Rising pack"
   ],
-  "nd": 1,
+  "nd": 2,
   "L": [
+   [
+    "Mega Altaria ex Espeon",
+    1,
+    1
+   ],
    [
     "Mega Altaria ex Polteageist",
     1,
@@ -1477,34 +1542,39 @@
  },
  "Oricorio": {
   "id": "a3-066",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 4,
+  "u": 8,
   "pack": [
    "Celestial Guardians Solgaleo pack",
    "Celestial Guardians pack"
   ],
-  "nd": 2,
+  "nd": 3,
   "L": [
    [
     "Dedenne ex Indeedee ex",
     2,
-    2
+    4
+   ],
+   [
+    "Magnezone Miraidon ex",
+    2,
+    1
    ],
    [
     "Magnezone ex Magnezone",
     1,
-    2
+    3
    ]
   ]
  },
  "Igglybuff": {
   "id": "a4a-059",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 3,
-  "u": 5,
+  "pct": 4,
+  "u": 7,
   "pack": [
    "Secluded Springs pack",
    "Secluded Springs pack"
@@ -1514,13 +1584,13 @@
    [
     "Mega Altaria ex Espeon",
     1,
-    5
+    7
    ]
   ]
  },
  "Chien-Pao ex": {
   "id": "b2a-037",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -1531,7 +1601,7 @@
   "nd": 1,
   "L": [
    [
-    "Milotic ex Eevee ex",
+    "Suicune ex Baxcalibur",
     1,
     1
    ]
@@ -1539,10 +1609,10 @@
  },
  "Darkrai": {
   "id": "b2b-040",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 3,
-  "u": 5,
+  "pct": 4,
+  "u": 7,
   "pack": [
    "Mega Shine pack",
    "Mega Shine pack"
@@ -1552,16 +1622,16 @@
    [
     "Mega Altaria ex Espeon",
     2,
-    5
+    7
    ]
   ]
  },
  "Espeon": {
   "id": "b3a-020",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 3,
-  "u": 5,
+  "pct": 4,
+  "u": 7,
   "pack": [
    "Paradox Drive pack",
    "Paradox Drive pack"
@@ -1571,24 +1641,29 @@
    [
     "Mega Altaria ex Espeon",
     2,
-    5
+    7
    ]
   ]
  },
  "Suicune ex": {
   "id": "a4a-020",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 4,
   "pack": [
    "Secluded Springs pack",
    "Secluded Springs pack"
   ],
-  "nd": 2,
+  "nd": 3,
   "L": [
    [
     "Suicune ex Blastoise",
+    2,
+    2
+   ],
+   [
+    "Suicune ex Baxcalibur",
     2,
     1
    ],
@@ -1601,10 +1676,10 @@
  },
  "Clemont": {
   "id": "b1a-068",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 6,
-  "u": 11,
+  "pct": 8,
+  "u": 15,
   "pack": [
    "Crimson Blaze pack",
    "Crimson Blaze pack"
@@ -1614,55 +1689,50 @@
    [
     "Miraidon ex Magnezone",
     1,
-    8
+    10
    ],
    [
     "Magnezone Miraidon ex",
     1,
-    1
+    2
    ],
    [
     "Magnezone ex Magnezone",
     1,
-    2
+    3
    ]
   ]
  },
  "Chingling": {
   "id": "b1-109",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 3,
-  "u": 16,
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 19",
+  "pct": 1,
+  "u": 2,
   "pack": [
    "Mega Rising Mega Altaria, Mega Blaziken or Mega Gyarados pack",
    "Mega Rising pack"
   ],
-  "nd": 3,
+  "nd": 2,
   "L": [
    [
     "Mega Altaria ex Greninja",
     2,
-    10
-   ],
-   [
-    "Mega Greninja ex Greninja",
-    2,
     1
    ],
    [
-    "Mega Lucario ex Greninja",
-    2,
-    5
+    "Umbreon Mega Sableye ex",
+    1,
+    1
    ]
   ]
  },
  "Rainbow Cave": {
   "id": "b4-155",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 6,
-  "u": 11,
+  "pct": 10,
+  "u": 19,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
@@ -1670,33 +1740,33 @@
   "nd": 4,
   "L": [
    [
+    "Mega Charizard Y ex Entei ex",
+    1,
+    8
+   ],
+   [
+    "Entei ex Charizard",
+    1,
+    6
+   ],
+   [
     "Lugia ex Piplup ex",
     2,
     3
    ],
    [
-    "Entei ex Charizard",
-    1,
-    5
-   ],
-   [
-    "Mega Charizard Y ex Entei ex",
-    1,
-    2
-   ],
-   [
     "Dragonair Mega Rayquaza ex",
     2,
-    1
+    2
    ]
   ]
  },
  "Magneton": {
   "id": "a1-098",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 6,
-  "u": 11,
+  "pct": 8,
+  "u": 15,
   "pack": [
    "Genetic Apex Pikachu pack",
    "Genetic Apex pack"
@@ -1706,26 +1776,26 @@
    [
     "Miraidon ex Magnezone",
     2,
-    8
+    10
    ],
    [
     "Magnezone Miraidon ex",
     2,
-    1
+    2
    ],
    [
     "Magnezone ex Magnezone",
     2,
-    2
+    3
    ]
   ]
  },
  "Magnemite": {
   "id": "b1a-024",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 6,
-  "u": 11,
+  "pct": 8,
+  "u": 15,
   "pack": [
    "Crimson Blaze pack",
    "Crimson Blaze pack"
@@ -1735,26 +1805,26 @@
    [
     "Miraidon ex Magnezone",
     4,
-    5
+    7
    ],
    [
     "Magnezone Miraidon ex",
     2,
-    1
+    2
    ],
    [
     "Magnezone ex Magnezone",
     2,
-    2
+    3
    ]
   ]
  },
  "Magnezone": {
   "id": "b1a-026",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 6,
-  "u": 11,
+  "pct": 8,
+  "u": 15,
   "pack": [
    "Crimson Blaze pack",
    "Crimson Blaze pack"
@@ -1764,32 +1834,37 @@
    [
     "Miraidon ex Magnezone",
     2,
-    8
+    10
    ],
    [
     "Magnezone Miraidon ex",
     2,
-    1
+    2
    ],
    [
     "Magnezone ex Magnezone",
     1,
-    2
+    3
    ]
   ]
  },
  "Lucky Egg": {
   "id": "b3-148",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
   ],
-  "nd": 1,
+  "nd": 2,
   "L": [
+   [
+    "Mega Altaria ex Greninja",
+    2,
+    1
+   ],
    [
     "Mega Greninja ex Greninja",
     2,
@@ -1799,10 +1874,10 @@
  },
  "Miraidon ex": {
   "id": "b3a-019",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 6,
-  "u": 11,
+  "pct": 8,
+  "u": 15,
   "pack": [
    "Paradox Drive pack",
    "Paradox Drive pack"
@@ -1812,26 +1887,26 @@
    [
     "Miraidon ex Magnezone",
     2,
-    8
+    10
    ],
    [
     "Magnezone Miraidon ex",
     1,
-    1
+    2
    ],
    [
     "Magnezone ex Magnezone",
     1,
-    2
+    3
    ]
   ]
  },
  "Professor Turo": {
   "id": "b3a-073",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 5,
-  "u": 10,
+  "pct": 7,
+  "u": 14,
   "pack": [
    "Paradox Drive pack",
    "Paradox Drive pack"
@@ -1841,26 +1916,26 @@
    [
     "Miraidon ex Magnezone",
     1,
-    7
+    9
    ],
    [
     "Magnezone Miraidon ex",
     1,
-    1
+    2
    ],
    [
     "Magnezone ex Magnezone",
     1,
-    2
+    3
    ]
   ]
  },
  "Baxcalibur": {
   "id": "b2a-036",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 5,
-  "u": 24,
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 19",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Paldean Wonders pack",
    "Paldean Wonders pack"
@@ -1870,7 +1945,7 @@
    [
     "Suicune ex Baxcalibur",
     2,
-    24
+    1
    ]
   ]
  },
@@ -1900,20 +1975,20 @@
  },
  "Hiking Trail": {
   "id": "b2b-069",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 4,
-  "u": 8,
+  "pct": 8,
+  "u": 15,
   "pack": [
    "Mega Shine pack",
    "Mega Shine pack"
   ],
-  "nd": 4,
+  "nd": 5,
   "L": [
    [
     "Hydreigon Mega Absol ex",
     1,
-    4
+    9
    ],
    [
     "Dedenne ex Indeedee ex",
@@ -1923,10 +1998,15 @@
    [
     "Mega Delphox ex Greninja",
     1,
-    2
+    3
    ],
    [
     "Hydreigon Mega Sableye ex",
+    1,
+    1
+   ],
+   [
+    "Umbreon Mega Sableye ex",
     1,
     1
    ]
@@ -1934,10 +2014,10 @@
  },
  "Wally": {
   "id": "b4-153",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
@@ -1947,13 +2027,13 @@
    [
     "Mega Charizard Y ex Entei ex",
     1,
-    2
+    3
    ]
   ]
  },
  "Soothing Shore": {
   "id": "b4-154",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 2,
@@ -1964,7 +2044,7 @@
   "nd": 2,
   "L": [
    [
-    "Milotic ex Eevee ex",
+    "Suicune ex Baxcalibur",
     1,
     1
    ],
@@ -1977,10 +2057,10 @@
  },
  "Deino": {
   "id": "b1-155",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 5,
-  "u": 10,
+  "pct": 8,
+  "u": 15,
   "pack": [
    "Mega Rising Mega Gyarados pack",
    "Mega Rising pack"
@@ -1990,7 +2070,7 @@
    [
     "Hydreigon Mega Absol ex",
     2,
-    8
+    13
    ],
    [
     "Umbreon Hydreigon",
@@ -2006,10 +2086,10 @@
  },
  "Hydreigon": {
   "id": "b1-157",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 5,
-  "u": 10,
+  "pct": 8,
+  "u": 15,
   "pack": [
    "Mega Rising Mega Gyarados pack",
    "Mega Rising pack"
@@ -2019,7 +2099,7 @@
    [
     "Hydreigon Mega Absol ex",
     2,
-    8
+    13
    ],
    [
     "Umbreon Hydreigon",
@@ -2035,10 +2115,10 @@
  },
  "Mega Sableye ex": {
   "id": "b3b-041",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 2,
-  "u": 3,
+  "u": 4,
   "pack": [
    "Everyday Wonders pack",
    "Everyday Wonders pack"
@@ -2046,25 +2126,25 @@
   "nd": 3,
   "L": [
    [
-    "Hoopa ex Mega Sableye ex",
+    "Hydreigon Mega Sableye ex",
     1,
     1
    ],
    [
-    "Hydreigon Mega Sableye ex",
+    "Hoopa ex Mega Sableye ex",
     1,
     1
    ],
    [
     "Umbreon Mega Sableye ex",
     1,
-    1
+    2
    ]
   ]
  },
  "Frogadier": {
   "id": "c1-041",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 2,
@@ -2112,10 +2192,10 @@
  },
  "Peculiar Plaza": {
   "id": "b2-155",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 3,
-  "u": 6,
+  "pct": 5,
+  "u": 10,
   "pack": [
    "Fantastical Parade pack",
    "Fantastical Parade pack"
@@ -2125,10 +2205,15 @@
    [
     "Mega Diancie ex Carbink",
     2,
-    2
+    4
    ],
    [
     "Mega Altaria ex Polteageist",
+    2,
+    3
+   ],
+   [
+    "Mega Mewtwo X ex Mega Diancie ex",
     2,
     2
    ],
@@ -2136,20 +2221,15 @@
     "Mega Mewtwo X ex Mantyke",
     2,
     1
-   ],
-   [
-    "Mega Mewtwo X ex Mega Diancie ex",
-    2,
-    1
    ]
   ]
  },
  "Fragrant Forest": {
   "id": "b3-153",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
@@ -2159,13 +2239,13 @@
    [
     "Vespiquen ex Shuckle ex",
     2,
-    1
+    2
    ]
   ]
  },
  "Mega Greninja ex": {
   "id": "c1-042",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 2,
@@ -2189,10 +2269,10 @@
  },
  "Leaf Cape": {
   "id": "a3-147",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Celestial Guardians Solgaleo pack",
    "Celestial Guardians pack"
@@ -2202,16 +2282,16 @@
    [
     "Vespiquen ex Shuckle ex",
     2,
-    1
+    2
    ]
   ]
  },
  "Indeedee ex": {
   "id": "b1-121",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 4,
   "pack": [
    "Mega Rising Mega Altaria pack",
    "Mega Rising pack"
@@ -2221,16 +2301,16 @@
    [
     "Dedenne ex Indeedee ex",
     2,
-    2
+    4
    ]
   ]
  },
  "Bombirdier": {
   "id": "b3-115",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 7,
-  "u": 12,
+  "pct": 9,
+  "u": 17,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
@@ -2240,7 +2320,7 @@
    [
     "Hydreigon Mega Absol ex",
     1,
-    8
+    13
    ],
    [
     "Zoroark ex Mega Absol ex",
@@ -2261,10 +2341,10 @@
  },
  "Frigibax": {
   "id": "b2a-034",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 5,
-  "u": 25,
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 19",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Paldean Wonders pack",
    "Paldean Wonders pack"
@@ -2273,17 +2353,17 @@
   "L": [
    [
     "Suicune ex Baxcalibur",
-    4,
-    23
+    2,
+    1
    ]
   ]
  },
  "Starting Plains": {
   "id": "b2-154",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Fantastical Parade pack",
    "Fantastical Parade pack"
@@ -2293,35 +2373,40 @@
    [
     "Dedenne ex Indeedee ex",
     1,
-    2
+    3
    ]
   ]
  },
  "Teal Mask Ogerpon ex": {
   "id": "b2-017",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 1,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Fantastical Parade pack",
    "Fantastical Parade pack"
   ],
-  "nd": 1,
+  "nd": 2,
   "L": [
+   [
+    "Dedenne ex Indeedee ex",
+    1,
+    1
+   ],
    [
     "Vespiquen ex Shuckle ex",
     1,
-    1
+    2
    ]
   ]
  },
  "Umbreon": {
   "id": "c1-084",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Dual Fusion Mega Mewtwo X pack",
    "Dual Fusion pack"
@@ -2336,16 +2421,16 @@
    [
     "Umbreon Mega Sableye ex",
     2,
-    1
+    2
    ]
   ]
  },
  "Shuckle ex": {
   "id": "a4-021",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Wisdom of Sea and Sky Lugia pack",
    "Wisdom of Sea and Sky pack"
@@ -2355,16 +2440,16 @@
    [
     "Vespiquen ex Shuckle ex",
     2,
-    1
+    2
    ]
   ]
  },
  "Treecko": {
   "id": "b3-005",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 0,
-  "u": 2,
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 19",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
@@ -2374,16 +2459,16 @@
    [
     "Mega Sceptile ex Greninja",
     2,
-    2
+    1
    ]
   ]
  },
  "Grovyle": {
   "id": "b3-006",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 0,
-  "u": 2,
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 19",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
@@ -2393,16 +2478,16 @@
    [
     "Mega Sceptile ex Greninja",
     1,
-    2
+    1
    ]
   ]
  },
  "Mega Sceptile ex": {
   "id": "b3-008",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 0,
-  "u": 2,
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 19",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
@@ -2412,7 +2497,7 @@
    [
     "Mega Sceptile ex Greninja",
     2,
-    2
+    1
    ]
   ]
  },
@@ -2437,10 +2522,10 @@
  },
  "Combee": {
   "id": "b4-010",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
@@ -2450,16 +2535,16 @@
    [
     "Vespiquen ex Shuckle ex",
     2,
-    1
+    2
    ]
   ]
  },
  "Vespiquen ex": {
   "id": "b4-011",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
@@ -2469,13 +2554,13 @@
    [
     "Vespiquen ex Shuckle ex",
     2,
-    1
+    2
    ]
   ]
  },
  "Arena of Antiquity": {
   "id": "b3-154",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 2,
   "u": 3,
@@ -2523,10 +2608,10 @@
  },
  "Dedenne ex": {
   "id": "b3b-024",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 4,
   "pack": [
    "Everyday Wonders pack",
    "Everyday Wonders pack"
@@ -2536,16 +2621,16 @@
    [
     "Dedenne ex Indeedee ex",
     2,
-    2
+    4
    ]
   ]
  },
  "Mega Diancie ex": {
   "id": "b3b-032",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 3,
+  "pct": 3,
+  "u": 6,
   "pack": [
    "Everyday Wonders pack",
    "Everyday Wonders pack"
@@ -2555,21 +2640,21 @@
    [
     "Mega Diancie ex Carbink",
     2,
-    2
+    4
    ],
    [
     "Mega Mewtwo X ex Mega Diancie ex",
     1,
-    1
+    2
    ]
   ]
  },
  "Flutter Mane": {
   "id": "b3b-035",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 4,
+  "u": 7,
   "pack": [
    "Everyday Wonders pack",
    "Everyday Wonders pack"
@@ -2579,15 +2664,15 @@
    [
     "Mega Diancie ex Carbink",
     1,
+    4
+   ],
+   [
+    "Mega Mewtwo X ex Mega Diancie ex",
+    1,
     2
    ],
    [
     "Mega Mewtwo X ex Mantyke",
-    1,
-    1
-   ],
-   [
-    "Mega Mewtwo X ex Mega Diancie ex",
     1,
     1
    ]
@@ -2595,10 +2680,10 @@
  },
  "Dragonair": {
   "id": "b4-117",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
@@ -2608,16 +2693,16 @@
    [
     "Dragonair Mega Rayquaza ex",
     2,
-    1
+    2
    ]
   ]
  },
  "Clear Veil": {
   "id": "b4-149",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
@@ -2627,16 +2712,16 @@
    [
     "Dedenne ex Indeedee ex",
     1,
-    1
+    2
    ]
   ]
  },
  "Mega Mewtwo X ex": {
   "id": "c1-056",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Dual Fusion Mega Mewtwo X pack",
    "Dual Fusion pack"
@@ -2644,20 +2729,20 @@
   "nd": 2,
   "L": [
    [
-    "Mega Mewtwo X ex Mantyke",
-    2,
-    1
-   ],
-   [
     "Mega Mewtwo X ex Mega Diancie ex",
     1,
+    2
+   ],
+   [
+    "Mega Mewtwo X ex Mantyke",
+    2,
     1
    ]
   ]
  },
  "Rocky Helmet": {
   "id": "a2-148",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 2,
   "u": 3,
@@ -2700,7 +2785,7 @@
  },
  "Mantyke": {
   "id": "a4a-023",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 2,
@@ -2711,29 +2796,35 @@
   "nd": 2,
   "L": [
    [
-    "Blastoise Lugia ex",
-    1,
+    "Mega Mewtwo X ex Mantyke",
+    2,
     1
    ],
    [
-    "Mega Mewtwo X ex Mantyke",
-    2,
+    "Blastoise Lugia ex",
+    1,
     1
    ]
   ]
  },
  "Quick-Grow Extract": {
   "id": "b1a-067",
-  "seen": "2026-12-11",
-  "dates": "Nov 28 – Dec 9",
-  "pct": 0,
-  "u": 0,
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 19",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Crimson Blaze pack",
    "Crimson Blaze pack"
   ],
-  "nd": 0,
-  "L": []
+  "nd": 1,
+  "L": [
+   [
+    "Vespiquen ex Shuckle ex",
+    1,
+    1
+   ]
+  ]
  },
  "Bonsly": {
   "id": "b3-078",
@@ -2756,10 +2847,10 @@
  },
  "Carbink": {
   "id": "b3b-031",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 3,
+  "pct": 3,
+  "u": 6,
   "pack": [
    "Everyday Wonders pack",
    "Everyday Wonders pack"
@@ -2769,12 +2860,12 @@
    [
     "Mega Diancie ex Carbink",
     2,
-    2
+    4
    ],
    [
     "Mega Mewtwo X ex Mega Diancie ex",
     2,
-    1
+    2
    ]
   ]
  },
@@ -2833,7 +2924,7 @@
  },
  "Hitmonlee": {
   "id": "a2b-040",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -2871,7 +2962,7 @@
  },
  "Lucario": {
   "id": "a2-092",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -2933,7 +3024,7 @@
  },
  "Mega Lucario ex": {
   "id": "b3-081",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 2,
@@ -2957,7 +3048,7 @@
  },
  "Korrina": {
   "id": "b3-149",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 2,
   "u": 3,
@@ -3043,10 +3134,10 @@
  },
  "Dratini": {
   "id": "c1-098",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Dual Fusion Pikachu pack",
    "Dual Fusion pack"
@@ -3056,7 +3147,7 @@
    [
     "Dragonair Mega Rayquaza ex",
     2,
-    1
+    2
    ]
   ]
  },
@@ -3086,10 +3177,10 @@
  },
  "Zeraora": {
   "id": "a3a-021",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 6,
-  "u": 11,
+  "pct": 7,
+  "u": 14,
   "pack": [
    "Extradimensional Crisis pack",
    "Extradimensional Crisis pack"
@@ -3099,7 +3190,7 @@
    [
     "Miraidon ex Magnezone",
     2,
-    8
+    10
    ],
    [
     "Magnezone Miraidon ex",
@@ -3109,7 +3200,7 @@
    [
     "Magnezone ex Magnezone",
     2,
-    2
+    3
    ]
   ]
  },
@@ -3211,7 +3302,7 @@
  },
  "Riolu": {
   "id": "a2-091",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 2,
@@ -3235,10 +3326,10 @@
  },
  "Pheromosa": {
   "id": "a3a-007",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 0,
-  "u": 2,
+  "seen": "2026-12-21",
+  "dates": "Dec 16 – 19",
+  "pct": 1,
+  "u": 1,
   "pack": [
    "Extradimensional Crisis pack",
    "Extradimensional Crisis pack"
@@ -3248,7 +3339,7 @@
    [
     "Mega Sceptile ex Greninja",
     1,
-    2
+    1
    ]
   ]
  },
@@ -3273,20 +3364,25 @@
  },
  "Protective Poncho": {
   "id": "b2-147",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 1,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Fantastical Parade pack",
    "Fantastical Parade pack"
   ],
-  "nd": 1,
+  "nd": 2,
   "L": [
+   [
+    "Mega Charizard Y ex Entei ex",
+    1,
+    1
+   ],
    [
     "Dedenne ex Indeedee ex",
     2,
-    1
+    2
    ]
   ]
  },
@@ -3349,10 +3445,10 @@
  },
  "Pikachu ex": {
   "id": "c1-043",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 3,
+  "u": 5,
   "pack": [
    "Dual Fusion Pikachu pack",
    "Dual Fusion pack"
@@ -3362,7 +3458,7 @@
    [
     "Pikachu ex Pawmot",
     2,
-    3
+    4
    ],
    [
     "Raikou ex Pawmot",
@@ -3373,10 +3469,10 @@
  },
  "Pawmi": {
   "id": "c1-048",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 3,
+  "u": 5,
   "pack": [
    "Dual Fusion Pikachu pack",
    "Dual Fusion pack"
@@ -3386,7 +3482,7 @@
    [
     "Pikachu ex Pawmot",
     2,
-    3
+    4
    ],
    [
     "Raikou ex Pawmot",
@@ -3397,10 +3493,10 @@
  },
  "Pawmot": {
   "id": "c1-050",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 3,
+  "u": 5,
   "pack": [
    "Dual Fusion Pikachu pack",
    "Dual Fusion pack"
@@ -3410,7 +3506,7 @@
    [
     "Pikachu ex Pawmot",
     2,
-    3
+    4
    ],
    [
     "Raikou ex Pawmot",
@@ -3497,10 +3593,10 @@
  },
  "Light Ball": {
   "id": "c1-124",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 3,
+  "u": 5,
   "pack": [
    "Dual Fusion Pikachu pack",
    "Dual Fusion pack"
@@ -3510,7 +3606,7 @@
    [
     "Pikachu ex Pawmot",
     2,
-    3
+    4
    ],
    [
     "Raikou ex Pawmot",
@@ -3521,10 +3617,10 @@
  },
  "Comfey": {
   "id": "a3-080",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Celestial Guardians Solgaleo pack",
    "Celestial Guardians pack"
@@ -3534,13 +3630,13 @@
    [
     "Mega Altaria ex Polteageist",
     1,
-    2
+    3
    ]
   ]
  },
  "Lillie": {
   "id": "a3-155",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -3597,7 +3693,7 @@
  },
  "Pichu": {
   "id": "a4-066",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -3635,10 +3731,10 @@
  },
  "Elemental Switch": {
   "id": "a4-151",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 2,
-  "u": 3,
+  "u": 4,
   "pack": [
    "Wisdom of Sea and Sky Lugia pack",
    "Wisdom of Sea and Sky pack"
@@ -3647,8 +3743,8 @@
   "L": [
    [
     "Suicune ex Blastoise",
-    1,
-    1
+    2,
+    2
    ],
    [
     "Blastoise Lugia ex",
@@ -3783,10 +3879,10 @@
  },
  "Electric Generator": {
   "id": "b2a-086",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 3,
+  "u": 5,
   "pack": [
    "Paldean Wonders pack",
    "Paldean Wonders pack"
@@ -3796,7 +3892,7 @@
    [
     "Pikachu ex Pawmot",
     2,
-    3
+    4
    ],
    [
     "Mega Eelektross ex Eelektross",
@@ -3978,15 +4074,15 @@
  },
  "Minior": {
   "id": "b4-090",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 4,
+  "pct": 3,
+  "u": 5,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
   ],
-  "nd": 2,
+  "nd": 3,
   "L": [
    [
     "Lugia ex Piplup ex",
@@ -3995,6 +4091,11 @@
    ],
    [
     "Suicune ex Lugia ex",
+    1,
+    1
+   ],
+   [
+    "Mega Sceptile ex Greninja",
     1,
     1
    ]
@@ -4237,10 +4338,10 @@
  },
  "Gouging Fire": {
   "id": "b3a-054",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Paradox Drive pack",
    "Paradox Drive pack"
@@ -4250,7 +4351,7 @@
    [
     "Dragonair Mega Rayquaza ex",
     2,
-    1
+    2
    ]
   ]
  },
@@ -4275,10 +4376,10 @@
  },
  "Professor Sada": {
   "id": "b3a-072",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Paradox Drive pack",
    "Paradox Drive pack"
@@ -4288,16 +4389,16 @@
    [
     "Dragonair Mega Rayquaza ex",
     1,
-    1
+    2
    ]
   ]
  },
  "Mega Rayquaza ex": {
   "id": "b4-120",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
@@ -4307,7 +4408,7 @@
    [
     "Dragonair Mega Rayquaza ex",
     1,
-    1
+    2
    ]
   ]
  },
@@ -4394,10 +4495,10 @@
  },
  "Squirtle": {
   "id": "c1-029",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 2,
-  "u": 3,
+  "u": 4,
   "pack": [
    "Dual Fusion Mega Mewtwo X pack",
    "Dual Fusion pack"
@@ -4407,7 +4508,7 @@
    [
     "Suicune ex Blastoise",
     2,
-    1
+    2
    ],
    [
     "Blastoise Lugia ex",
@@ -4423,10 +4524,10 @@
  },
  "Blastoise": {
   "id": "c1-031",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 2,
-  "u": 3,
+  "u": 4,
   "pack": [
    "Dual Fusion Mega Mewtwo X pack",
    "Dual Fusion pack"
@@ -4436,7 +4537,7 @@
    [
     "Suicune ex Blastoise",
     2,
-    1
+    2
    ],
    [
     "Blastoise Lugia ex",
@@ -4490,10 +4591,10 @@
  },
  "Lugia ex": {
   "id": "c2-079",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 4,
-  "u": 7,
+  "u": 8,
   "pack": [
    "Legend of the Silver Ocean pack",
    "Legend of the Silver Ocean pack"
@@ -4503,7 +4604,7 @@
    [
     "Suicune ex Blastoise",
     1,
-    1
+    2
    ],
    [
     "Lugia ex Piplup ex",
@@ -4516,12 +4617,12 @@
     1
    ],
    [
-    "Piplup ex Blastoise",
+    "Suicune ex Lugia ex",
     1,
     1
    ],
    [
-    "Suicune ex Lugia ex",
+    "Piplup ex Blastoise",
     1,
     1
    ]
@@ -4567,7 +4668,7 @@
  },
  "Ilima": {
   "id": "a3-149",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 3,
   "u": 5,
@@ -4634,10 +4735,10 @@
  },
  "Heatmor": {
   "id": "b1-044",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
-  "u": 1,
+  "u": 2,
   "pack": [
    "Mega Rising Mega Altaria, Mega Blaziken or Mega Gyarados pack",
    "Mega Rising pack"
@@ -4647,7 +4748,7 @@
    [
     "Mega Delphox ex Greninja",
     1,
-    1
+    2
    ]
   ]
  },
@@ -4672,10 +4773,10 @@
  },
  "Castform Sunny Form": {
   "id": "b3-024",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
@@ -4685,7 +4786,7 @@
    [
     "Mega Delphox ex Greninja",
     1,
-    2
+    3
    ]
   ]
  },
@@ -4824,10 +4925,10 @@
  },
  "Magnezone ex": {
   "id": "b3-054",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Pulsing Aura pack",
    "Pulsing Aura pack"
@@ -4837,7 +4938,7 @@
    [
     "Magnezone ex Magnezone",
     1,
-    2
+    3
    ]
   ]
  },
@@ -4919,7 +5020,7 @@
  },
  "Irida": {
   "id": "a2a-072",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -4962,7 +5063,7 @@
  },
  "Zangoose": {
   "id": "c1-112",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -5000,7 +5101,7 @@
  },
  "Pyukumuku": {
   "id": "a3-054",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -5114,7 +5215,7 @@
  },
  "Hitmontop": {
   "id": "a4-102",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 2,
@@ -5271,10 +5372,10 @@
  },
  "Meloetta": {
   "id": "b2-070",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Fantastical Parade pack",
    "Fantastical Parade pack"
@@ -5284,7 +5385,7 @@
    [
     "Mega Altaria ex Polteageist",
     2,
-    2
+    3
    ]
   ]
  },
@@ -5392,7 +5493,7 @@
  },
  "Giovanni": {
   "id": "a1-223",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -5582,7 +5683,7 @@
  },
  "Team Rocket's Lapras": {
   "id": "b4a-013",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -5632,7 +5733,7 @@
  },
  "Leaf": {
   "id": "a1a-068",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 2,
@@ -5656,10 +5757,10 @@
  },
  "Canari": {
   "id": "c2-085",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 8,
-  "u": 14,
+  "pct": 10,
+  "u": 19,
   "pack": [
    "Legend of the Silver Ocean pack",
    "Legend of the Silver Ocean pack"
@@ -5669,22 +5770,22 @@
    [
     "Miraidon ex Magnezone",
     2,
-    8
+    10
    ],
    [
     "Dedenne ex Indeedee ex",
     1,
-    1
+    2
    ],
    [
     "Magnezone Miraidon ex",
     2,
-    1
+    2
    ],
    [
     "Magnezone ex Magnezone",
     2,
-    2
+    3
    ],
    [
     "Mega Eelektross ex Eelektross",
@@ -5700,10 +5801,10 @@
  },
  "Silver Feather": {
   "id": "c2-083",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 4,
-  "u": 7,
+  "u": 8,
   "pack": [
    "Legend of the Silver Ocean pack",
    "Legend of the Silver Ocean pack"
@@ -5712,8 +5813,8 @@
   "L": [
    [
     "Suicune ex Blastoise",
-    1,
-    1
+    2,
+    2
    ],
    [
     "Lugia ex Piplup ex",
@@ -5726,23 +5827,23 @@
     1
    ],
    [
-    "Piplup ex Blastoise",
-    1,
+    "Suicune ex Lugia ex",
+    2,
     1
    ],
    [
-    "Suicune ex Lugia ex",
-    2,
+    "Piplup ex Blastoise",
+    1,
     1
    ]
   ]
  },
  "Fennekin": {
   "id": "c2-012",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Legend of the Silver Ocean pack",
    "Legend of the Silver Ocean pack"
@@ -5752,16 +5853,16 @@
    [
     "Mega Delphox ex Greninja",
     2,
-    2
+    3
    ]
   ]
  },
  "Braixen": {
   "id": "c2-013",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Legend of the Silver Ocean pack",
    "Legend of the Silver Ocean pack"
@@ -5771,16 +5872,16 @@
    [
     "Mega Delphox ex Greninja",
     1,
-    2
+    3
    ]
   ]
  },
  "Mega Delphox ex": {
   "id": "c2-014",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Legend of the Silver Ocean pack",
    "Legend of the Silver Ocean pack"
@@ -5790,13 +5891,13 @@
    [
     "Mega Delphox ex Greninja",
     1,
-    2
+    3
    ]
   ]
  },
  "Tynamo": {
   "id": "a4a-026",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -5815,7 +5916,7 @@
  },
  "Memory Light": {
   "id": "a4a-068",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -5834,7 +5935,7 @@
  },
  "Eelektross": {
   "id": "b4-058",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -5853,7 +5954,7 @@
  },
  "Piplup ex": {
   "id": "c2-025",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 3,
   "u": 5,
@@ -5882,7 +5983,7 @@
  },
  "Eelektrik": {
   "id": "c2-035",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -5901,7 +6002,7 @@
  },
  "Mega Eelektross ex": {
   "id": "c2-036",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -5920,10 +6021,10 @@
  },
  "Sinistea": {
   "id": "c2-048",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Legend of the Silver Ocean pack",
    "Legend of the Silver Ocean pack"
@@ -5933,16 +6034,16 @@
    [
     "Mega Altaria ex Polteageist",
     2,
-    2
+    3
    ]
   ]
  },
  "Polteageist": {
   "id": "c2-049",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Legend of the Silver Ocean pack",
    "Legend of the Silver Ocean pack"
@@ -5952,13 +6053,13 @@
    [
     "Mega Altaria ex Polteageist",
     2,
-    2
+    3
    ]
   ]
  },
  "Young Expeditioner": {
   "id": "c2-087",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -5977,10 +6078,10 @@
  },
  "Sunken Temple": {
   "id": "c2-088",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 1,
-  "u": 2,
+  "pct": 2,
+  "u": 3,
   "pack": [
    "Legend of the Silver Ocean pack",
    "Legend of the Silver Ocean pack"
@@ -5995,13 +6096,13 @@
    [
     "Dragonair Mega Rayquaza ex",
     1,
-    1
+    2
    ]
   ]
  },
  "Zorua": {
   "id": "b3-105",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 2,
@@ -6020,7 +6121,7 @@
  },
  "Zoroark ex": {
   "id": "b3-106",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 2,
@@ -6039,7 +6140,7 @@
  },
  "Zarude": {
   "id": "b3-114",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
@@ -6058,10 +6159,10 @@
  },
  "Hoopa": {
   "id": "c2-047",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
-  "pct": 2,
-  "u": 3,
+  "pct": 3,
+  "u": 6,
   "pack": [
    "Legend of the Silver Ocean pack",
    "Legend of the Silver Ocean pack"
@@ -6071,18 +6172,18 @@
    [
     "Mega Diancie ex Carbink",
     1,
-    2
+    4
    ],
    [
     "Mega Mewtwo X ex Mega Diancie ex",
     1,
-    1
+    2
    ]
   ]
  },
  "Raikou ex": {
   "id": "a4a-025",
-  "seen": "2026-12-20",
+  "seen": "2026-12-21",
   "dates": "Dec 16 – 19",
   "pct": 1,
   "u": 1,
