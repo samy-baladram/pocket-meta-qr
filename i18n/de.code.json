@@ -128,12 +128,6 @@
    "group": "packs"
   },
   {
-   "note": "packs: shelf label",
-   "find": "aria-label=\"Top 10 packs by meta cards\"",
-   "replace": "aria-label=\"Die 10 Packs mit den meisten Meta-Karten\"",
-   "group": "packs"
-  },
-  {
    "note": "packs: sort label",
    "find": "aria-label=\"Sort packs\"",
    "replace": "aria-label=\"Packs sortieren\"",
@@ -721,12 +715,6 @@
    "note": "label: cards swapped vs list 1",
    "find": "aria-label=\"${nd} card${nd > 1 ? \"s\" : \"\"} swapped versus list 1\"",
    "replace": "aria-label=\"${nd} Karte${nd > 1 ? \"n\" : \"\"} getauscht gegenüber Liste 1\"",
-   "group": "tooltips"
-  },
-  {
-   "note": "label: pack",
-   "find": "aria-label=\"${esc(x.setName)}${pkSub(x) ? \" \" + esc(pkSub(x)) : \"\"}\"",
-   "replace": "aria-label=\"Pack ${esc(x.setName)}${pkSub(x) ? \" \" + esc(pkSub(x)) : \"\"}\"",
    "group": "tooltips"
   },
   {

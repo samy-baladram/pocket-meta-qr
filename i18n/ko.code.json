@@ -189,12 +189,6 @@
    "group": "packs"
   },
   {
-   "note": "packs: shelf label",
-   "find": "aria-label=\"Top 10 packs by meta cards\"",
-   "replace": "aria-label=\"메타 카드가 많은 팩 TOP 10\"",
-   "group": "packs"
-  },
-  {
    "note": "packs: sort label",
    "find": "aria-label=\"Sort packs\"",
    "replace": "aria-label=\"팩 정렬\"",
@@ -642,12 +636,6 @@
    "note": "label: cards swapped vs list 1",
    "find": "aria-label=\"${nd} card${nd > 1 ? \"s\" : \"\"} swapped versus list 1\"",
    "replace": "aria-label=\"레시피 1 대비 ${nd}장 교체\"",
-   "group": "tooltips"
-  },
-  {
-   "note": "label: pack",
-   "find": "aria-label=\"${esc(x.setName)}${pkSub(x) ? \" \" + esc(pkSub(x)) : \"\"}\"",
-   "replace": "aria-label=\"${esc(x.setName)}${pkSub(x) ? \" \" + esc(pkSub(x)) : \"\"} 팩\"",
    "group": "tooltips"
   },
   {
@@ -1349,6 +1337,24 @@
    "find": "<h3>${N === 1 ? \"1 result\" : `${N} results`}",
    "replace": "<h3>${N === 1 ? \"대회 기록 1건\" : `대회 기록 ${N}건`}",
    "group": "decks"
+  },
+  {
+   "note": "R115: Updated <time> (word order)",
+   "find": "${long ? `Updated ${ago}` : ago}",
+   "replace": "${long ? `${ago} 업데이트` : ago}",
+   "group": "shell"
+  },
+  {
+   "note": "R115: Early results · day N",
+   "find": "<span class=\"mx\"> &middot; day ${day || 1}</span>",
+   "replace": "<span class=\"mx\"> &middot; ${day || 1}일 차</span>",
+   "group": "shell"
+  },
+  {
+   "note": "R115: Set: C2 …, day N",
+   "find": "${day ? `, day ${day}` : \"\"}",
+   "replace": "${day ? `, ${day}일 차` : \"\"}",
+   "group": "shell"
   }
  ]
 }

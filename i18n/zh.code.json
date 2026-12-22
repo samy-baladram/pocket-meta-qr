@@ -141,12 +141,6 @@
    "group": "packs"
   },
   {
-   "note": "packs: shelf label",
-   "find": "aria-label=\"Top 10 packs by meta cards\"",
-   "replace": "aria-label=\"環境卡最多的擴充包前10名\"",
-   "group": "packs"
-  },
-  {
    "note": "packs: sort label",
    "find": "aria-label=\"Sort packs\"",
    "replace": "aria-label=\"擴充包排序\"",
@@ -594,12 +588,6 @@
    "note": "label: cards swapped vs list 1",
    "find": "aria-label=\"${nd} card${nd > 1 ? \"s\" : \"\"} swapped versus list 1\"",
    "replace": "aria-label=\"與卡表1相比替換${nd}張\"",
-   "group": "tooltips"
-  },
-  {
-   "note": "label: pack",
-   "find": "aria-label=\"${esc(x.setName)}${pkSub(x) ? \" \" + esc(pkSub(x)) : \"\"}\"",
-   "replace": "aria-label=\"${esc(x.setName)}${pkSub(x) ? \" \" + esc(pkSub(x)) : \"\"}擴充包\"",
    "group": "tooltips"
   },
   {
@@ -1247,6 +1235,24 @@
    "find": "aria-label=\"Close related cards\" title=\"Close\"",
    "replace": "aria-label=\"關閉相關卡牌\" title=\"關閉\"",
    "group": "builder"
+  },
+  {
+   "note": "R115: Updated <time> (word order)",
+   "find": "${long ? `Updated ${ago}` : ago}",
+   "replace": "${long ? `${ago}更新` : ago}",
+   "group": "shell"
+  },
+  {
+   "note": "R115: Early results · day N",
+   "find": "<span class=\"mx\"> &middot; day ${day || 1}</span>",
+   "replace": "<span class=\"mx\"> &middot; 第${day || 1}天</span>",
+   "group": "shell"
+  },
+  {
+   "note": "R115: Set: C2 …, day N",
+   "find": "${day ? `, day ${day}` : \"\"}",
+   "replace": "${day ? `，第${day}天` : \"\"}",
+   "group": "shell"
   }
  ]
 }

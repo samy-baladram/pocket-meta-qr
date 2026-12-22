@@ -831,17 +831,9 @@
 "▲ / ▼{t0}: how much the share moved over the last {0} days.",
 "▲ / ▼{t0}: cuánto cambió el uso en los últimos {0} días."
 ],
-"10250f45ba": [
-"The winning deck of each event, newest first. Tap one to open the event.",
-"La baraja ganadora de cada torneo, de la más reciente a la más antigua. Toca una para abrir el torneo."
-],
 "75c7d363b3": [
 "An event shows up a few hours after it ends.",
 "Un torneo aparece unas horas después de terminar."
-],
-"d152dec64d": [
-"The 10 booster packs with the most cards from the meta decks {0}. Tap a pack to see its cards.",
-"Los 10 sobres con más cartas de las barajas meta {0}. Toca un sobre para ver sus cartas."
 ],
 "e75585d880": [
 "Meta card{t0}: half or more of a deck’s lists play it, in a deck with a 1.0% share or more.",
@@ -902,10 +894,6 @@
 "5548ae4f34": [
 "days",
 "días"
-],
-"75fe18b56c": [
-"&middot; {0} days",
-"&middot; {0} días"
 ],
 "55b1c3fa21": [
 "No public lists for this event.",
@@ -1137,7 +1125,7 @@
 ],
 "6fa55b2f97": [
 "This week&rsquo;s Pok&eacute;mon TCG Pocket decks",
-"Las barajas de JCC Pokémon Pocket de esta semana"
+"JCC Pok&eacute;mon Pocket: top de la semana"
 ],
 "6fa5fbbc16": [
 "older",
@@ -1462,14 +1450,6 @@
 "2fd34009f2": [
 "Deck Builder",
 "Crear baraja"
-],
-"a5232009c5": [
-"Build from this week's meta cards",
-"Crea tu baraja con las cartas meta de esta semana"
-],
-"1ee20e6523": [
-"cards from {t0}{0}{t1} decks{1}",
-"cartas de {t0}{0}{t1} barajas{1}"
 ],
 "e30a84898b": [
 "Deck Builder: Build a Deck from Meta Cards | Pocket Meta QR",
@@ -2309,7 +2289,7 @@
 ],
 "b247ad081c": [
 "This week’s Pokémon TCG Pocket decks",
-"Las barajas de JCC Pokémon Pocket de esta semana"
+"JCC Pokémon Pocket: top de la semana"
 ],
 "b273fb2877": [
 "Won",
@@ -2499,10 +2479,6 @@
 "Top player: at least 3 more wins than losses at an event {0}.",
 "Jugador top: acabó un torneo {0} con al menos 3 victorias más que derrotas."
 ],
-"cdc3ce9c70": [
-"Top 10 packs",
-"Top 10 sobres"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "Buscar y filtrar barajas"
@@ -2530,10 +2506,6 @@
 "d1c174cc6c": [
 "({0} players)",
 "({0} jugadores)"
-],
-"d1c47b17d6": [
-"Early results{t0} &middot; day",
-"Primeros resultados{t0} &middot; día"
 ],
 "57ffca7066": [
 "Core: in 90% or more of the {0} top results. Flex: the share of top results that play the card{1}.{2}",
@@ -3426,5 +3398,61 @@
 "e97fc8a747": [
 "no final place: the player left the event early. They count in the win rate.",
 "puesto final: el jugador dejó el torneo antes de terminar. Cuentan en el % de victorias."
+],
+"bbd80cf7e2": [
+"Build",
+"Tu baraja"
+],
+"18303e7958": [
+"Early results",
+"Primeros resultados"
+],
+"6ec72975b3": [
+"&middot; day",
+"&middot; día"
+],
+"f2f8570ddd": [
+"Updated",
+"Actualizado"
+],
+"b093c39bdc": [
+"Pokémon TCG Pocket meta decks",
+"Barajas meta de JCC Pokémon Pocket"
+],
+"ff077934b6": [
+"About these results",
+"Sobre estos resultados"
+],
+"83a7f81626": [
+", day",
+", día"
+],
+"8c72076f08": [
+"Data checked:",
+"Datos revisados:"
+],
+"e68b84ed95": [
+"these results",
+"estos resultados"
+],
+"1f5d26b50f": [
+"Newest day first. The big row is the biggest event of the newest day.",
+"Primero el día más reciente. La fila grande es el torneo más grande de ese día."
+],
+"fd3a8c9a19": [
+"Packs to open",
+"Qué sobre abrir"
+],
+"be823271f3": [
+"Sorted by how many cards of the meta decks {0} are in each pack. Tap a pack to see its cards.",
+"Ordenados por cuántas cartas de las barajas meta {0} hay en cada sobre. Toca un sobre para ver sus cartas."
+],
+"2322bdd6ee": [
+"cards from {t0}{0}{t1} decks",
+"cartas de {t0}{0}{t1} barajas"
+],
+"9ebb3f032e": [
+"Tap a card to see it here.",
+"Toca una carta para verla aquí."
 ]
 }

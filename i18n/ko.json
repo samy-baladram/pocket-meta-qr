@@ -831,17 +831,9 @@
 "▲ / ▼{t0}: how much the share moved over the last {0} days.",
 "▲ / ▼{t0}: 최근 {0}일 동안 사용률이 얼마나 변했는지예요."
 ],
-"10250f45ba": [
-"The winning deck of each event, newest first. Tap one to open the event.",
-"각 대회의 우승 덱을 최신순으로 보여 줘요. 탭하면 대회가 열려요."
-],
 "75c7d363b3": [
 "An event shows up a few hours after it ends.",
 "대회는 끝나고 몇 시간 뒤에 표시돼요."
-],
-"d152dec64d": [
-"The 10 booster packs with the most cards from the meta decks {0}. Tap a pack to see its cards.",
-"{0} 메타 덱의 카드가 많은 팩 TOP 10이에요. 팩을 탭하면 카드를 볼 수 있어요."
 ],
 "e75585d880": [
 "Meta card{t0}: half or more of a deck’s lists play it, in a deck with a 1.0% share or more.",
@@ -902,10 +894,6 @@
 "5548ae4f34": [
 "days",
 "{^}일간"
-],
-"75fe18b56c": [
-"&middot; {0} days",
-"&middot; {0}일간"
 ],
 "55b1c3fa21": [
 "No public lists for this event.",
@@ -1466,14 +1454,6 @@
 "2fd34009f2": [
 "Deck Builder",
 "덱 빌더"
-],
-"a5232009c5": [
-"Build from this week's meta cards",
-"이번 주 메타 카드로 덱을 만들어 보세요"
-],
-"1ee20e6523": [
-"cards from {t0}{0}{t1} decks{1}",
-"{^}장 · {t0}{0}{t1}개 덱에서{1}"
 ],
 "e30a84898b": [
 "Deck Builder: Build a Deck from Meta Cards | Pocket Meta QR",
@@ -2503,10 +2483,6 @@
 "Top player: at least 3 more wins than losses at an event {0}.",
 "상위 플레이어: {0} 대회에서 승이 패보다 3번 이상 많은 플레이어."
 ],
-"cdc3ce9c70": [
-"Top 10 packs",
-"TOP 10 팩"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "덱 검색 · 필터"
@@ -2534,10 +2510,6 @@
 "d1c174cc6c": [
 "({0} players)",
 "({0}명)"
-],
-"d1c47b17d6": [
-"Early results{t0} &middot; day",
-"초기 결과{t0} &middot; 경과일"
 ],
 "57ffca7066": [
 "Core: in 90% or more of the {0} top results. Flex: the share of top results that play the card{1}.{2}",
@@ -3426,5 +3398,61 @@
 "e97fc8a747": [
 "no final place: the player left the event early. They count in the win rate.",
 "최종 순위가 없어요. 플레이어가 대회 도중에 빠졌기 때문이에요. 승률에는 포함돼요."
+],
+"bbd80cf7e2": [
+"Build",
+"덱 빌더"
+],
+"18303e7958": [
+"Early results",
+"초기 결과"
+],
+"6ec72975b3": [
+"&middot; day",
+"&middot; 일 차"
+],
+"f2f8570ddd": [
+"Updated",
+"업데이트"
+],
+"b093c39bdc": [
+"Pokémon TCG Pocket meta decks",
+"포켓몬 카드 게임 Pocket 메타 덱"
+],
+"ff077934b6": [
+"About these results",
+"이 결과에 대해"
+],
+"83a7f81626": [
+", day",
+", 일 차"
+],
+"8c72076f08": [
+"Data checked:",
+"데이터 확인:"
+],
+"e68b84ed95": [
+"these results",
+"이 결과"
+],
+"1f5d26b50f": [
+"Newest day first. The big row is the biggest event of the newest day.",
+"최신 날짜순이에요. 큰 줄은 가장 최근 날의 가장 큰 대회예요."
+],
+"fd3a8c9a19": [
+"Packs to open",
+"추천 팩"
+],
+"be823271f3": [
+"Sorted by how many cards of the meta decks {0} are in each pack. Tap a pack to see its cards.",
+"{0} 메타 덱의 카드가 각 팩에 몇 장 들어 있는지로 정렬했어요. 팩을 탭하면 카드를 볼 수 있어요."
+],
+"2322bdd6ee": [
+"cards from {t0}{0}{t1} decks",
+"{^}장의 카드 ({t0}{0}{t1}개 덱)"
+],
+"9ebb3f032e": [
+"Tap a card to see it here.",
+"카드를 탭하면 여기에 보여 줘요."
 ]
 }

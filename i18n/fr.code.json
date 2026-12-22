@@ -140,12 +140,6 @@
    "group": "packs"
   },
   {
-   "note": "packs: shelf label",
-   "find": "aria-label=\"Top 10 packs by meta cards\"",
-   "replace": "aria-label=\"Les 10 boosters avec le plus de cartes méta\"",
-   "group": "packs"
-  },
-  {
    "note": "packs: sort label",
    "find": "aria-label=\"Sort packs\"",
    "replace": "aria-label=\"Trier les boosters\"",
@@ -733,12 +727,6 @@
    "note": "label: cards swapped vs list 1",
    "find": "aria-label=\"${nd} card${nd > 1 ? \"s\" : \"\"} swapped versus list 1\"",
    "replace": "aria-label=\"${nd} carte${nd > 1 ? \"s\" : \"\"} changée${nd > 1 ? \"s\" : \"\"} par rapport à la liste 1\"",
-   "group": "tooltips"
-  },
-  {
-   "note": "label: pack",
-   "find": "aria-label=\"${esc(x.setName)}${pkSub(x) ? \" \" + esc(pkSub(x)) : \"\"}\"",
-   "replace": "aria-label=\"Booster ${esc(x.setName)}${pkSub(x) ? \" \" + esc(pkSub(x)) : \"\"}\"",
    "group": "tooltips"
   },
   {

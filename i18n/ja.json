@@ -838,17 +838,9 @@
 "▲ / ▼{t0}: how much the share moved over the last {0} days.",
 "▲ / ▼{t0}：直近{0}日間で使用率がどれだけ動いたかです。"
 ],
-"10250f45ba": [
-"The winning deck of each event, newest first. Tap one to open the event.",
-"各大会の優勝デッキを新しい順に並べています。タップすると大会が開きます。"
-],
 "75c7d363b3": [
 "An event shows up a few hours after it ends.",
 "大会は終了の数時間後に表示されます。"
-],
-"d152dec64d": [
-"The 10 booster packs with the most cards from the meta decks {0}. Tap a pack to see its cards.",
-"{0}の環境デッキのカードが多いパックのトップ10です。パックをタップするとカードが見られます。"
 ],
 "e75585d880": [
 "Meta card{t0}: half or more of a deck’s lists play it, in a deck with a 1.0% share or more.",
@@ -909,10 +901,6 @@
 "5548ae4f34": [
 "days",
 "日間"
-],
-"75fe18b56c": [
-"&middot; {0} days",
-"&middot; {0}日間"
 ],
 "55b1c3fa21": [
 "No public lists for this event.",
@@ -1473,14 +1461,6 @@
 "Deck Builder",
 "デッキ構築"
 ],
-"a5232009c5": [
-"Build from this week's meta cards",
-"今週の環境カードでデッキを組もう"
-],
-"1ee20e6523": [
-"cards from {t0}{0}{t1} decks{1}",
-"{^}枚（{t0}{0}{t1}デッキから）{1}"
-],
 "e30a84898b": [
 "Deck Builder: Build a Deck from Meta Cards | Pocket Meta QR",
 "デッキ構築：環境カードでデッキを組む | Pocket Meta QR"
@@ -1823,7 +1803,10 @@
 ],
 "a32b8cd11b": [
 "won",
-"が優勝："
+"が優勝：",
+{
+"e.tid === heroId ? ": "が優勝"
+}
 ],
 "a3b2737ace": [
 "Search and filter",
@@ -2509,10 +2492,6 @@
 "Top player: at least 3 more wins than losses at an event {0}.",
 "上位プレイヤー：{0}の大会で3勝以上勝ち越したプレイヤー。"
 ],
-"cdc3ce9c70": [
-"Top 10 packs",
-"トップ10パック"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "デッキを検索・絞り込み"
@@ -2540,10 +2519,6 @@
 "d1c174cc6c": [
 "({0} players)",
 "（{0}名）"
-],
-"d1c47b17d6": [
-"Early results{t0} &middot; day",
-"速報{t0} &middot; 経過日数"
 ],
 "57ffca7066": [
 "Core: in 90% or more of the {0} top results. Flex: the share of top results that play the card{1}.{2}",
@@ -3436,5 +3411,61 @@
 "e97fc8a747": [
 "no final place: the player left the event early. They count in the win rate.",
 "{^}は最終順位がありません。プレイヤーが途中で大会を抜けたためです。勝率には含めています。"
+],
+"bbd80cf7e2": [
+"Build",
+"構築"
+],
+"18303e7958": [
+"Early results",
+"速報"
+],
+"6ec72975b3": [
+"&middot; day",
+"&middot; 日目"
+],
+"f2f8570ddd": [
+"Updated",
+"更新"
+],
+"b093c39bdc": [
+"Pokémon TCG Pocket meta decks",
+"ポケポケ最強デッキ"
+],
+"ff077934b6": [
+"About these results",
+"このデータについて"
+],
+"83a7f81626": [
+", day",
+"、日目"
+],
+"8c72076f08": [
+"Data checked:",
+"データ確認："
+],
+"e68b84ed95": [
+"these results",
+"このデータ"
+],
+"1f5d26b50f": [
+"Newest day first. The big row is the biggest event of the newest day.",
+"新しい日付順に並んでいます。大きな行は、最新の日でいちばん大きな大会です。"
+],
+"fd3a8c9a19": [
+"Packs to open",
+"引くべきパック"
+],
+"be823271f3": [
+"Sorted by how many cards of the meta decks {0} are in each pack. Tap a pack to see its cards.",
+"{0}の環境デッキのカードが、各パックに何枚入っているかの順に並べています。パックをタップすると、そのカードを見られます。"
+],
+"2322bdd6ee": [
+"cards from {t0}{0}{t1} decks",
+"{^}枚のカード（{t0}{0}{t1}デッキから）"
+],
+"9ebb3f032e": [
+"Tap a card to see it here.",
+"カードをタップすると、ここに表示されます。"
 ]
 }

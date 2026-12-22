@@ -831,17 +831,9 @@
 "▲ / ▼{t0}: how much the share moved over the last {0} days.",
 "▲ / ▼{t0}: quanto è cambiato l’utilizzo negli ultimi {0} giorni."
 ],
-"10250f45ba": [
-"The winning deck of each event, newest first. Tap one to open the event.",
-"Il mazzo vincitore di ogni torneo, dal più recente. Toccane uno per aprire il torneo."
-],
 "75c7d363b3": [
 "An event shows up a few hours after it ends.",
 "Un torneo compare qualche ora dopo la fine."
-],
-"d152dec64d": [
-"The 10 booster packs with the most cards from the meta decks {0}. Tap a pack to see its cards.",
-"Le 10 buste con più carte dei mazzi meta {0}. Tocca una busta per vederne le carte."
 ],
 "e75585d880": [
 "Meta card{t0}: half or more of a deck’s lists play it, in a deck with a 1.0% share or more.",
@@ -902,10 +894,6 @@
 "5548ae4f34": [
 "days",
 "giorni"
-],
-"75fe18b56c": [
-"&middot; {0} days",
-"&middot; {0} giorni"
 ],
 "55b1c3fa21": [
 "No public lists for this event.",
@@ -1141,7 +1129,7 @@
 ],
 "6fa55b2f97": [
 "This week&rsquo;s Pok&eacute;mon TCG Pocket decks",
-"I mazzi del GCC Pok&eacute;mon Pocket di questa settimana"
+"GCC Pok&eacute;mon Pocket: top settimanale"
 ],
 "6fa5fbbc16": [
 "older",
@@ -1466,14 +1454,6 @@
 "2fd34009f2": [
 "Deck Builder",
 "Crea mazzo"
-],
-"a5232009c5": [
-"Build from this week's meta cards",
-"Crea il tuo mazzo con le carte meta della settimana"
-],
-"1ee20e6523": [
-"cards from {t0}{0}{t1} decks{1}",
-"carte da {t0}{0}{t1} mazzi{1}"
 ],
 "e30a84898b": [
 "Deck Builder: Build a Deck from Meta Cards | Pocket Meta QR",
@@ -2313,7 +2293,7 @@
 ],
 "b247ad081c": [
 "This week’s Pokémon TCG Pocket decks",
-"I mazzi del GCC Pokémon Pocket di questa settimana"
+"GCC Pokémon Pocket: top settimanale"
 ],
 "b273fb2877": [
 "Won",
@@ -2503,10 +2483,6 @@
 "Top player: at least 3 more wins than losses at an event {0}.",
 "Giocatore top: almeno 3 vittorie in più delle sconfitte in un torneo {0}."
 ],
-"cdc3ce9c70": [
-"Top 10 packs",
-"Top 10 delle buste"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "Cerca e filtra i mazzi"
@@ -2534,10 +2510,6 @@
 "d1c174cc6c": [
 "({0} players)",
 "({0} giocatori)"
-],
-"d1c47b17d6": [
-"Early results{t0} &middot; day",
-"Primi risultati{t0} &middot; giorno"
 ],
 "57ffca7066": [
 "Core: in 90% or more of the {0} top results. Flex: the share of top results that play the card{1}.{2}",
@@ -3426,5 +3398,61 @@
 "e97fc8a747": [
 "no final place: the player left the event early. They count in the win rate.",
 "un piazzamento finale: il giocatore ha lasciato il torneo prima della fine. Contano nella % di vittorie."
+],
+"bbd80cf7e2": [
+"Build",
+"Crea mazzo"
+],
+"18303e7958": [
+"Early results",
+"Primi risultati"
+],
+"6ec72975b3": [
+"&middot; day",
+"&middot; giorno"
+],
+"f2f8570ddd": [
+"Updated",
+"Aggiornato"
+],
+"b093c39bdc": [
+"Pokémon TCG Pocket meta decks",
+"Mazzi meta del GCC Pokémon Pocket"
+],
+"ff077934b6": [
+"About these results",
+"Su questi risultati"
+],
+"83a7f81626": [
+", day",
+", giorno"
+],
+"8c72076f08": [
+"Data checked:",
+"Dati controllati:"
+],
+"e68b84ed95": [
+"these results",
+"questi risultati"
+],
+"1f5d26b50f": [
+"Newest day first. The big row is the biggest event of the newest day.",
+"Prima il giorno più recente. La riga grande è il torneo più grande di quel giorno."
+],
+"fd3a8c9a19": [
+"Packs to open",
+"Quale busta aprire"
+],
+"be823271f3": [
+"Sorted by how many cards of the meta decks {0} are in each pack. Tap a pack to see its cards.",
+"Ordinate in base a quante carte dei mazzi meta {0} ci sono in ogni busta. Tocca una busta per vederne le carte."
+],
+"2322bdd6ee": [
+"cards from {t0}{0}{t1} decks",
+"carte da {t0}{0}{t1} mazzi"
+],
+"9ebb3f032e": [
+"Tap a card to see it here.",
+"Tocca una carta per vederla qui."
 ]
 }

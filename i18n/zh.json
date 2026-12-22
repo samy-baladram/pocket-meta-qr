@@ -831,17 +831,9 @@
 "▲ / ▼{t0}: how much the share moved over the last {0} days.",
 "▲ / ▼{t0}：最近{0}天使用率的變化幅度。"
 ],
-"10250f45ba": [
-"The winning deck of each event, newest first. Tap one to open the event.",
-"各比賽的冠軍牌組，由新到舊排列。點一下就能開啟比賽。"
-],
 "75c7d363b3": [
 "An event shows up a few hours after it ends.",
 "比賽會在結束幾小時後顯示。"
-],
-"d152dec64d": [
-"The 10 booster packs with the most cards from the meta decks {0}. Tap a pack to see its cards.",
-"{0}環境牌組卡牌最多的10種擴充包。點選擴充包即可查看卡牌。"
 ],
 "e75585d880": [
 "Meta card{t0}: half or more of a deck’s lists play it, in a deck with a 1.0% share or more.",
@@ -902,10 +894,6 @@
 "5548ae4f34": [
 "days",
 "天"
-],
-"75fe18b56c": [
-"&middot; {0} days",
-"&middot; {0}天"
 ],
 "55b1c3fa21": [
 "No public lists for this event.",
@@ -1467,14 +1455,6 @@
 "Deck Builder",
 "組牌工具"
 ],
-"a5232009c5": [
-"Build from this week's meta cards",
-"用本週的環境卡組一副牌"
-],
-"1ee20e6523": [
-"cards from {t0}{0}{t1} decks{1}",
-"{^}張卡牌，來自{t0}{0}{t1}副牌組{1}"
-],
 "e30a84898b": [
 "Deck Builder: Build a Deck from Meta Cards | Pocket Meta QR",
 "組牌工具：用環境卡組一副牌 | Pocket Meta QR"
@@ -1817,7 +1797,10 @@
 ],
 "a32b8cd11b": [
 "won",
-"奪冠："
+"奪冠：",
+{
+"e.tid === heroId ? ": "奪冠"
+}
 ],
 "a3b2737ace": [
 "Search and filter",
@@ -2503,10 +2486,6 @@
 "Top player: at least 3 more wins than losses at an event {0}.",
 "頂尖玩家：{0}在比賽中勝場比敗場多3場以上的玩家。"
 ],
-"cdc3ce9c70": [
-"Top 10 packs",
-"前10名擴充包"
-],
 "ce5c3baf3a": [
 "Search and filter decks",
 "搜尋與篩選牌組"
@@ -2534,10 +2513,6 @@
 "d1c174cc6c": [
 "({0} players)",
 "（{0}人）"
-],
-"d1c47b17d6": [
-"Early results{t0} &middot; day",
-"早期結果{t0} &middot; 天數"
 ],
 "57ffca7066": [
 "Core: in 90% or more of the {0} top results. Flex: the share of top results that play the card{1}.{2}",
@@ -3426,5 +3401,61 @@
 "e97fc8a747": [
 "no final place: the player left the event early. They count in the win rate.",
 "{^}沒有最終名次：玩家中途退出了比賽。這些成績會計入勝率。"
+],
+"bbd80cf7e2": [
+"Build",
+"組牌"
+],
+"18303e7958": [
+"Early results",
+"初期結果"
+],
+"6ec72975b3": [
+"&middot; day",
+"&middot; 天"
+],
+"f2f8570ddd": [
+"Updated",
+"更新"
+],
+"b093c39bdc": [
+"Pokémon TCG Pocket meta decks",
+"Pokémon TCG Pocket環境牌組"
+],
+"ff077934b6": [
+"About these results",
+"關於這些結果"
+],
+"83a7f81626": [
+", day",
+"，天"
+],
+"8c72076f08": [
+"Data checked:",
+"資料檢查："
+],
+"e68b84ed95": [
+"these results",
+"這些結果"
+],
+"1f5d26b50f": [
+"Newest day first. The big row is the biggest event of the newest day.",
+"最新日期排在前面。大的那一列是最新一天規模最大的比賽。"
+],
+"fd3a8c9a19": [
+"Packs to open",
+"該抽哪個包"
+],
+"be823271f3": [
+"Sorted by how many cards of the meta decks {0} are in each pack. Tap a pack to see its cards.",
+"依{0}環境牌組的卡在各擴充包中的張數排序。點選擴充包即可查看它的卡。"
+],
+"2322bdd6ee": [
+"cards from {t0}{0}{t1} decks",
+"{^}張卡（來自{t0}{0}{t1}副牌組）"
+],
+"9ebb3f032e": [
+"Tap a card to see it here.",
+"點選卡牌即可在此查看。"
 ]
 }

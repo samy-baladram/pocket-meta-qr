@@ -140,12 +140,6 @@
    "group": "packs"
   },
   {
-   "note": "packs: shelf label",
-   "find": "aria-label=\"Top 10 packs by meta cards\"",
-   "replace": "aria-label=\"Le 10 buste con più carte meta\"",
-   "group": "packs"
-  },
-  {
    "note": "packs: sort label",
    "find": "aria-label=\"Sort packs\"",
    "replace": "aria-label=\"Ordina le buste\"",
@@ -733,12 +727,6 @@
    "note": "label: cards swapped vs list 1",
    "find": "aria-label=\"${nd} card${nd > 1 ? \"s\" : \"\"} swapped versus list 1\"",
    "replace": "aria-label=\"${nd} cart${nd > 1 ? \"e\" : \"a\"} cambiat${nd > 1 ? \"e\" : \"a\"} rispetto alla lista 1\"",
-   "group": "tooltips"
-  },
-  {
-   "note": "label: pack",
-   "find": "aria-label=\"${esc(x.setName)}${pkSub(x) ? \" \" + esc(pkSub(x)) : \"\"}\"",
-   "replace": "aria-label=\"Busta ${esc(x.setName)}${pkSub(x) ? \" \" + esc(pkSub(x)) : \"\"}\"",
    "group": "tooltips"
   },
   {
