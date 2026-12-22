@@ -1,5 +1,5 @@
 # Dec 19, 2026 (owner): a pull request when a newer card data package comes out (a new set: cards, images, packs).
-# Only the 2 card data packages; merge the pull request to use it (the site builds from main).
+# Only the 2 card data packages. card-data-automerge.yml checks and merges the pull request, then starts the site build.
 version: 2
 updates:
   - package-ecosystem: npm
