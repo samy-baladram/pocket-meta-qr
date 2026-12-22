@@ -142,6 +142,8 @@ jobs:
           else echo "::notice title=Languages::English pages without the language menu"; fi
           # R30: shared app.<hash>.css/.js (the previous build's files kept from cache/app), deck pages + their record
           node pipeline/page.mjs "$SRC" public/index.html --prev cache/app --seen data/decks_seen.json --cards-seen data/cards_seen.json --alt "$I18N_INDEX" --alt-routes "$I18N_ROUTES" --alt-decks "$I18N_DECKS" --alt-packs "$I18N_PACKS" --alt-cards "$I18N_CARDS"
+          # Dec 23 (owner): the hidden test page /battles-preview/ (preview/battles/; not linked, noindex, not in the sitemap)
+          bash preview/battles/build.sh public || { rm -rf public/battles-preview; echo "::warning title=Battles preview::/battles-preview/ was not made (see log)"; }
           # Static files from the UI chat (R7a): favicon, app icons, manifest, link preview image, robots.txt,
           # sitemap.xml. Served from the site root, next to index.html.
           find static -maxdepth 1 -type f ! -name README.md -exec cp --update=none {} public/ \;   # --update=none: keep page.mjs's sitemap.xml (R26)

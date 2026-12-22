@@ -1,0 +1,65 @@
+/* Dec 22: Solo Battles and Limited Battle (in-game battles) */
+.btseg { display: flex; gap: 4px; margin: 0 0 12px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: var(--raised-sm); }
+.btseg[hidden] { display: none; }
+.btseg button { flex: 1; min-height: 40px; padding: 4px 10px; border: 0; border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: var(--fs-m); font-weight: 600; cursor: pointer; }
+.btseg button[aria-pressed="true"] { background: var(--seld); color: var(--seld-ink); }
+.btl-h { margin: 2px 6px 4px; }
+.btl-h h2 { margin: 0; font-size: 1.0625rem; line-height: 1.3; }
+.btl-h p { margin: 2px 0 0; font-size: var(--fs-m); line-height: 1.4; color: var(--ink); }
+:root:is([data-sec="battles"], [data-sec="limited"]) #mline { display: none; }
+/* an open battle or Limited deck (.btp) = one panel, joined to its row, as an open Meta deck */
+.btp > .apanel:not([hidden]) { background: var(--surface); border-radius: 0 0 var(--r-card) var(--r-card); box-shadow: var(--raised); }
+:root:not(#_):not(#_) .btp > .apanel .vars { padding: 0; margin: 0; overflow: visible; display: block; }
+:root:not(#_):not(#_):not(#_) .btp > .apanel .slide { width: 100%; max-width: 560px; margin-inline: auto; background: none; box-shadow: none; border-radius: 0; border: 0; padding-bottom: 6px; }
+.btl-dks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line-strong); }
+.btl-dks > button { position: relative; display: grid; justify-items: center; align-content: start; gap: 1px; min-width: 0; padding: 7px 4px 9px; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.btl-dks > button + button { border-left: 1px solid var(--line-strong); }
+.btl-dks b { font-size: var(--fs-m); font-weight: 600; line-height: 1.25; }
+.btl-dks small { font-size: var(--fs-s); color: var(--muted); }
+.btl-th { display: flex; justify-content: center; height: 34px; overflow: hidden; margin-bottom: 3px; }
+.btl-th img { width: 46px; height: auto; border-radius: 4px 4px 0 0; } .btl-th img + img { margin-left: -12px; }
+.btl-dks > button[aria-pressed="false"] .btl-th { opacity: .55; }
+.btl-dks > button[aria-pressed="true"]::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--acc-ico); }
+.btl-dks > button:focus-visible, .btl-inf > button:focus-visible, .btl-x:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+:root:not(#_):not(#_) .btp .slide > .sfoot > .info.btl-inf { display: grid; grid-template: none / minmax(0, 1fr); gap: 0; height: auto; align-self: center; contain: none; }
+.btl-inf > button { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--fs-m); font-weight: 500; line-height: 1.2; text-align: left; cursor: pointer; }
+.btl-inf i { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1.5px solid var(--acc-ico); border-radius: 50%; color: #fff; }
+.btl-inf i svg { width: 12px; height: 12px; opacity: 0; }
+.btl-inf [aria-checked="true"] i { background: var(--acc-ico); } .btl-inf [aria-checked="true"] i svg { opacity: 1; }
+.btl-inf .no { color: var(--muted); font-weight: 400; } .btl-inf .no i { border-color: var(--line-strong); } .btl-inf .no[aria-checked="true"] i { border-color: var(--acc-ico); }
+.btl-src { max-width: 560px; margin: 2px auto 0; padding: 0 16px 10px; font-size: var(--fs-m); line-height: 1.35; }
+.btl-src b { display: block; font-weight: 600; color: var(--ink); } .btl-src span { color: var(--muted); font-size: var(--fs-s); }
+.btl-opp { border-top: 1px solid var(--line-strong); padding: 0 16px; }
+.btl-opp summary { display: flex; align-items: center; min-height: 44px; font-size: var(--fs-m); font-weight: 600; cursor: pointer; list-style: none; }
+.btl-opp summary::-webkit-details-marker { display: none; }
+.btl-opp summary span { margin-left: auto; font-size: var(--fs-s); font-weight: 400; color: var(--muted); }
+.btl-opp summary::after { content: ""; width: 7px; height: 7px; margin: 0 2px 0 10px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; rotate: -45deg; }
+.btl-opp[open] summary::after { rotate: 45deg; }
+.btl-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 8px; padding-bottom: 14px; }
+.btl-c { position: relative; display: block; } .btl-c img { display: block; width: 100%; height: auto; cursor: pointer; }
+.btl-c i { position: absolute; right: -3px; bottom: -3px; padding: 1px 6px; border-radius: 999px; background: var(--seld); color: var(--seld-ink); font-size: var(--fs-s); font-style: normal; font-weight: 700; pointer-events: none; }
+.btl-x { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 44px; border: 0; border-top: 1px solid var(--line-strong); background: none; color: var(--muted); font: inherit; font-size: var(--fs-l); cursor: pointer; }
+.btl-x svg { width: 13px; height: 13px; }
+.btl-ft { margin-top: 14px; }
+/* Dec 22 (owner): the in-game battles = a slim tab strip on the right edge, in the space between the ribbon and the title: there, but not the focus */
+.bttabs { position: absolute; z-index: 3; top: 75px; right: -16px; display: flex; height: 28px; border-radius: 14px 0 0 14px; background: var(--surface); box-shadow: var(--raised-sm); }
+.bttabs:not(:has(> :not([hidden]))) { display: none; }
+.bttabs > button { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--fs-s); font-weight: 500; white-space: nowrap; cursor: pointer; }
+.bttabs > button[hidden] { display: none; }
+.bttabs > button::before { content: ""; position: absolute; inset: -8px 0; } /* a 44px tap area */
+.bttabs > button:not([hidden]) ~ button { border-left: 1px solid var(--line-strong); }
+.bttabs > button b { color: var(--ink); font-weight: 700; }
+.bttabs > button .clk { color: var(--acc-ico); }
+.bttabs > button[aria-pressed="true"] { background: var(--seld); color: var(--seld-ink); }
+.bttabs > button[aria-pressed="true"] :is(b, .clk) { color: inherit; }
+#lbBan { border-radius: 14px 0 0 14px; }
+#lbBan[hidden] + #sbBan { border-radius: 14px 0 0 14px; }
+.bttabs > button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+@media (min-width: 540px) { .bttabs { top: 84px; right: 0; border-radius: 14px; overflow: clip; } }
+:root:not(#_):not(#_):not(#_):not(#_) .btp > .apanel { width: auto; max-width: none; margin: 0; padding: 0; clip-path: none; }
+.btp > .apanel:not([hidden]) { display: block; }
+:root:not(#_) .btp .dk2, :root:not(#_) .btp .dkl, :root:not(#_) .btp .vwrap { display: block; width: auto; max-width: none; margin: 0; padding: 0; }
+:root:not(#_):not(#_) .btp > .arow[aria-expanded="true"] .asub.btl-sub { display: block; }
+.btl-src { box-sizing: border-box; width: 100%; } .btl-src span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btl-src em { display: block; margin-top: 2px; font-style: normal; font-size: var(--fs-s); color: var(--ink); }
+@media (min-width: 700px) { .btl-g { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); } .btl-src { padding-inline: 24px; } }
