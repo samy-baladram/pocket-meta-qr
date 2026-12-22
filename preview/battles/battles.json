@@ -1,5 +1,5 @@
 {
- "v": 2,
+ "v": 3,
  "updated": "2026-12-22T12:00:00Z",
  "sets": [
   {
@@ -21,8 +21,7 @@
         "type",
         "ex",
         "stadium",
-        "set",
-        "points"
+        "set"
        ],
        "reward": "12 Pack Hourglasses",
        "src": "https://gamewith.jp/pokemon-tcg-pocket/595947",
@@ -107,11 +106,10 @@
          ]
         },
         {
-         "id": "t-suicune",
-         "k": "win",
+         "id": "n-rampardos",
+         "k": "ex",
          "covers": [
-          "stadium",
-          "points"
+          "ex"
          ]
         }
        ]
@@ -126,8 +124,7 @@
         "type",
         "ex",
         "stadium",
-        "set",
-        "points"
+        "set"
        ],
        "reward": "1,000 Shinedust",
        "src": "https://gamewith.jp/pokemon-tcg-pocket/595946",
@@ -213,11 +210,11 @@
          ]
         },
         {
-         "id": "t-miraidon",
-         "k": "win",
+         "id": "n-magnezone",
+         "k": "ex",
          "covers": [
-          "stadium",
-          "points"
+          "ex",
+          "stadium"
          ]
         }
        ]
@@ -232,8 +229,7 @@
         "type",
         "ex",
         "stadium",
-        "set",
-        "points"
+        "set"
        ],
        "reward": "12 Pack Hourglasses",
        "src": "https://gamewith.jp/pokemon-tcg-pocket/595945",
@@ -324,10 +320,10 @@
          ]
         },
         {
-         "id": "t-lucario",
-         "k": "win",
+         "id": "n-rampardos",
+         "k": "ex",
          "covers": [
-          "points"
+          "ex"
          ]
         }
        ]
@@ -342,8 +338,7 @@
         "type",
         "ex",
         "stadium",
-        "set",
-        "points"
+        "set"
        ],
        "reward": "1,000 Shinedust",
        "src": "https://gamewith.jp/pokemon-tcg-pocket/595944",
@@ -429,10 +424,10 @@
          ]
         },
         {
-         "id": "t-lucario",
-         "k": "win",
+         "id": "n-rampardos",
+         "k": "ex",
          "covers": [
-          "points"
+          "ex"
          ]
         }
        ]
@@ -447,8 +442,7 @@
         "type",
         "ex",
         "stadium",
-        "set",
-        "points"
+        "set"
        ],
        "reward": "12 Pack Hourglasses",
        "src": "https://gamewith.jp/pokemon-tcg-pocket/595943",
@@ -538,11 +532,10 @@
          ]
         },
         {
-         "id": "t-fire",
-         "k": "win",
+         "id": "n-magcargo",
+         "k": "ex",
          "covers": [
-          "stadium",
-          "points"
+          "ex"
          ]
         }
        ]
@@ -557,8 +550,7 @@
         "type",
         "ex",
         "stadium",
-        "set",
-        "points"
+        "set"
        ],
        "reward": "1,000 Shinedust",
        "src": "https://gamewith.jp/pokemon-tcg-pocket/595942",
@@ -654,11 +646,11 @@
          ]
         },
         {
-         "id": "t-miraidon",
-         "k": "win",
+         "id": "n-magnezone",
+         "k": "ex",
          "covers": [
-          "stadium",
-          "points"
+          "ex",
+          "stadium"
          ]
         }
        ]
@@ -1288,47 +1280,47 @@
    "code": "DpiWnpiWnpiWqJiWqJiXwJiYLpiaXpiaXpiapJibCJibCJidJJidJJidTAYAS1oAS1oAS2QAS4IAVzoAW+ABBQ=="
   },
   {
-   "id": "t-suicune",
-   "name": "Suicune ex Blastoise",
+   "id": "n-rampardos",
+   "name": "Pidgeot Rampardos",
    "energy": [
-    "water"
+    "fighting"
    ],
    "art": [
-    "a4a-020",
-    "c1-031"
+    "c2-078",
+    "a2-089"
    ],
    "src": {
     "event": "PMPT #54 - LEGEND OF THE SILVER OCEAN!",
     "tid": "pmpt54",
-    "place": 10,
+    "place": 23,
     "players": 322,
-    "rec": "7-1-2"
+    "rec": "6-2-1"
    },
    "tested": null,
    "cards": [
     [
-     "c1-029",
-     "Squirtle",
+     "c1-102",
+     "Pidgey",
      2
     ],
     [
-     "c1-031",
-     "Blastoise",
-     2
-    ],
-    [
-     "a4a-020",
-     "Suicune ex",
-     2
-    ],
-    [
-     "c2-079",
-     "Lugia ex",
+     "a1-187",
+     "Pidgeotto",
      1
     ],
     [
-     "c1-127",
-     "Serena's Choice",
+     "c2-078",
+     "Pidgeot",
+     2
+    ],
+    [
+     "a2-088",
+     "Cranidos",
+     1
+    ],
+    [
+     "a2-089",
+     "Rampardos",
      2
     ],
     [
@@ -1339,11 +1331,21 @@
     [
      "c1-126",
      "Blue's Provocation",
+     2
+    ],
+    [
+     "b1-225",
+     "Copycat",
      1
     ],
     [
-     "pa-005",
-     "Poké Ball",
+     "c1-127",
+     "Serena's Choice",
+     1
+    ],
+    [
+     "a2-144",
+     "Skull Fossil",
      2
     ],
     [
@@ -1352,46 +1354,51 @@
      2
     ],
     [
-     "c2-083",
-     "Silver Feather",
-     2
+     "pa-005",
+     "Poké Ball",
+     1
     ],
     [
-     "a4-151",
-     "Elemental Switch",
-     2
+     "b3-154",
+     "Arena of Antiquity",
+     1
     ]
    ],
-   "code": "DZiWnpiWnpiWqJiWqJiYYJiYYJiZRpiZRpidQpidTJidTJidkpidkgcAKKAAKKAAViwAViwAVkAAVkAAXSABAw=="
+   "code": "DJiWnpiWqJiWqJiXhJiXhJiYYJiYYJiaXpibxpidQpidQpidTAgAB04ADmoADnQADnQAWQYAWQYAXRYAXRYBBg=="
   },
   {
-   "id": "t-miraidon",
-   "name": "Miraidon ex Magnezone",
+   "id": "n-magnezone",
+   "name": "Magnezone Heliolisk",
    "energy": [
     "lightning"
    ],
    "art": [
-    "b3a-019",
-    "b1a-026"
+    "b1a-026",
+    "b1a-029"
    ],
    "src": {
-    "event": "Underground Pocket Tournament",
-    "tid": "6b289761688eccc4e903ecfd",
-    "place": 1,
-    "players": 57,
-    "rec": "9-2-0"
+    "event": "PMPT #54 - LEGEND OF THE SILVER OCEAN!",
+    "tid": "pmpt54",
+    "place": 62,
+    "players": 322,
+    "rec": "4-3-0"
    },
    "tested": null,
    "cards": [
     [
-     "b1a-024",
+     "a1-097",
      "Magnemite",
      2
     ],
     [
+     "b1a-025",
+     "Magneton",
+     1
+    ],
+    [
      "a1-098",
      "Magneton",
-     2
+     1
     ],
     [
      "b1a-026",
@@ -1399,119 +1406,33 @@
      1
     ],
     [
-     "a3a-021",
-     "Zeraora",
+     "b1a-028",
+     "Helioptile",
      2
     ],
     [
-     "b3a-019",
-     "Miraidon ex",
-     2
+     "b1a-029",
+     "Heliolisk",
+     1
+    ],
+    [
+     "b4-061",
+     "Heliolisk",
+     1
     ],
     [
      "pa-007",
      "Professor's Research",
      2
-    ],
-    [
-     "c2-085",
-     "Canari",
-     2
-    ],
-    [
-     "a2-150",
-     "Cyrus",
-     1
     ],
     [
      "b1a-068",
      "Clemont",
-     1
-    ],
-    [
-     "b3a-073",
-     "Professor Turo",
-     1
-    ],
-    [
-     "a1-225",
-     "Sabrina",
-     1
-    ],
-    [
-     "pa-005",
-     "Poké Ball",
      2
-    ],
-    [
-     "a2-147",
-     "Giant Cape",
-     1
-    ]
-   ],
-   "code": "C5iWnpiWnpiWqJiWqJiXKpiXopiXwJiahpicApidppidpgkAA9QAA9QAHPIAHPIAM+oAM+oAM/4AR6QAR6QBBA=="
-  },
-  {
-   "id": "t-lucario",
-   "name": "Mega Lucario ex",
-   "energy": [
-    "fighting"
-   ],
-   "art": [
-    "b3-081"
-   ],
-   "src": {
-    "event": "Tropical Hour's Weekly #1",
-    "tid": "6b1bb5ce0b0fde77631db2f5",
-    "place": 5,
-    "players": 99,
-    "rec": "7-3-0"
-   },
-   "tested": null,
-   "cards": [
-    [
-     "b3-079",
-     "Riolu",
-     2
-    ],
-    [
-     "b3-081",
-     "Mega Lucario ex",
-     2
-    ],
-    [
-     "a2-092",
-     "Lucario",
-     1
-    ],
-    [
-     "a4-102",
-     "Hitmontop",
-     1
-    ],
-    [
-     "a2b-040",
-     "Hitmonlee",
-     1
-    ],
-    [
-     "pa-007",
-     "Professor's Research",
-     2
-    ],
-    [
-     "a1-225",
-     "Sabrina",
-     1
     ],
     [
      "a2-150",
      "Cyrus",
-     1
-    ],
-    [
-     "a2b-070",
-     "Pokémon Center Lady",
      1
     ],
     [
@@ -1520,8 +1441,69 @@
      1
     ],
     [
-     "b3-149",
-     "Korrina",
+     "c2-085",
+     "Canari",
+     1
+    ],
+    [
+     "b1a-066",
+     "Clemont's Backpack",
+     2
+    ],
+    [
+     "pa-005",
+     "Poké Ball",
+     1
+    ],
+    [
+     "b3-147",
+     "Field Blower",
+     1
+    ]
+   ],
+   "code": "C5iWnpiWqJiWqJiXwJiaXpiacpiacpiahpiahpibgJidpgkAA8oAA8oAA9QAMuYAM/QAM/4ANBIANBIATvwBBA=="
+  },
+  {
+   "id": "n-magcargo",
+   "name": "Magcargo",
+   "energy": [
+    "fire"
+   ],
+   "art": [
+    "a4-031"
+   ],
+   "src": {
+    "event": "Dark League Pop Up",
+    "tid": "6b29eada5f0cd3586df60d9f",
+    "place": 9,
+    "players": 52,
+    "rec": "6-2-0"
+   },
+   "tested": null,
+   "cards": [
+    [
+     "a4a-008",
+     "Slugma",
+     2
+    ],
+    [
+     "a4-031",
+     "Magcargo",
+     2
+    ],
+    [
+     "pa-007",
+     "Professor's Research",
+     2
+    ],
+    [
+     "b1-225",
+     "Copycat",
+     2
+    ],
+    [
+     "a2b-070",
+     "Pokémon Center Lady",
      1
     ],
     [
@@ -1535,22 +1517,32 @@
      2
     ],
     [
-     "a2-147",
-     "Giant Cape",
+     "a2-146",
+     "Pokémon Communication",
+     2
+    ],
+    [
+     "b1-217",
+     "Flame Patch",
+     2
+    ],
+    [
+     "b3-147",
+     "Field Blower",
      1
     ],
     [
-     "b3b-064",
-     "Small Balloon",
+     "a4-155",
+     "Rescue Scarf",
      1
     ],
     [
-     "b3-154",
-     "Arena of Antiquity",
-     1
+     "b4-155",
+     "Rainbow Cave",
+     2
     ]
    ],
-   "code": "DZiWnpiWnpiWqJiWqJiXKpiXopiXwJiYLpiaXpiblJibxpicFpidTAcADpIAFbgAJWwARCAARCAARDQARDQBBg=="
+   "code": "EJiWnpiWnpiWqJiWqJiXmJiXmJiYLpiZbpiaDpiaDpiaXpiaXpibgJictpictpidTAQAIqYAIqYAKDIAKDIBAg=="
   }
  ]
 }
