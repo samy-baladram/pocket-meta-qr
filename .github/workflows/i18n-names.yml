@@ -1,0 +1,45 @@
+# Card and set names in 8 languages (Dec 22, 2026, owner): every day, read the TCGdex fork again and update
+# preview/i18n/names.<lang>.json (pipeline/i18n_names.mjs keeps old names the source dropped). Commits only a change,
+# then starts the site build. A new set gets its names as soon as the fork has them.
+name: Card names in 8 languages
+
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: i18n-names
+  cancel-in-progress: false
+
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read the TCGdex fork
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/wsgtcyx/cards-database /tmp/tcgdex
+          git -C /tmp/tcgdex sparse-checkout set "data/Pokémon TCG Pocket"
+          git -C /tmp/tcgdex log -1 --format="fork: %cI %s"
+      - name: Make the name files
+        run: node pipeline/i18n_names.mjs /tmp/tcgdex de es fr it ja ko pt zh
+      - name: Commit a change and start the site build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add preview/i18n/names.*.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git diff --cached --stat
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Card names in 8 languages: update from the TCGdex fork ($(date -u +%F))"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done
+          gh workflow run site.yml --ref main

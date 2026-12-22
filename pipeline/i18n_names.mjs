@@ -7,8 +7,9 @@
 //      node pipeline/i18n_names.mjs <dir> de ja    -> preview/i18n/names.de.json, names.ja.json
 // File: {"v":1,"lang","src","n":{<English card name>: <name>},"s":{<set code>: <set name>}}
 // Pack names (a Pokémon name, e.g. "Mega Blaziken") are made in the page from the card name ("Mega Blaziken ex", minus "ex").
-// Keyed by the English name (deck names and pack names on the site are English card names). Run again at a set release.
-import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+// Keyed by the English name (deck names and pack names on the site are English card names).
+// Dec 22, 2026: runs by itself every day (.github/workflows/i18n-names.yml); by hand is still fine.
+import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 const [dir, ...langs] = process.argv.slice(2);
 const root = `${dir}/data/Pokémon TCG Pocket`;
 const obj = (t, key) => { const m = t.match(new RegExp(`\\n\\s*${key}:\\s*\\{([\\s\\S]*?)\\}`)); if (!m) return null; const o = {};
@@ -28,6 +29,11 @@ for (const l of langs) {
   const n = {}; let multi = 0;
   for (const [en, v] of Object.entries(votes).sort()) { const k = Object.entries(v).sort((a, b) => b[1] - a[1]); n[en] = k[0][0]; if (k.length > 1) multi++; }
   const s = {}; for (const [id, nm] of sets.sort()) if (nm[k0]) s[id] = nm[k0];
-  writeFileSync(`preview/i18n/names.${l}.json`, JSON.stringify({ v: 1, lang: l, src: "wsgtcyx/cards-database", n, s }));
-  console.log(`${l}: ${Object.keys(n).length} names (${multi} with 2+ forms, the most common used), ${Object.keys(s).length} sets`);
+  // Dec 22, 2026: keep a name of the old file that this run does not have (the source renamed or dropped it); new wins.
+  const f = `preview/i18n/names.${l}.json`, old = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { n: {}, s: {} };
+  const keptN = Object.keys(old.n || {}).filter((k) => !(k in n)), keptS = Object.keys(old.s || {}).filter((k) => !(k in s));
+  const srt = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+  const out = { v: 1, lang: l, src: "wsgtcyx/cards-database", n: srt({ ...old.n, ...n }), s: srt({ ...old.s, ...s }) };
+  writeFileSync(f, JSON.stringify(out));
+  console.log(`${l}: ${Object.keys(out.n).length} names (${multi} with 2+ forms, the most common used; ${keptN.length} kept from the old file), ${Object.keys(out.s).length} sets (${keptS.length} kept)`);
 }

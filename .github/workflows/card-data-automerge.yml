@@ -1,0 +1,54 @@
+# Card data pull requests from Dependabot are merged by themselves (Dec 22, 2026, owner), after a check:
+# npm ci, then the card data loads and the QR game ids work. Then the site build starts (a merge by this workflow
+# does not start it by itself). Only Dependabot pull requests that change only package.json / package-lock.json.
+name: Card data auto-merge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  merge:
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Only the package files changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=$(gh pr view ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --json files -q '.files[].path' | sort -u)
+          echo "$files"
+          bad=$(echo "$files" | grep -vxE 'package\.json|package-lock\.json' || true)
+          if [ -n "$bad" ]; then echo "::error::other files changed: $bad"; exit 1; fi
+      - name: Check the card data
+        run: |
+          npm ci
+          node --input-type=module -e '
+            import { createRequire } from "node:module"; const require = createRequire(import.meta.url);
+            const pd = require("pokemon-tcg-pocket-cards/data/v5/cards.min.json");
+            const ex = require("pokemon-tcg-pocket-cards/data/v5/expansions.min.json");
+            const { CARDS, findCard } = await import("./pipeline/common.mjs");
+            const { getCardDeckBuilderNr } = await import("ptcgp-deckcode");
+            const bad = [pd.length > 4000, ex.length > 20, CARDS.length > 4000].indexOf(false);
+            if (bad >= 0) { console.error("card data too small", pd.length, ex.length, CARDS.length); process.exit(1); }
+            const nr = getCardDeckBuilderNr(findCard("A1", 1));
+            if (!nr) { console.error("no game id for A1-1"); process.exit(1); }
+            console.log(`ok: PocketDecks ${pd.length} cards, ${ex.length} sets; flibustier ${CARDS.length} cards; A1-1 game id ${nr}`);'
+      - name: Merge and start the site build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr merge ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --squash --delete-branch
+          gh workflow run site.yml --repo ${{ github.repository }} --ref main
