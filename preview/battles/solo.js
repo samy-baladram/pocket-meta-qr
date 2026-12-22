@@ -1,11 +1,11 @@
   // ===== Solo Battles (Dec 22, 2026): the in-game battles against the AI, with decks for their missions.
-  // Data: battles.json v3 {sets: [{set, name, need, levels: [{id, name, battles: [{..., band, type, missions, opp, decks: [{id, k, covers}]}]}]}], decks}.
+  // Data: battles.json v4 {sets: [{set, name, need, levels: [{id, name, battles: [{..., band, type, missions, opp, decks: [{id, k, covers}]}]}]}], decks}.
   // The game keeps each mission when it is met, one battle at a time, so a battle has several decks: k = "all" (one deck for all the
-  // missions, ours), "type" and "ex" (stronger for fewer missions: real tournament lists, deck.src). covers = the missions its card list
+  // missions, ours), "type" and "ex" (stronger for fewer missions: real tournament lists, deck.src), "set" (12 cards of the set, ours: no tournament list has them). covers = the missions its card list
   // meets (checked when the file is made). deck.tested = date of our own win, or null. The 0-point mission is left out (owner, Dec 23).
   let SB = null, sbP = null, sbSet = 0, sbLv = 0, sbOpen = -1, sbDk = 0;
   const SBM = (b, S) => ({ type: `${cap(b.type)} Pok\u00e9mon only`, ex: "No Pok\u00e9mon ex", stadium: "No Stadium", set: `${S.need}+ ${S.set.toUpperCase()} cards` });
-  const SBK = (b, k) => ({ all: "All-in-one", type: `${cap(b.type)} only`, ex: "No Pok\u00e9mon ex" })[k];
+  const SBK = (b, k, S) => ({ all: "All-in-one", type: `${cap(b.type)} only`, ex: "No ex", set: `${S.need} ${S.set.toUpperCase()} cards` })[k];
   const SB_OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3L12.5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const sbGet = () => sbP || (sbP = fetch("battles.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => {
     j.by = new Map(j.decks.map((d) => [d.id, { ...d, qr: packCode(d.code), nv: 1, lb: 1, deckName: d.name, cards: d.cards.map(([id, n, c]) => ({ id, n, c })), evt: "Solo Battle deck", ev: "Solo Battles" }])); SB = j; sbBan(); return j; })
@@ -32,7 +32,7 @@
         <button class="btl-ol" type="button" aria-expanded="false" hidden>Opponent\u2019s deck <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="apanel" id="sbp-${k}" hidden></div>
       </section>`).join("") +
-      `<p class="lbnote btl-ft">Opponent decks and missions: <a href="https://gamewith.jp/pokemon-tcg-pocket/466359" target="_blank" rel="noopener">GameWith</a>. Tournament lists: Limitless. The all-in-one decks are our own.</p>`;
+      `<p class="lbnote btl-ft">Opponent decks and missions: <a href="https://gamewith.jp/pokemon-tcg-pocket/466359" target="_blank" rel="noopener">GameWith</a>. Tournament lists: Limitless. The all-in-one and 12-card decks are our own.</p>`;
   }
   function sbClose() { if (sbOpen < 0) return; const sec = $("sbr-" + sbOpen); sbOpen = -1; if (!sec) return;
     sec.querySelector(".arow").setAttribute("aria-expanded", "false"); const p = sec.querySelector(".apanel"); p.hidden = true; p.innerHTML = ""; const ol = sec.querySelector(".btl-ol"); ol.hidden = true; ol.setAttribute("aria-expanded", "false"); }
@@ -41,8 +41,8 @@
     p.innerHTML = `<div class="btl-opp"${opn ? "" : " hidden"}><p>Opponent\u2019s deck</p><div class="btl-g">${b.opp.map(([id, n, c]) => `<span class="btl-c"><img class="tcard m" data-n="${esc(n)}" src="c/${id}.webp" alt="${c} ${esc(n)}" width="150" height="209" loading="lazy"><i aria-hidden="true">\u00d7${c}</i></span>`).join("")}</div></div>
       <div class="dk2"><div class="dkl"><div class="vwrap"><div class="vars"><div class="slide" data-k="0">${slideBody(d, d, -1)}</div></div></div></div></div>
       <div class="btl-src"><b>${esc(d.name)}</b><span>${d.src ? `${ordN(d.src.place)} of ${d.src.players} \u00b7 ${esc(d.src.event)}` : d.tested ? "Our deck, tested" : "Our deck, not tested yet"}</span></div>
-      <div class="btl-dks" role="group" aria-label="Decks for this battle">${b.decks.map((x, i) => { const e = SB.by.get(x.id);
-        return `<button type="button" data-bd="${i}" aria-pressed="${i === sbDk}"><span class="btl-fan${e.art.length < 2 ? " one" : ""}">${e.art.map((a) => `<img src="c/${a}.webp" alt="" width="150" height="209">`).join("")}</span><b>${SBK(b, x.k)}</b></button>`; }).join("")}</div>
+      <div class="btl-dks n${b.decks.length}" role="group" aria-label="Decks for this battle">${b.decks.map((x, i) => { const e = SB.by.get(x.id);
+        return `<button type="button" data-bd="${i}" aria-pressed="${i === sbDk}"><span class="btl-fan${e.art.length < 2 ? " one" : ""}">${e.art.map((a) => `<img src="c/${a}.webp" alt="" width="150" height="209">`).join("")}</span><b>${SBK(b, x.k, S)}</b></button>`; }).join("")}</div>
       <button class="btl-x" type="button">Close <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
     const inf = p.querySelector(".slide .info");
     if (inf) { inf.classList.add("btl-inf"); inf.innerHTML = `<ul>${b.missions.map((m) => { const c = o.covers.includes(m); return `<li${c ? "" : ' class="no"'}><i aria-label="${c ? "Yes" : "No"}">${c ? SB_OK : ""}</i>${M[m]}</li>`; }).join("")}</ul>`; }

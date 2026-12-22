@@ -64,3 +64,7 @@
 :root:not(#_) .btp .dk2, :root:not(#_) .btp .dkl, :root:not(#_) .btp .vwrap { display: block; width: auto; max-width: none; margin: 0; padding: 0; }
 @media (min-width: 700px) { .btl-g { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); } }
 @media (min-width: 540px) { .btl-ol { --olt: 21px; right: 16px; } }
+/* 4 decks: smaller fans; the labels stay on one line down to 320px */
+.btl-dks.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 539px) { .btl-dks.n4 .btl-fan img { width: 42px; left: calc(50% - 37px); } .btl-dks.n4 .btl-fan img + img { left: calc(50% - 5px); } .btl-dks.n4 .btl-fan.one img { left: calc(50% - 21px); } .btl-dks.n4 .btl-fan { height: 46px; } }
+@media (max-width: 374px) { .btl-dks.n4 .btl-fan img { width: 34px; left: calc(50% - 30px); } .btl-dks.n4 .btl-fan img + img { left: calc(50% - 4px); } .btl-dks.n4 .btl-fan.one img { left: calc(50% - 17px); } .btl-dks.n4 .btl-fan { height: 40px; } .btl-dks.n4 b { font-size: 11.5px; letter-spacing: -.01em; } }
