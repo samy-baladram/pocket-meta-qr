@@ -1896,31 +1896,31 @@
   ]
  },
  "Magnemite": {
-  "id": "a1-097",
+  "id": "b1a-024",
   "seen": "2026-12-22",
   "dates": "Dec 16 – 21",
-  "pct": 7,
-  "u": 17,
+  "pct": 8,
+  "u": 22,
   "pack": [
-   "Genetic Apex Pikachu pack",
-   "Genetic Apex pack"
+   "Crimson Blaze pack",
+   "Crimson Blaze pack"
   ],
   "nd": 3,
   "L": [
    [
     "Miraidon ex Magnezone",
     4,
-    8
+    9
    ],
    [
     "Magnezone Miraidon ex",
     4,
-    2
+    3
    ],
    [
     "Magnezone ex Magnezone",
     2,
-    3
+    4
    ]
   ]
  },
@@ -2643,9 +2643,9 @@
  },
  "Wallace": {
   "id": "b3b-068",
-  "seen": "2026-12-20",
-  "dates": "Dec 16 – 19",
-  "pct": 1,
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
   "u": 1,
   "pack": [
    "Everyday Wonders pack",
@@ -2734,9 +2734,9 @@
  },
  "Milotic ex": {
   "id": "b3b-015",
-  "seen": "2026-12-20",
-  "dates": "Dec 16 – 19",
-  "pct": 1,
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
   "u": 1,
   "pack": [
    "Everyday Wonders pack",
@@ -2911,9 +2911,9 @@
  },
  "Feebas": {
   "id": "a4a-021",
-  "seen": "2026-12-20",
-  "dates": "Dec 16 – 19",
-  "pct": 1,
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
   "u": 1,
   "pack": [
    "Secluded Springs pack",
@@ -3088,9 +3088,9 @@
  },
  "Vaporeon": {
   "id": "a1a-019",
-  "seen": "2026-12-20",
-  "dates": "Dec 16 – 19",
-  "pct": 1,
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
   "u": 1,
   "pack": [
    "Mythical Island pack",
@@ -3150,9 +3150,9 @@
  },
  "Eevee ex": {
   "id": "a3b-056",
-  "seen": "2026-12-20",
-  "dates": "Dec 16 – 19",
-  "pct": 1,
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
   "u": 1,
   "pack": [
    "Eevee Grove pack",
@@ -3298,23 +3298,18 @@
  },
  "Pokémon Communication": {
   "id": "a2-146",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 1,
-  "u": 4,
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Space-Time Smackdown Dialga pack",
    "Space-Time Smackdown pack"
   ],
-  "nd": 2,
+  "nd": 1,
   "L": [
    [
-    "Mega Greninja ex Greninja",
-    1,
-    3
-   ],
-   [
-    "Hoopa ex Greninja",
+    "Mega Greninja ex Piplup ex",
     1,
     1
    ]
@@ -3380,9 +3375,9 @@
  },
  "Vaporeon ex": {
   "id": "b3-037",
-  "seen": "2026-12-20",
-  "dates": "Dec 16 – 19",
-  "pct": 1,
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
   "u": 1,
   "pack": [
    "Pulsing Aura pack",
@@ -4411,19 +4406,19 @@
   ]
  },
  "Gastly": {
-  "id": "a2a-031",
-  "seen": "2026-11-25",
-  "dates": "Nov 16 – 23",
+  "id": "c1-081",
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
   "pct": 0,
-  "u": 2,
+  "u": 1,
   "pack": [
-   "Triumphant Light pack",
-   "Triumphant Light pack"
+   "Dual Fusion Mega Mewtwo X pack",
+   "Dual Fusion pack"
   ],
   "nd": 1,
   "L": [
    [
-    "Gengar Igglybuff",
+    "Gengar Darkrai",
     2,
     1
    ]
@@ -4602,8 +4597,8 @@
  },
  "Gengar": {
   "id": "c1-083",
-  "seen": "2026-11-25",
-  "dates": "Nov 16 – 23",
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
   "pct": 0,
   "u": 1,
   "pack": [
@@ -4613,7 +4608,7 @@
   "nd": 1,
   "L": [
    [
-    "Gengar Igglybuff",
+    "Gengar Darkrai",
     2,
     1
    ]
@@ -5298,30 +5293,30 @@
   ]
  },
  "Lapras": {
-  "id": "c1-037",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 1,
-  "u": 3,
+  "id": "c2-022",
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
   "pack": [
-   "Dual Fusion Pikachu pack",
-   "Dual Fusion pack"
+   "Legend of the Silver Ocean pack",
+   "Legend of the Silver Ocean pack"
   ],
   "nd": 1,
   "L": [
    [
-    "Blastoise Lapras",
+    "Lugia ex Piplup ex",
     2,
-    3
+    1
    ]
   ]
  },
  "Lorelei": {
   "id": "c1-125",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 1,
-  "u": 3,
+  "seen": "2026-12-22",
+  "dates": "Dec 16 – 21",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Dual Fusion Pikachu pack",
    "Dual Fusion pack"
@@ -5329,9 +5324,9 @@
   "nd": 1,
   "L": [
    [
-    "Blastoise Lapras",
+    "Lugia ex Piplup ex",
     2,
-    3
+    1
    ]
   ]
  },

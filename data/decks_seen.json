@@ -789,14 +789,14 @@
  },
  "milotic-ex-b3b-eevee-ex-a3b": {
   "name": "Milotic ex Eevee ex",
-  "seen": "2026-12-20",
-  "rank": 93,
-  "share": 0.23,
-  "win": 71.43,
-  "count": 1,
-  "games": 7,
+  "seen": "2026-12-22",
+  "rank": 75,
+  "share": 0.2,
+  "win": 58.33,
+  "count": 2,
+  "games": 12,
   "more": 1,
-  "dates": "Dec 16 – 19",
+  "dates": "Dec 16 – 21",
   "best": [
    "9th of 84",
    "Underground Pocket Pop Up | $20",
@@ -12505,18 +12505,18 @@
  },
  "rotom-ex-b4": {
   "name": "Rotom ex",
-  "seen": "2026-12-20",
-  "rank": 103,
-  "share": 0.23,
-  "win": 0,
-  "count": 1,
-  "games": 2,
+  "seen": "2026-12-22",
+  "rank": 83,
+  "share": 0.2,
+  "win": 33.33,
+  "count": 2,
+  "games": 6,
   "more": 1,
-  "dates": "Dec 16 – 19",
+  "dates": "Dec 16 – 21",
   "best": [
-   "89th of 99",
-   "Tropical Hour's Weekly #1 | 10$ + FA'S",
-   "2026-12-18"
+   "27th of 57",
+   "Underground Pocket Tournament",
+   "2026-12-21"
   ],
   "cards": [
    [
@@ -12524,15 +12524,15 @@
     2
    ],
    [
-    "Rotom",
+    "Oricorio",
     1
    ],
    [
-    "Copycat",
+    "Professor's Research",
     2
    ],
    [
-    "X Speed",
+    "Copycat",
     2
    ],
    [
@@ -12548,27 +12548,31 @@
     2
    ],
    [
-    "Team Rocket's Thieving Machine",
-    2
-   ],
-   [
     "Red Card",
     1
    ],
    [
-    "Prank Spinner",
+    "X Speed",
+    1
+   ],
+   [
+    "Repel",
+    1
+   ],
+   [
+    "Lucky Ice Pop",
+    1
+   ],
+   [
+    "Field Blower",
+    1
+   ],
+   [
+    "Team Rocket's Thieving Machine",
     1
    ],
    [
     "Team Rocket's Goo-zooka",
-    1
-   ],
-   [
-    "Old Amber",
-    1
-   ],
-   [
-    "Hiking Trail",
     1
    ]
   ],
@@ -13134,6 +13138,286 @@
    [
     "Starting Plains",
     2
+   ]
+  ],
+  "xs": []
+ },
+ "froslass-b3b-lugia-ex-c2": {
+  "name": "Froslass Lugia ex",
+  "seen": "2026-12-22",
+  "rank": 64,
+  "share": 0.2,
+  "win": 54.55,
+  "count": 2,
+  "games": 11,
+  "more": 1,
+  "dates": "Dec 16 – 21",
+  "best": [
+   "17th of 82",
+   "OTS Pokemon TCG Pocket Arena Tournament",
+   "2026-12-21"
+  ],
+  "cards": [
+   [
+    "Snorunt",
+    2
+   ],
+   [
+    "Froslass",
+    2
+   ],
+   [
+    "Cryogonal",
+    2
+   ],
+   [
+    "Lugia ex",
+    1
+   ],
+   [
+    "Copycat",
+    2
+   ],
+   [
+    "Professor's Research",
+    2
+   ],
+   [
+    "Cyrus",
+    1
+   ],
+   [
+    "Silver Feather",
+    2
+   ],
+   [
+    "X Speed",
+    2
+   ],
+   [
+    "Poké Ball",
+    2
+   ],
+   [
+    "Rainbow Cave",
+    2
+   ]
+  ],
+  "xs": []
+ },
+ "gengar-c1-darkrai-b2b": {
+  "name": "Gengar Darkrai",
+  "seen": "2026-12-22",
+  "rank": 65,
+  "share": 0.2,
+  "win": 61.54,
+  "count": 2,
+  "games": 13,
+  "more": 1,
+  "dates": "Dec 16 – 21",
+  "best": [
+   "13th of 57",
+   "Underground Pocket Tournament",
+   "2026-12-21"
+  ],
+  "cards": [
+   [
+    "Gastly",
+    2
+   ],
+   [
+    "Gengar",
+    2
+   ],
+   [
+    "Darkrai",
+    2
+   ],
+   [
+    "Igglybuff",
+    1
+   ],
+   [
+    "Professor's Research",
+    2
+   ],
+   [
+    "Copycat",
+    1
+   ],
+   [
+    "Cyrus",
+    1
+   ],
+   [
+    "Sabrina",
+    1
+   ],
+   [
+    "Serena's Choice",
+    1
+   ],
+   [
+    "Poké Ball",
+    2
+   ],
+   [
+    "Rare Candy",
+    2
+   ],
+   [
+    "X Speed",
+    1
+   ],
+   [
+    "Deceptive Needle",
+    1
+   ],
+   [
+    "Hiking Trail",
+    1
+   ]
+  ],
+  "xs": []
+ },
+ "raikou-ex-a4a-team-rockets-zapdos-ex-b4a": {
+  "name": "Raikou ex Team Rocket's Zapdos ex",
+  "seen": "2026-12-22",
+  "rank": 82,
+  "share": 0.2,
+  "win": 41.67,
+  "count": 2,
+  "games": 12,
+  "more": 1,
+  "dates": "Dec 16 – 21",
+  "best": [
+   "37th of 82",
+   "OTS Pokemon TCG Pocket Arena Tournament",
+   "2026-12-21"
+  ],
+  "cards": [
+   [
+    "Zeraora",
+    2
+   ],
+   [
+    "Raikou ex",
+    2
+   ],
+   [
+    "Team Rocket's Zapdos ex",
+    1
+   ],
+   [
+    "Copycat",
+    2
+   ],
+   [
+    "Cyrus",
+    2
+   ],
+   [
+    "Professor's Research",
+    1
+   ],
+   [
+    "Canari",
+    1
+   ],
+   [
+    "X Speed",
+    2
+   ],
+   [
+    "Elemental Switch",
+    2
+   ],
+   [
+    "Poké Ball",
+    1
+   ],
+   [
+    "Field Blower",
+    1
+   ],
+   [
+    "Eviolite",
+    2
+   ],
+   [
+    "Starting Plains",
+    1
+   ]
+  ],
+  "xs": []
+ },
+ "team-rockets-weezing-ex-b4a-paldean-clodsire-ex-a2b": {
+  "name": "Team Rocket's Weezing ex Paldean Clodsire ex",
+  "seen": "2026-12-22",
+  "rank": 84,
+  "share": 0.2,
+  "win": 33.33,
+  "count": 2,
+  "games": 6,
+  "more": 1,
+  "dates": "Dec 16 – 21",
+  "best": [
+   "42nd of 82",
+   "OTS Pokemon TCG Pocket Arena Tournament",
+   "2026-12-21"
+  ],
+  "cards": [
+   [
+    "Paldean Wooper",
+    2
+   ],
+   [
+    "Paldean Clodsire ex",
+    2
+   ],
+   [
+    "Team Rocket's Koffing",
+    2
+   ],
+   [
+    "Team Rocket's Weezing ex",
+    2
+   ],
+   [
+    "Nihilego",
+    2
+   ],
+   [
+    "Serena's Choice",
+    2
+   ],
+   [
+    "Sabrina",
+    1
+   ],
+   [
+    "Cyrus",
+    1
+   ],
+   [
+    "Professor's Research",
+    1
+   ],
+   [
+    "Sightseer",
+    1
+   ],
+   [
+    "Poké Ball",
+    2
+   ],
+   [
+    "Pokémon Communication",
+    1
+   ],
+   [
+    "Poison Barb",
+    1
    ]
   ],
   "xs": []
