@@ -5765,10 +5765,10 @@
  },
  "Paldean Wooper": {
   "id": "c1-073",
-  "seen": "2026-12-15",
-  "dates": "Dec 3 – 12",
-  "pct": 1,
-  "u": 2,
+  "seen": "2026-12-23",
+  "dates": "Dec 16 – 23",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Dual Fusion Mega Mewtwo X pack",
    "Dual Fusion pack"
@@ -5776,18 +5776,18 @@
   "nd": 1,
   "L": [
    [
-    "Paldean Clodsire Koraidon ex",
+    "Paldean Clodsire Furfrou",
     2,
-    2
+    1
    ]
   ]
  },
  "Paldean Clodsire": {
   "id": "c1-074",
-  "seen": "2026-12-15",
-  "dates": "Dec 3 – 12",
-  "pct": 1,
-  "u": 2,
+  "seen": "2026-12-23",
+  "dates": "Dec 16 – 23",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Dual Fusion Mega Mewtwo X pack",
    "Dual Fusion pack"
@@ -5795,18 +5795,18 @@
   "nd": 1,
   "L": [
    [
-    "Paldean Clodsire Koraidon ex",
+    "Paldean Clodsire Furfrou",
     2,
-    2
+    1
    ]
   ]
  },
  "Rika": {
   "id": "c1-128",
-  "seen": "2026-12-15",
-  "dates": "Dec 3 – 12",
-  "pct": 1,
-  "u": 2,
+  "seen": "2026-12-23",
+  "dates": "Dec 16 – 23",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Dual Fusion Mega Mewtwo X pack",
    "Dual Fusion pack"
@@ -5814,9 +5814,9 @@
   "nd": 1,
   "L": [
    [
-    "Paldean Clodsire Koraidon ex",
+    "Paldean Clodsire Furfrou",
     2,
-    2
+    1
    ]
   ]
  },
@@ -6669,6 +6669,63 @@
     "Hydreigon Mega Sableye ex",
     2,
     2
+   ]
+  ]
+ },
+ "Magcargo": {
+  "id": "a4-031",
+  "seen": "2026-12-23",
+  "dates": "Dec 16 – 23",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Wisdom of Sea and Sky Ho-Oh pack",
+   "Wisdom of Sea and Sky pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Magcargo",
+    2,
+    1
+   ]
+  ]
+ },
+ "Rescue Scarf": {
+  "id": "a4-155",
+  "seen": "2026-12-23",
+  "dates": "Dec 16 – 23",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Wisdom of Sea and Sky Ho-Oh or Lugia pack",
+   "Wisdom of Sea and Sky pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Magcargo",
+    1,
+    1
+   ]
+  ]
+ },
+ "Slugma": {
+  "id": "a4a-008",
+  "seen": "2026-12-23",
+  "dates": "Dec 16 – 23",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Secluded Springs pack",
+   "Secluded Springs pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Magcargo",
+    2,
+    1
    ]
   ]
  }
