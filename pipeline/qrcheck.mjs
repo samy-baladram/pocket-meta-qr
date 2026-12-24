@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
 import jsQR from "jsqr";
 import { parseDeckCode, createDeckCode, getCardDeckBuilderNr } from "ptcgp-deckcode";
-import { findCard } from "./common.mjs";
+import { findCard, limitlessSet } from "./common.mjs";
 const require = createRequire(import.meta.url);
 
 const site = process.argv[2] || "site";
@@ -50,7 +50,7 @@ function expected(list) {
   for (const c of list.cards) {
     const [set, num] = c.id.split("-");
     // card id set -> Limitless set: "b1a" -> "B1a", "c1" -> "C1", promo "pa" -> "P-A"
-    const s = /^p[a-z]$/.test(set) ? `P-${set[1].toUpperCase()}` : set[0].toUpperCase() + set.slice(1);
+    const s = limitlessSet(set);
     const nr = getCardDeckBuilderNr(findCard(s, +num));
     for (let k = 0; k < c.c; k++) nrs.push(nr);
   }

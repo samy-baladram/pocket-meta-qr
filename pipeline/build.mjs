@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createDeckCode, parseDeckCode, getCardDeckBuilderNr } from "ptcgp-deckcode";
-import { findCard, attackers, CARDS } from "./common.mjs";
+import { findCard, attackers, CARDS, limitlessSet } from "./common.mjs";
 const require = createRequire(import.meta.url);
 const QRCode = require("qrcode"); // the QR library that ptcgp-deckcode uses (deckCodeToSVG = QRCode.toString)
 
@@ -275,7 +275,7 @@ async function altVersion(a, v, name, problems, id, all) {
   for (const c of a.in) m.set(c.id, (m.get(c.id) || 0) + c.c);
   const list = [...m].filter(([, n]) => n > 0).map(([k, n]) => {
     const [set, num] = k.split("-");
-    const s = /^p[a-z]$/.test(set) ? `P-${set[1].toUpperCase()}` : set[0].toUpperCase() + set.slice(1);
+    const s = limitlessSet(set);
     return { count: n, set: s, num: +num, name: PD.get(k)?.name ?? "?" };
   });
   if ([...m.values()].some((n) => n < 0) || list.reduce((t, c) => t + c.count, 0) !== 20) {
@@ -323,7 +323,6 @@ const pickPage = (name, lists) => (lists || []).map((x) => ({ l: toList(x.cards)
   .map((x) => ({ ...x, score: attackers(name, x.l).length })).filter((x) => x.score > 0)
   .sort((a, b) => b.score - a.score)[0] || null;
 const SET_WORD = /^([a-z]{1,2}\d+[a-z]?|p-[a-z])$/;
-const limitlessSet = (code) => /^p[a-z]$/.test(code) ? `P-${code[1].toUpperCase()}` : code[0].toUpperCase() + code.slice(1);
 function slugCards(id) {
   const words = id.replace(/(^|-)p-([a-z])(?=-|$)/g, "$1p@$2").split("-").map((w) => w.replace("@", "-"));
   const out = [];
@@ -721,7 +720,7 @@ const eventLog = { events: 0, lists: 0, qr: 0, none: 0 };
 function attackersArt(name, cards) {
   const list = cards.map((c) => {
     const [set, num] = c.id.split("-");
-    const s = /^p[a-z]$/.test(set) ? `P-${set[1].toUpperCase()}` : set[0].toUpperCase() + set.slice(1);
+    const s = limitlessSet(set);
     return { count: c.c, set: s, num: +num, name: c.n };
   });
   const at = attackers(name, list).map((a) => pdId(a.set, a.num));
@@ -741,7 +740,7 @@ for (const [set, num] of input.allCards || []) { const id = pdId(set, num); if (
   const RANK = { "◊": 1, "◊◊": 2, "◊◊◊": 3, "◊◊◊◊": 4 }, rows = [], base = new Map();
   for (const c of PD.values()) {
     const [s, n] = c.id.split("-");
-    const set = /^p[a-z]$/.test(s) ? `P-${s[1].toUpperCase()}` : s[0].toUpperCase() + s.slice(1);
+    const set = limitlessSet(s);
     const nr = getCardDeckBuilderNr(findCard(set, +n));
     if (nr == null) continue;
     rows.push([nr, c.id, c.name]);
@@ -763,7 +762,7 @@ for (const [set, num] of input.allCards || []) { const id = pdId(set, num); if (
 {
   const nrOf = (pid) => {
     const [s, n] = pid.split("-");
-    const set = /^p[a-z]$/.test(s) ? `P-${s[1].toUpperCase()}` : s[0].toUpperCase() + s.slice(1);
+    const set = limitlessSet(s);
     return getCardDeckBuilderNr(findCard(set, +n));
   };
   const out = { v: 1, days: input.trendDays, wdays: input.wdays || [], top: input.top, d: {} };   // Dec 6: wdays = the days of the window (dy)

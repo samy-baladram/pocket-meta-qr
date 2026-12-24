@@ -12,6 +12,11 @@ export const dbSet = (s) => s.replace(/^P-([A-Z])$/, "PROMO-$1");
 // the build time once every list voted for energy (R86).
 const BY_KEY = new Map();
 for (const c of CARDS) { const k = `${c.set}|${c.number}`; if (!BY_KEY.has(k)) BY_KEY.set(k, c); }
+// Card id set code -> Limitless / flibustier set code: "b1a" -> "B1a", "c1" -> "C1", "sp1" -> "SP1", promo "pa" -> "P-A".
+// Dec 24, 2026: was "first letter upper" ("sp1" -> "Sp1", not found: the SP1 Mudkip list failed the QR check).
+export const limitlessSet = (code) => /^p[a-z]$/.test(code) ? `P-${code[1].toUpperCase()}`
+  : code.toUpperCase().replace(/(\d)([AB])$/, (m, d, l) => d + l.toLowerCase());
+
 export function findCard(set, num) {
   return BY_KEY.get(`${dbSet(set)}|${Number(num)}`) || null;
 }
