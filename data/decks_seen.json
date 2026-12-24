@@ -9828,18 +9828,18 @@
  },
  "pidgeot-lugia-ex-c2": {
   "name": "Pidgeot Lugia ex",
-  "seen": "2026-12-20",
-  "rank": 95,
-  "share": 0.23,
-  "win": 0,
-  "count": 1,
-  "games": 2,
+  "seen": "2026-12-24",
+  "rank": 55,
+  "share": 0.27,
+  "win": 31.58,
+  "count": 5,
+  "games": 19,
   "more": 1,
-  "dates": "Dec 16 – 19",
+  "dates": "Dec 16 – 24",
   "best": [
-   "41st of 43",
-   "ØM# | Xastur:C2 FIRST CONTACT | Pop-Up | FA PRIZE",
-   "2026-12-17"
+   "51st of 75",
+   "The Breakfast Club X Mas Eve AM BASH-TBA",
+   "2026-12-24"
   ],
   "cards": [
    [
@@ -9851,11 +9851,11 @@
     2
    ],
    [
-    "Lugia ex",
-    1
+    "Tornadus",
+    2
    ],
    [
-    "Mantyke",
+    "Lugia ex",
     1
    ],
    [
@@ -9863,23 +9863,19 @@
     2
    ],
    [
-    "Giovanni",
-    1
-   ],
-   [
-    "Copycat",
-    1
+    "Serena's Choice",
+    2
    ],
    [
     "Blue's Provocation",
     1
    ],
    [
-    "Serena's Choice",
+    "Ilima",
     1
    ],
    [
-    "Poké Ball",
+    "Silver Feather",
     2
    ],
    [
@@ -9887,15 +9883,11 @@
     2
    ],
    [
-    "Silver Feather",
+    "Poké Ball",
     2
    ],
    [
-    "Team Rocket's Thieving Machine",
-    1
-   ],
-   [
-    "X Speed",
+    "Soothing Shore",
     1
    ]
   ],
@@ -14029,6 +14021,152 @@
    [
     "Fragrant Forest",
     2
+   ]
+  ],
+  "xs": []
+ },
+ "chien-pao-ex-b2a-lugia-ex-c2": {
+  "name": "Chien-Pao ex Lugia ex",
+  "seen": "2026-12-24",
+  "rank": 59,
+  "share": 0.22,
+  "win": 47.37,
+  "count": 4,
+  "games": 19,
+  "more": 1,
+  "dates": "Dec 16 – 24",
+  "best": [
+   "7th of 54",
+   "Underground Pocket Tournament",
+   "2026-12-23"
+  ],
+  "cards": [
+   [
+    "Chien-Pao ex",
+    2
+   ],
+   [
+    "Mantyke",
+    2
+   ],
+   [
+    "Lugia ex",
+    1
+   ],
+   [
+    "Team Rocket's Lapras",
+    1
+   ],
+   [
+    "Professor's Research",
+    2
+   ],
+   [
+    "Copycat",
+    2
+   ],
+   [
+    "Serena's Choice",
+    1
+   ],
+   [
+    "Poké Ball",
+    2
+   ],
+   [
+    "Silver Feather",
+    2
+   ],
+   [
+    "X Speed",
+    1
+   ],
+   [
+    "Eviolite",
+    2
+   ],
+   [
+    "Small Balloon",
+    1
+   ],
+   [
+    "Hiking Trail",
+    1
+   ]
+  ],
+  "xs": []
+ },
+ "polteageist-c2-mega-mewtwo-x-ex-c1": {
+  "name": "Polteageist Mega Mewtwo X ex",
+  "seen": "2026-12-24",
+  "rank": 69,
+  "share": 0.22,
+  "win": 45.24,
+  "count": 4,
+  "games": 21,
+  "more": 1,
+  "dates": "Dec 16 – 24",
+  "best": [
+   "6th of 74",
+   "ØM# | Xastur’s Christmas Chaos! $20 + any Card",
+   "2026-12-24"
+  ],
+  "cards": [
+   [
+    "Sinistea",
+    2
+   ],
+   [
+    "Polteageist",
+    2
+   ],
+   [
+    "Mantyke",
+    2
+   ],
+   [
+    "Mega Mewtwo X ex",
+    1
+   ],
+   [
+    "Copycat",
+    2
+   ],
+   [
+    "Professor's Research",
+    1
+   ],
+   [
+    "Giovanni",
+    1
+   ],
+   [
+    "Cyrus",
+    1
+   ],
+   [
+    "Lisia",
+    1
+   ],
+   [
+    "Serena's Choice",
+    1
+   ],
+   [
+    "Poké Ball",
+    2
+   ],
+   [
+    "Repel",
+    1
+   ],
+   [
+    "Peculiar Plaza",
+    2
+   ],
+   [
+    "Arena of Antiquity",
+    1
    ]
   ],
   "xs": []
