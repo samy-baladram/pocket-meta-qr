@@ -1641,14 +1641,14 @@
  },
  "butterfree-b3b-mega-sceptile-ex-b3": {
   "name": "Butterfree Mega Sceptile ex",
-  "seen": "2026-12-25",
-  "rank": 58,
-  "share": 0.22,
-  "win": 56.25,
-  "count": 4,
-  "games": 24,
+  "seen": "2026-12-26",
+  "rank": 61,
+  "share": 0.21,
+  "win": 51.67,
+  "count": 5,
+  "games": 30,
   "more": 1,
-  "dates": "Dec 16 – 24",
+  "dates": "Dec 16 – 25",
   "best": [
    "41st of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -6884,18 +6884,18 @@
  },
  "alolan-ninetales-ex-b2-mega-greninja-ex-c1": {
   "name": "Alolan Ninetales ex Mega Greninja ex",
-  "seen": "2026-12-15",
-  "rank": 44,
-  "share": 0.31,
-  "win": 50,
-  "count": 2,
-  "games": 10,
+  "seen": "2026-12-26",
+  "rank": 60,
+  "share": 0.21,
+  "win": 55.17,
+  "count": 5,
+  "games": 29,
   "more": 1,
-  "dates": "Dec 3 – 12",
+  "dates": "Dec 16 – 25",
   "best": [
-   "42nd of 126",
-   "Umbreon99's Aura Sphere #16: $20 USD + Top 4 FA",
-   "2026-12-11"
+   "2nd of 44",
+   "Underground Pocket Tournament",
+   "2026-12-25"
   ],
   "cards": [
    [
@@ -6951,8 +6951,12 @@
     1
    ],
    [
+    "Repel",
+    1
+   ],
+   [
     "Soothing Shore",
-    2
+    1
    ]
   ],
   "xs": []
@@ -11543,14 +11547,14 @@
  },
  "togekiss-c2-mega-mewtwo-x-ex-c1": {
   "name": "Togekiss Mega Mewtwo X ex",
-  "seen": "2026-12-25",
-  "rank": 72,
-  "share": 0.22,
-  "win": 47.62,
-  "count": 4,
-  "games": 21,
+  "seen": "2026-12-26",
+  "rank": 71,
+  "share": 0.21,
+  "win": 44,
+  "count": 5,
+  "games": 25,
   "more": 1,
-  "dates": "Dec 16 – 24",
+  "dates": "Dec 16 – 25",
   "best": [
    "79th of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -12833,18 +12837,18 @@
  },
  "milotic-ex-b3b-lugia-ex-c2": {
   "name": "Milotic ex Lugia ex",
-  "seen": "2026-12-22",
-  "rank": 72,
+  "seen": "2026-12-26",
+  "rank": 67,
   "share": 0.21,
-  "win": 14.29,
-  "count": 2,
-  "games": 7,
+  "win": 51.67,
+  "count": 5,
+  "games": 30,
   "more": 1,
-  "dates": "Dec 16 – 21",
+  "dates": "Dec 16 – 25",
   "best": [
-   "233rd of 322",
-   "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
-   "2026-12-19"
+   "15th of 162",
+   "Tropical Hour's Weekly #2: Christmas Bash | 20$",
+   "2026-12-25"
   ],
   "cards": [
    [
@@ -12869,11 +12873,7 @@
    ],
    [
     "Copycat",
-    1
-   ],
-   [
-    "Leaf",
-    1
+    2
    ],
    [
     "Poké Ball",
@@ -14182,6 +14182,81 @@
    ],
    [
     "Arena of Antiquity",
+    1
+   ]
+  ],
+  "xs": []
+ },
+ "piplup-ex-c2-gyarados-a4": {
+  "name": "Piplup ex Gyarados",
+  "seen": "2026-12-26",
+  "rank": 69,
+  "share": 0.21,
+  "win": 44.44,
+  "count": 5,
+  "games": 27,
+  "more": 1,
+  "dates": "Dec 16 – 25",
+  "best": [
+   "11th of 44",
+   "Underground Pocket Tournament",
+   "2026-12-25"
+  ],
+  "cards": [
+   [
+    "Magikarp",
+    2
+   ],
+   [
+    "Gyarados",
+    2
+   ],
+   [
+    "Mantyke",
+    2
+   ],
+   [
+    "Piplup ex",
+    2
+   ],
+   [
+    "Chien-Pao ex",
+    1
+   ],
+   [
+    "Manaphy",
+    1
+   ],
+   [
+    "Professor's Research",
+    2
+   ],
+   [
+    "Copycat",
+    1
+   ],
+   [
+    "Sabrina",
+    1
+   ],
+   [
+    "Lisia",
+    1
+   ],
+   [
+    "Poké Ball",
+    2
+   ],
+   [
+    "Elemental Switch",
+    1
+   ],
+   [
+    "Inflatable Boat",
+    1
+   ],
+   [
+    "Giant Cape",
     1
    ]
   ],
