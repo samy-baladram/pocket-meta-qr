@@ -3283,20 +3283,20 @@
   ]
  },
  "Hitmonlee": {
-  "id": "a2b-040",
+  "id": "a1-154",
   "seen": "2026-12-26",
   "dates": "Dec 16 – 25",
   "pct": 0,
-  "u": 1,
+  "u": 2,
   "pack": [
-   "Shining Revelry pack",
-   "Shining Revelry pack"
+   "Genetic Apex Mewtwo pack",
+   "Genetic Apex pack"
   ],
   "nd": 1,
   "L": [
    [
     "Mega Lucario ex Lucario",
-    1,
+    2,
     1
    ]
   ]
@@ -4168,10 +4168,10 @@
  },
  "Helioptile": {
   "id": "b1a-028",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 1,
-  "u": 4,
+  "seen": "2026-12-26",
+  "dates": "Dec 16 – 25",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Crimson Blaze pack",
    "Crimson Blaze pack"
@@ -4181,16 +4181,16 @@
    [
     "Mega Manectric ex Heliolisk",
     2,
-    4
+    1
    ]
   ]
  },
  "Clemont's Backpack": {
   "id": "b1a-066",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 1,
-  "u": 4,
+  "seen": "2026-12-26",
+  "dates": "Dec 16 – 25",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Crimson Blaze pack",
    "Crimson Blaze pack"
@@ -4200,7 +4200,7 @@
    [
     "Mega Manectric ex Heliolisk",
     2,
-    4
+    1
    ]
   ]
  },
@@ -4278,10 +4278,10 @@
  },
  "Mega Manectric ex": {
   "id": "b2b-027",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 1,
-  "u": 4,
+  "seen": "2026-12-26",
+  "dates": "Dec 16 – 25",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Mega Shine pack",
    "Mega Shine pack"
@@ -4291,7 +4291,7 @@
    [
     "Mega Manectric ex Heliolisk",
     2,
-    4
+    1
    ]
   ]
  },
@@ -4430,10 +4430,10 @@
  },
  "Heliolisk": {
   "id": "b4-061",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 1,
-  "u": 4,
+  "seen": "2026-12-26",
+  "dates": "Dec 16 – 25",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Ruler of the Skies pack",
    "Ruler of the Skies pack"
@@ -4443,7 +4443,7 @@
    [
     "Mega Manectric ex Heliolisk",
     2,
-    4
+    1
    ]
   ]
  },
@@ -4561,10 +4561,10 @@
  },
  "Electrike": {
   "id": "b2b-026",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 1,
-  "u": 4,
+  "seen": "2026-12-26",
+  "dates": "Dec 16 – 25",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Mega Shine pack",
    "Mega Shine pack"
@@ -4574,7 +4574,7 @@
    [
     "Mega Manectric ex Heliolisk",
     2,
-    3
+    1
    ]
   ]
  },
@@ -6638,8 +6638,8 @@
  },
  "Raikou ex": {
   "id": "a4a-025",
-  "seen": "2026-12-22",
-  "dates": "Dec 16 – 21",
+  "seen": "2026-12-26",
+  "dates": "Dec 16 – 25",
   "pct": 0,
   "u": 1,
   "pack": [
@@ -6649,7 +6649,7 @@
   "nd": 1,
   "L": [
    [
-    "Raikou ex Pawmot",
+    "Raikou ex Team Rocket's Zapdos ex",
     2,
     1
    ]
@@ -6975,6 +6975,63 @@
    [
     "Magcargo",
     2,
+    1
+   ]
+  ]
+ },
+ "Electrical Cord": {
+  "id": "a3a-065",
+  "seen": "2026-12-26",
+  "dates": "Dec 16 – 25",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Extradimensional Crisis pack",
+   "Extradimensional Crisis pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Raikou ex Team Rocket's Zapdos ex",
+    1,
+    1
+   ]
+  ]
+ },
+ "Tyrogue": {
+  "id": "a4-101",
+  "seen": "2026-12-26",
+  "dates": "Dec 16 – 25",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Wisdom of Sea and Sky Ho-Oh pack",
+   "Wisdom of Sea and Sky pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Mega Lucario ex Lucario",
+    1,
+    1
+   ]
+  ]
+ },
+ "Team Rocket's Zapdos ex": {
+  "id": "b4a-021",
+  "seen": "2026-12-26",
+  "dates": "Dec 16 – 25",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Team Rocket's Ambition pack",
+   "Team Rocket's Ambition pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Raikou ex Team Rocket's Zapdos ex",
+    1,
     1
    ]
   ]
