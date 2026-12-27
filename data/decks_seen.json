@@ -1,14 +1,14 @@
 {
  "mega-charizard-y-ex-b1a-entei-ex-a4a": {
   "name": "Mega Charizard Y ex Entei ex",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 3,
-  "share": 5.48,
-  "win": 54.54,
-  "count": 120,
-  "games": 639,
+  "share": 5.71,
+  "win": 55.36,
+  "count": 143,
+  "games": 793,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "3rd of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -61,26 +61,26 @@
    ]
   ],
   "xs": [
-   "Best matchups: Pidgeot Rampardos (76% in 19 games), Mega Lucario ex Lucario (73% in 15 games).",
-   "Decks that beat it: Hydreigon Mega Absol ex (Mega Charizard Y ex Entei ex wins 39% in 61 games), Mega Sceptile ex Greninja (40% in 10 games).",
-   "Core cards (in 90%+ of the 28 top players' lists): 2 Entei ex, 2 Flame Patch, 2 Charmander, 2 Charmeleon, 2 Poké Ball, 2 Professor's Research, 2 Serena's Choice, 2 Charizard, 2 Blue's Provocation, 1 Mega Charizard Y ex.",
-   "Flex picks: Rainbow Cave (89%), Wally (21%), Eviolite (18%)."
+   "Best matchups: Pidgeot Rampardos (78% in 20 games), Mega Altaria ex Espeon (71% in 19 games).",
+   "Decks that beat it: Hoopa ex Mega Absol ex (Mega Charizard Y ex Entei ex wins 36% in 11 games), Hydreigon Mega Absol ex (42% in 78 games).",
+   "Core cards (in 90%+ of the 35 top players' lists): 2 Entei ex, 2 Flame Patch, 2 Charmeleon, 2 Poké Ball, 2 Professor's Research, 2 Serena's Choice, 2 Charizard, 2 Blue's Provocation, 1 Mega Charizard Y ex, 2 Charmander, 1 Rainbow Cave.",
+   "Flex picks: Wally (17%), Copycat (14%), Eviolite (14%)."
   ]
  },
  "hoopa-ex-b4-mega-absol-ex-b1": {
   "name": "Hoopa ex Mega Absol ex",
-  "seen": "2026-12-26",
-  "rank": 18,
-  "share": 1.46,
-  "win": 55.68,
-  "count": 32,
-  "games": 176,
+  "seen": "2026-12-27",
+  "rank": 15,
+  "share": 1.64,
+  "win": 56.11,
+  "count": 41,
+  "games": 221,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
-   "4th of 322",
-   "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
-   "2026-12-19"
+   "2nd of 75",
+   "The Breakfast Club X Mas Eve AM BASH-TBA",
+   "2026-12-24"
   ],
   "cards": [
    [
@@ -112,7 +112,7 @@
     1
    ],
    [
-    "Copycat",
+    "Serena's Choice",
     1
    ],
    [
@@ -141,36 +141,28 @@
    ]
   ],
   "xs": [
-   "Best matchups: Mega Altaria ex Polteageist (70% in 10 games), Miraidon ex Magnezone (66% in 19 games).",
-   "Decks that beat it: Entei ex Charizard (Hoopa ex Mega Absol ex wins 40% in 10 games).",
-   "Core cards (in 90%+ of the 7 top players' lists): 2 Cyrus, 2 Lucky Ice Pop, 2 Hoopa ex, 2 Deceptive Needle, 2 Poké Ball, 2 Professor's Research, 1 Darkrai ex, 1 Mars, 1 Pokémon Center Lady, 1 Repel, 1 Mega Absol ex, 1 Field Blower, 1 X Speed.",
-   "Flex picks: Copycat (57%), Serena's Choice (43%)."
+   "Best matchups: Mega Altaria ex Greninja (82% in 11 games), Mega Altaria ex Polteageist (67% in 12 games).",
+   "Decks that beat it: Entei ex Charizard (Hoopa ex Mega Absol ex wins 29% in 14 games).",
+   "Core cards (in 90%+ of the 9 top players' lists): 2 Cyrus, 2 Lucky Ice Pop, 2 Hoopa ex, 2 Deceptive Needle, 2 Poké Ball, 2 Professor's Research, 1 Darkrai ex, 1 Mars, 1 Pokémon Center Lady, 1 Repel, 1 Mega Absol ex, 1 Field Blower, 1 X Speed.",
+   "Flex picks: Serena's Choice (56%), Copycat (44%)."
   ]
  },
  "mega-altaria-ex-b1-greninja-a1": {
   "name": "Mega Altaria ex Greninja",
-  "seen": "2026-12-26",
-  "rank": 11,
-  "share": 2.47,
-  "win": 54.14,
-  "count": 54,
-  "games": 302,
+  "seen": "2026-12-27",
+  "rank": 9,
+  "share": 2.72,
+  "win": 53.07,
+  "count": 68,
+  "games": 374,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
-   "2nd of 58",
-   "TBC Nightly-FA+",
-   "2026-12-23"
+   "3rd of 99",
+   "Xastur’s Merry X-Mass Pt 2 $5+Top 8 Win Card",
+   "2026-12-26"
   ],
   "cards": [
-   [
-    "Froakie",
-    2
-   ],
-   [
-    "Greninja",
-    2
-   ],
    [
     "Swablu",
     2
@@ -180,15 +172,23 @@
     1
    ],
    [
+    "Froakie",
+    2
+   ],
+   [
+    "Greninja",
+    2
+   ],
+   [
     "Chingling",
     2
    ],
    [
-    "Professor's Research",
+    "Copycat",
     2
    ],
    [
-    "Copycat",
+    "Professor's Research",
     2
    ],
    [
@@ -209,22 +209,22 @@
    ]
   ],
   "xs": [
-   "Best matchups: Mega Mewtwo X ex Mega Diancie ex (71% in 14 games), Mega Lucario ex Lucario (65% in 10 games).",
-   "Decks that beat it: Hydreigon Mega Absol ex (Mega Altaria ex Greninja wins 27% in 24 games), Miraidon ex Magnezone (36% in 22 games).",
-   "Core cards (in 90%+ of the 10 top players' lists): 2 Greninja, 2 Rare Candy, 2 Chingling, 2 Swablu, 2 Lucky Egg, 2 Poké Ball, 2 Professor's Research, 2 Copycat, 1 Cyrus, 1 Mega Altaria ex, 2 Froakie.",
-   "Flex picks: Froakie (30%), Serena's Choice (10%)."
+   "Best matchups: Mega Mewtwo X ex Mega Diancie ex (70% in 20 games), Mega Lucario ex Lucario (67% in 12 games).",
+   "Decks that beat it: Dedenne ex Indeedee ex (Mega Altaria ex Greninja wins 10% in 10 games), Hoopa ex Mega Absol ex (18% in 11 games).",
+   "Core cards (in 90%+ of the 13 top players' lists): 2 Greninja, 2 Rare Candy, 2 Swablu, 2 Poké Ball, 2 Professor's Research, 2 Chingling, 2 Copycat, 1 Cyrus, 1 Mega Altaria ex, 2 Lucky Egg, 2 Froakie.",
+   "Flex picks: Froakie (23%)."
   ]
  },
  "mega-altaria-ex-b1-espeon-b3a": {
   "name": "Mega Altaria ex Espeon",
-  "seen": "2026-12-26",
-  "rank": 10,
-  "share": 2.51,
-  "win": 55.68,
-  "count": 55,
-  "games": 317,
+  "seen": "2026-12-27",
+  "rank": 11,
+  "share": 2.44,
+  "win": 55.03,
+  "count": 61,
+  "games": 348,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "1st of 43",
    "ØM# | Xastur:C2 FIRST CONTACT | Pop-Up | FA PRIZE",
@@ -285,26 +285,26 @@
    ]
   ],
   "xs": [
-   "Best matchups: Mega Diancie ex Carbink (80% in 10 games), Mega Altaria ex Polteageist (58% in 12 games).",
-   "Decks that beat it: Mega Charizard Y ex Entei ex (Mega Altaria ex Espeon wins 32% in 17 games), Miraidon ex Magnezone (38% in 37 games).",
+   "Best matchups: Mega Diancie ex Carbink (80% in 10 games), Mega Altaria ex Polteageist (54% in 13 games).",
+   "Decks that beat it: Mega Charizard Y ex Entei ex (Mega Altaria ex Espeon wins 29% in 19 games), Miraidon ex Magnezone (38% in 37 games).",
    "Core cards (in 90%+ of the 10 top players' lists): 2 Eevee, 2 Swablu, 2 Darkrai, 2 Espeon, 2 Poké Ball, 2 Professor's Research, 2 Copycat, 1 Sabrina, 1 Igglybuff, 1 Mega Altaria ex, 1 Training Area, 1 Small Balloon, 1 Field Blower.",
    "Flex picks: Lisia (20%), Serena's Choice (10%)."
   ]
  },
  "magnezone-b1a-miraidon-ex-b3a": {
   "name": "Magnezone Miraidon ex",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 13,
-  "share": 2.24,
-  "win": 49.2,
-  "count": 49,
-  "games": 249,
+  "share": 2.2,
+  "win": 51.04,
+  "count": 55,
+  "games": 289,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
-   "9th of 85",
-   "The TCGP Arena #13 | Prizing £15",
-   "2026-12-20"
+   "4th of 162",
+   "Tropical Hour's Weekly #2: Christmas Bash | 20$",
+   "2026-12-25"
   ],
   "cards": [
    [
@@ -328,15 +328,19 @@
     1
    ],
    [
-    "Professor's Research",
-    2
+    "Chingling",
+    1
    ],
    [
     "Canari",
     2
    ],
    [
-    "Clemont",
+    "Professor's Research",
+    2
+   ],
+   [
+    "Cyrus",
     1
    ],
    [
@@ -344,15 +348,11 @@
     1
    ],
    [
-    "Cyrus",
+    "Clemont",
     1
    ],
    [
-    "Sabrina",
-    1
-   ],
-   [
-    "Professor Turo",
+    "Lisia",
     1
    ],
    [
@@ -361,22 +361,22 @@
    ]
   ],
   "xs": [
-   "Best matchups: Mega Charizard Y ex Entei ex (53% in 15 games).",
-   "Decks that beat it: Entei ex Charizard (Magnezone Miraidon ex wins 36% in 11 games), Mega Diancie ex Carbink (40% in 10 games).",
-   "Core cards (in 90%+ of the 4 top players' lists): 2 Magneton, 2 Magnezone, 2 Poké Ball, 2 Professor's Research, 2 Canari, 1 Cyrus, 1 Clemont, 1 Miraidon ex, 1 Professor Turo.",
-   "Flex picks: Magnemite (75%), Oricorio (50%), Zeraora (50%)."
+   "Best matchups: Mega Altaria ex Espeon (55% in 11 games), Suicune ex Blastoise (52% in 21 games).",
+   "Decks that beat it: Mega Lucario ex Lucario (Magnezone Miraidon ex wins 27% in 11 games), Entei ex Charizard (43% in 14 games).",
+   "Core cards (in 90%+ of the 7 top players' lists): 2 Magneton, 2 Magnezone, 2 Professor's Research, 2 Poké Ball, 2 Canari, 1 Cyrus, 1 Clemont, 1 Miraidon ex.",
+   "Flex picks: Magnemite (86%), Zeraora (71%), Professor Turo (71%)."
   ]
  },
  "suicune-ex-a4a-baxcalibur-b2a": {
   "name": "Suicune ex Baxcalibur",
-  "seen": "2026-12-26",
-  "rank": 26,
-  "share": 0.82,
-  "win": 54,
-  "count": 18,
-  "games": 100,
+  "seen": "2026-12-27",
+  "rank": 23,
+  "share": 0.92,
+  "win": 52.36,
+  "count": 23,
+  "games": 127,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "14th of 211",
    "Underground Pocket Xmas Eve Tourney | $100 USD",
@@ -433,20 +433,21 @@
    ]
   ],
   "xs": [
+   "Best matchups: Miraidon ex Magnezone (67% in 12 games), Hydreigon Mega Absol ex (64% in 11 games).",
    "Core cards (in 90%+ of the 4 top players' lists): 2 Rare Candy, 2 Suicune ex, 2 Frigibax, 2 Baxcalibur, 2 Eviolite, 2 Poké Ball, 2 Professor's Research, 2 Serena's Choice, 1 Chien-Pao ex, 1 Soothing Shore.",
    "Flex picks: Pokémon Center Lady (75%), Cyrus (25%), Mars (25%)."
   ]
  },
  "vespiquen-ex-b4-shuckle-ex-a4": {
   "name": "Vespiquen ex Shuckle ex",
-  "seen": "2026-12-26",
-  "rank": 27,
-  "share": 0.82,
+  "seen": "2026-12-27",
+  "rank": 31,
+  "share": 0.72,
   "win": 55.49,
   "count": 18,
   "games": 91,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "13th of 99",
    "Underground Pocket Pop Up | $20",
@@ -513,23 +514,27 @@
  },
  "mega-lucario-ex-b3-lucario-a2": {
   "name": "Mega Lucario ex Lucario",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 12,
-  "share": 2.28,
-  "win": 46.83,
-  "count": 50,
-  "games": 252,
+  "share": 2.24,
+  "win": 48.75,
+  "count": 56,
+  "games": 279,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
-   "5th of 99",
-   "Tropical Hour's Weekly #1 | 10$ + FA'S",
-   "2026-12-18"
+   "1st of 53",
+   "OTS Pokemon TCG Pocket Arena Tournament",
+   "2026-12-25"
   ],
   "cards": [
    [
     "Riolu",
-    2
+    1
+   ],
+   [
+    "Riolu",
+    1
    ],
    [
     "Mega Lucario ex",
@@ -540,11 +545,15 @@
     1
    ],
    [
-    "Hitmontop",
+    "Bonsly",
     1
    ],
    [
     "Hitmonlee",
+    1
+   ],
+   [
+    "Tyrogue",
     1
    ],
    [
@@ -560,10 +569,6 @@
     1
    ],
    [
-    "Pokémon Center Lady",
-    1
-   ],
-   [
     "Copycat",
     1
    ],
@@ -572,7 +577,7 @@
     1
    ],
    [
-    "Serena's Choice",
+    "Mars",
     1
    ],
    [
@@ -580,11 +585,11 @@
     2
    ],
    [
-    "Giant Cape",
+    "Field Blower",
     1
    ],
    [
-    "Small Balloon",
+    "Giant Cape",
     1
    ],
    [
@@ -593,8 +598,10 @@
    ]
   ],
   "xs": [
-   "Best matchups: Miraidon ex Magnezone (65% in 17 games).",
-   "Decks that beat it: Mega Charizard Y ex Entei ex (Mega Lucario ex Lucario wins 27% in 15 games), Mega Mewtwo X ex Mega Diancie ex (31% in 13 games)."
+   "Best matchups: Magnezone Miraidon ex (73% in 11 games), Miraidon ex Magnezone (67% in 18 games).",
+   "Decks that beat it: Mega Mewtwo X ex Mega Diancie ex (Mega Lucario ex Lucario wins 27% in 15 games), Entei ex Charizard (33% in 20 games).",
+   "Core cards (in 90%+ of the 3 top players' lists): 2 Mega Lucario ex, 2 Poké Ball, 2 Professor's Research, 1 Riolu, 1 Sabrina, 1 Lucario, 1 Cyrus, 1 Copycat, 1 Korrina, 1 Arena of Antiquity.",
+   "Flex picks: Hitmonlee (67%), Giant Cape (67%), Bonsly (67%)."
   ]
  },
  "chien-pao-ex-baxcalibur-b2a": {
@@ -662,14 +669,14 @@
  },
  "umbreon-c1-hydreigon-b1": {
   "name": "Umbreon Hydreigon",
-  "seen": "2026-12-26",
-  "rank": 24,
-  "share": 0.87,
-  "win": 43.37,
-  "count": 19,
-  "games": 83,
+  "seen": "2026-12-27",
+  "rank": 28,
+  "share": 0.8,
+  "win": 42.53,
+  "count": 20,
+  "games": 87,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "7th of 99",
    "Underground Pocket Pop Up | $20",
@@ -722,19 +729,19 @@
    ]
   ],
   "xs": [
-   "Decks that beat it: Miraidon ex Magnezone (Umbreon Hydreigon wins 31% in 13 games)."
+   "Decks that beat it: Miraidon ex Magnezone (Umbreon Hydreigon wins 29% in 14 games)."
   ]
  },
  "hydreigon-mega-absol-ex-b1": {
   "name": "Hydreigon Mega Absol ex",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 2,
-  "share": 6.94,
-  "win": 55.22,
-  "count": 152,
-  "games": 823,
+  "share": 6.91,
+  "win": 54.7,
+  "count": 173,
+  "games": 947,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "1st of 99",
    "Underground Pocket Pop Up | $20",
@@ -799,10 +806,10 @@
    ]
   ],
   "xs": [
-   "Best matchups: Mega Altaria ex Greninja (73% in 24 games), Dedenne ex Indeedee ex (72% in 29 games).",
-   "Decks that beat it: Mega Sceptile ex Greninja (Hydreigon Mega Absol ex wins 28% in 16 games), Mega Diancie ex Carbink (41% in 22 games).",
-   "Core cards (in 90%+ of the 39 top players' lists): 2 Rare Candy, 2 Deino, 2 Hydreigon, 2 Deceptive Needle, 2 Poké Ball, 1 Copycat, 1 Serena's Choice, 1 Cyrus, 1 Mega Absol ex, 1 Bombirdier, 2 Professor's Research.",
-   "Flex picks: Lucky Ice Pop (87%), Hiking Trail (87%), Pokémon Center Lady (56%)."
+   "Best matchups: Dedenne ex Indeedee ex (71% in 31 games), Mega Mewtwo X ex Mantyke (71% in 12 games).",
+   "Decks that beat it: Mega Sceptile ex Greninja (Hydreigon Mega Absol ex wins 26% in 17 games), Mega Diancie ex Carbink (35% in 26 games).",
+   "Core cards (in 90%+ of the 42 top players' lists): 2 Rare Candy, 2 Deino, 2 Hydreigon, 2 Deceptive Needle, 2 Poké Ball, 1 Copycat, 1 Serena's Choice, 1 Cyrus, 1 Mega Absol ex, 1 Bombirdier, 2 Professor's Research.",
+   "Flex picks: Lucky Ice Pop (88%), Hiking Trail (88%), Pokémon Center Lady (60%)."
   ]
  },
  "milotic-ex-b3b-eevee-ex-a3b": {
@@ -957,14 +964,14 @@
  },
  "mega-greninja-ex-c1-greninja-ex-b1": {
   "name": "Mega Greninja ex Greninja ex",
-  "seen": "2026-12-26",
-  "rank": 53,
-  "share": 0.27,
-  "win": 36,
-  "count": 6,
-  "games": 25,
+  "seen": "2026-12-27",
+  "rank": 52,
+  "share": 0.28,
+  "win": 34.48,
+  "count": 7,
+  "games": 29,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "20th of 43",
    "ØM# | Xastur:C2 FIRST CONTACT | Pop-Up | FA PRIZE",
@@ -1107,14 +1114,14 @@
  },
  "mega-mewtwo-x-ex-c1-mega-diancie-ex-b3b": {
   "name": "Mega Mewtwo X ex Mega Diancie ex",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 6,
-  "share": 3.75,
-  "win": 57.27,
-  "count": 82,
-  "games": 440,
+  "share": 4.47,
+  "win": 56.23,
+  "count": 112,
+  "games": 594,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "1st of 165",
    "The Breakfast Club Xmas Eve-$10 +FAS",
@@ -1179,25 +1186,25 @@
    ]
   ],
   "xs": [
-   "Best matchups: Mega Diancie ex Carbink (80% in 10 games), Miraidon ex Magnezone (74% in 40 games).",
-   "Decks that beat it: Mega Altaria ex Greninja (Mega Mewtwo X ex Mega Diancie ex wins 29% in 14 games), Mega Charizard Y ex Entei ex (36% in 33 games).",
-   "Core cards (in 90%+ of the 17 top players' lists): 2 Peculiar Plaza, 2 Carbink, 2 Eviolite, 2 Poké Ball, 2 Professor's Research, 2 Copycat, 1 Cyrus, 1 Pokémon Center Lady, 1 Lucky Ice Pop, 1 Mega Diancie ex, 1 Mega Mewtwo X ex, 1 Hoopa.",
-   "Flex picks: Serena's Choice (76%), Mars (71%), Flutter Mane (53%)."
+   "Best matchups: Mega Lucario ex Lucario (73% in 15 games), Miraidon ex Magnezone (73% in 52 games).",
+   "Decks that beat it: Mega Altaria ex Greninja (Mega Mewtwo X ex Mega Diancie ex wins 30% in 20 games), Mega Charizard Y ex Entei ex (41% in 44 games).",
+   "Core cards (in 90%+ of the 22 top players' lists): 2 Peculiar Plaza, 2 Carbink, 2 Eviolite, 2 Poké Ball, 2 Professor's Research, 2 Copycat, 1 Cyrus, 1 Pokémon Center Lady, 1 Lucky Ice Pop, 1 Mega Diancie ex, 1 Mega Mewtwo X ex, 1 Hoopa.",
+   "Flex picks: Serena's Choice (82%), Mars (77%), Flutter Mane (41%)."
   ]
  },
  "hoopa-ex-b4-mega-sableye-ex-b3b": {
   "name": "Hoopa ex Mega Sableye ex",
-  "seen": "2026-12-26",
-  "rank": 36,
-  "share": 0.5,
-  "win": 59.65,
-  "count": 11,
-  "games": 57,
+  "seen": "2026-12-27",
+  "rank": 27,
+  "share": 0.8,
+  "win": 58.65,
+  "count": 20,
+  "games": 104,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
-   "1st of 57",
-   "Xastur’s Merry Christmas Pt. 1 Top 3 Win Cards!",
+   "1st of 162",
+   "Tropical Hour's Weekly #2: Christmas Bash | 20$",
    "2026-12-25"
   ],
   "cards": [
@@ -1259,20 +1266,21 @@
    ]
   ],
   "xs": [
-   "Core cards (in 90%+ of the 3 top players' lists): 2 Cyrus, 2 Lucky Ice Pop, 2 Hoopa ex, 2 Deceptive Needle, 2 Poké Ball, 2 Professor's Research, 1 Darkrai ex, 1 Mars, 1 Pokémon Center Lady, 1 Copycat, 1 Field Blower, 1 Mega Sableye ex, 1 X Speed.",
-   "Flex picks: Repel (67%), Eviolite (33%)."
+   "Best matchups: Suicune ex Blastoise (60% in 10 games).",
+   "Core cards (in 90%+ of the 5 top players' lists): 2 Cyrus, 2 Lucky Ice Pop, 2 Hoopa ex, 2 Poké Ball, 2 Deceptive Needle, 2 Professor's Research, 1 Darkrai ex, 1 Mars, 1 Pokémon Center Lady, 1 Copycat, 1 Field Blower, 1 Mega Sableye ex, 1 X Speed.",
+   "Flex picks: Repel (80%), Eviolite (20%), Serena's Choice (20%)."
   ]
  },
  "greninja-ex-b1-mega-greninja-ex-c1": {
   "name": "Greninja ex Mega Greninja ex",
-  "seen": "2026-12-26",
-  "rank": 39,
-  "share": 0.41,
-  "win": 54.9,
-  "count": 9,
-  "games": 51,
+  "seen": "2026-12-27",
+  "rank": 40,
+  "share": 0.4,
+  "win": 54.39,
+  "count": 10,
+  "games": 57,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "10th of 85",
    "The TCGP Arena #13 | Prizing £15",
@@ -1344,28 +1352,20 @@
  },
  "mega-manectric-ex-b2b-heliolisk-b4": {
   "name": "Mega Manectric ex Heliolisk",
-  "seen": "2026-12-26",
-  "rank": 35,
-  "share": 0.55,
-  "win": 43.48,
-  "count": 12,
-  "games": 46,
+  "seen": "2026-12-27",
+  "rank": 34,
+  "share": 0.56,
+  "win": 49.22,
+  "count": 14,
+  "games": 64,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
-   "13th of 85",
-   "The TCGP Arena #13 | Prizing £15",
-   "2026-12-20"
+   "4th of 53",
+   "OTS Pokemon TCG Pocket Arena Tournament",
+   "2026-12-25"
   ],
   "cards": [
-   [
-    "Electrike",
-    2
-   ],
-   [
-    "Mega Manectric ex",
-    2
-   ],
    [
     "Helioptile",
     2
@@ -1375,15 +1375,19 @@
     2
    ],
    [
+    "Electrike",
+    2
+   ],
+   [
+    "Mega Manectric ex",
+    2
+   ],
+   [
     "Clemont",
     2
    ],
    [
-    "Canari",
-    1
-   ],
-   [
-    "Copycat",
+    "Professor's Research",
     1
    ],
    [
@@ -1391,7 +1395,11 @@
     1
    ],
    [
-    "Serena's Choice",
+    "Copycat",
+    1
+   ],
+   [
+    "Canari",
     1
    ],
    [
@@ -1400,14 +1408,18 @@
    ],
    [
     "Poké Ball",
-    2
+    1
    ],
    [
     "Field Blower",
     1
    ],
    [
-    "Hiking Trail",
+    "Giant Cape",
+    1
+   ],
+   [
+    "Training Area",
     1
    ]
   ],
@@ -1490,14 +1502,14 @@
  },
  "dedenne-ex-b3b-indeedee-ex-b1": {
   "name": "Dedenne ex Indeedee ex",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 7,
-  "share": 3.29,
+  "share": 3.12,
   "win": 53.08,
-  "count": 72,
-  "games": 373,
+  "count": 78,
+  "games": 406,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "1st of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -1554,22 +1566,22 @@
    ]
   ],
   "xs": [
-   "Best matchups: Suicune ex Blastoise (67% in 18 games), Lugia ex Piplup ex (67% in 12 games).",
-   "Decks that beat it: Hydreigon Mega Sableye ex (Dedenne ex Indeedee ex wins 0% in 10 games), Hydreigon Mega Absol ex (28% in 29 games).",
-   "Core cards (in 90%+ of the 10 top players' lists): 2 Oricorio, 2 Copycat, 2 Dedenne ex, 2 Small Balloon, 2 Eviolite, 2 Professor's Research, 2 Poké Ball, 2 Indeedee ex.",
-   "Flex picks: Cyrus (80%), Starting Plains (70%), Clear Veil (70%)."
+   "Best matchups: Mega Altaria ex Greninja (90% in 10 games), Suicune ex Blastoise (73% in 22 games).",
+   "Decks that beat it: Hydreigon Mega Sableye ex (Dedenne ex Indeedee ex wins 0% in 10 games), Hydreigon Mega Absol ex (29% in 31 games).",
+   "Core cards (in 90%+ of the 11 top players' lists): 2 Oricorio, 2 Copycat, 2 Dedenne ex, 2 Small Balloon, 2 Eviolite, 2 Professor's Research, 2 Poké Ball, 2 Indeedee ex.",
+   "Flex picks: Cyrus (73%), Starting Plains (73%), Clear Veil (64%)."
   ]
  },
  "mega-sceptile-ex-b3-greninja-a1": {
   "name": "Mega Sceptile ex Greninja",
-  "seen": "2026-12-26",
-  "rank": 21,
-  "share": 1.19,
-  "win": 59.38,
-  "count": 26,
-  "games": 160,
+  "seen": "2026-12-27",
+  "rank": 20,
+  "share": 1.12,
+  "win": 59.06,
+  "count": 28,
+  "games": 171,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "5th of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -1634,21 +1646,22 @@
    ]
   ],
   "xs": [
-   "Best matchups: Hydreigon Mega Absol ex (72% in 16 games), Mega Charizard Y ex Entei ex (60% in 10 games).",
+   "Best matchups: Hydreigon Mega Absol ex (74% in 17 games), Miraidon ex Magnezone (57% in 14 games).",
+   "Decks that beat it: Entei ex Charizard (Mega Sceptile ex Greninja wins 47% in 15 games).",
    "Core cards (in 90%+ of the 7 top players' lists): 2 Rare Candy, 2 Treecko, 2 Mega Sceptile ex, 2 Poké Ball, 2 Professor's Research, 1 Copycat, 1 Froakie, 1 Greninja, 1 Cyrus, 1 Grovyle.",
    "Flex picks: Serena's Choice (86%), Pheromosa (86%), Small Balloon (86%)."
   ]
  },
  "butterfree-b3b-mega-sceptile-ex-b3": {
   "name": "Butterfree Mega Sceptile ex",
-  "seen": "2026-12-26",
-  "rank": 61,
-  "share": 0.21,
-  "win": 51.67,
-  "count": 5,
-  "games": 30,
+  "seen": "2026-12-27",
+  "rank": 56,
+  "share": 0.24,
+  "win": 51.35,
+  "count": 6,
+  "games": 37,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "41st of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -1712,14 +1725,14 @@
  },
  "greninja-a1-mega-absol-ex-b1": {
   "name": "Greninja Mega Absol ex",
-  "seen": "2026-12-26",
-  "rank": 51,
-  "share": 0.27,
+  "seen": "2026-12-27",
+  "rank": 57,
+  "share": 0.24,
   "win": 8.33,
   "count": 6,
   "games": 12,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "38th of 45",
    "Underground Pocket Tournament",
@@ -1787,14 +1800,14 @@
  },
  "entei-ex-a4a-charizard-c1": {
   "name": "Entei ex Charizard",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 5,
-  "share": 4.57,
-  "win": 57.71,
-  "count": 100,
-  "games": 590,
+  "share": 4.79,
+  "win": 57.17,
+  "count": 120,
+  "games": 690,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "1st of 211",
    "Underground Pocket Xmas Eve Tourney | $100 USD",
@@ -1847,10 +1860,10 @@
    ]
   ],
   "xs": [
-   "Best matchups: Pidgeot Rampardos (73% in 11 games), Dedenne ex Indeedee ex (71% in 17 games).",
-   "Decks that beat it: Zoroark ex Mega Absol ex (Entei ex Charizard wins 35% in 10 games), Mega Altaria ex Espeon (42% in 13 games).",
-   "Core cards (in 90%+ of the 30 top players' lists): 2 Entei ex, 2 Flame Patch, 2 Charmeleon, 2 Charizard, 2 Poké Ball, 2 Professor's Research, 2 Blue's Provocation, 2 Serena's Choice, 1 Rainbow Cave, 2 Charmander.",
-   "Flex picks: Eviolite (43%), Rare Candy (30%), Repel (27%)."
+   "Best matchups: Pidgeot Rampardos (75% in 12 games), Hoopa ex Mega Absol ex (71% in 14 games).",
+   "Decks that beat it: Mega Mewtwo X ex Mega Diancie ex (Entei ex Charizard wins 39% in 31 games), Zoroark ex Mega Absol ex (41% in 11 games).",
+   "Core cards (in 90%+ of the 35 top players' lists): 2 Entei ex, 2 Flame Patch, 2 Charmeleon, 2 Charizard, 2 Poké Ball, 2 Professor's Research, 2 Blue's Provocation, 2 Serena's Choice, 1 Rainbow Cave, 2 Charmander.",
+   "Flex picks: Eviolite (51%), Rare Candy (26%), Repel (23%)."
   ]
  },
  "mega-skarmory-ex-c1-mantyke-a4a": {
@@ -1930,14 +1943,14 @@
  },
  "pikachu-ex-pawmot-c1": {
   "name": "Pikachu ex Pawmot",
-  "seen": "2026-12-26",
-  "rank": 17,
-  "share": 1.55,
-  "win": 52.12,
-  "count": 34,
-  "games": 189,
+  "seen": "2026-12-27",
+  "rank": 18,
+  "share": 1.4,
+  "win": 52.05,
+  "count": 35,
+  "games": 195,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "2nd of 99",
    "Underground Pocket Pop Up | $20",
@@ -1991,7 +2004,7 @@
   ],
   "xs": [
    "Best matchups: Miraidon ex Magnezone (55% in 20 games).",
-   "Decks that beat it: Mega Charizard Y ex Entei ex (Pikachu ex Pawmot wins 29% in 17 games).",
+   "Decks that beat it: Mega Charizard Y ex Entei ex (Pikachu ex Pawmot wins 29% in 17 games), Hydreigon Mega Absol ex (45% in 20 games).",
    "Core cards (in 90%+ of the 6 top players' lists): 2 Rare Candy, 2 Pikachu ex, 2 Pawmi, 2 Pawmot, 2 Light Ball, 2 Professor's Research, 2 Copycat, 2 Electric Generator, 2 Poké Ball, 1 Sabrina, 1 Serena's Choice.",
    "Flex picks: Canari (33%), Cyrus (17%), Hiking Trail (17%)."
   ]
@@ -2207,14 +2220,14 @@
  },
  "miraidon-ex-b3a-magnezone-b1a": {
   "name": "Miraidon ex Magnezone",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 1,
-  "share": 7.77,
-  "win": 54.24,
-  "count": 170,
-  "games": 860,
+  "share": 7.59,
+  "win": 54.06,
+  "count": 190,
+  "games": 949,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "1st of 57",
    "Underground Pocket Tournament",
@@ -2275,10 +2288,10 @@
    ]
   ],
   "xs": [
-   "Best matchups: Lugia ex Piplup ex (81% in 18 games), Umbreon Hydreigon (69% in 13 games).",
-   "Decks that beat it: Mega Mewtwo X ex Mega Diancie ex (Miraidon ex Magnezone wins 26% in 40 games), Hoopa ex Mega Absol ex (34% in 19 games).",
-   "Core cards (in 90%+ of the 34 top players' lists): 2 Magneton, 2 Miraidon ex, 2 Canari, 2 Poké Ball, 2 Professor's Research, 1 Magnezone, 1 Clemont, 2 Zeraora, 1 Professor Turo, 1 Cyrus.",
-   "Flex picks: Sabrina (76%), Magnemite (71%), Giant Cape (59%)."
+   "Best matchups: Lugia ex Piplup ex (78% in 20 games), Umbreon Hydreigon (71% in 14 games).",
+   "Decks that beat it: Mega Mewtwo X ex Mega Diancie ex (Miraidon ex Magnezone wins 27% in 52 games), Dragonair Mega Rayquaza ex (31% in 13 games).",
+   "Core cards (in 90%+ of the 38 top players' lists): 2 Magneton, 2 Miraidon ex, 2 Poké Ball, 2 Canari, 2 Professor's Research, 1 Magnezone, 1 Clemont, 2 Zeraora, 1 Professor Turo, 1 Cyrus.",
+   "Flex picks: Sabrina (79%), Magnemite (71%), Giant Cape (61%)."
   ]
  },
  "giratina-ex-a2b-darkrai-ex-a2": {
@@ -2509,14 +2522,14 @@
  },
  "dragonair-mega-rayquaza-ex-b4": {
   "name": "Dragonair Mega Rayquaza ex",
-  "seen": "2026-12-26",
-  "rank": 29,
-  "share": 0.73,
-  "win": 51.76,
-  "count": 16,
-  "games": 85,
+  "seen": "2026-12-27",
+  "rank": 26,
+  "share": 0.8,
+  "win": 49.04,
+  "count": 20,
+  "games": 104,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "2nd of 99",
    "Tropical Hour's Weekly #1 | 10$ + FA'S",
@@ -2577,6 +2590,7 @@
    ]
   ],
   "xs": [
+   "Best matchups: Miraidon ex Magnezone (69% in 13 games).",
    "Core cards (in 90%+ of the 4 top players' lists): 2 Copycat, 2 Gouging Fire, 2 Dragonair, 2 Rainbow Cave, 2 Dratini, 2 Poké Ball, 2 Professor's Research, 1 Mega Rayquaza ex, 1 Serena's Choice.",
    "Flex picks: Sabrina (75%), Pokémon Center Lady (75%), Professor Sada (75%)."
   ]
@@ -2725,14 +2739,14 @@
  },
  "mega-diancie-ex-carbink-b3b": {
   "name": "Mega Diancie ex Carbink",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 8,
-  "share": 2.97,
-  "win": 47.84,
-  "count": 65,
-  "games": 324,
+  "share": 2.8,
+  "win": 49.3,
+  "count": 70,
+  "games": 358,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "3rd of 85",
    "The TCGP Arena #13 | Prizing £15",
@@ -2793,10 +2807,10 @@
    ]
   ],
   "xs": [
-   "Best matchups: Magnezone Miraidon ex (60% in 10 games), Hydreigon Mega Absol ex (59% in 22 games).",
-   "Decks that beat it: Mega Mewtwo X ex Mega Diancie ex (Mega Diancie ex Carbink wins 20% in 10 games), Mega Altaria ex Espeon (20% in 10 games).",
-   "Core cards (in 90%+ of the 9 top players' lists): 2 Peculiar Plaza, 2 Carbink, 2 Mega Diancie ex, 2 Eviolite, 2 Poké Ball, 2 Copycat, 2 Professor's Research, 1 Pokémon Center Lady, 1 Lucky Ice Pop, 1 Flutter Mane.",
-   "Flex picks: Cyrus (89%), Hoopa (89%), Mars (56%)."
+   "Best matchups: Hydreigon Mega Absol ex (65% in 26 games), Mega Altaria ex Polteageist (60% in 10 games).",
+   "Decks that beat it: Mega Altaria ex Espeon (Mega Diancie ex Carbink wins 20% in 10 games), Mega Mewtwo X ex Mega Diancie ex (31% in 16 games).",
+   "Core cards (in 90%+ of the 10 top players' lists): 2 Peculiar Plaza, 2 Carbink, 2 Mega Diancie ex, 2 Eviolite, 2 Poké Ball, 2 Copycat, 2 Professor's Research, 1 Pokémon Center Lady, 1 Lucky Ice Pop, 1 Cyrus, 1 Flutter Mane, 1 Hoopa.",
+   "Flex picks: Mars (60%), Serena's Choice (50%), Sabrina (10%)."
   ]
  },
  "mega-mewtwo-x-ex-c1-greninja-a1": {
@@ -3398,14 +3412,14 @@
  },
  "hydreigon-b1-mega-sableye-ex-b3b": {
   "name": "Hydreigon Mega Sableye ex",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 19,
-  "share": 1.37,
-  "win": 51.14,
-  "count": 30,
-  "games": 176,
+  "share": 1.28,
+  "win": 51.6,
+  "count": 32,
+  "games": 187,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "2nd of 165",
    "The Breakfast Club Xmas Eve-$10 +FAS",
@@ -3462,10 +3476,10 @@
    ]
   ],
   "xs": [
-   "Best matchups: Dedenne ex Indeedee ex (100% in 10 games).",
-   "Decks that beat it: Miraidon ex Magnezone (Hydreigon Mega Sableye ex wins 40% in 15 games).",
-   "Core cards (in 90%+ of the 7 top players' lists): 2 Rare Candy, 2 Deino, 2 Hydreigon, 2 Poké Ball, 2 Lucky Ice Pop, 2 Professor's Research, 2 Copycat, 1 Serena's Choice, 1 Bombirdier, 1 Mega Sableye ex.",
-   "Flex picks: Cyrus (86%), Giant Bomb (57%), Deceptive Needle (43%)."
+   "Best matchups: Dedenne ex Indeedee ex (100% in 10 games), Mega Mewtwo X ex Mega Diancie ex (55% in 11 games).",
+   "Decks that beat it: Mega Altaria ex Greninja (Hydreigon Mega Sableye ex wins 40% in 10 games), Entei ex Charizard (46% in 13 games).",
+   "Core cards (in 90%+ of the 8 top players' lists): 2 Rare Candy, 2 Deino, 2 Hydreigon, 2 Poké Ball, 2 Lucky Ice Pop, 2 Professor's Research, 2 Copycat, 1 Serena's Choice, 1 Bombirdier, 1 Mega Sableye ex.",
+   "Flex picks: Cyrus (88%), Deceptive Needle (50%), Giant Bomb (50%)."
   ]
  },
  "mega-tyranitar-ex-c1-chingling-b1": {
@@ -3541,18 +3555,18 @@
  },
  "suicune-ex-a4a-blastoise-c1": {
   "name": "Suicune ex Blastoise",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 4,
-  "share": 5.21,
-  "win": 47.54,
-  "count": 114,
-  "games": 509,
+  "share": 5.19,
+  "win": 47.19,
+  "count": 130,
+  "games": 587,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
-   "3rd of 74",
-   "ØM# | Xastur’s Christmas Chaos! $20 + any Card",
-   "2026-12-24"
+   "5th of 162",
+   "Tropical Hour's Weekly #2: Christmas Bash | 20$",
+   "2026-12-25"
   ],
   "cards": [
    [
@@ -3601,10 +3615,10 @@
    ]
   ],
   "xs": [
-   "Best matchups: Mega Charizard Y ex Entei ex (60% in 36 games), Magnezone Miraidon ex (53% in 19 games).",
-   "Decks that beat it: Mega Altaria ex Polteageist (Suicune ex Blastoise wins 23% in 13 games), Dedenne ex Indeedee ex (33% in 18 games).",
-   "Core cards (in 90%+ of the 11 top players' lists): 2 Rare Candy, 2 Suicune ex, 2 Blastoise, 2 Poké Ball, 2 Professor's Research, 2 Silver Feather, 2 Elemental Switch, 2 Serena's Choice, 1 Blue's Provocation, 1 Lugia ex, 2 Squirtle.",
-   "Flex picks: Soothing Shore (27%), Ilima (18%)."
+   "Best matchups: Mega Charizard Y ex Entei ex (55% in 46 games).",
+   "Decks that beat it: Dedenne ex Indeedee ex (Suicune ex Blastoise wins 27% in 22 games), Mega Altaria ex Polteageist (29% in 14 games).",
+   "Core cards (in 90%+ of the 12 top players' lists): 2 Rare Candy, 2 Suicune ex, 2 Blastoise, 2 Poké Ball, 2 Professor's Research, 2 Silver Feather, 2 Elemental Switch, 2 Serena's Choice, 1 Blue's Provocation, 1 Lugia ex, 2 Squirtle.",
+   "Flex picks: Soothing Shore (25%), Ilima (17%)."
   ]
  },
  "umbreon-c1-mega-absol-ex-b1": {
@@ -3755,14 +3769,14 @@
  },
  "mega-greninja-ex-c1-greninja-a1": {
   "name": "Mega Greninja ex Greninja",
-  "seen": "2026-12-26",
-  "rank": 28,
-  "share": 0.78,
-  "win": 43.29,
-  "count": 17,
-  "games": 82,
+  "seen": "2026-12-27",
+  "rank": 30,
+  "share": 0.72,
+  "win": 41.95,
+  "count": 18,
+  "games": 87,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "3rd of 84",
    "Underground Pocket Pop Up | $20",
@@ -4118,14 +4132,14 @@
  },
  "mega-rayquaza-ex-dragonair-b4": {
   "name": "Mega Rayquaza ex Dragonair",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 43,
   "share": 0.36,
-  "win": 29.03,
-  "count": 8,
-  "games": 31,
+  "win": 30.56,
+  "count": 9,
+  "games": 36,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "48th of 113",
    "NEW SET CELEBRATION!! $20 BEC'S WEEKLY",
@@ -4552,14 +4566,14 @@
  },
  "mega-blaziken-ex-b1-greninja-a1": {
   "name": "Mega Blaziken ex Greninja",
-  "seen": "2026-12-26",
-  "rank": 58,
-  "share": 0.23,
+  "seen": "2026-12-27",
+  "rank": 67,
+  "share": 0.2,
   "win": 52.7,
   "count": 5,
   "games": 37,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "2nd of 82",
    "OTS Pokemon TCG Pocket Arena Tournament",
@@ -4777,14 +4791,14 @@
  },
  "magnezone-ex-b3-magnezone-b1a": {
   "name": "Magnezone ex Magnezone",
-  "seen": "2026-12-26",
-  "rank": 16,
-  "share": 1.65,
-  "win": 52.89,
-  "count": 36,
-  "games": 173,
+  "seen": "2026-12-27",
+  "rank": 17,
+  "share": 1.52,
+  "win": 52.47,
+  "count": 38,
+  "games": 182,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "2nd of 113",
    "NEW SET CELEBRATION!! $20 BEC'S WEEKLY",
@@ -5298,18 +5312,18 @@
  },
  "mega-sharpedo-ex-b4-chien-pao-ex-b2a": {
   "name": "Mega Sharpedo ex Chien-Pao ex",
-  "seen": "2026-12-26",
-  "rank": 40,
-  "share": 0.41,
-  "win": 51.92,
-  "count": 9,
-  "games": 52,
+  "seen": "2026-12-27",
+  "rank": 38,
+  "share": 0.48,
+  "win": 52.14,
+  "count": 12,
+  "games": 70,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
-   "18th of 73",
-   "The Breakfast Club Late Nighty-FA",
-   "2026-12-24"
+   "7th of 162",
+   "Tropical Hour's Weekly #2: Christmas Bash | 20$",
+   "2026-12-25"
   ],
   "cards": [
    [
@@ -5325,11 +5339,11 @@
     2
    ],
    [
-    "Professor's Research",
+    "Wallace",
     2
    ],
    [
-    "Wallace",
+    "Professor's Research",
     2
    ],
    [
@@ -5357,7 +5371,7 @@
     1
    ],
    [
-    "Inflatable Boat",
+    "Small Balloon",
     1
    ],
    [
@@ -6014,14 +6028,14 @@
  },
  "umbreon-c1-greninja-a1": {
   "name": "Umbreon Greninja",
-  "seen": "2026-12-26",
-  "rank": 67,
-  "share": 0.14,
-  "win": 66.67,
-  "count": 3,
-  "games": 27,
+  "seen": "2026-12-27",
+  "rank": 49,
+  "share": 0.32,
+  "win": 56.36,
+  "count": 8,
+  "games": 55,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "4th of 211",
    "Underground Pocket Xmas Eve Tourney | $100 USD",
@@ -6077,13 +6091,7 @@
     1
    ]
   ],
-  "xs": [],
-  "brk": {
-   "ev": "Underground Pocket Xmas Eve Tourney",
-   "place": 4,
-   "players": 211,
-   "dt": "2026-12-24"
-  }
+  "xs": []
  },
  "gengar-ex-a1-mega-gardevoir-ex-b2": {
   "name": "Gengar ex Mega Gardevoir ex",
@@ -6162,14 +6170,14 @@
  },
  "zoroark-ex-b3-mega-absol-ex-b1": {
   "name": "Zoroark ex Mega Absol ex",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 25,
-  "share": 0.87,
-  "win": 51.34,
-  "count": 19,
-  "games": 112,
+  "share": 0.84,
+  "win": 51.98,
+  "count": 21,
+  "games": 126,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "1st of 84",
    "Underground Pocket Pop Up | $20",
@@ -6234,7 +6242,7 @@
    ]
   ],
   "xs": [
-   "Best matchups: Entei ex Charizard (65% in 10 games).",
+   "Best matchups: Entei ex Charizard (59% in 11 games).",
    "Core cards (in 90%+ of the 3 top players' lists): 2 Copycat, 2 Zorua, 2 Zoroark ex, 2 Deceptive Needle, 2 Poké Ball, 2 Professor's Research, 1 Sabrina, 1 Darkrai ex, 1 Cyrus, 1 Pokémon Center Lady, 1 Mega Absol ex, 1 Lucky Ice Pop, 1 Bombirdier.",
    "Flex picks: Zarude (67%), Giant Cape (33%)."
   ]
@@ -6458,14 +6466,14 @@
  },
  "mega-mewtwo-x-ex-c1-mantyke-a4a": {
   "name": "Mega Mewtwo X ex Mantyke",
-  "seen": "2026-12-26",
-  "rank": 23,
-  "share": 0.91,
-  "win": 54.41,
-  "count": 20,
-  "games": 102,
+  "seen": "2026-12-27",
+  "rank": 24,
+  "share": 0.84,
+  "win": 53.3,
+  "count": 21,
+  "games": 106,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "3rd of 46",
    "OTS Pkmn TCG Pocket Arena Tourney | $5 + Top 1 FAs",
@@ -6530,7 +6538,7 @@
    ]
   ],
   "xs": [
-   "Decks that beat it: Hydreigon Mega Absol ex (Mega Mewtwo X ex Mantyke wins 32% in 11 games).",
+   "Decks that beat it: Hydreigon Mega Absol ex (Mega Mewtwo X ex Mantyke wins 29% in 12 games).",
    "Core cards (in 90%+ of the 4 top players' lists): 2 Mantyke, 2 Peculiar Plaza, 2 Mega Mewtwo X ex, 2 Poké Ball, 2 Professor's Research, 2 Copycat, 2 Eviolite, 1 Sabrina, 1 Korrina, 1 Arena of Antiquity, 1 Flutter Mane.",
    "Flex picks: Giovanni (75%), Pokémon Center Lady (50%), Repel (50%)."
   ]
@@ -6884,14 +6892,14 @@
  },
  "alolan-ninetales-ex-b2-mega-greninja-ex-c1": {
   "name": "Alolan Ninetales ex Mega Greninja ex",
-  "seen": "2026-12-26",
-  "rank": 60,
-  "share": 0.21,
-  "win": 55.17,
-  "count": 5,
-  "games": 29,
+  "seen": "2026-12-27",
+  "rank": 55,
+  "share": 0.24,
+  "win": 50,
+  "count": 6,
+  "games": 36,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "2nd of 44",
    "Underground Pocket Tournament",
@@ -7413,14 +7421,14 @@
  },
  "mega-tyranitar-ex-umbreon-c1": {
   "name": "Mega Tyranitar ex Umbreon",
-  "seen": "2026-12-26",
-  "rank": 62,
-  "share": 0.23,
+  "seen": "2026-12-27",
+  "rank": 69,
+  "share": 0.2,
   "win": 29.17,
   "count": 5,
   "games": 24,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "87th of 165",
    "The Breakfast Club Xmas Eve-$10 +FAS",
@@ -7555,14 +7563,14 @@
  },
  "paldean-clodsire-c1-koraidon-ex-b3a": {
   "name": "Paldean Clodsire Koraidon ex",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 63,
-  "share": 0.23,
-  "win": 51.85,
-  "count": 5,
-  "games": 27,
+  "share": 0.24,
+  "win": 55.88,
+  "count": 6,
+  "games": 34,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "2nd of 46",
    "OTS Pkmn TCG Pocket Arena Tourney | Top 2 FAs",
@@ -7898,14 +7906,14 @@
  },
  "blastoise-c1-lugia-ex-c2": {
   "name": "Blastoise Lugia ex",
-  "seen": "2026-12-26",
-  "rank": 37,
-  "share": 0.46,
+  "seen": "2026-12-27",
+  "rank": 39,
+  "share": 0.4,
   "win": 52,
   "count": 10,
   "games": 50,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "6th of 43",
    "ØM# | Xastur:C2 FIRST CONTACT | Pop-Up | FA PRIZE",
@@ -8265,14 +8273,14 @@
  },
  "mega-altaria-ex-b1-polteageist-c2": {
   "name": "Mega Altaria ex Polteageist",
-  "seen": "2026-12-26",
-  "rank": 9,
-  "share": 2.6,
-  "win": 48.47,
-  "count": 57,
-  "games": 295,
+  "seen": "2026-12-27",
+  "rank": 10,
+  "share": 2.56,
+  "win": 48.32,
+  "count": 64,
+  "games": 328,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "7th of 84",
    "Underground Pocket Pop Up | $20",
@@ -8333,10 +8341,10 @@
    ]
   ],
   "xs": [
-   "Best matchups: Suicune ex Blastoise (77% in 13 games), Miraidon ex Magnezone (54% in 28 games).",
-   "Decks that beat it: Hoopa ex Mega Absol ex (Mega Altaria ex Polteageist wins 30% in 10 games), Entei ex Charizard (33% in 15 games).",
-   "Core cards (in 90%+ of the 8 top players' lists): 2 Swablu, 2 Sinistea, 2 Polteageist, 2 Professor's Research, 2 Copycat, 2 Peculiar Plaza, 2 Poké Ball, 1 Mega Altaria ex.",
-   "Flex picks: Sabrina (88%), Meloetta (75%), Cyrus (63%)."
+   "Best matchups: Suicune ex Blastoise (71% in 14 games), Miraidon ex Magnezone (55% in 29 games).",
+   "Decks that beat it: Entei ex Charizard (Mega Altaria ex Polteageist wins 31% in 16 games), Hoopa ex Mega Absol ex (33% in 12 games).",
+   "Core cards (in 90%+ of the 9 top players' lists): 2 Swablu, 2 Sinistea, 2 Polteageist, 2 Professor's Research, 2 Copycat, 2 Peculiar Plaza, 2 Poké Ball, 1 Mega Altaria ex.",
+   "Flex picks: Sabrina (89%), Meloetta (67%), Cyrus (67%)."
   ]
  },
  "dragonair-b4-mega-latios-ex-p-b": {
@@ -8487,14 +8495,14 @@
  },
  "hoopa-ex-b4-togekiss-c2": {
   "name": "Hoopa ex Togekiss",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 22,
-  "share": 1.05,
-  "win": 40.09,
-  "count": 23,
-  "games": 111,
+  "share": 0.96,
+  "win": 39.91,
+  "count": 24,
+  "games": 114,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "17th of 105",
    "OTS Pokemon TCG Pocket Arena Tournament | $5 USD",
@@ -9114,14 +9122,14 @@
  },
  "pikachu-ex-c1-togekiss-c2": {
   "name": "Pikachu ex Togekiss",
-  "seen": "2026-12-26",
-  "rank": 64,
-  "share": 0.23,
+  "seen": "2026-12-27",
+  "rank": 70,
+  "share": 0.2,
   "win": 42.86,
   "count": 5,
   "games": 28,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "14th of 52",
    "Dark League Pop Up",
@@ -9181,14 +9189,14 @@
  },
  "suicune-ex-a4a-lugia-ex-c2": {
   "name": "Suicune ex Lugia ex",
-  "seen": "2026-12-26",
-  "rank": 65,
-  "share": 0.23,
+  "seen": "2026-12-27",
+  "rank": 72,
+  "share": 0.2,
   "win": 43.75,
   "count": 5,
   "games": 32,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "15th of 99",
    "Underground Pocket Pop Up | $20",
@@ -9260,14 +9268,14 @@
  },
  "mega-delphox-ex-c2-greninja-a1": {
   "name": "Mega Delphox ex Greninja",
-  "seen": "2026-12-26",
-  "rank": 20,
-  "share": 1.19,
+  "seen": "2026-12-27",
+  "rank": 21,
+  "share": 1.04,
   "win": 50.39,
   "count": 26,
   "games": 127,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "9th of 99",
    "Underground Pocket Pop Up | $20",
@@ -9342,14 +9350,14 @@
  },
  "lugia-ex-piplup-ex-c2": {
   "name": "Lugia ex Piplup ex",
-  "seen": "2026-12-26",
-  "rank": 15,
-  "share": 1.69,
-  "win": 41.29,
-  "count": 37,
-  "games": 155,
+  "seen": "2026-12-27",
+  "rank": 16,
+  "share": 1.6,
+  "win": 41.42,
+  "count": 40,
+  "games": 169,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "13th of 113",
    "NEW SET CELEBRATION!! $20 BEC'S WEEKLY",
@@ -9414,21 +9422,21 @@
    ]
   ],
   "xs": [
-   "Decks that beat it: Miraidon ex Magnezone (Lugia ex Piplup ex wins 19% in 18 games), Dedenne ex Indeedee ex (33% in 12 games).",
+   "Decks that beat it: Miraidon ex Magnezone (Lugia ex Piplup ex wins 23% in 20 games), Dedenne ex Indeedee ex (31% in 13 games).",
    "Core cards (in 90%+ of the 4 top players' lists): 2 Eviolite, 2 Lugia ex, 2 Silver Feather, 2 Poké Ball, 2 Copycat, 1 Professor's Research, 1 Cyrus, 1 Ilima, 1 Piplup ex.",
    "Flex picks: Rainbow Cave (75%), Sabrina (75%), Repel (75%)."
   ]
  },
  "mega-eelektross-ex-c2-eelektross-b4": {
   "name": "Mega Eelektross ex Eelektross",
-  "seen": "2026-12-26",
-  "rank": 31,
-  "share": 0.59,
+  "seen": "2026-12-27",
+  "rank": 35,
+  "share": 0.52,
   "win": 38.46,
   "count": 13,
   "games": 52,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "3rd of 43",
    "ØM# | Xastur:C2 FIRST CONTACT | Pop-Up | FA PRIZE",
@@ -9496,14 +9504,14 @@
  },
  "whiscash-c2-paldean-clodsire-c1": {
   "name": "Whiscash Paldean Clodsire",
-  "seen": "2026-12-26",
-  "rank": 66,
-  "share": 0.23,
-  "win": 43.18,
-  "count": 5,
-  "games": 22,
+  "seen": "2026-12-27",
+  "rank": 54,
+  "share": 0.28,
+  "win": 43.55,
+  "count": 7,
+  "games": 31,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "17th of 43",
    "ØM# | Xastur:C2 FIRST CONTACT | Pop-Up | FA PRIZE",
@@ -9851,14 +9859,14 @@
  },
  "pidgeot-lugia-ex-c2": {
   "name": "Pidgeot Lugia ex",
-  "seen": "2026-12-26",
-  "rank": 44,
-  "share": 0.36,
-  "win": 40.62,
-  "count": 8,
-  "games": 32,
+  "seen": "2026-12-27",
+  "rank": 41,
+  "share": 0.4,
+  "win": 41.86,
+  "count": 10,
+  "games": 43,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "9th of 57",
    "Xastur’s Merry Christmas Pt. 1 Top 3 Win Cards!",
@@ -10206,14 +10214,14 @@
  },
  "piplup-ex-togekiss-c2": {
   "name": "Piplup ex Togekiss",
-  "seen": "2026-12-26",
-  "rank": 32,
-  "share": 0.59,
+  "seen": "2026-12-27",
+  "rank": 36,
+  "share": 0.52,
   "win": 36,
   "count": 13,
   "games": 50,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "114th of 165",
    "The Breakfast Club Xmas Eve-$10 +FAS",
@@ -10348,14 +10356,14 @@
  },
  "togekiss-c2-mega-kangaskhan-ex-b2": {
   "name": "Togekiss Mega Kangaskhan ex",
-  "seen": "2026-12-26",
-  "rank": 33,
-  "share": 0.59,
-  "win": 36.36,
-  "count": 13,
-  "games": 55,
+  "seen": "2026-12-27",
+  "rank": 32,
+  "share": 0.64,
+  "win": 36.57,
+  "count": 16,
+  "games": 67,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "43rd of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -10427,14 +10435,14 @@
  },
  "togekiss-c2-mega-sableye-ex-b3b": {
   "name": "Togekiss Mega Sableye ex",
-  "seen": "2026-12-26",
-  "rank": 55,
-  "share": 0.27,
+  "seen": "2026-12-27",
+  "rank": 64,
+  "share": 0.24,
   "win": 36.36,
   "count": 6,
   "games": 22,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "13th of 26",
    "Underground Pocket Tournament",
@@ -10498,14 +10506,14 @@
  },
  "magnezone-ex-b3-miraidon-ex-b3a": {
   "name": "Magnezone ex Miraidon ex",
-  "seen": "2026-12-26",
-  "rank": 38,
-  "share": 0.46,
-  "win": 50,
-  "count": 10,
-  "games": 56,
-  "more": 1,
-  "dates": "Dec 16 – 25",
+  "seen": "2026-12-27",
+  "rank": 33,
+  "share": 0.56,
+  "win": 48.61,
+  "count": 14,
+  "games": 72,
+  "more": 0,
+  "dates": "Dec 16 – 26",
   "best": [
    "25th of 99",
    "Tropical Hour's Weekly #1 | 10$ + FA'S",
@@ -10865,14 +10873,14 @@
  },
  "mega-starmie-ex-c2-greninja-a1": {
   "name": "Mega Starmie ex Greninja",
-  "seen": "2026-12-26",
-  "rank": 60,
-  "share": 0.23,
-  "win": 40.48,
-  "count": 5,
-  "games": 21,
+  "seen": "2026-12-27",
+  "rank": 53,
+  "share": 0.28,
+  "win": 48.65,
+  "count": 7,
+  "games": 37,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "16th of 105",
    "OTS Pokemon TCG Pocket Arena Tournament | $5 USD",
@@ -10936,18 +10944,18 @@
  },
  "mega-starmie-ex-piplup-ex-c2": {
   "name": "Mega Starmie ex Piplup ex",
-  "seen": "2026-12-26",
-  "rank": 61,
-  "share": 0.23,
-  "win": 20,
-  "count": 5,
-  "games": 15,
+  "seen": "2026-12-27",
+  "rank": 60,
+  "share": 0.24,
+  "win": 37.5,
+  "count": 6,
+  "games": 24,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
-   "51st of 84",
-   "Underground Pocket Pop Up | $20",
-   "2026-12-18"
+   "13th of 99",
+   "Xastur’s Merry X-Mass Pt 2 $5+Top 8 Win Card",
+   "2026-12-26"
   ],
   "cards": [
    [
@@ -10959,20 +10967,20 @@
     2
    ],
    [
-    "Piplup ex",
+    "Mantyke",
     2
+   ],
+   [
+    "Piplup ex",
+    1
+   ],
+   [
+    "Team Rocket's Lapras",
+    1
    ],
    [
     "Professor's Research",
     2
-   ],
-   [
-    "Copycat",
-    2
-   ],
-   [
-    "Wallace",
-    1
    ],
    [
     "Sabrina",
@@ -10983,7 +10991,11 @@
     1
    ],
    [
-    "Pokémon Center Lady",
+    "Lisia",
+    1
+   ],
+   [
+    "Copycat",
     1
    ],
    [
@@ -10991,34 +11003,30 @@
     2
    ],
    [
-    "Field Blower",
+    "X Speed",
     1
    ],
    [
-    "Giant Cape",
-    1
-   ],
-   [
-    "Inflatable Boat",
+    "Elegant Cape",
     1
    ],
    [
     "Soothing Shore",
-    1
+    2
    ]
   ],
   "xs": []
  },
  "hoopa-ex-b4-venomoth-c2": {
   "name": "Hoopa ex Venomoth",
-  "seen": "2026-12-26",
-  "rank": 52,
-  "share": 0.27,
+  "seen": "2026-12-27",
+  "rank": 58,
+  "share": 0.24,
   "win": 25,
   "count": 6,
   "games": 24,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": null,
   "cards": [
    [
@@ -11078,14 +11086,14 @@
  },
  "mega-eelektross-ex-c2-pichu-a4": {
   "name": "Mega Eelektross ex Pichu",
-  "seen": "2026-12-26",
-  "rank": 49,
-  "share": 0.32,
+  "seen": "2026-12-27",
+  "rank": 51,
+  "share": 0.28,
   "win": 48.65,
   "count": 7,
   "games": 37,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "27th of 165",
    "The Breakfast Club Xmas Eve-$10 +FAS",
@@ -11149,14 +11157,14 @@
  },
  "mega-eelektross-ex-c2-raikou-ex-a4a": {
   "name": "Mega Eelektross ex Raikou ex",
-  "seen": "2026-12-26",
-  "rank": 42,
-  "share": 0.36,
+  "seen": "2026-12-27",
+  "rank": 46,
+  "share": 0.32,
   "win": 48.72,
   "count": 8,
   "games": 39,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "53rd of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -11547,14 +11555,14 @@
  },
  "togekiss-c2-mega-mewtwo-x-ex-c1": {
   "name": "Togekiss Mega Mewtwo X ex",
-  "seen": "2026-12-26",
-  "rank": 71,
-  "share": 0.21,
+  "seen": "2026-12-27",
+  "rank": 73,
+  "share": 0.2,
   "win": 44,
   "count": 5,
   "games": 25,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "79th of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -11827,14 +11835,14 @@
  },
  "flygon-ex-b3-venomoth-c2": {
   "name": "Flygon ex Venomoth",
-  "seen": "2026-12-26",
-  "rank": 41,
+  "seen": "2026-12-27",
+  "rank": 42,
   "share": 0.36,
-  "win": 46.15,
-  "count": 8,
-  "games": 39,
+  "win": 44.19,
+  "count": 9,
+  "games": 43,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "11th of 85",
    "The TCGP Arena #13 | Prizing £15",
@@ -12107,14 +12115,14 @@
  },
  "lugia-ex-lapras-c2": {
   "name": "Lugia ex Lapras",
-  "seen": "2026-12-26",
-  "rank": 34,
-  "share": 0.55,
+  "seen": "2026-12-27",
+  "rank": 37,
+  "share": 0.48,
   "win": 46.61,
   "count": 12,
   "games": 59,
-  "more": 0,
-  "dates": "Dec 16 – 25",
+  "more": 1,
+  "dates": "Dec 16 – 26",
   "best": [
    "58th of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -12470,14 +12478,14 @@
  },
  "piplup-ex-c2-blastoise-c1": {
   "name": "Piplup ex Blastoise",
-  "seen": "2026-12-26",
-  "rank": 45,
+  "seen": "2026-12-27",
+  "rank": 44,
   "share": 0.36,
-  "win": 47.56,
-  "count": 8,
-  "games": 41,
+  "win": 45.74,
+  "count": 9,
+  "games": 47,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "14th of 99",
    "Tropical Hour's Weekly #1 | 10$ + FA'S",
@@ -12837,14 +12845,14 @@
  },
  "milotic-ex-b3b-lugia-ex-c2": {
   "name": "Milotic ex Lugia ex",
-  "seen": "2026-12-26",
-  "rank": 67,
-  "share": 0.21,
-  "win": 51.67,
-  "count": 5,
-  "games": 30,
+  "seen": "2026-12-27",
+  "rank": 61,
+  "share": 0.24,
+  "win": 46.97,
+  "count": 6,
+  "games": 33,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "15th of 162",
    "Tropical Hour's Weekly #2: Christmas Bash | 20$",
@@ -12900,14 +12908,14 @@
  },
  "pidgeot-c2-rampardos-a2": {
   "name": "Pidgeot Rampardos",
-  "seen": "2026-12-26",
+  "seen": "2026-12-27",
   "rank": 14,
-  "share": 1.83,
-  "win": 39.39,
-  "count": 40,
-  "games": 179,
+  "share": 1.8,
+  "win": 38.44,
+  "count": 45,
+  "games": 199,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "1st of 58",
    "TBC Nightly-FA+",
@@ -12968,19 +12976,19 @@
    ]
   ],
   "xs": [
-   "Decks that beat it: Mega Charizard Y ex Entei ex (Pidgeot Rampardos wins 24% in 19 games), Entei ex Charizard (27% in 11 games)."
+   "Decks that beat it: Mega Charizard Y ex Entei ex (Pidgeot Rampardos wins 23% in 20 games), Entei ex Charizard (25% in 12 games)."
   ]
  },
  "piplup-ex-c2-greninja-ex-b1": {
   "name": "Piplup ex Greninja ex",
-  "seen": "2026-12-26",
-  "rank": 46,
-  "share": 0.36,
+  "seen": "2026-12-27",
+  "rank": 47,
+  "share": 0.32,
   "win": 50,
   "count": 8,
   "games": 45,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "6th of 82",
    "OTS Pokemon TCG Pocket Arena Tournament",
@@ -13048,14 +13056,14 @@
  },
  "lugia-ex-c2": {
   "name": "Lugia ex",
-  "seen": "2026-12-26",
-  "rank": 48,
-  "share": 0.32,
+  "seen": "2026-12-27",
+  "rank": 50,
+  "share": 0.28,
   "win": 48.81,
   "count": 7,
   "games": 42,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "46th of 211",
    "Underground Pocket Xmas Eve Tourney | $100 USD",
@@ -13241,14 +13249,14 @@
  },
  "gengar-c1-darkrai-b2b": {
   "name": "Gengar Darkrai",
-  "seen": "2026-12-26",
-  "rank": 30,
-  "share": 0.69,
-  "win": 54.95,
-  "count": 15,
-  "games": 101,
+  "seen": "2026-12-27",
+  "rank": 29,
+  "share": 0.72,
+  "win": 53.07,
+  "count": 18,
+  "games": 114,
   "more": 0,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "12th of 211",
    "Underground Pocket Xmas Eve Tourney | $100 USD",
@@ -13319,18 +13327,18 @@
  },
  "raikou-ex-a4a-team-rockets-zapdos-ex-b4a": {
   "name": "Raikou ex Team Rocket's Zapdos ex",
-  "seen": "2026-12-26",
-  "rank": 50,
-  "share": 0.32,
-  "win": 41.86,
-  "count": 7,
-  "games": 43,
+  "seen": "2026-12-27",
+  "rank": 45,
+  "share": 0.36,
+  "win": 46.15,
+  "count": 9,
+  "games": 52,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
-   "14th of 45",
-   "Underground Pocket Tournament",
-   "2026-12-22"
+   "7th of 53",
+   "OTS Pokemon TCG Pocket Arena Tournament",
+   "2026-12-25"
   ],
   "cards": [
    [
@@ -13346,19 +13354,19 @@
     1
    ],
    [
-    "Copycat",
+    "Cyrus",
     2
    ],
    [
-    "Professor's Research",
-    1
+    "Copycat",
+    2
    ],
    [
     "Canari",
     1
    ],
    [
-    "Cyrus",
+    "Mars",
     1
    ],
    [
@@ -13375,10 +13383,6 @@
    ],
    [
     "Field Blower",
-    1
-   ],
-   [
-    "Repel",
     1
    ],
    [
@@ -13603,14 +13607,14 @@
  },
  "magcargo-a4": {
   "name": "Magcargo",
-  "seen": "2026-12-26",
-  "rank": 57,
-  "share": 0.23,
+  "seen": "2026-12-27",
+  "rank": 66,
+  "share": 0.2,
   "win": 42.31,
   "count": 5,
   "games": 26,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "9th of 52",
    "Dark League Pop Up",
@@ -13753,14 +13757,14 @@
  },
  "paldean-clodsire-c1-furfrou-b3b": {
   "name": "Paldean Clodsire Furfrou",
-  "seen": "2026-12-26",
-  "rank": 54,
-  "share": 0.27,
+  "seen": "2026-12-27",
+  "rank": 62,
+  "share": 0.24,
   "win": 59.09,
   "count": 6,
   "games": 33,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "35th of 322",
    "PMPT #54 - LEGEND OF THE SILVER OCEAN! | $100 USD",
@@ -13899,14 +13903,14 @@
  },
  "mega-blaziken-ex-heatmor-b1": {
   "name": "Mega Blaziken ex Heatmor",
-  "seen": "2026-12-26",
-  "rank": 59,
-  "share": 0.23,
+  "seen": "2026-12-27",
+  "rank": 68,
+  "share": 0.2,
   "win": 48.15,
   "count": 5,
   "games": 27,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "3rd of 73",
    "The Breakfast Club Late Nighty-FA",
@@ -13966,14 +13970,14 @@
  },
  "vespiquen-ex-b4-teal-mask-ogerpon-ex-b2": {
   "name": "Vespiquen ex Teal Mask Ogerpon ex",
-  "seen": "2026-12-26",
-  "rank": 56,
-  "share": 0.27,
+  "seen": "2026-12-27",
+  "rank": 65,
+  "share": 0.24,
   "win": 65.48,
   "count": 6,
   "games": 42,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "6th of 73",
    "The Breakfast Club Late Nighty-FA",
@@ -14114,14 +14118,14 @@
  },
  "polteageist-c2-mega-mewtwo-x-ex-c1": {
   "name": "Polteageist Mega Mewtwo X ex",
-  "seen": "2026-12-26",
-  "rank": 47,
-  "share": 0.36,
+  "seen": "2026-12-27",
+  "rank": 48,
+  "share": 0.32,
   "win": 39.74,
   "count": 8,
   "games": 39,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "6th of 74",
    "ØM# | Xastur’s Christmas Chaos! $20 + any Card",
@@ -14189,14 +14193,14 @@
  },
  "piplup-ex-c2-gyarados-a4": {
   "name": "Piplup ex Gyarados",
-  "seen": "2026-12-26",
-  "rank": 69,
-  "share": 0.21,
+  "seen": "2026-12-27",
+  "rank": 71,
+  "share": 0.2,
   "win": 44.44,
   "count": 5,
   "games": 27,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "11th of 44",
    "Underground Pocket Tournament",
@@ -14264,14 +14268,14 @@
  },
  "mega-lucario-ex-b3-rampardos-a2": {
   "name": "Mega Lucario ex Rampardos",
-  "seen": "2026-12-26",
-  "rank": 66,
-  "share": 0.21,
-  "win": 32,
-  "count": 5,
-  "games": 25,
+  "seen": "2026-12-27",
+  "rank": 59,
+  "share": 0.24,
+  "win": 32.26,
+  "count": 6,
+  "games": 31,
   "more": 1,
-  "dates": "Dec 16 – 25",
+  "dates": "Dec 16 – 26",
   "best": [
    "27th of 75",
    "The Breakfast Club X Mas Eve AM BASH-TBA",
