@@ -1040,6 +1040,13 @@
    "path": "raw/2026/12/6b3065981778cf2281e83ca9.json",
    "players": 77,
    "rule": "all2"
+  },
+  "pmpt55": {
+   "date": "2026-12-26T17:00:00Z",
+   "path": "raw/2026/12/pmpt55.json",
+   "players": 298,
+   "rule": "all2",
+   "api": "6b295d995f0cd3586df6039b"
   }
  },
  "skipped": {
