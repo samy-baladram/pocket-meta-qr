@@ -4314,25 +4314,20 @@
  },
  "Heavy Helmet": {
   "id": "b1-219",
-  "seen": "2026-12-16",
-  "dates": "Nov 26 – Dec 15",
-  "pct": 1,
-  "u": 6,
+  "seen": "2026-12-27",
+  "dates": "Dec 16 – 27",
+  "pct": 0,
+  "u": 1,
   "pack": [
    "Mega Rising Mega Gyarados pack",
    "Mega Rising pack"
   ],
-  "nd": 2,
+  "nd": 1,
   "L": [
    [
-    "Mega Tyranitar ex",
+    "Mega Eelektross ex Eelektross",
     1,
-    3
-   ],
-   [
-    "Blastoise Lapras",
-    1,
-    3
+    1
    ]
   ]
  },
@@ -7275,6 +7270,25 @@
    [
     "Mega Starmie ex Piplup ex",
     2,
+    1
+   ]
+  ]
+ },
+ "Roaring Moon": {
+  "id": "b3a-047",
+  "seen": "2026-12-27",
+  "dates": "Dec 16 – 27",
+  "pct": 0,
+  "u": 1,
+  "pack": [
+   "Paradox Drive pack",
+   "Paradox Drive pack"
+  ],
+  "nd": 1,
+  "L": [
+   [
+    "Zoroark ex Mega Absol ex",
+    1,
     1
    ]
   ]
