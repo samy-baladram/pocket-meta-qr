@@ -13139,19 +13139,23 @@
  },
  "oricorio-a3": {
   "name": "Oricorio",
-  "seen": "2026-12-22",
-  "rank": 73,
-  "share": 0.21,
-  "win": 28.57,
-  "count": 2,
-  "games": 7,
+  "seen": "2026-12-29",
+  "rank": 63,
+  "share": 0.22,
+  "win": 45.59,
+  "count": 7,
+  "games": 34,
   "more": 1,
-  "dates": "Dec 16 – 21",
-  "best": null,
+  "dates": "Dec 16 – 29",
+  "best": [
+   "9th of 69",
+   "Underground Pocket Charity Tourney | 1st Place FA",
+   "2026-12-28"
+  ],
   "cards": [
    [
     "Oricorio",
-    1
+    2
    ],
    [
     "Professor's Research",
@@ -13162,11 +13166,15 @@
     2
    ],
    [
-    "Giovanni",
+    "Cyrus",
     1
    ],
    [
-    "Cyrus",
+    "Celestic Town Elder",
+    1
+   ],
+   [
+    "Copycat",
     1
    ],
    [
@@ -13182,12 +13190,12 @@
     2
    ],
    [
-    "Super Potion",
-    2
+    "Poké Ball",
+    1
    ],
    [
-    "Clear Veil",
-    2
+    "Super Potion",
+    1
    ],
    [
     "Eviolite",
@@ -14209,14 +14217,14 @@
  },
  "piplup-ex-c2-gyarados-a4": {
   "name": "Piplup ex Gyarados",
-  "seen": "2026-12-27",
-  "rank": 71,
-  "share": 0.2,
-  "win": 44.44,
-  "count": 5,
-  "games": 27,
+  "seen": "2026-12-29",
+  "rank": 64,
+  "share": 0.22,
+  "win": 40.62,
+  "count": 7,
+  "games": 32,
   "more": 1,
-  "dates": "Dec 16 – 26",
+  "dates": "Dec 16 – 29",
   "best": [
    "11th of 44",
    "Underground Pocket Tournament",
