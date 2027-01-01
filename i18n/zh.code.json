@@ -9,22 +9,10 @@
    "group": "search"
   },
   {
-   "note": "Limited Battle: the event name as in the Chinese game (screenshot, Nov 24: 雙元融合（C1）限定對戰)",
+   "note": "Limited Battle: the event name as in the Chinese game (and LB.short, R116: C2 & C1)",
    "find": "const LB_DEMO = ",
-   "replace": "LB.name = { \"Dual Fusion Limited Battle\": \"雙元融合（C1）限定對戰\" }[LB.name] || LB.name; const LB_DEMO = ",
+   "replace": "LB.name = { \"Dual Fusion Limited Battle\": \"雙元融合（C1）限定對戰\" , \"Legend of the Silver Ocean (C2) & C1 Limited Battles\": \"銀海傳說（C2）&C1限定對戰\" }[LB.name] || LB.name; LB.short = { \"C2 & C1 Limited Battles\": \"C2&C1限定對戰\" }[LB.short] || LB.short; const LB_DEMO = ",
    "group": "limited"
-  },
-  {
-   "note": "Limited Battle: the cards line (Promo-C: the game data name)",
-   "find": "Dual Fusion, Promo-C Vol. 1 and 7 shop promos ${ii(",
-   "replace": "雙元融合、Promo-C、商店宣傳卡7張 ${ii(",
-   "group": "limited"
-  },
-  {
-   "note": "Limited Battle: cards tip, with Chinese card names",
-   "find": "<p>Only cards from <b>Dual Fusion</b> (C1), the <b>Promo-C Vol. 1</b> pack of this event, and these 7 shop promos:</p><p>${LB.promos.map(esc).join(\", \")}.</p>",
-   "replace": "<p>只能使用<b>雙元融合</b>（C1）、這次活動的<b>Promo-C</b>，以及下列7張商店宣傳卡：</p><p>${LB.promos.map((x) => esc(trCard(x))).join(\"、\")}。</p>",
-   "group": "tooltips"
   },
   {
    "note": "window tip: 前3天 / 第一天",
@@ -1253,6 +1241,12 @@
    "find": "${day ? `, day ${day}` : \"\"}",
    "replace": "${day ? `，第${day}天` : \"\"}",
    "group": "shell"
+  },
+  {
+   "note": "Limited Battle: the 7 shop promos with card names in this language (R116)",
+   "find": "<p>${LB.promos.map(esc).join(\", \")}.</p>",
+   "replace": "<p>${LB.promos.map((x) => esc(trCard(x))).join(\"、\")}。</p>",
+   "group": "limited"
   }
  ]
 }
